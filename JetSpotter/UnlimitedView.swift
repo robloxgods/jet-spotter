@@ -23,12 +23,7 @@ struct UnlimitedView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar(removing: .title)
             .navigationDestination(for: UnlimitedMode.self) { mode in
-                if mode == .expert {
-                    ExpertGameView()
-                } else {
-                    Color(.systemBackground)
-                        .navigationTitle(mode.title)
-                }
+                GuessingGameView(game: .session(for: mode))
             }
         }
     }

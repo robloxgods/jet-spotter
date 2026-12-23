@@ -1,7 +1,7 @@
 import Foundation
 
-/// The four things to guess in Expert mode.
-enum GuessField: String, CaseIterable, Identifiable, Sendable {
+/// The things to guess. Each mode uses some of them.
+enum GuessField: String, CaseIterable, Codable, Identifiable, Sendable {
     case manufacturer = "Manufacturer"
     case variant = "Variant"
     case subvariant = "Sub-Variant"
@@ -29,10 +29,10 @@ enum GuessField: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
-    /// Every answer in the list, in alphabetical order, with "None" at the end.
+    /// Every answer in the list, in alphabetical order, with "None" at the top.
     func options(in list: [Aircraft]) -> [String] {
         Set(list.compactMap(answer(for:))).sorted {
-            if ($0 == Self.none) != ($1 == Self.none) { return $1 == Self.none }
+            if ($0 == Self.none) != ($1 == Self.none) { return $0 == Self.none }
             return $0.localizedStandardCompare($1) == .orderedAscending
         }
     }

@@ -1,7 +1,7 @@
 import SwiftUI
 
-struct ExpertGameView: View {
-    @State private var game = ExpertGame()
+struct GuessingGameView: View {
+    let game: GuessingGame
     @State private var scrollPosition = ScrollPosition(edge: .top)
     @Environment(\.horizontalSizeClass) private var sizeClass
 
@@ -14,7 +14,7 @@ struct ExpertGameView: View {
                         .id(game.aircraft.id)
 
                     if game.outcome != .playing {
-                        RoundResult(aircraft: game.aircraft, hasWon: game.outcome == .won)
+                        RoundResult(game: game)
                     }
                 }
 
@@ -28,29 +28,34 @@ struct ExpertGameView: View {
         }
         .scrollPosition($scrollPosition)
         .background(Color(.systemBackground))
-        .navigationTitle(UnlimitedMode.expert.title)
+        .navigationTitle(game.mode.title)
         .navigationBarTitleDisplayMode(.inline)
     }
 
     private var menus: some View {
-        // Side by side on iPad, two by two on iPhone where four would be too narrow to read.
-        LazyVGrid(
-            columns: Array(repeating: GridItem(spacing: 10), count: sizeClass == .regular ? 4 : 2),
-            spacing: 10
-        ) {
-            ForEach(GuessField.allCases) { field in
-                GuessMenu(
-                    field: field,
-                    options: game.options(for: field),
-                    variant: game.selection[.variant] ?? "",
-                    selection: Binding(
-                        get: { game.selection[field] ?? "" },
-                        set: { game.select($0, for: field) }
-                    )
-                )
+        // Side by side on iPad, two in a row on iPhone where more would be too narrow to read.
+        let fields = game.fields
+        let perRow = sizeClass == .regular ? fields.count : 2
+        return VStack(spacing: 10) {
+            ForEach(Array(stride(from: 0, to: fields.count, by: perRow)), id: \.self) { start in
+                HStack(spacing: 10) {
+                    ForEach(fields[start..<min(start + perRow, fields.count)]) { menu(for: $0) }
+                }
             }
         }
         .disabled(game.outcome != .playing)
+    }
+
+    private func menu(for field: GuessField) -> some View {
+        GuessMenu(
+            field: field,
+            options: game.options(for: field),
+            variant: game.selection[.variant] ?? "",
+            selection: Binding(
+                get: { game.selection[field] ?? "" },
+                set: { game.select($0, for: field) }
+            )
+        )
     }
 
     @ViewBuilder
@@ -113,14 +118,24 @@ private extension Aircraft {
 
 /// Only shown once the round is over: what it was, and the photo credit.
 private struct RoundResult: View {
-    let aircraft: Aircraft
-    let hasWon: Bool
+    let game: GuessingGame
     @State private var isShowingCredit = false
+
+    private var aircraft: Aircraft { game.aircraft }
+
+    private var title: String {
+        switch (game.outcome, game.guessesLeft) {
+        case (.won, 0): "Correct on your last guess!"
+        case (.won, 1): "Correct with 1 guess left!"
+        case (.won, let left): "Correct with \(left) guesses left!"
+        default: "Out of guesses"
+        }
+    }
 
     var body: some View {
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 2) {
-                Text(hasWon ? "Correct!" : "Out of guesses")
+                Text(title)
                     .font(.headline)
                 Text([aircraft.image.name, aircraft.airline].filter { !$0.isEmpty }.joined(separator: ", "))
                     .font(.subheadline)
@@ -250,13 +265,13 @@ private struct GuessMenu: View {
 // MARK: - Grid
 
 private struct GuessGrid: View {
-    let game: ExpertGame
+    let game: GuessingGame
 
     var body: some View {
         VStack(spacing: 8) {
-            ForEach(0...ExpertGame.maxGuesses, id: \.self) { row in
+            ForEach(0...GuessingGame.maxGuesses, id: \.self) { row in
                 HStack(spacing: 8) {
-                    ForEach(GuessField.allCases) { field in
+                    ForEach(game.fields) { field in
                         GuessBox(field: field, box: game.box(row: row, field))
                     }
                 }
@@ -267,7 +282,7 @@ private struct GuessGrid: View {
 
 private struct GuessBox: View {
     let field: GuessField
-    let box: ExpertGame.Box
+    let box: GuessingGame.Box
 
     var body: some View {
         Text(box.text)
@@ -348,5 +363,5 @@ private struct GameButtonStyle: ButtonStyle {
 }
 
 #Preview {
-    NavigationStack { ExpertGameView() }
+    NavigationStack { GuessingGameView(game: .session(for: .expert)) }
 }

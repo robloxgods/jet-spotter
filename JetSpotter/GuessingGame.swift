@@ -1,9 +1,11 @@
 import Foundation
 import Observation
 
+/// The guessing game for one Unlimited mode. The round is saved after every change,
+/// so it is still there after leaving the page or closing the app.
 @MainActor @Observable
-final class ExpertGame {
-    enum Outcome {
+final class GuessingGame {
+    enum Outcome: String, Codable {
         case playing, won, lost
     }
 
@@ -18,10 +20,21 @@ final class ExpertGame {
         var color = BoxColor.empty
     }
 
+    /// Everything needed to continue a round later.
+    private struct SavedRound: Codable {
+        let aircraft: Int
+        let upcoming: [Int]
+        let guesses: [[GuessField: String]]
+        let selection: [GuessField: String]
+        let outcome: Outcome
+    }
+
     static let maxGuesses = 5
     /// How far the photo is zoomed in for each guess. The last guess shows all of it.
     private static let zoomLevels: [Double] = [6, 4, 2.5, 1.6, 1]
+    private static var sessions: [UnlimitedMode: GuessingGame] = [:]
 
+    let mode: UnlimitedMode
     private(set) var aircraft: Aircraft
     private(set) var guesses: [[GuessField: String]] = []
     private(set) var outcome = Outcome.playing
@@ -33,11 +46,23 @@ final class ExpertGame {
     private let airlines: [String]
     private let variants: [String: [String]]
     private let subvariants: [String: [String]]
+    private let defaults: UserDefaults
     /// The aircraft still to come, in random order, so none repeats until all were shown.
     private var upcoming: [Aircraft]
 
-    init(list: [Aircraft] = Aircraft.all) {
+    /// The open game of a mode, continued from where it was left.
+    static func session(for mode: UnlimitedMode) -> GuessingGame {
+        if let game = sessions[mode] { return game }
+        let game = GuessingGame(mode: mode, all: Aircraft.all)
+        sessions[mode] = game
+        return game
+    }
+
+    init(mode: UnlimitedMode, all: [Aircraft], defaults: UserDefaults = .standard) {
+        let list = all.filter(mode.includes)
+        self.mode = mode
         self.list = list
+        self.defaults = defaults
         manufacturers = GuessField.manufacturer.options(in: list)
         airlines = GuessField.airline.options(in: list)
         variants = Dictionary(grouping: list) { $0.manufacturer }
@@ -47,8 +72,14 @@ final class ExpertGame {
         var deck = list.shuffled()
         aircraft = deck.removeLast()
         upcoming = deck
-        resetSelection()
+
+        if !restore() {
+            resetSelection()
+            save()
+        }
     }
+
+    var fields: [GuessField] { mode.fields }
 
     var guessesLeft: Int { Self.maxGuesses - guesses.count }
 
@@ -68,24 +99,25 @@ final class ExpertGame {
 
     /// The menus that depend on this one go back to their first option.
     func select(_ value: String, for field: GuessField) {
-        guard selection[field] != value else { return }
+        guard outcome == .playing, selection[field] != value else { return }
         selection[field] = value
-        if field == .manufacturer {
-            selection[.variant] = options(for: .variant).first
+        switch field {
+        case .manufacturer: resetSelection(of: [.variant, .subvariant])
+        case .variant: resetSelection(of: [.subvariant])
+        case .subvariant, .airline: break
         }
-        if field == .manufacturer || field == .variant {
-            selection[.subvariant] = options(for: .subvariant).first
-        }
+        save()
     }
 
     func submitGuess() {
         guard outcome == .playing else { return }
         guesses.append(selection)
-        if GuessField.allCases.allSatisfy({ isCorrect(selection, $0) }) {
+        if fields.allSatisfy({ isCorrect(selection, $0) }) {
             outcome = .won
         } else if guessesLeft == 0 {
             outcome = .lost
         }
+        save()
     }
 
     func nextRound() {
@@ -98,6 +130,7 @@ final class ExpertGame {
         guesses = []
         outcome = .playing
         resetSelection()
+        save()
     }
 
     /// Rows 0 to 4 are the guesses. Row 5 shows the answer after running out of guesses.
@@ -124,11 +157,42 @@ final class ExpertGame {
         return guess[field] == field.answer(for: aircraft)
     }
 
-    /// Every menu starts on its first option.
-    private func resetSelection() {
-        selection = [:]
-        for field in GuessField.allCases {
-            selection[field] = options(for: field).first
+    /// Menus start on their first real option. "None" is above it, but has to be picked.
+    private func resetSelection(of changed: [GuessField] = GuessField.allCases) {
+        for field in changed where fields.contains(field) {
+            selection[field] = options(for: field).first { $0 != GuessField.none }
         }
+    }
+
+    // MARK: Saving
+
+    private var saveKey: String { "round.\(mode.rawValue)" }
+
+    private func save() {
+        let round = SavedRound(
+            aircraft: aircraft.id,
+            upcoming: upcoming.map(\.id),
+            guesses: guesses,
+            selection: selection,
+            outcome: outcome
+        )
+        defaults.set(try? JSONEncoder().encode(round), forKey: saveKey)
+    }
+
+    /// Returns false if there is no saved round, or it no longer fits the aircraft list.
+    private func restore() -> Bool {
+        guard let data = defaults.data(forKey: saveKey),
+              let round = try? JSONDecoder().decode(SavedRound.self, from: data),
+              let current = list.first(where: { $0.id == round.aircraft }),
+              round.guesses.count < Self.maxGuesses || round.outcome != .playing
+        else { return false }
+
+        let byID = Dictionary(uniqueKeysWithValues: list.map { ($0.id, $0) })
+        aircraft = current
+        upcoming = round.upcoming.compactMap { byID[$0] }
+        guesses = round.guesses
+        outcome = round.outcome
+        selection = round.selection
+        return true
     }
 }

@@ -18,7 +18,7 @@ enum UnlimitedMode: String, Identifiable {
 
     var details: String {
         switch self {
-        case .easy: "Easiest mode, Western manufacturers only (Boeing & Airbus), no sub-variants"
+        case .easy: "Easiest mode, Western manufacturers only (Boeing, Airbus & McDonnell Douglas), no sub-variants"
         case .medium: "Slightly harder, Much more manufacturers, no sub-variants"
         case .hard: "A bigger challenge, Includes airlines, still no sub-variants"
         case .expert: "Biggest challenge for experts, Includes all manufacturers, sub-variants, and airlines"
@@ -39,6 +39,26 @@ enum UnlimitedMode: String, Identifiable {
     }
 
     var isAvailable: Bool { self != .turboprops }
+
+    /// What players have to guess.
+    var fields: [GuessField] {
+        switch self {
+        case .easy, .medium: [.manufacturer, .variant]
+        case .hard: [.manufacturer, .variant, .airline]
+        case .expert: [.manufacturer, .variant, .subvariant, .airline]
+        case .airlines: [.airline]
+        case .turboprops: []
+        }
+    }
+
+    /// Whether an aircraft can come up in this mode.
+    func includes(_ aircraft: Aircraft) -> Bool {
+        switch self {
+        case .easy: ["Boeing", "Airbus", "McDonnell Douglas"].contains(aircraft.manufacturer)
+        case .airlines: !aircraft.airline.isEmpty
+        case .medium, .hard, .expert, .turboprops: true
+        }
+    }
 }
 
 enum UnlimitedCategory: String, CaseIterable, Identifiable {
