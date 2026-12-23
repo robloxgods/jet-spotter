@@ -1,0 +1,4052 @@
+[
+  {
+    "id": 1,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 707-120"
+    },
+    "manufacturer": "Boeing",
+    "variant": "707",
+    "subvariant": "-120",
+    "airline": "American Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:American_Airlines,_Boeing_707-123B,_N7511A.jpg",
+      "author": "Bill Larkins",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 2,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 707-120"
+    },
+    "manufacturer": "Boeing",
+    "variant": "707",
+    "subvariant": "-120",
+    "airline": "Qantas",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Boeing_707-138B_Qantas_Jett_Clipper_Ella_N707JT.jpg",
+      "author": "Phinalanji, derivative work by Altair78",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 3,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 707-320"
+    },
+    "manufacturer": "Boeing",
+    "variant": "707",
+    "subvariant": "-320",
+    "airline": "Pan Am",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:N767PA_1_B707-321C_Pan_Am_LHR_02SEP63_(6054272006).jpg",
+      "author": "Ken Fielding",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": 4,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 707-420"
+    },
+    "manufacturer": "Boeing",
+    "variant": "707",
+    "subvariant": "-420",
+    "airline": "BOAC",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:G-ARWD_B707-465_BOAC_MAN_18JUN70_(6052693882).jpg",
+      "author": "Ken Fielding",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": 5,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 717-200"
+    },
+    "manufacturer": "Boeing",
+    "variant": "717",
+    "subvariant": "-200",
+    "airline": "Delta Air Lines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Delta_Boeing_717-200_N930AT_BWI_MD1.jpg",
+      "author": "Acroterion",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": 6,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 717-200"
+    },
+    "manufacturer": "Boeing",
+    "variant": "717",
+    "subvariant": "-200",
+    "airline": "Hawaiian Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:343aq_-_Hawaiian_Airlines_Boeing_717-22A;_N487HA@HNL;06.03.2005_(8538260119).jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 7,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 720"
+    },
+    "manufacturer": "Boeing",
+    "variant": "720",
+    "subvariant": "",
+    "airline": "Western Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Western_Airlines_B-720_303.jpg",
+      "author": "Piergiuliano Chesi",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    }
+  },
+  {
+    "id": 8,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 727-100"
+    },
+    "manufacturer": "Boeing",
+    "variant": "727",
+    "subvariant": "-100",
+    "airline": "Eastern Air Lines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:EA_727_(5920815790)_(2).jpg",
+      "author": "clipperarctic",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 9,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 727-100"
+    },
+    "manufacturer": "Boeing",
+    "variant": "727",
+    "subvariant": "-100",
+    "airline": "Lufthansa",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:D-ABIL_B727-30_Lufthansa_PMI_11SEP65_(6061178037).jpg",
+      "author": "Ken Fielding",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": 10,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 727-200"
+    },
+    "manufacturer": "Boeing",
+    "variant": "727",
+    "subvariant": "-200",
+    "airline": "American Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:8aa_-_American_Airlines_Boeing_727-223;_N864AA@MIA;24.01.1998_(4748322180).jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 11,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 727-200"
+    },
+    "manufacturer": "Boeing",
+    "variant": "727",
+    "subvariant": "-200",
+    "airline": "Delta Air Lines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:11cp_-_Delta_Air_Lines_Boeing_727-247;_N293WA@FLL;30.01.1998_(5066780060).jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 12,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 737-100"
+    },
+    "manufacturer": "Boeing",
+    "variant": "737",
+    "subvariant": "-100",
+    "airline": "America West Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:America_West_Airlines_Boeing_737-112;_N708AW,_December_1992_BNV_(4904323387).jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 13,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 737-100"
+    },
+    "manufacturer": "Boeing",
+    "variant": "737",
+    "subvariant": "-100",
+    "airline": "Lufthansa",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Lufthansa_Boeing_737-100;_D-ABEU,_May_1973_AUU_(5883716947).jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 14,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 737-200"
+    },
+    "manufacturer": "Boeing",
+    "variant": "737",
+    "subvariant": "-200",
+    "airline": "Canadian North",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Canadian_North_737-200_C-GKCP_(2783159626).jpg",
+      "author": "RAF-YYC from Calgary, Canada",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 15,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 737-200"
+    },
+    "manufacturer": "Boeing",
+    "variant": "737",
+    "subvariant": "-200",
+    "airline": "Ryanair",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:120ae_-_Ryanair_Boeing_737-230,_EI-CNW@DUB,08.01.2001_-_Flickr_-_Aero_Icarus.jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 16,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 737-300"
+    },
+    "manufacturer": "Boeing",
+    "variant": "737",
+    "subvariant": "-300",
+    "airline": "Lufthansa",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:114aa_-_Lufthansa_Boeing_737-330,_D-ABEB@FRA,22.10.2000_-_Flickr_-_Aero_Icarus.jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 17,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 737-300"
+    },
+    "manufacturer": "Boeing",
+    "variant": "737",
+    "subvariant": "-300",
+    "airline": "Southwest Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:340ab_-_Southwest_Airlines_Boeing_737-3H4,_N358SW@LAS,01.03.2005_-_Flickr_-_Aero_Icarus.jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 18,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 737-400"
+    },
+    "manufacturer": "Boeing",
+    "variant": "737",
+    "subvariant": "-400",
+    "airline": "Alaska Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:344ap_-_Alaska_Airlines_Boeing_737-400;_N795AS@LAX;07.03.2005_(8519866938).jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 19,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 737-400"
+    },
+    "manufacturer": "Boeing",
+    "variant": "737",
+    "subvariant": "-400",
+    "airline": "KLM",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:178bh_-_KLM_Boeing_737-400;_PH-BDY@ZRH;29.06.2002_(8272140032).jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 20,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 737-500"
+    },
+    "manufacturer": "Boeing",
+    "variant": "737",
+    "subvariant": "-500",
+    "airline": "Lufthansa",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:81bd_-_Lufthansa_Boeing_737-530;_D-ABIS@ZRH;27.01.2000_(6138381714).jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 21,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 737-500"
+    },
+    "manufacturer": "Boeing",
+    "variant": "737",
+    "subvariant": "-500",
+    "airline": "SAS",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Boeing_737-500_of_SAS_Scandinavian_Airlines_at_London_Heathrow_Airport_(1).jpg",
+      "author": "NMOS332",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 22,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 737-600"
+    },
+    "manufacturer": "Boeing",
+    "variant": "737",
+    "subvariant": "-600",
+    "airline": "SAS",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:SAS_Boeing_737-683_December_2013.jpg",
+      "author": "Arild Vågen",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": 23,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 737-600"
+    },
+    "manufacturer": "Boeing",
+    "variant": "737",
+    "subvariant": "-600",
+    "airline": "WestJet",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:WestJet737-600C-GBWS_YYJAugust2019.jpg",
+      "author": "Johnnyw3",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": 24,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 737-700"
+    },
+    "manufacturer": "Boeing",
+    "variant": "737",
+    "subvariant": "-700",
+    "airline": "Southwest Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Boeing_737-700_of_Southwest_Airlines_preparing_to_Takeoff_KCMH_1.jpg",
+      "author": "Sixflashphoto",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": 25,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 737-700"
+    },
+    "manufacturer": "Boeing",
+    "variant": "737",
+    "subvariant": "-700",
+    "airline": "WestJet",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:C-GWSH_Westjet_Boeing_737-700_(5426693215).jpg",
+      "author": "abdallahh from Montréal, Canada",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
+  },
+  {
+    "id": 26,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 737-800"
+    },
+    "manufacturer": "Boeing",
+    "variant": "737",
+    "subvariant": "-800",
+    "airline": "American Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:American_Boeing_737-800_N923NN_DCA_VA1.jpg",
+      "author": "Acroterion",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": 27,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 737-800"
+    },
+    "manufacturer": "Boeing",
+    "variant": "737",
+    "subvariant": "-800",
+    "airline": "Ryanair",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Boeing_737_8AS_-_EI-DLV_from_Ryanair_after_landing_at_LFBT_airport.jpg",
+      "author": "Hugo LUC",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": 28,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 737-900"
+    },
+    "manufacturer": "Boeing",
+    "variant": "737",
+    "subvariant": "-900",
+    "airline": "Alaska Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:231ar_-_Alaska_Airlines_Boeing_737-990,_N306AS@LAX,26.04.2003_-_Flickr_-_Aero_Icarus.jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 29,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 737-900"
+    },
+    "manufacturer": "Boeing",
+    "variant": "737",
+    "subvariant": "-900",
+    "airline": "Korean Air",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Korean_Air_B737-900(HL7716)_(4725920878).jpg",
+      "author": "Kentaro Iemoto from Tokyo, Japan",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 30,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 737-900ER"
+    },
+    "manufacturer": "Boeing",
+    "variant": "737",
+    "subvariant": "-900ER",
+    "airline": "Delta Air Lines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Delta_Boeing_737-900ER_N837DN_BWI_MD1.jpg",
+      "author": "Acroterion",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": 31,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 737-900ER"
+    },
+    "manufacturer": "Boeing",
+    "variant": "737",
+    "subvariant": "-900ER",
+    "airline": "Thai Lion Air",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Thai_Lion_Air_Boeing_737-900ER_HS-LTT_taking_off_from_Taoyuan_February_2026.jpg",
+      "author": "4300streetcar",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
+  },
+  {
+    "id": 32,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 737 MAX 10"
+    },
+    "manufacturer": "Boeing",
+    "variant": "737",
+    "subvariant": "MAX 10",
+    "airline": "",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:737_MAX_10_Roll_Out_(Nov_2019)_-_002.jpg",
+      "author": "lamblukas",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
+  },
+  {
+    "id": 33,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 737 MAX 7"
+    },
+    "manufacturer": "Boeing",
+    "variant": "737",
+    "subvariant": "MAX 7",
+    "airline": "Southwest Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:N7208U_B737_MAX_7,_Southwest,_Grant_County_08-29-24_(55178942589).jpg",
+      "author": "DUNCAN KIRK from Coeur d'Alene, United States",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
+  },
+  {
+    "id": 34,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 737 MAX 8"
+    },
+    "manufacturer": "Boeing",
+    "variant": "737",
+    "subvariant": "MAX 8",
+    "airline": "Air Canada",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Air_Canada_737-8_MAX_C-FFJG_@YYZ.jpg",
+      "author": "AVA Navigate",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": 35,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 737 MAX 8"
+    },
+    "manufacturer": "Boeing",
+    "variant": "737",
+    "subvariant": "MAX 8",
+    "airline": "Southwest Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Southwest_Boeing_737-8_MAX_N8942L_BWI_MD2.jpg",
+      "author": "Acroterion",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": 36,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 737 MAX 9"
+    },
+    "manufacturer": "Boeing",
+    "variant": "737",
+    "subvariant": "MAX 9",
+    "airline": "Alaska Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:N952AK_(55164937476).jpg",
+      "author": "Liam Thompson",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": 37,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 737 MAX 9"
+    },
+    "manufacturer": "Boeing",
+    "variant": "737",
+    "subvariant": "MAX 9",
+    "airline": "United Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:United_Airlines_Boeing_737-9_MAX_N17408_on_final_approach_to_Boston_July_2026_2.jpg",
+      "author": "4300streetcar",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
+  },
+  {
+    "id": 38,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 747-100"
+    },
+    "manufacturer": "Boeing",
+    "variant": "747",
+    "subvariant": "-100",
+    "airline": "British Airways",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:British_Airways_Boeing_747-136;_G-AWNE@LHR;13.04.1996_(4844556057).jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 39,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 747-100"
+    },
+    "manufacturer": "Boeing",
+    "variant": "747",
+    "subvariant": "-100",
+    "airline": "Pan Am",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Pan_Am_Boeing_747-121;_N742PA,_September_1987_(5682508157).jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 40,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 747-200"
+    },
+    "manufacturer": "Boeing",
+    "variant": "747",
+    "subvariant": "-200",
+    "airline": "KLM",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:KLM_Boeing_747-200;_PH-BUF@LHR,_August_1975.jpg",
+      "author": "Aero Icarus",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 41,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 747-200"
+    },
+    "manufacturer": "Boeing",
+    "variant": "747",
+    "subvariant": "-200",
+    "airline": "Northwest Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:373cc_-_Northwest_Airlines_Boeing_747-251B,_N624US@HNL,30.08.2005_-_Flickr_-_Aero_Icarus.jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 42,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 747-300"
+    },
+    "manufacturer": "Boeing",
+    "variant": "747",
+    "subvariant": "-300",
+    "airline": "Qantas",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:70bc_-_Qantas_Boeing_747-300;_VH-EBV@SYD;04.09.1999_(4713263734).jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 43,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 747-300"
+    },
+    "manufacturer": "Boeing",
+    "variant": "747",
+    "subvariant": "-300",
+    "airline": "Swissair",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:14an_-_Swissair_Boeing_747-357_(M);_HB-IGG@ZRH;15.02.1998_(5217481158).jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 44,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 747-400"
+    },
+    "manufacturer": "Boeing",
+    "variant": "747",
+    "subvariant": "-400",
+    "airline": "British Airways",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Ba_b747-400_g-bnle_arp.jpg",
+      "author": "Adrian Pingstone",
+      "license": "Public domain",
+      "licenseUrl": ""
+    }
+  },
+  {
+    "id": 45,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 747-400"
+    },
+    "manufacturer": "Boeing",
+    "variant": "747",
+    "subvariant": "-400",
+    "airline": "Qantas",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Qantas_b747-400_vh-ojp_arp.jpg",
+      "author": "Adrian Pingstone ( Arpingstone )",
+      "license": "Public domain",
+      "licenseUrl": ""
+    }
+  },
+  {
+    "id": 46,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 747-400D"
+    },
+    "manufacturer": "Boeing",
+    "variant": "747",
+    "subvariant": "-400D",
+    "airline": "All Nippon Airways",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:All_Nippon_Airways_Boeing_747-481D_(JA8963_991_25647)_(10361844923).jpg",
+      "author": "FotoNoir",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 47,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 747-400D"
+    },
+    "manufacturer": "Boeing",
+    "variant": "747",
+    "subvariant": "-400D",
+    "airline": "Japan Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:JA8905_B747-446D_JAL_Japan_Al_HND_25MAY03_(8497542486).jpg",
+      "author": "Ken Fielding",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": 48,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 747-8"
+    },
+    "manufacturer": "Boeing",
+    "variant": "747",
+    "subvariant": "-8",
+    "airline": "Korean Air",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Korean_Air_Boeing_747-8i_HL7637_departing_Taoyuan_February_2026_1.jpg",
+      "author": "4300streetcar",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
+  },
+  {
+    "id": 49,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 747-8"
+    },
+    "manufacturer": "Boeing",
+    "variant": "747",
+    "subvariant": "-8",
+    "airline": "Lufthansa",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Lufthansa_Boeing_747-8_D-ABYI_IAD_VA1.jpg",
+      "author": "Acroterion",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": 50,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 747SP"
+    },
+    "manufacturer": "Boeing",
+    "variant": "747",
+    "subvariant": "SP",
+    "airline": "Pan Am",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:N347SP_Pan_American_World_Airways_Boeing_747SP_inflight.jpg",
+      "author": "Unknown author (U.S. National Archives and Records Administration)",
+      "license": "Public domain",
+      "licenseUrl": ""
+    }
+  },
+  {
+    "id": 51,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 747SP"
+    },
+    "manufacturer": "Boeing",
+    "variant": "747",
+    "subvariant": "SP",
+    "airline": "South African Airways",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:South_African_Airways_Boeing_747SP-44;_ZS-SPB@JNB,_March_1986_(5424551686).jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 52,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 757-200"
+    },
+    "manufacturer": "Boeing",
+    "variant": "757",
+    "subvariant": "-200",
+    "airline": "British Airways",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:178bl_-_British_Airways_Boeing_757-236,_G-CPEN@ZRH,29.06.2002_-_Flickr_-_Aero_Icarus.jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 53,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 757-200"
+    },
+    "manufacturer": "Boeing",
+    "variant": "757",
+    "subvariant": "-200",
+    "airline": "Delta Air Lines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Delta_Boeing_757-200_N699DL_BWI_MD1.jpg",
+      "author": "Acroterion",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": 54,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 757-300"
+    },
+    "manufacturer": "Boeing",
+    "variant": "757",
+    "subvariant": "-300",
+    "airline": "Condor",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Airport_Condor_Boeing_757-330(WL)_D-ABOF_(DSC00673).jpg",
+      "author": "MarcelX42",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": 55,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 757-300"
+    },
+    "manufacturer": "Boeing",
+    "variant": "757",
+    "subvariant": "-300",
+    "airline": "Icelandair",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:TF-FIX_Icelandair_Boeing_757-308(WL)_-_cn_29434_pic3.JPG",
+      "author": "Alf van Beem",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    }
+  },
+  {
+    "id": 56,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 767-200"
+    },
+    "manufacturer": "Boeing",
+    "variant": "767",
+    "subvariant": "-200",
+    "airline": "Air Canada",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Air_Canada_Boeing_767-200;_C-FBEG@ZRH;15.04.1995_(4905443001).jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 57,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 767-200"
+    },
+    "manufacturer": "Boeing",
+    "variant": "767",
+    "subvariant": "-200",
+    "airline": "American Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:230du_-_American_Airlines_Boeing_767-200,_N312AA@LAX,25.04.2003_-_Flickr_-_Aero_Icarus.jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 58,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 767-300"
+    },
+    "manufacturer": "Boeing",
+    "variant": "767",
+    "subvariant": "-300",
+    "airline": "All Nippon Airways",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:All_Nippon_Airways,_B767-300,_JA8677_(16730986204).jpg",
+      "author": "lasta29",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
+  },
+  {
+    "id": 59,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 767-300"
+    },
+    "manufacturer": "Boeing",
+    "variant": "767",
+    "subvariant": "-300",
+    "airline": "Japan Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:JAL_B767-300(JA8268)_(4263807591).jpg",
+      "author": "Kentaro Iemoto from Tokyo, Japan",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 60,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 767-300ER"
+    },
+    "manufacturer": "Boeing",
+    "variant": "767",
+    "subvariant": "-300ER",
+    "airline": "Austrian Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Austrian_Airlines_Boeing_767-300ER_OE-LAE_on_test_flight_out_of_Taoyuan_February_2026.jpg",
+      "author": "4300streetcar",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
+  },
+  {
+    "id": 61,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 767-300ER"
+    },
+    "manufacturer": "Boeing",
+    "variant": "767",
+    "subvariant": "-300ER",
+    "airline": "Condor",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Frankfurt_Airport_Condor_Boeing_767-330ER_D-ABUD_(DSC03229).jpg",
+      "author": "MarcelX42",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": 62,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 767-400ER"
+    },
+    "manufacturer": "Boeing",
+    "variant": "767",
+    "subvariant": "-400ER",
+    "airline": "Delta Air Lines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Delta_Air_Lines_Boeing_767-432ER;_N833MH@FRA;06.07.2011_603ek_(5912250345).jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 63,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 767-400ER"
+    },
+    "manufacturer": "Boeing",
+    "variant": "767",
+    "subvariant": "-400ER",
+    "airline": "United Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Frankfurt_Airport_United_Airlines_Boeing_767-424ER_N66051_(DSC03294).jpg",
+      "author": "MarcelX42",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": 64,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 777-200"
+    },
+    "manufacturer": "Boeing",
+    "variant": "777",
+    "subvariant": "-200",
+    "airline": "All Nippon Airways",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:All_Nippon_Airways_Boeing_777-281_(JA705A)_at_Tokyo_Haneda_Airport.jpg",
+      "author": "Masahiro TAKAGI from Ichikawa, Chiba, Japan",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
+  },
+  {
+    "id": 65,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 777-200"
+    },
+    "manufacturer": "Boeing",
+    "variant": "777",
+    "subvariant": "-200",
+    "airline": "Cathay Pacific",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Cathay_Pacific,_Boeing_777-267,_B-HNA_(20163495721).jpg",
+      "author": "contri from Yamagata, Japan",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 66,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 777-200ER"
+    },
+    "manufacturer": "Boeing",
+    "variant": "777",
+    "subvariant": "-200ER",
+    "airline": "British Airways",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:British_Airways_Boeing_777-200ER_G-VIIH_IAD_VA1.jpg",
+      "author": "Acroterion",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": 67,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 777-200ER"
+    },
+    "manufacturer": "Boeing",
+    "variant": "777",
+    "subvariant": "-200ER",
+    "airline": "KLM",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:KLM_Boeing_777-200ER,_PH-BQH,_SIN.jpg",
+      "author": "Terence Ong",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    }
+  },
+  {
+    "id": 68,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 777-200LR"
+    },
+    "manufacturer": "Boeing",
+    "variant": "777",
+    "subvariant": "-200LR",
+    "airline": "Air Canada",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Air_Canada_Boeing_777-200LR;_C-FIUF@SYD;31.07.2012_666ef_(7863270976).jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 69,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 777-200LR"
+    },
+    "manufacturer": "Boeing",
+    "variant": "777",
+    "subvariant": "-200LR",
+    "airline": "Delta Air Lines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Delta_Air_Lines_Boeing_777-232LR;_N703DN@LAX;10.10.2011_622dz_(6413745075).jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 70,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 777-300"
+    },
+    "manufacturer": "Boeing",
+    "variant": "777",
+    "subvariant": "-300",
+    "airline": "Cathay Pacific",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:(HKG-Hong_Kong)_Cathay_Pacific_Boeing_777-31H_B-HNS_@_VHHH_2026-12-07.jpg",
+      "author": "S5A-0043",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
+  },
+  {
+    "id": 71,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 777-300"
+    },
+    "manufacturer": "Boeing",
+    "variant": "777",
+    "subvariant": "-300",
+    "airline": "Thai Airways",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:HS-TKA_-_777-3D7_-_Thai_Airways_International_-_Brisbane_(8089768068).jpg",
+      "author": "Edwin Leong",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 72,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 777-300ER"
+    },
+    "manufacturer": "Boeing",
+    "variant": "777",
+    "subvariant": "-300ER",
+    "airline": "Air France",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Air_France_Boeing_777-300ER_(F-GSQF).jpg",
+      "author": "JacobAviation",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": 73,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 777-300ER"
+    },
+    "manufacturer": "Boeing",
+    "variant": "777",
+    "subvariant": "-300ER",
+    "airline": "Emirates",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Emirates_Boeing_777-31HER_A6-EBZ_Landing_(8042290513).jpg",
+      "author": "Faisal Akram from Dhaka, Bangladesh",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 74,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 777-9"
+    },
+    "manufacturer": "Boeing",
+    "variant": "777",
+    "subvariant": "-9",
+    "airline": "",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:N779XX_B777-9,_Boeing,_Boeing_Field_09-15-26.jpg",
+      "author": "DUNCAN KIRK",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
+  },
+  {
+    "id": 75,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 787-10"
+    },
+    "manufacturer": "Boeing",
+    "variant": "787",
+    "subvariant": "-10",
+    "airline": "KLM",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:KLM_Royal_Dutch_Airlines_Boeing_787-10_Dreamliner_PH-BKA_(100_Years_livery).jpg",
+      "author": "Adam Moreira (AEMoreira042281)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": 76,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 787-10"
+    },
+    "manufacturer": "Boeing",
+    "variant": "787",
+    "subvariant": "-10",
+    "airline": "Singapore Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Singapore_Airlines_Boeing_787-10_9V-SCQ_@_WSSS_2026-01-01.jpg",
+      "author": "S5A-0043",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
+  },
+  {
+    "id": 77,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 787-8"
+    },
+    "manufacturer": "Boeing",
+    "variant": "787",
+    "subvariant": "-8",
+    "airline": "All Nippon Airways",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:All_Nippon_Airways,_B787-8,_JA810A_(24080940351).jpg",
+      "author": "lasta29",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
+  },
+  {
+    "id": 78,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 787-8"
+    },
+    "manufacturer": "Boeing",
+    "variant": "787",
+    "subvariant": "-8",
+    "airline": "Qatar Airways",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Qatar_Airways_Boeing_787-8_Dreamliner_A7-BCA_MUC_2015_04.jpg",
+      "author": "Julian Herzog ( Website )",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
+  },
+  {
+    "id": 79,
+    "type": "Jet",
+    "image": {
+      "name": "Boeing 787-9"
+    },
+    "manufacturer": "Boeing",
+    "variant": "787",
+    "subvariant": "-9",
+    "airline": "Virgin Atlantic",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Virgin_Atlantic_B787-9_(G-VWHO)_@_LHR,_March_2017_(02).jpg",
+      "author": "ERIC SALARD from PARIS, FRANCE",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 80,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A220-100"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A220",
+    "subvariant": "-100",
+    "airline": "Delta Air Lines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Airbus_A220-100_%E2%80%98N126DU_-_8126%E2%80%99_Delta_Air_Lines.jpg",
+      "author": "Alan Wilson",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 81,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A220-100"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A220",
+    "subvariant": "-100",
+    "airline": "Swiss",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Swiss_Bombardier_CS100,_GVA,_Le_Grand-Saconnex_(EB190155)_(cropped).jpg",
+      "author": "Matti Blume",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": 82,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A220-300"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A220",
+    "subvariant": "-300",
+    "airline": "Air Canada",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Air_Canada_A220-300_C-GUAC_@YYZ.jpg",
+      "author": "AVA Navigate",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": 83,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A220-300"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A220",
+    "subvariant": "-300",
+    "airline": "airBaltic",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Frankfurt_Airport_airBaltic_Airbus_A220-300_YL-ABL_(DSC09548).jpg",
+      "author": "MarcelX42",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": 84,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A300-600"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A300",
+    "subvariant": "-600",
+    "airline": "American Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:12ae_-_American_Airlines_Airbus_A300-605R;_N7076A@MIA;31.01.1998_(4847688389).jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 85,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A300-600"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A300",
+    "subvariant": "-600",
+    "airline": "Iran Air",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Airbus_A300B4-605R_-_Iran_Air_-_EP-IBD_-_EHAM.jpg",
+      "author": "Taken by the uploader, w:es:Usuario:Barcex",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "id": 86,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A300-600"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A300",
+    "subvariant": "-600",
+    "airline": "Lufthansa",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:18as_-_Lufthansa_Airbus_A300-603;_D-AIAI@FRA;01.04.1998_(8353055069).jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 87,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A300B2"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A300",
+    "subvariant": "B2",
+    "airline": "Air France",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:F-BVGC_A300B2-101_Air_France_NCE_12MAR90_(5673246563).jpg",
+      "author": "Ken Fielding",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": 88,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A300B4"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A300",
+    "subvariant": "B4",
+    "airline": "Eastern Air Lines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:N225EA_Airbus_A300B4-203_Eastern_Air_Lines,_New_York_-_La_Guardia,_July_9_1984._(5530549380).jpg",
+      "author": "Andrew Thomas from Shrewsbury, UK",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 89,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A310-200"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A310",
+    "subvariant": "-200",
+    "airline": "KLM",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:PH-AGA_A310-203_KLM_NCE_09MAR90_(5737796866).jpg",
+      "author": "Ken Fielding",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": 90,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A310-200"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A310",
+    "subvariant": "-200",
+    "airline": "Lufthansa",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Lufthansa_Airbus_A310-203_D-AICF_%22R%C3%BCdesheim_am_Rhein%22_(26522128850).jpg",
+      "author": "Kambui",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
+  },
+  {
+    "id": 91,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A310-300"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A310",
+    "subvariant": "-300",
+    "airline": "Air Transat",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Air_Transat,_Airbus_A310-308,_C-GSAT_-_YVR_(19007114063).jpg",
+      "author": "Eric Salard",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 92,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A310-300"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A310",
+    "subvariant": "-300",
+    "airline": "Pakistan International Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:AP-BGO_Airbus_A310-324(ET)_PIA_Pakistan_International_Airlines_Lining_Up_For_Take_Off_(8305279491).jpg",
+      "author": "Faisal Akram from Dhaka, Bangladesh",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 93,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A318"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A318",
+    "subvariant": "",
+    "airline": "Air France",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:F-GUGO_Air_France_Airbus_A318-111,_landing_at_Schiphol_(AMS_-_EHAM),_Netherlands,_pic2.JPG",
+      "author": "Alf van Beem",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    }
+  },
+  {
+    "id": 94,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A318"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A318",
+    "subvariant": "",
+    "airline": "British Airways",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Airbus_A318-112_%E2%80%98G-EUNA%E2%80%99_British_Airways_(25119812024).jpg",
+      "author": "Alan Wilson from Stilton, Peterborough, Cambs, UK",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 95,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A319"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A319",
+    "subvariant": "",
+    "airline": "Lufthansa",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Frankfurt_Airport_Lufthansa_Airbus_A319-114_D-AILI_(DSC08610).jpg",
+      "author": "MarcelX42",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": 96,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A319"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A319",
+    "subvariant": "",
+    "airline": "easyJet",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Airport_easyJet_Airbus_A319-111_G-EZAO_(DSC08652).jpg",
+      "author": "MarcelX42",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": 97,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A319neo"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A319",
+    "subvariant": "neo",
+    "airline": "China Southern Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg-Finkenwerder_Airport_China_Southern_Airlines_Airbus_A319-153N_B-32LM_(DSC09591).jpg",
+      "author": "MarcelX42",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": 98,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A320-100"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A320",
+    "subvariant": "-100",
+    "airline": "Air Inter Europe",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Air_Inter_Airbus_A320-100;_F-GGEA@CDG;03.08.1996_(5217472584).jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 99,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A320-100"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A320",
+    "subvariant": "-100",
+    "airline": "British Airways",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:266ay_-_British_Airways_Airbus_A320-111;_G-BUSB@ZRH;07.11.2003_(4974252986).jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 100,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A320-200"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A320",
+    "subvariant": "-200",
+    "airline": "Lufthansa",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Hannover_Airport_Lufthansa_Airbus_A320-214(WL)_D-AIUF_(DSC02876).jpg",
+      "author": "MarcelX42",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": 101,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A320neo"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A320",
+    "subvariant": "neo",
+    "airline": "IndiGo",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:IndiGo_VT-IJB_A320neo_Mumbai_Apr22_R16_05934.jpg",
+      "author": "Timothy A. Gonsalves",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": 102,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A320neo"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A320",
+    "subvariant": "neo",
+    "airline": "Lufthansa",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Airport_Lufthansa_Airbus_A320-271N_D-AINY_(DSC02495).jpg",
+      "author": "MarcelX42",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": 103,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A321-100"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A321",
+    "subvariant": "-100",
+    "airline": "Alitalia",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:202ag_-_Alitalia_Airbus_A321-112,_I-BIXJ@LHR,18.01.2003_-_Flickr_-_Aero_Icarus.jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 104,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A321-100"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A321",
+    "subvariant": "-100",
+    "airline": "Lufthansa",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:303aw_-_Lufthansa_Airbus_A321-131,_D-AIRY@FRA,26.06.2004_-_Flickr_-_Aero_Icarus.jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 105,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A321-200"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A321",
+    "subvariant": "-200",
+    "airline": "American Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Airbus_A321-231(w)_%E2%80%98N101NN%E2%80%99_American_Airlines_(30651898581).jpg",
+      "author": "Alan Wilson from Stilton, Peterborough, Cambs, UK",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 106,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A321-200"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A321",
+    "subvariant": "-200",
+    "airline": "Turkish Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Turkish_Airlines_Airbus_A321-231;_TC-JRJ@ZRH;30.09.2011_619cy_(6206534499).jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 107,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A321LR"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A321",
+    "subvariant": "LR",
+    "airline": "TAP Air Portugal",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:TAP_Air_Portugal_Airbus_A321-251NX_(A321LR)_CS-TXF_approaching_EWR_Airport.jpg",
+      "author": "Adam Moreira (AEMoreira042281)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": 108,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A321XLR"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A321",
+    "subvariant": "XLR",
+    "airline": "Iberia",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Iberia_Airbus_A321XLR_EC-OIL_IAD_VA1.jpg",
+      "author": "Acroterion",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": 109,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A321XLR"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A321",
+    "subvariant": "XLR",
+    "airline": "Riyadh Air",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg-Finkenwerder_Airport_Airbus_Industrie_Riyadh_Air_Airbus_A321-271NY_XLR_F-WWBZ_(DSC00615).jpg",
+      "author": "MarcelX42",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": 110,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A321neo"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A321",
+    "subvariant": "neo",
+    "airline": "Hawaiian Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Hawaiian_Airlines_Airbus_A321neo_N226HA.jpg",
+      "author": "Bryan S",
+      "license": "Public domain",
+      "licenseUrl": ""
+    }
+  },
+  {
+    "id": 111,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A321neo"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A321",
+    "subvariant": "neo",
+    "airline": "Wizz Air",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:DAV_2788-HA-LGK_Airbus_A321-271NX_Wizz_Air.jpg",
+      "author": "DavidivardiIL",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
+  },
+  {
+    "id": 112,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A330-200"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A330",
+    "subvariant": "-200",
+    "airline": "Air France",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:196ba_-_Air_France_Airbus_A330-203,_F-GZCD@CDG,23.11.2002_-_Flickr_-_Aero_Icarus.jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 113,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A330-200"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A330",
+    "subvariant": "-200",
+    "airline": "KLM",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:KLM_Airbus_A330-200_PH-AOD_IAD_VA2.jpg",
+      "author": "Acroterion",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": 114,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A330-300"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A330",
+    "subvariant": "-300",
+    "airline": "Cathay Pacific",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:B-HLH_-_Cathay_Pacific_-_Airbus_A330-342_-_ICN_(16189426974).jpg",
+      "author": "byeangel from Tsingtao, China",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 115,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A330-300"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A330",
+    "subvariant": "-300",
+    "airline": "Lufthansa",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Lufthansa_Airbus_A330-343_D-AIKE_MUC_2015_02.jpg",
+      "author": "Julian Herzog ( Website )",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
+  },
+  {
+    "id": 116,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A330-800"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A330",
+    "subvariant": "-800",
+    "airline": "Kuwait Airways",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:9K-APF_AIRCRAFT_Airbus_A330-841_-1b.jpg",
+      "author": "Sg1959",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": 117,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A330-900"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A330",
+    "subvariant": "-900",
+    "airline": "Delta Air Lines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Delta_A330-900_N411DX_taking_off_from_Boston_June_2022.jpg",
+      "author": "4300streetcar",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
+  },
+  {
+    "id": 118,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A330-900"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A330",
+    "subvariant": "-900",
+    "airline": "TAP Air Portugal",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Airbus_A330-941_%E2%80%98CS-TUE%E2%80%99_TAP_Air_Portugal_(53700893836).jpg",
+      "author": "Alan Wilson from Peterborough, Cambs, UK",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 119,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A340-200"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A340",
+    "subvariant": "-200",
+    "airline": "Aerolíneas Argentinas",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:319ay_-_Aerolineas_Argentinas_Airbus_A340-200;_LV-ZRA@EZE;22.09.2004_(4709091501).jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 120,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A340-200"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A340",
+    "subvariant": "-200",
+    "airline": "Lufthansa",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:207be_-_Lufthansa_Airbus_A340-211,_D-AIBE@FRA,09.02.2003_-_Flickr_-_Aero_Icarus.jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 121,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A340-300"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A340",
+    "subvariant": "-300",
+    "airline": "Lufthansa",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Lufthansa_Airbus_A340-300_(D-AIGM)_at_Frankfurt_Airport.jpg",
+      "author": "tjdarmstadt",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
+  },
+  {
+    "id": 122,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A340-300"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A340",
+    "subvariant": "-300",
+    "airline": "Swiss",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:289bl_-_Swiss_Airbus_A340-313X;_HB-JMG@ZRH;16.04.2004_(8082224043).jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 123,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A340-500"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A340",
+    "subvariant": "-500",
+    "airline": "Emirates",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:A6-ERI_A340-541_Emirates_DXB_18MAR10_(4459820826).jpg",
+      "author": "Ken Fielding",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": 124,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A340-500"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A340",
+    "subvariant": "-500",
+    "airline": "Singapore Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Singapore_Airlines_Airbus_A340-500;_9V-SGE@SIN;02.08.2012_668ft_(7917272510).jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 125,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A340-600"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A340",
+    "subvariant": "-600",
+    "airline": "Lufthansa",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Lufthansa_A340-600_D-AIHT_2019-10-01_Munich_Airport_p04.jpg",
+      "author": "Vuxi",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": 126,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A340-600"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A340",
+    "subvariant": "-600",
+    "airline": "Virgin Atlantic",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:189bn_-_Virgin_Atlantic_Airbus_A340-642,_G-VSHY@LHR,02.10.2002_-_Flickr_-_Aero_Icarus.jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 127,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A350-1000"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A350",
+    "subvariant": "-1000",
+    "airline": "British Airways",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:(GBR-London)_British_Airways_Airbus_A350-1041_G-XWBL_@_EGLL_2025-06-17.jpg",
+      "author": "S5A-0043",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
+  },
+  {
+    "id": 128,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A350-1000"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A350",
+    "subvariant": "-1000",
+    "airline": "Qatar Airways",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:(GBR-Greater_Manchester)_Qatar_Airways_Airbus_A350-1041_A7-AOC_@_EGCC_2025-06-09.jpg",
+      "author": "S5A-0043",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
+  },
+  {
+    "id": 129,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A350-900"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A350",
+    "subvariant": "-900",
+    "airline": "Finnair",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Finnair,_Airbus_A350-900_OH-LWC_NRT_(30222794141).jpg",
+      "author": "Masakatsu Ukon",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 130,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A350-900"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A350",
+    "subvariant": "-900",
+    "airline": "Singapore Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Airbus_A350-900_(9V-SHF)_Singapore_airlines_in_Brisbane_(BNE).jpg",
+      "author": "DS28",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": 131,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A380-800"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A380",
+    "subvariant": "-800",
+    "airline": "Emirates",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Emirates_Airbus_A380-861_A6-EDJ_MUC_2015_01.jpg",
+      "author": "Julian Herzog ( Website )",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
+  },
+  {
+    "id": 132,
+    "type": "Jet",
+    "image": {
+      "name": "Airbus A380-800"
+    },
+    "manufacturer": "Airbus",
+    "variant": "A380",
+    "subvariant": "-800",
+    "airline": "Singapore Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Singapore_Airlines_Airbus_A380_9V-SKL@ZRH_26_07_2013_6.JPG",
+      "author": "Böhringer",
+      "license": "CC BY-SA 3.0 at",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/at/deed.en"
+    }
+  },
+  {
+    "id": 133,
+    "type": "Jet",
+    "image": {
+      "name": "McDonnell Douglas DC-10-10"
+    },
+    "manufacturer": "McDonnell Douglas",
+    "variant": "DC-10",
+    "subvariant": "-10",
+    "airline": "American Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:American_Airlines_DC-10-10_at_LGA_(15948634988).jpg",
+      "author": "G B_NZ",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 134,
+    "type": "Jet",
+    "image": {
+      "name": "McDonnell Douglas DC-10-10"
+    },
+    "manufacturer": "McDonnell Douglas",
+    "variant": "DC-10",
+    "subvariant": "-10",
+    "airline": "Laker Airways",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:G-AZZC_DC-10-10_Laker_Aws_MAN_17APR81_(5601358126).jpg",
+      "author": "Ken Fielding",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": 135,
+    "type": "Jet",
+    "image": {
+      "name": "McDonnell Douglas DC-10-15"
+    },
+    "manufacturer": "McDonnell Douglas",
+    "variant": "DC-10",
+    "subvariant": "-15",
+    "airline": "Mexicana",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Mexicana_DC-10-15_(N1003L_346_48258)_(9477383162).jpg",
+      "author": "FotoNoir",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 136,
+    "type": "Jet",
+    "image": {
+      "name": "McDonnell Douglas DC-10-30"
+    },
+    "manufacturer": "McDonnell Douglas",
+    "variant": "DC-10",
+    "subvariant": "-30",
+    "airline": "KLM",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:KLM_DC-10-30_(6068067445).jpg",
+      "author": "clipperarctic",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 137,
+    "type": "Jet",
+    "image": {
+      "name": "McDonnell Douglas DC-10-30"
+    },
+    "manufacturer": "McDonnell Douglas",
+    "variant": "DC-10",
+    "subvariant": "-30",
+    "airline": "Northwest Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:373ch_-_Northwest_Airlines_DC-10-30,_N235NW@HNL,30.08.2005_-_Flickr_-_Aero_Icarus.jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 138,
+    "type": "Jet",
+    "image": {
+      "name": "McDonnell Douglas DC-10-40"
+    },
+    "manufacturer": "McDonnell Douglas",
+    "variant": "DC-10",
+    "subvariant": "-40",
+    "airline": "Japan Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:343at_-_JAL_Japan_Airlines_DC-10-40;_JA8545@HNL;06.03.2005_(8539354450).jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 139,
+    "type": "Jet",
+    "image": {
+      "name": "McDonnell Douglas DC-8-20"
+    },
+    "manufacturer": "McDonnell Douglas",
+    "variant": "DC-8",
+    "subvariant": "-20",
+    "airline": "Eastern Air Lines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:N8608_DC-8-21_Eastern_Air_Lines_JFK_09JUL70_(5586870010).jpg",
+      "author": "Ken Fielding",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": 140,
+    "type": "Jet",
+    "image": {
+      "name": "McDonnell Douglas DC-8-20"
+    },
+    "manufacturer": "McDonnell Douglas",
+    "variant": "DC-8",
+    "subvariant": "-20",
+    "airline": "United Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:N8030U_DC-8-21_United_A-l_JFK_09JUL70_(5586868510).jpg",
+      "author": "Ken Fielding",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": 141,
+    "type": "Jet",
+    "image": {
+      "name": "McDonnell Douglas DC-8-30"
+    },
+    "manufacturer": "McDonnell Douglas",
+    "variant": "DC-8",
+    "subvariant": "-30",
+    "airline": "KLM",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:DC-8_lesvliegtuig_van_KLM_maakt_noodlanding_met_twee_gesprongen_banden,_Schiphol,_Bestanddeelnr_923-8822.jpg",
+      "author": "Rob Mieremet / Anefo",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    }
+  },
+  {
+    "id": 142,
+    "type": "Jet",
+    "image": {
+      "name": "McDonnell Douglas DC-8-40"
+    },
+    "manufacturer": "McDonnell Douglas",
+    "variant": "DC-8",
+    "subvariant": "-40",
+    "airline": "Air Canada",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Air_Canada_Douglas_DC-8-43_CF-TJC_01.jpg",
+      "author": "Piergiuliano Chesi",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": 143,
+    "type": "Jet",
+    "image": {
+      "name": "McDonnell Douglas DC-8-40"
+    },
+    "manufacturer": "McDonnell Douglas",
+    "variant": "DC-8",
+    "subvariant": "-40",
+    "airline": "Alitalia",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:I-DIWI_DC-8-42_Alitalia_LHR_04MAY63_(5580217483).jpg",
+      "author": "Ken Fielding",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": 144,
+    "type": "Jet",
+    "image": {
+      "name": "McDonnell Douglas DC-8-50"
+    },
+    "manufacturer": "McDonnell Douglas",
+    "variant": "DC-8",
+    "subvariant": "-50",
+    "airline": "Iberia",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:EC-ARC_DC-8-52_Iberia_LHR_26JUL66_(5578167384).jpg",
+      "author": "Ken Fielding",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": 145,
+    "type": "Jet",
+    "image": {
+      "name": "McDonnell Douglas DC-8-50"
+    },
+    "manufacturer": "McDonnell Douglas",
+    "variant": "DC-8",
+    "subvariant": "-50",
+    "airline": "KLM",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:KLM_DC-8_(7141224105).jpg",
+      "author": "clipperarctic",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 146,
+    "type": "Jet",
+    "image": {
+      "name": "McDonnell Douglas DC-8-61"
+    },
+    "manufacturer": "McDonnell Douglas",
+    "variant": "DC-8",
+    "subvariant": "-61",
+    "airline": "Japan Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:JA8061_Japan_Air_Lines_McDonnell_Douglas_DC-8,_1981.jpg",
+      "author": "パール大山さん",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": 147,
+    "type": "Jet",
+    "image": {
+      "name": "McDonnell Douglas DC-8-62"
+    },
+    "manufacturer": "McDonnell Douglas",
+    "variant": "DC-8",
+    "subvariant": "-62",
+    "airline": "SAS",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:SAS_DC_8-62_Anund_Viking_SE-DBE_in_the_air.jpg",
+      "author": "SAS Scandinavian Airlines",
+      "license": "Public domain",
+      "licenseUrl": ""
+    }
+  },
+  {
+    "id": 148,
+    "type": "Jet",
+    "image": {
+      "name": "McDonnell Douglas DC-8-62"
+    },
+    "manufacturer": "McDonnell Douglas",
+    "variant": "DC-8",
+    "subvariant": "-62",
+    "airline": "Swissair",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Swissair_DC-8-62;_HB-IDI@ZRH,_January_1984_AKG_(5127162246).jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 149,
+    "type": "Jet",
+    "image": {
+      "name": "McDonnell Douglas DC-8-63"
+    },
+    "manufacturer": "McDonnell Douglas",
+    "variant": "DC-8",
+    "subvariant": "-63",
+    "airline": "Air Canada",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:CF-TIP_DC-8-63_Air_Canada_MAN_31JUL72_(5578165846).jpg",
+      "author": "Ken Fielding",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": 150,
+    "type": "Jet",
+    "image": {
+      "name": "McDonnell Douglas DC-8-63"
+    },
+    "manufacturer": "McDonnell Douglas",
+    "variant": "DC-8",
+    "subvariant": "-63",
+    "airline": "KLM",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:KLM_DC-8-63_PH-DED_at_AMS_(16522077997).jpg",
+      "author": "G B_NZ",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 151,
+    "type": "Jet",
+    "image": {
+      "name": "McDonnell Douglas DC-8-71"
+    },
+    "manufacturer": "McDonnell Douglas",
+    "variant": "DC-8",
+    "subvariant": "-71",
+    "airline": "United Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:N8092U_DC-8-71_United_Airlines_ORD_24DEC86_(12767702144).jpg",
+      "author": "Ken Fielding",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": 152,
+    "type": "Jet",
+    "image": {
+      "name": "McDonnell Douglas DC-9-10"
+    },
+    "manufacturer": "McDonnell Douglas",
+    "variant": "DC-9",
+    "subvariant": "-10",
+    "airline": "Northwest Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Northwest_Airlines_DC-9-14;_N8903E,_May_1995_(5864486591).jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 153,
+    "type": "Jet",
+    "image": {
+      "name": "McDonnell Douglas DC-9-20"
+    },
+    "manufacturer": "McDonnell Douglas",
+    "variant": "DC-9",
+    "subvariant": "-20",
+    "airline": "SAS",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:DC-9-21_(SAS)_OY-KGE_at_ARN_(15946475368).jpg",
+      "author": "G B_NZ",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 154,
+    "type": "Jet",
+    "image": {
+      "name": "McDonnell Douglas DC-9-30"
+    },
+    "manufacturer": "McDonnell Douglas",
+    "variant": "DC-9",
+    "subvariant": "-30",
+    "airline": "Air Canada",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Air_Canada_McDonnell_Douglas_DC-9-32_C-FTLQ_at_Toronto_Pearson_International_Airport,_17_October_1980.jpg",
+      "author": "Stuart Jessup",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 155,
+    "type": "Jet",
+    "image": {
+      "name": "McDonnell Douglas DC-9-30"
+    },
+    "manufacturer": "McDonnell Douglas",
+    "variant": "DC-9",
+    "subvariant": "-30",
+    "airline": "Northwest Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:398ai_-_Northwest_Airlines_DC-9-31,_N1309T@JFK,14.02.2006_-_Flickr_-_Aero_Icarus.jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 156,
+    "type": "Jet",
+    "image": {
+      "name": "McDonnell Douglas DC-9-40"
+    },
+    "manufacturer": "McDonnell Douglas",
+    "variant": "DC-9",
+    "subvariant": "-40",
+    "airline": "Northwest Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Northwest_Airlines_DC-9-41;_N758NW@DTW;16.04.2007_461ak_(4269329879).jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 157,
+    "type": "Jet",
+    "image": {
+      "name": "McDonnell Douglas DC-9-40"
+    },
+    "manufacturer": "McDonnell Douglas",
+    "variant": "DC-9",
+    "subvariant": "-40",
+    "airline": "SAS",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:SAS_DC-9-40_OY-KGG_at_LHR_(16558988280).jpg",
+      "author": "G B_NZ",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 158,
+    "type": "Jet",
+    "image": {
+      "name": "McDonnell Douglas DC-9-50"
+    },
+    "manufacturer": "McDonnell Douglas",
+    "variant": "DC-9",
+    "subvariant": "-50",
+    "airline": "Hawaiian Air",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Hawaiian_Air_DC-9-51;_N709HA,_November_1981_(5695967776).jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 159,
+    "type": "Jet",
+    "image": {
+      "name": "McDonnell Douglas DC-9-50"
+    },
+    "manufacturer": "McDonnell Douglas",
+    "variant": "DC-9",
+    "subvariant": "-50",
+    "airline": "Northwest Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:12cg_-_Northwest_Airlines_DC-9-51;_N767NC@MIA;31.01.1998_(5531614361).jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 160,
+    "type": "Jet",
+    "image": {
+      "name": "McDonnell Douglas MD-11"
+    },
+    "manufacturer": "McDonnell Douglas",
+    "variant": "MD-11",
+    "subvariant": "",
+    "airline": "KLM",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:123av_-_KLM_MD-11,_PH-KCH@ZRH,02.03.2001_-_Flickr_-_Aero_Icarus.jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 161,
+    "type": "Jet",
+    "image": {
+      "name": "McDonnell Douglas MD-11"
+    },
+    "manufacturer": "McDonnell Douglas",
+    "variant": "MD-11",
+    "subvariant": "",
+    "airline": "Swissair",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:103ao_-_Swissair_MD-11;_HB-IWM@ZRH;11.08.2000_(4704826076).jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 162,
+    "type": "Jet",
+    "image": {
+      "name": "McDonnell Douglas MD-81"
+    },
+    "manufacturer": "McDonnell Douglas",
+    "variant": "MD-81",
+    "subvariant": "",
+    "airline": "SAS",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:14ai_-_Scandinavian_Airlines_MD-81;_LN-RML@ZRH;14.02.1998_(5134779267).jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 163,
+    "type": "Jet",
+    "image": {
+      "name": "McDonnell Douglas MD-81"
+    },
+    "manufacturer": "McDonnell Douglas",
+    "variant": "MD-81",
+    "subvariant": "",
+    "airline": "Swissair",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:4be_-_Swissair_MD-81;_HB-INX@ZRH;29.12.1997_(8197435908).jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 164,
+    "type": "Jet",
+    "image": {
+      "name": "McDonnell Douglas MD-82"
+    },
+    "manufacturer": "McDonnell Douglas",
+    "variant": "MD-82",
+    "subvariant": "",
+    "airline": "Alitalia",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:157ab_-_Alitalia_MD-82,_I-DACT@ZRH,26.10.2001_-_Flickr_-_Aero_Icarus.jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 165,
+    "type": "Jet",
+    "image": {
+      "name": "McDonnell Douglas MD-82"
+    },
+    "manufacturer": "McDonnell Douglas",
+    "variant": "MD-82",
+    "subvariant": "",
+    "airline": "American Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:11fv_-_American_Airlines_MD-82;_N7549A@FLL;30.01.1998_(8075310208).jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 166,
+    "type": "Jet",
+    "image": {
+      "name": "McDonnell Douglas MD-83"
+    },
+    "manufacturer": "McDonnell Douglas",
+    "variant": "MD-83",
+    "subvariant": "",
+    "airline": "Alaska Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:222aa_-_Alaska_Airlines_MD-83,_N949AS@SJC,16.04.2003_-_Flickr_-_Aero_Icarus.jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 167,
+    "type": "Jet",
+    "image": {
+      "name": "McDonnell Douglas MD-83"
+    },
+    "manufacturer": "McDonnell Douglas",
+    "variant": "MD-83",
+    "subvariant": "",
+    "airline": "Allegiant Air",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Allegiant_Air_MD-83;_N409NV@LAS;09.10.2011_621ff_(6300076985).jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 168,
+    "type": "Jet",
+    "image": {
+      "name": "McDonnell Douglas MD-87"
+    },
+    "manufacturer": "McDonnell Douglas",
+    "variant": "MD-87",
+    "subvariant": "",
+    "airline": "Iberia",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:133at_-_IBERIA_MD-87;_EC-FFI@ZRH;20.06.2001_(8075239353).jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 169,
+    "type": "Jet",
+    "image": {
+      "name": "McDonnell Douglas MD-87"
+    },
+    "manufacturer": "McDonnell Douglas",
+    "variant": "MD-87",
+    "subvariant": "",
+    "airline": "SAS",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:103dg_-_Scandinavian_Airlines_MD-87;_LN-ROZ@ZRH;11.08.2000_(5552659369).jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 170,
+    "type": "Jet",
+    "image": {
+      "name": "McDonnell Douglas MD-88"
+    },
+    "manufacturer": "McDonnell Douglas",
+    "variant": "MD-88",
+    "subvariant": "",
+    "airline": "Delta Air Lines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:125aw_-_Delta_Air_Lines_MD-88;_N943DL@LGA;18.03.2001_(5066380428).jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 171,
+    "type": "Jet",
+    "image": {
+      "name": "McDonnell Douglas MD-88"
+    },
+    "manufacturer": "McDonnell Douglas",
+    "variant": "MD-88",
+    "subvariant": "",
+    "airline": "Iberia",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:367bi_-_IBERIA_MD-88,_EC-FOZ@PMI,08.08.2005_-_Flickr_-_Aero_Icarus.jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 172,
+    "type": "Jet",
+    "image": {
+      "name": "McDonnell Douglas MD-90-30"
+    },
+    "manufacturer": "McDonnell Douglas",
+    "variant": "MD-90",
+    "subvariant": "-30",
+    "airline": "Delta Air Lines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:281cc_-_Delta_Air_Lines_MD-90-30;_N907DA@LAX;03.03.2004_(8063334714).jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 173,
+    "type": "Jet",
+    "image": {
+      "name": "McDonnell Douglas MD-90-30"
+    },
+    "manufacturer": "McDonnell Douglas",
+    "variant": "MD-90",
+    "subvariant": "-30",
+    "airline": "SAS",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:189cf_-_Scandinavian_Airlines_MD-90-30,_LN-ROB@LHR,02.10.2002_-_Flickr_-_Aero_Icarus.jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 174,
+    "type": "Jet",
+    "image": {
+      "name": "Embraer ERJ 135"
+    },
+    "manufacturer": "Embraer",
+    "variant": "ERJ 135",
+    "subvariant": "",
+    "airline": "Airlink",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:SA_Airlink_EMB-135_LR_ZS-SJX_(9538354970).jpg",
+      "author": "Bob Adams from George, South Africa",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 175,
+    "type": "Jet",
+    "image": {
+      "name": "Embraer ERJ 135"
+    },
+    "manufacturer": "Embraer",
+    "variant": "ERJ 135",
+    "subvariant": "",
+    "airline": "American Eagle",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:American_Eagle_Embraer_ERJ-135,_N709GB@BOS,04.02.2008-497ap_-_Flickr_-_Aero_Icarus.jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 176,
+    "type": "Jet",
+    "image": {
+      "name": "Embraer ERJ 140"
+    },
+    "manufacturer": "Embraer",
+    "variant": "ERJ 140",
+    "subvariant": "",
+    "airline": "American Eagle",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:280am_-_American_Eagle_Embraer_ERJ-140,_N823AE@LAX,02.03.2004_-_Flickr_-_Aero_Icarus.jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 177,
+    "type": "Jet",
+    "image": {
+      "name": "Embraer ERJ 145"
+    },
+    "manufacturer": "Embraer",
+    "variant": "ERJ 145",
+    "subvariant": "",
+    "airline": "Luxair",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:190em_-_Luxair_Embraer_ERJ145LU,_LX-LGW@LHR,05.10.2002_-_Flickr_-_Aero_Icarus.jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 178,
+    "type": "Jet",
+    "image": {
+      "name": "Embraer ERJ 145"
+    },
+    "manufacturer": "Embraer",
+    "variant": "ERJ 145",
+    "subvariant": "",
+    "airline": "bmi regional",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Embraer_ERJ_145_(G-RJXE)_of_bmi_regional_at_Bristol_Airport,_England_15Aug2016_arp.jpg",
+      "author": "Myself ( Adrian Pingstone ).",
+      "license": "Public domain",
+      "licenseUrl": ""
+    }
+  },
+  {
+    "id": 179,
+    "type": "Jet",
+    "image": {
+      "name": "Embraer E170"
+    },
+    "manufacturer": "Embraer",
+    "variant": "E170",
+    "subvariant": "",
+    "airline": "Finnair",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Finnair_Embraer_ERJ-170;_OH-LEE@ZRH;07.04.2007_458fq_(4285855003).jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 180,
+    "type": "Jet",
+    "image": {
+      "name": "Embraer E170"
+    },
+    "manufacturer": "Embraer",
+    "variant": "E170",
+    "subvariant": "",
+    "airline": "LOT Polish Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:LOT_Polish_Airlines_Embraer_ERJ-170;_SP-LDE@ZRH;22.09.2010_586bl_(5017272821).jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 181,
+    "type": "Jet",
+    "image": {
+      "name": "Embraer E175"
+    },
+    "manufacturer": "Embraer",
+    "variant": "E175",
+    "subvariant": "",
+    "airline": "Alaska Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:N195SY_SkyWest_Embraer_175_for_Alaska_Airlines_at_SAN.jpg",
+      "author": "Mertbiol",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    }
+  },
+  {
+    "id": 182,
+    "type": "Jet",
+    "image": {
+      "name": "Embraer E175"
+    },
+    "manufacturer": "Embraer",
+    "variant": "E175",
+    "subvariant": "",
+    "airline": "KLM Cityhopper",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:PH-EXG_KLM_Cityhopper_Embraer_ERJ-175STD_(ERJ-170-200)_landing_at_Schiphol_(AMS_-_EHAM),_The_Netherlands_pic1.JPG",
+      "author": "Alf van Beem",
+      "license": "Public domain",
+      "licenseUrl": ""
+    }
+  },
+  {
+    "id": 183,
+    "type": "Jet",
+    "image": {
+      "name": "Embraer E190"
+    },
+    "manufacturer": "Embraer",
+    "variant": "E190",
+    "subvariant": "",
+    "airline": "JetBlue",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:JetBlue_-_Embraer_190_-_N266JB_-_2012-07-16.jpg",
+      "author": "PierreSelim",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    }
+  },
+  {
+    "id": 184,
+    "type": "Jet",
+    "image": {
+      "name": "Embraer E190"
+    },
+    "manufacturer": "Embraer",
+    "variant": "E190",
+    "subvariant": "",
+    "airline": "KLM Cityhopper",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Berlin_Brandenburg_Airport_KLM_Cityhopper_Embraer_ERJ-190STD_PH-EZY_(DSC02042).jpg",
+      "author": "MarcelX42",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": 185,
+    "type": "Jet",
+    "image": {
+      "name": "Embraer E190-E2"
+    },
+    "manufacturer": "Embraer",
+    "variant": "E190",
+    "subvariant": "-E2",
+    "airline": "Helvetic Airways",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Frankfurt_Airport_Helvetic_Airways_Embraer_E190-E2_HB-AZB_(DSC02746).jpg",
+      "author": "MarcelX42",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": 186,
+    "type": "Jet",
+    "image": {
+      "name": "Embraer E190-E2"
+    },
+    "manufacturer": "Embraer",
+    "variant": "E190",
+    "subvariant": "-E2",
+    "airline": "Widerøe",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:LN-WEA_Wider%C3%B8e_E190-E2_@_HEL_(42406043714).jpg",
+      "author": "Valentin Hintikka from Finland",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
+  },
+  {
+    "id": 187,
+    "type": "Jet",
+    "image": {
+      "name": "Embraer E195"
+    },
+    "manufacturer": "Embraer",
+    "variant": "E195",
+    "subvariant": "",
+    "airline": "Austrian Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Austrian_Airlines_Embraer_195_(OE-LWI)_@_MAN,_June_2016.jpg",
+      "author": "Aero Pixels from England",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
+  },
+  {
+    "id": 188,
+    "type": "Jet",
+    "image": {
+      "name": "Embraer E195"
+    },
+    "manufacturer": "Embraer",
+    "variant": "E195",
+    "subvariant": "",
+    "airline": "Azul",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:EMB195_AZUL_SBPA_(33348781136).jpg",
+      "author": "Rafael Luiz Canossa",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 189,
+    "type": "Jet",
+    "image": {
+      "name": "Embraer E195-E2"
+    },
+    "manufacturer": "Embraer",
+    "variant": "E195",
+    "subvariant": "-E2",
+    "airline": "Azul",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Embraer_E195-E2_da_Azul_no_Aeroporto_Internacional_de_Belo_Horizonte-Confins_MG.JPG",
+      "author": "HVL",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
+  },
+  {
+    "id": 190,
+    "type": "Jet",
+    "image": {
+      "name": "Embraer E195-E2"
+    },
+    "manufacturer": "Embraer",
+    "variant": "E195",
+    "subvariant": "-E2",
+    "airline": "KLM Cityhopper",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Berlin_Brandenburg_Airport_KLM_Cityhopper_Embraer_E195-E2_PH-NXC_(DSC02878).jpg",
+      "author": "MarcelX42",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": 191,
+    "type": "Jet",
+    "image": {
+      "name": "Bombardier CRJ100"
+    },
+    "manufacturer": "Bombardier",
+    "variant": "CRJ100",
+    "subvariant": "",
+    "airline": "Air Canada Express",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Air_Canada_Express_(Air_Georgian)_Bombardier_Canadair_CRJ-100_C-FWJI_(24078589891).jpg",
+      "author": "BriYYZ from Toronto, Canada",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 192,
+    "type": "Jet",
+    "image": {
+      "name": "Bombardier CRJ200"
+    },
+    "manufacturer": "Bombardier",
+    "variant": "CRJ200",
+    "subvariant": "",
+    "airline": "Lufthansa Regional",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Lufthansa_Regional_CRJ-200,_D-ACHE@DUS,11.03.2007-453hm_-_Flickr_-_Aero_Icarus.jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 193,
+    "type": "Jet",
+    "image": {
+      "name": "Bombardier CRJ200"
+    },
+    "manufacturer": "Bombardier",
+    "variant": "CRJ200",
+    "subvariant": "",
+    "airline": "United Express",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:United_Express_Bombardier_CRJ_200s_at_Denver_International_Airport.jpg",
+      "author": "Quintin Soloviev",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": 194,
+    "type": "Jet",
+    "image": {
+      "name": "Bombardier CRJ550"
+    },
+    "manufacturer": "Bombardier",
+    "variant": "CRJ550",
+    "subvariant": "",
+    "airline": "United Express",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:GoJet_United_Express_Bombardier_CRJ-550_N508GJ_IAD_VA1.jpg",
+      "author": "Acroterion",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": 195,
+    "type": "Jet",
+    "image": {
+      "name": "Bombardier CRJ700"
+    },
+    "manufacturer": "Bombardier",
+    "variant": "CRJ700",
+    "subvariant": "",
+    "airline": "American Eagle",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:American_Eagle_Airlines_CRJ700_N504AE_2.jpg",
+      "author": "redlegsfan21 from Vandalia, OH, United States",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 196,
+    "type": "Jet",
+    "image": {
+      "name": "Bombardier CRJ700"
+    },
+    "manufacturer": "Bombardier",
+    "variant": "CRJ700",
+    "subvariant": "",
+    "airline": "Lufthansa Regional",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:CRJ700_(Lufthansa_CityLine)_(5625554892).jpg",
+      "author": "Craig Sunter from Manchester, UK",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
+  },
+  {
+    "id": 197,
+    "type": "Jet",
+    "image": {
+      "name": "Bombardier CRJ705"
+    },
+    "manufacturer": "Bombardier",
+    "variant": "CRJ705",
+    "subvariant": "",
+    "airline": "Air Canada",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Air_Canada_Jazz_CRJ-705,_C-GLJZ_(5776582690).jpg",
+      "author": "Charles from Port Chester, New York",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
+  },
+  {
+    "id": 198,
+    "type": "Jet",
+    "image": {
+      "name": "Bombardier CRJ900"
+    },
+    "manufacturer": "Bombardier",
+    "variant": "CRJ900",
+    "subvariant": "",
+    "airline": "Delta Connection",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:SkyWest_(Delta_Connection)_Bombardier_CRJ-900LR_N821SK_approaching_EWR_Airport.jpg",
+      "author": "Adam Moreira (AEMoreira042281)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": 199,
+    "type": "Jet",
+    "image": {
+      "name": "Bombardier CRJ900"
+    },
+    "manufacturer": "Bombardier",
+    "variant": "CRJ900",
+    "subvariant": "",
+    "airline": "Lufthansa Regional",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Lufthansa_Regional_Bombardier_CRJ-900LR_D-ACKK_MUC_2015_01.jpg",
+      "author": "Julian Herzog ( Website )",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
+  },
+  {
+    "id": 200,
+    "type": "Jet",
+    "image": {
+      "name": "Bombardier CRJ900"
+    },
+    "manufacturer": "Bombardier",
+    "variant": "CRJ900",
+    "subvariant": "",
+    "airline": "SAS",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:EI-FPH_SAS_CRJ900_(32585361513).jpg",
+      "author": "Aero Pixels from England",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
+  },
+  {
+    "id": 201,
+    "type": "Jet",
+    "image": {
+      "name": "Bombardier CRJ1000"
+    },
+    "manufacturer": "Bombardier",
+    "variant": "CRJ1000",
+    "subvariant": "",
+    "airline": "Air Nostrum",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Air_Nostrum,_Canadair_CL-600-2E25_Regional_Jet_CRJ-1000,_EC-LPN_-_MAD_(21729044564).jpg",
+      "author": "Eric Salard",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 202,
+    "type": "Jet",
+    "image": {
+      "name": "Bombardier CRJ1000"
+    },
+    "manufacturer": "Bombardier",
+    "variant": "CRJ1000",
+    "subvariant": "",
+    "airline": "HOP!",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Hop!_Bombardier_CRJ-1000_F-HMLA_at_Schiphol_27-08-2021.jpg",
+      "author": "Robbie Klinkenberg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": 203,
+    "type": "Jet",
+    "image": {
+      "name": "Antonov An-72"
+    },
+    "manufacturer": "Antonov",
+    "variant": "An-72",
+    "subvariant": "",
+    "airline": "",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Antonov_An-72P_%27Coaler%27_07_at_Farnborough_1992.jpg",
+      "author": "Dick Gilbert",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
+  },
+  {
+    "id": 204,
+    "type": "Jet",
+    "image": {
+      "name": "Antonov An-74"
+    },
+    "manufacturer": "Antonov",
+    "variant": "An-74",
+    "subvariant": "",
+    "airline": "Antonov Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Antonov_An-74_3.jpg",
+      "author": "Dmitry A. Mottl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": 205,
+    "type": "Jet",
+    "image": {
+      "name": "Antonov An-124"
+    },
+    "manufacturer": "Antonov",
+    "variant": "An-124",
+    "subvariant": "",
+    "airline": "Antonov Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Antonov_Airlines_Antonov_An-124_UR-82029_(10299293483).jpg",
+      "author": "Laurent ERRERA from L'Union, France",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 206,
+    "type": "Jet",
+    "image": {
+      "name": "Antonov An-124"
+    },
+    "manufacturer": "Antonov",
+    "variant": "An-124",
+    "subvariant": "",
+    "airline": "Volga-Dnepr Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Antonov_An-124-100_LEJ.jpg",
+      "author": "Netspy",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": 207,
+    "type": "Jet",
+    "image": {
+      "name": "Antonov An-148"
+    },
+    "manufacturer": "Antonov",
+    "variant": "An-148",
+    "subvariant": "",
+    "airline": "Ukraine International Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Ukraine_International_Airlines_Antonov_An-148-100B;_UR-NTC@TXL;30.12.2012_684cs_(8332142059).jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 208,
+    "type": "Jet",
+    "image": {
+      "name": "Antonov An-158"
+    },
+    "manufacturer": "Antonov",
+    "variant": "An-158",
+    "subvariant": "",
+    "airline": "",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:An-158_at_MAKS-2011_airshow.jpg",
+      "author": "Nockson",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": 209,
+    "type": "Jet",
+    "image": {
+      "name": "Antonov An-158"
+    },
+    "manufacturer": "Antonov",
+    "variant": "An-158",
+    "subvariant": "",
+    "airline": "Cubana",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Cubana_-_Antonov_An-158.jpg",
+      "author": "Oleg V. Belyakov - AirTeamImages",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": 210,
+    "type": "Jet",
+    "image": {
+      "name": "Antonov An-178"
+    },
+    "manufacturer": "Antonov",
+    "variant": "An-178",
+    "subvariant": "",
+    "airline": "",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Antonov_An-178_UR-EXP_313_ILA_Berlin_2016_01.jpg",
+      "author": "Julian Herzog ( Website )",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
+  },
+  {
+    "id": 211,
+    "type": "Jet",
+    "image": {
+      "name": "Antonov An-225"
+    },
+    "manufacturer": "Antonov",
+    "variant": "An-225",
+    "subvariant": "",
+    "airline": "Antonov Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Antonov_An-225_front_left_view.jpg",
+      "author": "Larske",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": 212,
+    "type": "Jet",
+    "image": {
+      "name": "British Aircraft Corporation Concorde"
+    },
+    "manufacturer": "British Aircraft Corporation",
+    "variant": "Concorde",
+    "subvariant": "",
+    "airline": "Air France",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:38ch_-_Air_France_Aerospatiale_BAe_Concorde_101;_F-BVFB@ZRH;23.08.1998_(4708442015).jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 213,
+    "type": "Jet",
+    "image": {
+      "name": "British Aircraft Corporation Concorde"
+    },
+    "manufacturer": "British Aircraft Corporation",
+    "variant": "Concorde",
+    "subvariant": "",
+    "airline": "British Airways",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:British_Airways_Concorde_G-BOAE_(25283721393).jpg",
+      "author": "MercerMJ",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 214,
+    "type": "Jet",
+    "image": {
+      "name": "Tupolev Tu-104"
+    },
+    "manufacturer": "Tupolev",
+    "variant": "Tu-104",
+    "subvariant": "",
+    "airline": "Aeroflot",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:CCCP-42403_Tu-104B_Aeroflot_MAN_03AUG74_(6936264991).jpg",
+      "author": "Ken Fielding",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": 215,
+    "type": "Jet",
+    "image": {
+      "name": "Tupolev Tu-104"
+    },
+    "manufacturer": "Tupolev",
+    "variant": "Tu-104",
+    "subvariant": "",
+    "airline": "Czechoslovak Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Tu104_OKNDF_200655_zruc.jpg",
+      "author": "Krokodyl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": 216,
+    "type": "Jet",
+    "image": {
+      "name": "Tupolev Tu-124"
+    },
+    "manufacturer": "Tupolev",
+    "variant": "Tu-124",
+    "subvariant": "",
+    "airline": "Aeroflot",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Tupolev_Tu-124_Monument_in_Kimry.jpg",
+      "author": "Sergey Ashmarin",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": 217,
+    "type": "Jet",
+    "image": {
+      "name": "Tupolev Tu-134A"
+    },
+    "manufacturer": "Tupolev",
+    "variant": "Tu-134",
+    "subvariant": "A",
+    "airline": "Aeroflot",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Aeroflot_Tu-134A_CCCP-65972_2.jpg",
+      "author": "Piergiuliano Chesi",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    }
+  },
+  {
+    "id": 218,
+    "type": "Jet",
+    "image": {
+      "name": "Tupolev Tu-134A"
+    },
+    "manufacturer": "Tupolev",
+    "variant": "Tu-134",
+    "subvariant": "A",
+    "airline": "UTair",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:RA-65024_Tupolev_Tu.134_UTAir_(7392774892).jpg",
+      "author": "Aeroprints.com",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": 219,
+    "type": "Jet",
+    "image": {
+      "name": "Tupolev Tu-144LL"
+    },
+    "manufacturer": "Tupolev",
+    "variant": "Tu-144",
+    "subvariant": "LL",
+    "airline": "",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Russian_Tu-144LL_SST_Flying_Laboratory_Takeoff_at_Zhukovsky_Air_Development_Center.jpg",
+      "author": "NASA/IBP",
+      "license": "Public domain",
+      "licenseUrl": ""
+    }
+  },
+  {
+    "id": 220,
+    "type": "Jet",
+    "image": {
+      "name": "Tupolev Tu-154B"
+    },
+    "manufacturer": "Tupolev",
+    "variant": "Tu-154",
+    "subvariant": "B",
+    "airline": "Aeroflot",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:CCCP-85040_Tupolev_Tu.154B_Aeroflot_(7724411444).jpg",
+      "author": "Aeroprints.com",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": 221,
+    "type": "Jet",
+    "image": {
+      "name": "Tupolev Tu-154M"
+    },
+    "manufacturer": "Tupolev",
+    "variant": "Tu-154",
+    "subvariant": "M",
+    "airline": "Aeroflot",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Aeroflot_Tupolev_Tu-154M_RA-85735_Misko.jpg",
+      "author": "Gennady Misko",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": 222,
+    "type": "Jet",
+    "image": {
+      "name": "Tupolev Tu-204-100"
+    },
+    "manufacturer": "Tupolev",
+    "variant": "Tu-204",
+    "subvariant": "-100",
+    "airline": "Red Wings Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Tupolev_Tu-204-100_Red_Wings_(RWZ)_RA-64049_-_MSN_1450743164049_(9512055968).jpg",
+      "author": "Laurent ERRERA from L'Union, France",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 223,
+    "type": "Jet",
+    "image": {
+      "name": "Tupolev Tu-204-300"
+    },
+    "manufacturer": "Tupolev",
+    "variant": "Tu-204",
+    "subvariant": "-300",
+    "airline": "Vladivostok Air",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Vladivostok_Air_Tu-204-300(RA-64040)_(4609246420).jpg",
+      "author": "Kentaro Iemoto from Tokyo, Japan",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 224,
+    "type": "Jet",
+    "image": {
+      "name": "Tupolev Tu-214"
+    },
+    "manufacturer": "Tupolev",
+    "variant": "Tu-214",
+    "subvariant": "",
+    "airline": "Transaero",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Tupolew_Tu-214_der_Fluggesellschaft_Transaero_Airlines_(4230967048).jpg",
+      "author": "Juerg Vollmer from Zürich, Schweiz",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 225,
+    "type": "Jet",
+    "image": {
+      "name": "Tupolev Tu-334"
+    },
+    "manufacturer": "Tupolev",
+    "variant": "Tu-334",
+    "subvariant": "",
+    "airline": "",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Tupolev_Tu-334-100,_Tupolev_Design_Bureau_AN1571230.jpg",
+      "author": "Oleg V. Belyakov - AirTeamImages",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  }
+]

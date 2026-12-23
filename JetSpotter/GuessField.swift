@@ -1,0 +1,70 @@
+import Foundation
+
+/// The four things to guess in Expert mode.
+enum GuessField: String, CaseIterable, Identifiable, Sendable {
+    case manufacturer = "Manufacturer"
+    case variant = "Variant"
+    case subvariant = "Sub-Variant"
+    case airline = "Airline"
+
+    /// Shown for aircraft without an airline (mostly test planes) or without sub-variants.
+    static let none = "None"
+
+    var id: Self { self }
+
+    /// The right answer for an aircraft, or nil if its variant has no sub-variants.
+    /// Look-alikes share one answer, such as "-100/-200/SR" for the 747.
+    func answer(for aircraft: Aircraft) -> String? {
+        switch self {
+        case .manufacturer:
+            aircraft.manufacturer
+        case .variant:
+            Self.grouped(aircraft.variant, in: LookAlikes.variants)
+        case .subvariant:
+            aircraft.subvariant.isEmpty
+                ? Self.originals[aircraft.variant]
+                : Self.grouped(aircraft.subvariant, in: LookAlikes.subvariants[aircraft.variant] ?? [])
+        case .airline:
+            aircraft.airline.isEmpty ? Self.none : aircraft.airline
+        }
+    }
+
+    /// Every answer in the list, in alphabetical order, with "None" at the end.
+    func options(in list: [Aircraft]) -> [String] {
+        Set(list.compactMap(answer(for:))).sorted {
+            if ($0 == Self.none) != ($1 == Self.none) { return $1 == Self.none }
+            return $0.localizedStandardCompare($1) == .orderedAscending
+        }
+    }
+
+    /// Names for the original version of types that also have a newer one (neo or -E2).
+    private static let originals = ["A319": "ceo", "E190": "-E1", "E195": "-E1"]
+
+    private static func grouped(_ value: String, in groups: [[String]]) -> String {
+        groups.first { $0.contains(value) }?.joined(separator: "/") ?? value
+    }
+}
+
+/// Types that are almost impossible to tell apart from a photo.
+private enum LookAlikes {
+    static let variants = [
+        ["MD-81", "MD-82", "MD-83", "MD-88"],
+        ["CRJ100", "CRJ200"],
+        ["CRJ550", "CRJ700"],
+        ["CRJ705", "CRJ900"],
+        ["An-72", "An-74"],
+    ]
+
+    /// Sub-variants, by the variant they belong to.
+    static let subvariants = [
+        "737": [["-900", "-900ER"]],
+        "747": [["-100", "-200", "SR"]],
+        "767": [["-300", "-300ER"]],
+        "777": [["-200", "-200ER"]],
+        "A300": [["B2", "B4"]],
+        "A321": [["-100", "-200"], ["neo", "LR", "XLR"]],
+        "DC-8": [["-20", "-30"]],
+        "DC-9": [["-10", "-20"]],
+        "DC-10": [["-10", "-15"]],
+    ]
+}

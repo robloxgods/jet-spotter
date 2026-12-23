@@ -1,0 +1,87 @@
+import SwiftUI
+
+enum AppTab: String, CaseIterable, Identifiable {
+    case menu = "Menu"
+    case daily = "Daily"
+    case unlimited = "Unlimited"
+    case settings = "Settings"
+
+    var id: Self { self }
+
+    var icon: String {
+        switch self {
+        case .menu: "house"
+        case .daily: "calendar"
+        case .unlimited: "infinity"
+        case .settings: "gearshape"
+        }
+    }
+
+    @ViewBuilder
+    var page: some View {
+        switch self {
+        case .menu: MenuView()
+        case .daily: DailyView()
+        case .unlimited: UnlimitedView()
+        case .settings: SettingsView()
+        }
+    }
+}
+
+struct ContentView: View {
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @AppStorage(AppTheme.storageKey) private var theme: AppTheme = .system
+    @State private var selectedTab: AppTab = .menu
+    @State private var columnVisibility: NavigationSplitViewVisibility = .all
+
+    // A narrow iPad window has no room for a sidebar, so it uses the bottom tabs.
+    private var usesSidebar: Bool {
+        UIDevice.current.userInterfaceIdiom == .pad && horizontalSizeClass == .regular
+    }
+
+    var body: some View {
+        Group {
+            if usesSidebar {
+                sidebar
+            } else {
+                bottomTabs
+            }
+        }
+        .preferredColorScheme(theme.colorScheme)
+    }
+
+    private var bottomTabs: some View {
+        TabView(selection: $selectedTab) {
+            ForEach(AppTab.allCases) { tab in
+                Tab(tab.rawValue, systemImage: tab.icon, value: tab) {
+                    tab.page
+                }
+            }
+        }
+    }
+
+    private var sidebar: some View {
+        NavigationSplitView(columnVisibility: $columnVisibility) {
+            List(AppTab.allCases, selection: sidebarSelection) { tab in
+                Label(tab.rawValue, systemImage: tab.icon)
+            }
+            .navigationTitle("JetSpotter")
+            .navigationSplitViewColumnWidth(240)
+        } detail: {
+            selectedTab.page
+        }
+        .navigationSplitViewStyle(.balanced)
+    }
+
+    // List selection is optional; ignore nil so a page is always selected.
+    private var sidebarSelection: Binding<AppTab?> {
+        Binding(
+            get: { selectedTab },
+            set: { if let tab = $0 { selectedTab = tab } }
+        )
+    }
+}
+
+#Preview {
+    ContentView()
+}

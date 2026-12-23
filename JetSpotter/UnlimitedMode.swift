@@ -1,0 +1,69 @@
+import Foundation
+
+enum UnlimitedMode: String, Identifiable {
+    case easy, medium, hard, expert, airlines, turboprops
+
+    var id: Self { self }
+
+    var title: String {
+        switch self {
+        case .easy: "Easy"
+        case .medium: "Medium"
+        case .hard: "Hard"
+        case .expert: "Expert"
+        case .airlines: "Airlines"
+        case .turboprops: "Turboprops"
+        }
+    }
+
+    var details: String {
+        switch self {
+        case .easy: "Easiest mode, Western manufacturers only (Boeing & Airbus), no sub-variants"
+        case .medium: "Slightly harder, Much more manufacturers, no sub-variants"
+        case .hard: "A bigger challenge, Includes airlines, still no sub-variants"
+        case .expert: "Biggest challenge for experts, Includes all manufacturers, sub-variants, and airlines"
+        case .airlines: "Guess the airline only!"
+        case .turboprops: "Challenge yourself with Turboprops!"
+        }
+    }
+
+    var photo: String {
+        switch self {
+        case .easy: "MenuEasy"
+        case .medium: "MenuMedium"
+        case .hard: "MenuHard"
+        case .expert: "MenuExpert"
+        case .airlines: "MenuAirlines"
+        case .turboprops: "MenuTurboprops"
+        }
+    }
+
+    var isAvailable: Bool { self != .turboprops }
+}
+
+enum UnlimitedCategory: String, CaseIterable, Identifiable {
+    case jets, turboprops
+
+    var id: Self { self }
+
+    var title: String {
+        switch self {
+        case .jets: "Jet Airliners"
+        case .turboprops: "Turboprop Airliners"
+        }
+    }
+
+    var photo: String {
+        switch self {
+        case .jets: "MenuJetBanner"
+        case .turboprops: "MenuTurbopropBanner"
+        }
+    }
+
+    var modes: [UnlimitedMode] {
+        switch self {
+        case .jets: [.easy, .medium, .hard, .expert, .airlines]
+        case .turboprops: [.turboprops]
+        }
+    }
+}
