@@ -6,6 +6,9 @@ enum SettingsPage: String, CaseIterable, Codable, Identifiable {
     case terms = "Terms of Service"
     case privacy = "Privacy Policy"
 
+    static let information: [SettingsPage] = [.tutorial, .statistics]
+    static let helpAndLegal: [SettingsPage] = [.imageCredit, .terms, .privacy]
+
     var id: Self { self }
 
     var icon: String {

@@ -19,6 +19,35 @@ struct PhotoCard<Content: View>: View {
     }
 }
 
+/// The card of a game mode. Modes that aren't made yet are grayed out.
+struct ModeCard: View {
+    let photo: String
+    let title: String
+    let details: String
+    let isAvailable: Bool
+
+    var body: some View {
+        PhotoCard(photo: photo, photoAspectRatio: 2.6) {
+            VStack(alignment: .leading, spacing: 3) {
+                Text(title)
+                    .font(.headline)
+                Text(details)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                if !isAvailable {
+                    Label("This mode will be added later", systemImage: "clock")
+                        .font(.footnote.weight(.semibold))
+                        .padding(.top, 3)
+                }
+            }
+            .multilineTextAlignment(.leading)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .grayscale(isAvailable ? 0 : 1)
+        .opacity(isAvailable ? 1 : 0.55)
+    }
+}
+
 private struct CroppedPhoto: View {
     let name: String
     let aspectRatio: CGFloat

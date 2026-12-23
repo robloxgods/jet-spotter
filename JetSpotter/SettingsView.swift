@@ -11,29 +11,35 @@ struct SettingsView: View {
         @Bindable var navigation = navigation
         NavigationStack(path: $navigation.settingsPath) {
             Form {
-                Section("Theme") {
-                    Picker("Theme", selection: $theme) {
-                        ForEach(AppTheme.allCases) { theme in
-                            Text(theme.rawValue).tag(theme)
+                Section("Appearance") {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text("Theme")
+                        Picker("Theme", selection: $theme) {
+                            ForEach(AppTheme.allCases) { theme in
+                                Text(theme.rawValue).tag(theme)
+                            }
                         }
+                        .pickerStyle(.segmented)
                     }
-                    .pickerStyle(.segmented)
+                    .padding(.vertical, 4)
+
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("App Icon")
+                        AppIconPicker()
+                    }
+                    .padding(.vertical, 4)
                 }
 
-                Section("App Icon") {
-                    AppIconPicker()
-                }
-
-                Section {
+                Section("Options") {
                     restartSwitch
                 }
 
-                Section {
-                    ForEach(SettingsPage.allCases) { page in
-                        NavigationLink(value: AppPage.settings(page)) {
-                            SettingsLabel(title: page.rawValue, icon: page.icon, color: .primary)
-                        }
-                    }
+                Section("Information") {
+                    links(to: SettingsPage.information)
+                }
+
+                Section("Help and Legal") {
+                    links(to: SettingsPage.helpAndLegal)
                     Button {
                         isReporting = true
                     } label: {
@@ -45,6 +51,14 @@ struct SettingsView: View {
             .navigationDestination(for: AppPage.self, destination: \.view)
             .sheet(isPresented: $isReporting) {
                 ReportIssueMenu()
+            }
+        }
+    }
+
+    private func links(to pages: [SettingsPage]) -> some View {
+        ForEach(pages) { page in
+            NavigationLink(value: AppPage.settings(page)) {
+                SettingsLabel(title: page.rawValue, icon: page.icon, color: .primary)
             }
         }
     }

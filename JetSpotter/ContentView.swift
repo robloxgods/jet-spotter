@@ -4,6 +4,7 @@ enum AppTab: String, CaseIterable, Codable, Identifiable {
     case home = "Home"
     case daily = "Daily"
     case unlimited = "Unlimited"
+    case airports = "Airports"
     case settings = "Settings"
 
     var id: Self { self }
@@ -13,6 +14,7 @@ enum AppTab: String, CaseIterable, Codable, Identifiable {
         case .home: "house"
         case .daily: "calendar"
         case .unlimited: "infinity"
+        case .airports: "airplane.departure"
         case .settings: "gearshape"
         }
     }
@@ -23,6 +25,7 @@ enum AppTab: String, CaseIterable, Codable, Identifiable {
         case .home: HomeView()
         case .daily: DailyView()
         case .unlimited: UnlimitedView()
+        case .airports: AirportsView()
         case .settings: SettingsView()
         }
     }

@@ -5,6 +5,7 @@ import Observation
 ///
 /// All tabs share this one type. On iPad, picking another tab swaps the page beside the
 /// sidebar, and SwiftUI crashes if the new page's path has a different type than the old one.
+/// That includes tabs without a path, so every tab's `NavigationStack` needs one.
 enum AppPage: Hashable {
     case daily(DailyChallenge)
     case unlimited(UnlimitedMode)

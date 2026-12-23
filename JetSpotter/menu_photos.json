@@ -130,5 +130,41 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "changes": "Cropped"
     }
+  },
+  {
+    "image": "MenuAirports",
+    "aircraft": "Toronto Pearson International Airport",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Toronto_Airport.jpg",
+      "author": "Lasse Fuss",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped"
+    }
+  },
+  {
+    "image": "MenuAirportImage",
+    "aircraft": "Incheon International Airport",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:02-NOV-2023_-_KC910_ICN-ALA_(EI-KEB_-_B767-300)_(03)_(cropped).jpg",
+      "author": "Simply Aviation",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped"
+    }
+  },
+  {
+    "image": "MenuAirportSatellite",
+    "aircraft": "O'Hare International Airport",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:O%27Hare_International_Airport_(Iss069e037725)_(cropped).jpg",
+      "author": "NASA Johnson Space Center",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "changes": "Cropped"
+    }
   }
 ]

@@ -72,24 +72,7 @@ private struct ModeButton: View {
 
     var body: some View {
         NavigationLink(value: AppPage.unlimited(mode)) {
-            PhotoCard(photo: mode.photo, photoAspectRatio: 2.6) {
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(mode.title)
-                        .font(.headline)
-                    Text(mode.details)
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                    if !mode.isAvailable {
-                        Label("This mode will be added later", systemImage: "clock")
-                            .font(.footnote.weight(.semibold))
-                            .padding(.top, 3)
-                    }
-                }
-                .multilineTextAlignment(.leading)
-                .frame(maxWidth: .infinity, alignment: .leading)
-            }
-            .grayscale(mode.isAvailable ? 0 : 1)
-            .opacity(mode.isAvailable ? 1 : 0.55)
+            ModeCard(photo: mode.photo, title: mode.title, details: mode.details, isAvailable: mode.isAvailable)
         }
         .buttonStyle(PressableCardStyle())
         .disabled(!mode.isAvailable)
