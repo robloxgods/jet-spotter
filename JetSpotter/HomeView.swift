@@ -20,7 +20,8 @@ struct HomeView: View {
     }
 }
 
-/// The photos are random picks from the aircraft photos that no banner or other button uses.
+/// Apart from the turboprop, the photos are random picks from the aircraft photos that no banner
+/// or other button uses.
 private struct HomeButtons: View {
     @Environment(AppNavigation.self) private var navigation
 
@@ -33,7 +34,7 @@ private struct HomeButtons: View {
             ) { navigation.open(.daily) }
 
             DropDownSection(
-                photo: "Jet, Boeing 737-300, Boeing, 737, -300, Lufthansa",
+                photo: "Jet, Boeing 777-200, Boeing, 777, -200, All Nippon Airways",
                 title: "Unlimited Mode",
                 details: "Play challenges with no limit!"
             ) {
@@ -44,7 +45,7 @@ private struct HomeButtons: View {
                 ) { navigation.openUnlimited(at: .jets) }
 
                 HomeButton(
-                    photo: "Jet, Airbus A300-600, Airbus, A300, -600, Iran Air",
+                    photo: "MenuHomeTurboprop",
                     title: "Turboprop Guess",
                     details: "Challenge your knowledge with Turboprops!"
                 ) { navigation.openUnlimited(at: .turboprops) }
