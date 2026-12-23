@@ -32,6 +32,9 @@ final class AppNavigation {
     var unlimitedPath: [AppPage] = [] { didSet { save() } }
     var settingsPath: [AppPage] = [] { didSet { save() } }
 
+    /// The part of the Unlimited page to scroll to when it opens.
+    var unlimitedTarget: UnlimitedCategory?
+
     private let defaults: UserDefaults
 
     init(defaults: UserDefaults = .standard) {
@@ -45,6 +48,27 @@ final class AppNavigation {
         settingsPath = page.settings.map(AppPage.settings)
         // An older challenge is over, so that opens the Daily page instead.
         dailyPath = (page.daily ?? []).filter { $0 == .today }.map(AppPage.daily)
+    }
+
+    /// Opens the first page of a tab, even if something else was still open there.
+    func open(_ tab: AppTab) {
+        switch tab {
+        case .daily: dailyPath = []
+        case .unlimited: unlimitedPath = []
+        case .settings: settingsPath = []
+        case .home, .airports: break
+        }
+        self.tab = tab
+    }
+
+    func openUnlimited(at category: UnlimitedCategory) {
+        unlimitedTarget = category
+        open(.unlimited)
+    }
+
+    func openTutorial() {
+        settingsPath = [.settings(.tutorial)]
+        tab = .settings
     }
 
     private func save() {

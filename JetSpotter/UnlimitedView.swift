@@ -6,64 +6,45 @@ struct UnlimitedView: View {
     var body: some View {
         @Bindable var navigation = navigation
         NavigationStack(path: $navigation.unlimitedPath) {
-            BannerPage(
-                name: "Unlimited",
-                photo: "MenuUnlimited",
-                details: "Go through any amount of aircraft to practice your skills!"
-            ) {
-                VStack(spacing: 28) {
-                    ForEach(UnlimitedCategory.allCases) { category in
-                        CategorySection(category: category)
+            ScrollViewReader { scroll in
+                BannerPage(
+                    name: "Unlimited",
+                    photo: "MenuUnlimited",
+                    details: "Go through any amount of aircraft to practice your skills!"
+                ) {
+                    VStack(spacing: 28) {
+                        ForEach(UnlimitedCategory.allCases) { category in
+                            DropDownSection(photo: category.photo, title: category.title) {
+                                ForEach(category.modes) { mode in
+                                    ModeButton(mode: mode)
+                                }
+                            }
+                            .id(category)
+                        }
                     }
+                    .frame(maxWidth: 640)
+                    .padding(.horizontal, 16)
+                    .padding(.bottom, 32)
                 }
-                .frame(maxWidth: 640)
-                .padding(.horizontal, 16)
-                .padding(.bottom, 32)
+                .task(id: navigation.unlimitedTarget) { await showTarget(with: scroll) }
             }
             .navigationDestination(for: AppPage.self, destination: \.view)
         }
     }
-}
 
-private struct CategorySection: View {
-    let category: UnlimitedCategory
-    @State private var isExpanded = true
-
-    var body: some View {
-        VStack(spacing: 14) {
-            banner
-
-            if isExpanded {
-                ForEach(category.modes) { mode in
-                    ModeButton(mode: mode)
-                }
-                .padding(.horizontal, 14)
-                .transition(.opacity.combined(with: .move(edge: .top)))
+    /// Scrolls to the part a Home button asked for.
+    private func showTarget(with scroll: ScrollViewProxy) async {
+        guard let target = navigation.unlimitedTarget else { return }
+        // The page may have only just opened, so its layout has to settle first.
+        try? await Task.sleep(for: .milliseconds(150))
+        guard !Task.isCancelled else { return }
+        withAnimation {
+            switch target {
+            case .jets: scroll.scrollTo(BannerPageTop(), anchor: .top)
+            case .turboprops: scroll.scrollTo(target, anchor: .top)
             }
         }
-    }
-
-    private var banner: some View {
-        PhotoCard(photo: category.photo, photoAspectRatio: 2.1) {
-            HStack {
-                Text(category.title)
-                    .font(.title2.bold())
-                    .accessibilityAddTraits(.isHeader)
-                Spacer()
-                // Only the arrow is tappable, not the whole banner.
-                Button {
-                    withAnimation(.snappy) { isExpanded.toggle() }
-                } label: {
-                    Image(systemName: "chevron.down")
-                        .font(.headline)
-                        .rotationEffect(.degrees(isExpanded ? 180 : 0))
-                        .frame(width: 44, height: 44)
-                        .background(Color(.tertiarySystemFill), in: .circle)
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("\(isExpanded ? "Collapse" : "Expand") \(category.title)")
-            }
-        }
+        navigation.unlimitedTarget = nil
     }
 }
 

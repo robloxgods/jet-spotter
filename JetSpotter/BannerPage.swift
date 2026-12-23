@@ -1,5 +1,8 @@
 import SwiftUI
 
+/// The scroll position of the main banner.
+struct BannerPageTop: Hashable {}
+
 /// A page with the main banner on top. Home, Daily and Unlimited all look like this.
 struct BannerPage<Content: View>: View {
     let name: String
@@ -11,6 +14,7 @@ struct BannerPage<Content: View>: View {
         ScrollView {
             VStack(spacing: 24) {
                 MainBanner(name: name, photo: photo, details: details)
+                    .id(BannerPageTop())
                 content
             }
             .frame(maxWidth: .infinity)
