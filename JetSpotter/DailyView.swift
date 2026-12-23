@@ -20,9 +20,7 @@ struct DailyView: View {
                 .padding(.horizontal, 30)
                 .padding(.bottom, 32)
             }
-            .navigationDestination(for: DailyChallenge.self) { challenge in
-                GuessingGameView(game: .daily(challenge))
-            }
+            .navigationDestination(for: AppPage.self, destination: \.view)
         }
     }
 }
@@ -31,7 +29,7 @@ private struct ChallengeButton: View {
     let challenge: DailyChallenge
 
     var body: some View {
-        NavigationLink(value: challenge) {
+        NavigationLink(value: AppPage.daily(challenge)) {
             PhotoCard(photo: challenge.buttonAircraft(in: Aircraft.all).photoName, photoAspectRatio: 1.9) {
                 VStack(alignment: .leading, spacing: 3) {
                     Text("Daily Challenge")

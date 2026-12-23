@@ -20,9 +20,7 @@ struct UnlimitedView: View {
                 .padding(.horizontal, 16)
                 .padding(.bottom, 32)
             }
-            .navigationDestination(for: UnlimitedMode.self) { mode in
-                GuessingGameView(game: .session(for: mode))
-            }
+            .navigationDestination(for: AppPage.self, destination: \.view)
         }
     }
 }
@@ -73,7 +71,7 @@ private struct ModeButton: View {
     let mode: UnlimitedMode
 
     var body: some View {
-        NavigationLink(value: mode) {
+        NavigationLink(value: AppPage.unlimited(mode)) {
             PhotoCard(photo: mode.photo, photoAspectRatio: 2.6) {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(mode.title)

@@ -28,6 +28,21 @@ enum AppTab: String, CaseIterable, Codable, Identifiable {
     }
 }
 
+extension AppPage {
+    @ViewBuilder
+    var view: some View {
+        switch self {
+        case .daily(let challenge): GuessingGameView(game: .daily(challenge))
+        case .unlimited(let mode): GuessingGameView(game: .session(for: mode))
+        case .settings(.tutorial): TutorialView()
+        case .settings(.statistics): StatisticsView()
+        case .settings(.imageCredit): ImageCreditView()
+        case .settings(.terms): LegalView(document: .terms)
+        case .settings(.privacy): LegalView(document: .privacy)
+        }
+    }
+}
+
 struct ContentView: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @AppStorage(AppTheme.storageKey) private var theme: AppTheme = .system

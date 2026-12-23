@@ -1,6 +1,16 @@
 import Foundation
 import Observation
 
+/// A page that opens from one of the tabs.
+///
+/// All tabs share this one type. On iPad, picking another tab swaps the page beside the
+/// sidebar, and SwiftUI crashes if the new page's path has a different type than the old one.
+enum AppPage: Hashable {
+    case daily(DailyChallenge)
+    case unlimited(UnlimitedMode)
+    case settings(SettingsPage)
+}
+
 /// Which page is open. It is saved after every change, so the app can reopen there
 /// if "Restart on last page" is on.
 @MainActor @Observable
@@ -17,9 +27,9 @@ final class AppNavigation {
     }
 
     var tab = AppTab.home { didSet { save() } }
-    var dailyPath: [DailyChallenge] = [] { didSet { save() } }
-    var unlimitedPath: [UnlimitedMode] = [] { didSet { save() } }
-    var settingsPath: [SettingsPage] = [] { didSet { save() } }
+    var dailyPath: [AppPage] = [] { didSet { save() } }
+    var unlimitedPath: [AppPage] = [] { didSet { save() } }
+    var settingsPath: [AppPage] = [] { didSet { save() } }
 
     private let defaults: UserDefaults
 
@@ -30,14 +40,19 @@ final class AppNavigation {
               let page = try? JSONDecoder().decode(SavedPage.self, from: data)
         else { return }
         tab = page.tab
-        unlimitedPath = page.unlimited.filter(\.isAvailable)
-        settingsPath = page.settings
+        unlimitedPath = page.unlimited.filter(\.isAvailable).map(AppPage.unlimited)
+        settingsPath = page.settings.map(AppPage.settings)
         // An older challenge is over, so that opens the Daily page instead.
-        dailyPath = (page.daily ?? []).filter { $0 == .today }
+        dailyPath = (page.daily ?? []).filter { $0 == .today }.map(AppPage.daily)
     }
 
     private func save() {
-        let page = SavedPage(tab: tab, unlimited: unlimitedPath, settings: settingsPath, daily: dailyPath)
+        let page = SavedPage(
+            tab: tab,
+            unlimited: unlimitedPath.compactMap { if case .unlimited(let mode) = $0 { mode } else { nil } },
+            settings: settingsPath.compactMap { if case .settings(let page) = $0 { page } else { nil } },
+            daily: dailyPath.compactMap { if case .daily(let challenge) = $0 { challenge } else { nil } }
+        )
         defaults.set(try? JSONEncoder().encode(page), forKey: Self.pageKey)
     }
 }

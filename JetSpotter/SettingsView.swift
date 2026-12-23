@@ -26,7 +26,7 @@ struct SettingsView: View {
 
                 Section {
                     ForEach(SettingsPage.allCases) { page in
-                        NavigationLink(value: page) {
+                        NavigationLink(value: AppPage.settings(page)) {
                             SettingsLabel(title: page.rawValue, icon: page.icon, color: .primary)
                         }
                     }
@@ -38,15 +38,7 @@ struct SettingsView: View {
                 }
             }
             .navigationTitle("Settings")
-            .navigationDestination(for: SettingsPage.self) { page in
-                switch page {
-                case .tutorial: TutorialView()
-                case .statistics: StatisticsView()
-                case .imageCredit: ImageCreditView()
-                case .terms: LegalView(document: .terms)
-                case .privacy: LegalView(document: .privacy)
-                }
-            }
+            .navigationDestination(for: AppPage.self, destination: \.view)
             .sheet(isPresented: $isReporting) {
                 ReportIssueMenu()
             }
