@@ -51,6 +51,18 @@ enum UnlimitedMode: String, Codable, Identifiable {
         }
     }
 
+    /// A win scores the guesses left times this, plus 1.
+    var scoreMultiplier: Int {
+        switch self {
+        case .airlines: 1
+        case .easy: 2
+        case .medium: 3
+        case .hard: 4
+        case .expert: 5
+        case .turboprops: 0
+        }
+    }
+
     /// Whether an aircraft can come up in this mode.
     func includes(_ aircraft: Aircraft) -> Bool {
         switch self {

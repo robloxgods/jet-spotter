@@ -35,6 +35,8 @@ struct TutorialView: View {
                 Text("If a variant has no sub-variants, that menu is grayed out.")
                 Text("Some aircraft have no airline. Pick \"None\" at the top of the airline menu for those.")
                 Text("Sub-variants that look almost the same are grouped together, like the 747 -100/-200/SR.")
+                Text("The Daily Challenge works like Hard. Everyone gets the same aircraft, and a new one starts at midnight UTC.")
+                Text("Every win adds to your score. Harder modes and more guesses left give more points, and losing never takes any away.")
                 Text("Your round is saved in every mode, so you can leave and come back to it.")
             }
             .font(.subheadline)

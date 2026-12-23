@@ -12,9 +12,12 @@ final class AppNavigation {
         let tab: AppTab
         let unlimited: [UnlimitedMode]
         let settings: [SettingsPage]
+        /// Missing in saves from before the daily challenge.
+        let daily: [DailyChallenge]?
     }
 
     var tab = AppTab.home { didSet { save() } }
+    var dailyPath: [DailyChallenge] = [] { didSet { save() } }
     var unlimitedPath: [UnlimitedMode] = [] { didSet { save() } }
     var settingsPath: [SettingsPage] = [] { didSet { save() } }
 
@@ -29,10 +32,12 @@ final class AppNavigation {
         tab = page.tab
         unlimitedPath = page.unlimited.filter(\.isAvailable)
         settingsPath = page.settings
+        // An older challenge is over, so that opens the Daily page instead.
+        dailyPath = (page.daily ?? []).filter { $0 == .today }
     }
 
     private func save() {
-        let page = SavedPage(tab: tab, unlimited: unlimitedPath, settings: settingsPath)
+        let page = SavedPage(tab: tab, unlimited: unlimitedPath, settings: settingsPath, daily: dailyPath)
         defaults.set(try? JSONEncoder().encode(page), forKey: Self.pageKey)
     }
 }

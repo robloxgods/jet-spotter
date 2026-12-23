@@ -41,6 +41,7 @@ struct SettingsView: View {
             .navigationDestination(for: SettingsPage.self) { page in
                 switch page {
                 case .tutorial: TutorialView()
+                case .statistics: StatisticsView()
                 case .imageCredit: ImageCreditView()
                 case .terms: LegalView(document: .terms)
                 case .privacy: LegalView(document: .privacy)

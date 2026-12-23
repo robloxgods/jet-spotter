@@ -28,7 +28,7 @@ struct GuessingGameView: View {
         }
         .scrollPosition($scrollPosition)
         .background(Color(.systemBackground))
-        .navigationTitle(game.mode.title)
+        .navigationTitle(game.title)
         .navigationBarTitleDisplayMode(.inline)
     }
 
@@ -65,6 +65,13 @@ struct GuessingGameView: View {
                 withAnimation(.smooth(duration: 0.7)) { game.submitGuess() }
             }
             .buttonStyle(GameButtonStyle())
+        } else if game.challenge != nil {
+            Text("The next Daily Challenge starts at midnight UTC.")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 8)
         } else {
             // Not animated, so the new photo is never seen zooming in from its full view.
             Button("Next Aircraft") {

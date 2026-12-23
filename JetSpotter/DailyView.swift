@@ -1,17 +1,105 @@
 import SwiftUI
 
 struct DailyView: View {
+    @Environment(AppNavigation.self) private var navigation
+    @State private var today = DailyChallenge.today
+
     var body: some View {
-        NavigationStack {
+        @Bindable var navigation = navigation
+        NavigationStack(path: $navigation.dailyPath) {
             BannerPage(
                 name: "Daily",
                 photo: "MenuDaily",
                 details: "Come back every day for a new aircraft to guess!"
-            )
+            ) {
+                VStack(spacing: 20) {
+                    ChallengeButton(challenge: today)
+                    Countdown(today: $today)
+                }
+                .frame(maxWidth: 640)
+                .padding(.horizontal, 30)
+                .padding(.bottom, 32)
+            }
+            .navigationDestination(for: DailyChallenge.self) { challenge in
+                GuessingGameView(game: .daily(challenge))
+            }
+        }
+    }
+}
+
+private struct ChallengeButton: View {
+    let challenge: DailyChallenge
+
+    var body: some View {
+        NavigationLink(value: challenge) {
+            PhotoCard(photo: challenge.buttonAircraft(in: Aircraft.all).photoName, photoAspectRatio: 1.9) {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("Daily Challenge")
+                        .font(.headline)
+                    Text("Play today's daily challenge")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                    result
+                        .font(.footnote.weight(.semibold))
+                        .padding(.top, 3)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
+        .buttonStyle(PressableCardStyle())
+    }
+
+    @ViewBuilder
+    private var result: some View {
+        switch GuessingGame.daily(challenge).outcome {
+        case .playing:
+            EmptyView()
+        case .won:
+            Label("Completed", systemImage: "checkmark.circle.fill")
+                .foregroundStyle(.green)
+        case .lost:
+            Label("Out of guesses", systemImage: "xmark.circle.fill")
+                .foregroundStyle(.red)
+        }
+    }
+}
+
+/// Counts down to the next challenge, and moves the page on to it when it starts.
+private struct Countdown: View {
+    @Binding var today: DailyChallenge
+
+    var body: some View {
+        // Starts on a whole second, so the last tick is exactly at midnight.
+        TimelineView(.periodic(from: Date(timeIntervalSince1970: 0), by: 1)) { context in
+            let current = DailyChallenge(date: context.date)
+            let seconds = max(0, Int(current.end.timeIntervalSince(context.date).rounded(.up)))
+            VStack(spacing: 10) {
+                VStack(spacing: 2) {
+                    Text("Time until next Daily Challenge")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                    Text(String(format: "%02d:%02d:%02d", seconds / 3600, seconds / 60 % 60, seconds % 60))
+                        .font(.system(.largeTitle, design: .rounded, weight: .bold))
+                        .monospacedDigit()
+                }
+                .accessibilityElement(children: .combine)
+
+                Label("Refreshes at midnight UTC", systemImage: "info.circle")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 8)
+                    .background(Color(.tertiarySystemFill), in: .rect(cornerRadius: 10))
+            }
+            .frame(maxWidth: .infinity)
+            .padding(16)
+            .background(Color(.secondarySystemBackground), in: .rect(cornerRadius: 22))
+            .onChange(of: current, initial: true) { today = current }
         }
     }
 }
 
 #Preview {
     DailyView()
+        .environment(AppNavigation())
 }

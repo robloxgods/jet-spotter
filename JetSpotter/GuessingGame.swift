@@ -1,7 +1,7 @@
 import Foundation
 import Observation
 
-/// The guessing game for one Unlimited mode. The round is saved after every change,
+/// The guessing game for one Unlimited mode, or for a daily challenge. The round is saved after every change,
 /// so it is still there after leaving the page or closing the app.
 @MainActor @Observable
 final class GuessingGame {
@@ -33,8 +33,12 @@ final class GuessingGame {
     /// How far the photo is zoomed in for each guess. The last guess shows all of it.
     private static let zoomLevels: [Double] = [6, 4, 2.5, 1.6, 1]
     private static var sessions: [UnlimitedMode: GuessingGame] = [:]
+    private static var dailySession: GuessingGame?
 
+    /// Decides what to guess. Daily challenges are based on Hard.
     let mode: UnlimitedMode
+    /// nil in the Unlimited modes.
+    let challenge: DailyChallenge?
     private(set) var aircraft: Aircraft
     private(set) var guesses: [[GuessField: String]] = []
     private(set) var outcome = Outcome.playing
@@ -47,6 +51,7 @@ final class GuessingGame {
     private let variants: [String: [String]]
     private let subvariants: [String: [String]]
     private let defaults: UserDefaults
+    private let statistics: Statistics
     /// The aircraft still to come, in random order, so none repeats until all were shown.
     private var upcoming: [Aircraft]
 
@@ -58,26 +63,50 @@ final class GuessingGame {
         return game
     }
 
-    init(mode: UnlimitedMode, all: [Aircraft], defaults: UserDefaults = .standard) {
+    /// The game of a daily challenge, continued from where it was left.
+    static func daily(_ challenge: DailyChallenge) -> GuessingGame {
+        if let game = dailySession, game.challenge == challenge { return game }
+        let game = GuessingGame(mode: .hard, challenge: challenge, all: Aircraft.all)
+        dailySession = game
+        return game
+    }
+
+    init(
+        mode: UnlimitedMode,
+        challenge: DailyChallenge? = nil,
+        all: [Aircraft],
+        defaults: UserDefaults = .standard,
+        statistics: Statistics = .shared
+    ) {
         let list = all.filter(mode.includes)
         self.mode = mode
+        self.challenge = challenge
         self.list = list
         self.defaults = defaults
+        self.statistics = statistics
         manufacturers = GuessField.manufacturer.options(in: list)
         airlines = GuessField.airline.options(in: list)
         variants = Dictionary(grouping: list) { $0.manufacturer }
             .mapValues(GuessField.variant.options(in:))
         subvariants = Dictionary(grouping: list) { GuessField.variant.answer(for: $0) ?? "" }
             .mapValues(GuessField.subvariant.options(in:))
-        var deck = list.shuffled()
-        aircraft = deck.removeLast()
-        upcoming = deck
+        if let challenge {
+            aircraft = challenge.aircraft(in: list)
+            upcoming = []
+        } else {
+            var deck = list.shuffled()
+            aircraft = deck.removeLast()
+            upcoming = deck
+        }
 
         if !restore() {
             resetSelection()
             save()
+            removeOldChallenges()
         }
     }
+
+    var title: String { challenge == nil ? mode.title : "Daily Challenge" }
 
     var fields: [GuessField] { mode.fields }
 
@@ -118,10 +147,25 @@ final class GuessingGame {
             outcome = .lost
         }
         save()
+        updateStatistics()
+    }
+
+    private func updateStatistics() {
+        if let challenge {
+            if guesses.count == 1 { statistics.recordAttempt(of: challenge) }
+            switch outcome {
+            case .playing: break
+            case .won: statistics.recordWin(of: challenge, guessesLeft: guessesLeft)
+            case .lost: statistics.recordLoss(of: challenge)
+            }
+        } else if outcome == .won {
+            statistics.recordWin(in: mode, guessesLeft: guessesLeft)
+        }
     }
 
     func nextRound() {
-        guard outcome != .playing else { return }
+        // A daily challenge has only one aircraft.
+        guard outcome != .playing, challenge == nil else { return }
         if upcoming.isEmpty {
             // Everything was shown: start over, without repeating the last one right away.
             upcoming = list.filter { $0.id != aircraft.id }.shuffled()
@@ -166,7 +210,22 @@ final class GuessingGame {
 
     // MARK: Saving
 
-    private var saveKey: String { "round.\(mode.rawValue)" }
+    private static let dailyKeyPrefix = "round.daily."
+
+    private var saveKey: String {
+        challenge.map { "\(Self.dailyKeyPrefix)\($0.day)" } ?? "round.\(mode.rawValue)"
+    }
+
+    /// Each day has its own save, so rounds from earlier days are no longer needed.
+    /// Yesterday's is kept, since it may still be open at midnight.
+    private func removeOldChallenges() {
+        guard let challenge else { return }
+        for key in defaults.dictionaryRepresentation().keys where key.hasPrefix(Self.dailyKeyPrefix) {
+            if let day = Int(key.dropFirst(Self.dailyKeyPrefix.count)), day < challenge.day - 1 {
+                defaults.removeObject(forKey: key)
+            }
+        }
+    }
 
     private func save() {
         let round = SavedRound(
