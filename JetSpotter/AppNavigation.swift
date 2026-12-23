@@ -44,7 +44,7 @@ final class AppNavigation {
               let page = try? JSONDecoder().decode(SavedPage.self, from: data)
         else { return }
         tab = page.tab
-        unlimitedPath = page.unlimited.filter(\.isAvailable).map(AppPage.unlimited)
+        unlimitedPath = page.unlimited.map(AppPage.unlimited)
         settingsPath = page.settings.map(AppPage.settings)
         // An older challenge is over, so that opens the Daily page instead.
         dailyPath = (page.daily ?? []).filter { $0 == .today }.map(AppPage.daily)

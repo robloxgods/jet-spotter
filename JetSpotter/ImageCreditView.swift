@@ -12,7 +12,8 @@ struct ImageCreditView: View {
                     .foregroundStyle(.secondary)
             }
             section("Banners and Menus", CreditedPhoto.menus)
-            section("Aircraft", CreditedPhoto.aircraft)
+            section("Jet Airliners", CreditedPhoto.jets)
+            section("Turboprop Airliners", CreditedPhoto.turboprops)
         }
         .navigationTitle(SettingsPage.imageCredit.rawValue)
         .navigationBarTitleDisplayMode(.inline)
@@ -46,13 +47,8 @@ struct CreditedPhoto: Identifiable {
     let title: String
     let source: Aircraft.Source
 
-    static let aircraft = Aircraft.all.map {
-        CreditedPhoto(
-            id: $0.photoName,
-            title: [$0.image.name, $0.airline].filter { !$0.isEmpty }.joined(separator: ", "),
-            source: $0.source
-        )
-    }
+    static let jets = Aircraft.jets.map { CreditedPhoto($0) }
+    static let turboprops = Aircraft.turboprops.map { CreditedPhoto($0) }
 
     static let menus: [CreditedPhoto] = {
         struct Entry: Decodable {
@@ -65,6 +61,14 @@ struct CreditedPhoto: Identifiable {
         else { fatalError("menu_photos.json is missing or could not be read") }
         return entries.map { CreditedPhoto(id: $0.image, title: $0.aircraft, source: $0.source) }
     }()
+}
+
+extension CreditedPhoto {
+    init(_ aircraft: Aircraft) {
+        id = aircraft.photoName
+        title = [aircraft.image.name, aircraft.airline].filter { !$0.isEmpty }.joined(separator: ", ")
+        source = aircraft.source
+    }
 }
 
 private struct CreditedPhotoView: View {

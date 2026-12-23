@@ -58,7 +58,7 @@ final class GuessingGame {
     /// The open game of a mode, continued from where it was left.
     static func session(for mode: UnlimitedMode) -> GuessingGame {
         if let game = sessions[mode] { return game }
-        let game = GuessingGame(mode: mode, all: Aircraft.all)
+        let game = GuessingGame(mode: mode, list: mode.aircraft)
         sessions[mode] = game
         return game
     }
@@ -66,7 +66,7 @@ final class GuessingGame {
     /// The game of a daily challenge, continued from where it was left.
     static func daily(_ challenge: DailyChallenge) -> GuessingGame {
         if let game = dailySession, game.challenge == challenge { return game }
-        let game = GuessingGame(mode: .hard, challenge: challenge, all: Aircraft.all)
+        let game = GuessingGame(mode: .hard, challenge: challenge, list: Aircraft.jets)
         dailySession = game
         return game
     }
@@ -74,11 +74,10 @@ final class GuessingGame {
     init(
         mode: UnlimitedMode,
         challenge: DailyChallenge? = nil,
-        all: [Aircraft],
+        list: [Aircraft],
         defaults: UserDefaults = .standard,
         statistics: Statistics = .shared
     ) {
-        let list = all.filter(mode.includes)
         self.mode = mode
         self.challenge = challenge
         self.list = list

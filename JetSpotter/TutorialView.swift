@@ -1,8 +1,6 @@
 import SwiftUI
 
 struct TutorialView: View {
-    private let modes = UnlimitedCategory.allCases.flatMap(\.modes).filter(\.isAvailable)
-
     var body: some View {
         List {
             Section("How to play") {
@@ -19,14 +17,16 @@ struct TutorialView: View {
                 color(.gameRed, "Red", "Shown in the answer row when you run out of guesses. You never guessed this part right.")
             }
 
-            Section("Modes") {
-                ForEach(modes) { mode in
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(mode.title)
-                            .font(.headline)
-                        Text("Guess the \(mode.fields.map { $0.rawValue.lowercased() }.formatted(.list(type: .and))).")
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
+            ForEach(UnlimitedCategory.allCases) { category in
+                Section("\(category.title) modes") {
+                    ForEach(category.modes) { mode in
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(mode.title)
+                                .font(.headline)
+                            Text("Guess the \(mode.fields.map { $0.rawValue.lowercased() }.formatted(.list(type: .and))).")
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                        }
                     }
                 }
             }

@@ -56,7 +56,7 @@ private struct ChallengeButton: View {
         Button {
             open(challenge)
         } label: {
-            PhotoCard(photo: challenge.buttonAircraft(in: Aircraft.all).photoName, photoAspectRatio: 1.9) {
+            PhotoCard(photo: challenge.buttonAircraft(in: Aircraft.jets).photoName, photoAspectRatio: 1.9) {
                 VStack(alignment: .leading, spacing: 3) {
                     Text("Daily Challenge")
                         .font(.headline)

@@ -53,10 +53,9 @@ private struct ModeButton: View {
 
     var body: some View {
         NavigationLink(value: AppPage.unlimited(mode)) {
-            ModeCard(photo: mode.photo, title: mode.title, details: mode.details, isAvailable: mode.isAvailable)
+            ModeCard(photo: mode.photo, title: mode.title, details: mode.details)
         }
         .buttonStyle(PressableCardStyle())
-        .disabled(!mode.isAvailable)
     }
 }
 

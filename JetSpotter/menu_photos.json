@@ -144,6 +144,30 @@
     }
   },
   {
+    "image": "MenuTurbopropIntermediate",
+    "aircraft": "ATR 42-500, Czech Airlines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Czech_Airlines_ATR_42-500_OK-KFO.jpg",
+      "author": "Sefjo",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped"
+    }
+  },
+  {
+    "image": "MenuTurbopropAdvanced",
+    "aircraft": "Saab 340B, Crossair",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:61bc_-_Crossair_Saab_340B;_HB-AKB@ZRH;25.06.1999_(5257308836).jpg",
+      "author": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped"
+    }
+  },
+  {
     "image": "MenuAirports",
     "aircraft": "Toronto Pearson International Airport",
     "source": {

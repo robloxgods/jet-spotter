@@ -1,7 +1,8 @@
 import Foundation
 
 enum UnlimitedMode: String, Codable, Identifiable {
-    case easy, medium, hard, expert, airlines, turboprops
+    case easy, medium, hard, expert, airlines
+    case turbopropBeginner, turbopropIntermediate, turbopropAdvanced
 
     var id: Self { self }
 
@@ -12,7 +13,9 @@ enum UnlimitedMode: String, Codable, Identifiable {
         case .hard: "Hard"
         case .expert: "Expert"
         case .airlines: "Airlines"
-        case .turboprops: "Turboprops"
+        case .turbopropBeginner: "Beginner"
+        case .turbopropIntermediate: "Intermediate"
+        case .turbopropAdvanced: "Advanced"
         }
     }
 
@@ -23,7 +26,9 @@ enum UnlimitedMode: String, Codable, Identifiable {
         case .hard: "A bigger challenge, Includes airlines, still no sub-variants"
         case .expert: "Biggest challenge for experts, Includes all manufacturers, sub-variants, and airlines"
         case .airlines: "Guess the airline only!"
-        case .turboprops: "Challenge yourself with Turboprops!"
+        case .turbopropBeginner: "Challenge yourself with basic Turboprops!"
+        case .turbopropIntermediate: "Increased difficulty, also Identify the airline"
+        case .turbopropAdvanced: "Can you also identify the sub-variant?"
         }
     }
 
@@ -34,20 +39,29 @@ enum UnlimitedMode: String, Codable, Identifiable {
         case .hard: "MenuHard"
         case .expert: "MenuExpert"
         case .airlines: "MenuAirlines"
-        case .turboprops: "MenuTurboprops"
+        case .turbopropBeginner: "MenuTurboprops"
+        case .turbopropIntermediate: "MenuTurbopropIntermediate"
+        case .turbopropAdvanced: "MenuTurbopropAdvanced"
         }
     }
 
-    var isAvailable: Bool { self != .turboprops }
+    /// The aircraft that can come up in this mode.
+    var aircraft: [Aircraft] {
+        switch self {
+        case .easy: Aircraft.jets.filter { ["Boeing", "Airbus", "McDonnell Douglas"].contains($0.manufacturer) }
+        case .airlines: Aircraft.jets.filter { !$0.airline.isEmpty }
+        case .medium, .hard, .expert: Aircraft.jets
+        case .turbopropBeginner, .turbopropIntermediate, .turbopropAdvanced: Aircraft.turboprops
+        }
+    }
 
     /// What players have to guess.
     var fields: [GuessField] {
         switch self {
-        case .easy, .medium: [.manufacturer, .variant]
-        case .hard: [.manufacturer, .variant, .airline]
-        case .expert: [.manufacturer, .variant, .subvariant, .airline]
+        case .easy, .medium, .turbopropBeginner: [.manufacturer, .variant]
+        case .hard, .turbopropIntermediate: [.manufacturer, .variant, .airline]
+        case .expert, .turbopropAdvanced: [.manufacturer, .variant, .subvariant, .airline]
         case .airlines: [.airline]
-        case .turboprops: []
         }
     }
 
@@ -56,19 +70,9 @@ enum UnlimitedMode: String, Codable, Identifiable {
         switch self {
         case .airlines: 1
         case .easy: 2
-        case .medium: 3
-        case .hard: 4
-        case .expert: 5
-        case .turboprops: 0
-        }
-    }
-
-    /// Whether an aircraft can come up in this mode.
-    func includes(_ aircraft: Aircraft) -> Bool {
-        switch self {
-        case .easy: ["Boeing", "Airbus", "McDonnell Douglas"].contains(aircraft.manufacturer)
-        case .airlines: !aircraft.airline.isEmpty
-        case .medium, .hard, .expert, .turboprops: true
+        case .medium, .turbopropBeginner: 3
+        case .hard, .turbopropIntermediate: 4
+        case .expert, .turbopropAdvanced: 5
         }
     }
 }
@@ -95,7 +99,7 @@ enum UnlimitedCategory: String, CaseIterable, Identifiable {
     var modes: [UnlimitedMode] {
         switch self {
         case .jets: [.easy, .medium, .hard, .expert, .airlines]
-        case .turboprops: [.turboprops]
+        case .turboprops: [.turbopropBeginner, .turbopropIntermediate, .turbopropAdvanced]
         }
     }
 }

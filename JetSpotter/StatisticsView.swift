@@ -10,14 +10,17 @@ struct StatisticsView: View {
                     .font(.title3.bold())
             }
 
-            Section {
-                ForEach(UnlimitedCategory.allCases.flatMap(\.modes).filter(\.isAvailable)) { mode in
-                    row(mode.title, statistics.solved(mode))
+            ForEach(UnlimitedCategory.allCases) { category in
+                Section("Puzzles done: \(category.title)") {
+                    ForEach(category.modes) { mode in
+                        row(mode.title, statistics.solved(mode))
+                    }
                 }
+            }
+
+            Section {
                 row("Total JetSpotter puzzles", statistics.totalSolved)
                     .bold()
-            } header: {
-                Text("Puzzles done")
             } footer: {
                 Text("The total includes completed daily challenges.")
             }

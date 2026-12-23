@@ -1,6 +1,6 @@
 import Foundation
 
-/// One entry of aircraft.json.
+/// One entry of aircraft.json or turboprops.json.
 struct Aircraft: Decodable, Identifiable, Sendable {
     struct Photo: Decodable, Sendable {
         let name: String
@@ -34,14 +34,19 @@ struct Aircraft: Decodable, Identifiable, Sendable {
             .decomposedStringWithCanonicalMapping
     }
 
-    static let all: [Aircraft] = {
-        guard let url = Bundle.main.url(forResource: "aircraft", withExtension: "json") else {
-            fatalError("aircraft.json is missing from the app")
+    /// The daily challenge is picked from this list, so adding to it changes every upcoming day.
+    static let jets = load("aircraft")
+    /// Kept apart from the jets, so they never come up in the daily challenge.
+    static let turboprops = load("turboprops")
+
+    private static func load(_ file: String) -> [Aircraft] {
+        guard let url = Bundle.main.url(forResource: file, withExtension: "json") else {
+            fatalError("\(file).json is missing from the app")
         }
         do {
             return try JSONDecoder().decode([Aircraft].self, from: Data(contentsOf: url))
         } catch {
-            fatalError("aircraft.json could not be read: \(error)")
+            fatalError("\(file).json could not be read: \(error)")
         }
-    }()
+    }
 }
