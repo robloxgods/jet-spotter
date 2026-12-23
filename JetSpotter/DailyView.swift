@@ -3,6 +3,8 @@ import SwiftUI
 struct DailyView: View {
     @Environment(AppNavigation.self) private var navigation
     @State private var today = DailyChallenge.today
+    @State private var isShowingNoConnection = false
+    @State private var hasCheckedReopenedPage = false
 
     var body: some View {
         @Bindable var navigation = navigation
@@ -13,7 +15,7 @@ struct DailyView: View {
                 details: "Come back every day for a new aircraft to guess!"
             ) {
                 VStack(spacing: 20) {
-                    ChallengeButton(challenge: today)
+                    ChallengeButton(challenge: today, open: open)
                     Countdown(today: $today)
                 }
                 .frame(maxWidth: 640)
@@ -22,14 +24,38 @@ struct DailyView: View {
             }
             .navigationDestination(for: AppPage.self, destination: \.view)
         }
+        .noConnectionAlert(isPresented: $isShowingNoConnection)
+        .onChange(of: Connection.shared.isOffline, initial: true) { checkReopenedPage() }
+    }
+
+    private func open(_ challenge: DailyChallenge) {
+        if Connection.shared.isOffline == true {
+            isShowingNoConnection = true
+        } else {
+            navigation.dailyPath = [.daily(challenge)]
+        }
+    }
+
+    /// "Restart on last page" can open the challenge without the button, so that is checked too.
+    /// Losing the connection later doesn't close the challenge; its Guess button checks instead.
+    private func checkReopenedPage() {
+        guard !hasCheckedReopenedPage, let isOffline = Connection.shared.isOffline else { return }
+        hasCheckedReopenedPage = true
+        if isOffline, !navigation.dailyPath.isEmpty {
+            navigation.dailyPath = []
+            isShowingNoConnection = true
+        }
     }
 }
 
 private struct ChallengeButton: View {
     let challenge: DailyChallenge
+    let open: (DailyChallenge) -> Void
 
     var body: some View {
-        NavigationLink(value: AppPage.daily(challenge)) {
+        Button {
+            open(challenge)
+        } label: {
             PhotoCard(photo: challenge.buttonAircraft(in: Aircraft.all).photoName, photoAspectRatio: 1.9) {
                 VStack(alignment: .leading, spacing: 3) {
                     Text("Daily Challenge")

@@ -20,6 +20,10 @@ struct SettingsView: View {
                     .pickerStyle(.segmented)
                 }
 
+                Section("App Icon") {
+                    AppIconPicker()
+                }
+
                 Section {
                     restartSwitch
                 }

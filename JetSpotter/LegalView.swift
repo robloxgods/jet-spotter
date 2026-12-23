@@ -100,7 +100,7 @@ struct LegalDocument {
         ),
         Section(
             title: "Internet use",
-            text: "The game works without the internet, because all photos are inside the app. The app only leaves to a website or your email app when you tap a link or a report option."
+            text: "The Daily Challenge requires an internet connection. The Unlimited modes work without the internet. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option."
         ),
         Section(
             title: "If you report an issue",

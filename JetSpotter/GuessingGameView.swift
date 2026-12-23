@@ -3,6 +3,7 @@ import SwiftUI
 struct GuessingGameView: View {
     let game: GuessingGame
     @State private var scrollPosition = ScrollPosition(edge: .top)
+    @State private var isShowingNoConnection = false
     @Environment(\.horizontalSizeClass) private var sizeClass
 
     var body: some View {
@@ -62,9 +63,14 @@ struct GuessingGameView: View {
     private var mainButton: some View {
         if game.outcome == .playing {
             Button("Guess (\(game.guessesLeft) left)") {
-                withAnimation(.smooth(duration: 0.7)) { game.submitGuess() }
+                if game.challenge != nil, Connection.shared.isOffline == true {
+                    isShowingNoConnection = true
+                } else {
+                    withAnimation(.smooth(duration: 0.7)) { game.submitGuess() }
+                }
             }
             .buttonStyle(GameButtonStyle())
+            .noConnectionAlert(isPresented: $isShowingNoConnection)
         } else if game.challenge != nil {
             Text("The next Daily Challenge starts at midnight UTC.")
                 .font(.subheadline)
@@ -253,9 +259,14 @@ private struct GuessMenu: View {
 private struct GuessGrid: View {
     let game: GuessingGame
 
+    /// One row for each guess. The answer row only appears after running out of guesses.
+    private var rowCount: Int {
+        GuessingGame.maxGuesses + (game.outcome == .lost ? 1 : 0)
+    }
+
     var body: some View {
         VStack(spacing: 8) {
-            ForEach(0...GuessingGame.maxGuesses, id: \.self) { row in
+            ForEach(0..<rowCount, id: \.self) { row in
                 HStack(spacing: 8) {
                     ForEach(game.fields) { field in
                         GuessBox(field: field, box: game.box(row: row, field))
