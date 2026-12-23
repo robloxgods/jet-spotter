@@ -1,7 +1,7 @@
 import SwiftUI
 
-enum AppTab: String, CaseIterable, Identifiable {
-    case menu = "Menu"
+enum AppTab: String, CaseIterable, Codable, Identifiable {
+    case home = "Home"
     case daily = "Daily"
     case unlimited = "Unlimited"
     case settings = "Settings"
@@ -10,7 +10,7 @@ enum AppTab: String, CaseIterable, Identifiable {
 
     var icon: String {
         switch self {
-        case .menu: "house"
+        case .home: "house"
         case .daily: "calendar"
         case .unlimited: "infinity"
         case .settings: "gearshape"
@@ -20,7 +20,7 @@ enum AppTab: String, CaseIterable, Identifiable {
     @ViewBuilder
     var page: some View {
         switch self {
-        case .menu: MenuView()
+        case .home: HomeView()
         case .daily: DailyView()
         case .unlimited: UnlimitedView()
         case .settings: SettingsView()
@@ -31,7 +31,7 @@ enum AppTab: String, CaseIterable, Identifiable {
 struct ContentView: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @AppStorage(AppTheme.storageKey) private var theme: AppTheme = .system
-    @State private var selectedTab: AppTab = .menu
+    @State private var navigation = AppNavigation()
     @State private var columnVisibility: NavigationSplitViewVisibility = .all
 
     // A narrow iPad window has no room for a sidebar, so it uses the bottom tabs.
@@ -47,11 +47,12 @@ struct ContentView: View {
                 bottomTabs
             }
         }
+        .environment(navigation)
         .preferredColorScheme(theme.colorScheme)
     }
 
     private var bottomTabs: some View {
-        TabView(selection: $selectedTab) {
+        TabView(selection: $navigation.tab) {
             ForEach(AppTab.allCases) { tab in
                 Tab(tab.rawValue, systemImage: tab.icon, value: tab) {
                     tab.page
@@ -68,7 +69,7 @@ struct ContentView: View {
             .navigationTitle("JetSpotter")
             .navigationSplitViewColumnWidth(240)
         } detail: {
-            selectedTab.page
+            navigation.tab.page
         }
         .navigationSplitViewStyle(.balanced)
     }
@@ -76,8 +77,8 @@ struct ContentView: View {
     // List selection is optional; ignore nil so a page is always selected.
     private var sidebarSelection: Binding<AppTab?> {
         Binding(
-            get: { selectedTab },
-            set: { if let tab = $0 { selectedTab = tab } }
+            get: { navigation.tab },
+            set: { if let tab = $0 { navigation.tab = tab } }
         )
     }
 }

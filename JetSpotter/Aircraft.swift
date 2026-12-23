@@ -12,6 +12,8 @@ struct Aircraft: Decodable, Identifiable, Sendable {
         let author: String
         let license: String
         let licenseUrl: String
+        /// What was changed, for photos that were edited for the app.
+        let changes: String?
     }
 
     let id: Int

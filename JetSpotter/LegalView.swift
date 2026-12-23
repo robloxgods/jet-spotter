@@ -1,0 +1,130 @@
+import SwiftUI
+
+struct LegalView: View {
+    let document: LegalDocument
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 20) {
+                Text("Last updated: \(document.updated)")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+
+                ForEach(document.sections, id: \.title) { section in
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(section.title)
+                            .font(.headline)
+                            .accessibilityAddTraits(.isHeader)
+                        Text(section.text)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Contact")
+                        .font(.headline)
+                        .accessibilityAddTraits(.isHeader)
+                    Text("Questions about this page? Send an email or open an issue on GitHub.")
+                        .foregroundStyle(.secondary)
+                    Link(Contact.email, destination: Contact.emailLink)
+                    Link("JetSpotter on GitHub", destination: Contact.githubLink)
+                }
+            }
+            .frame(maxWidth: 680, alignment: .leading)
+            .padding(20)
+            .frame(maxWidth: .infinity)
+        }
+        .background(Color(.systemBackground))
+        .navigationTitle(document.page.rawValue)
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+struct LegalDocument {
+    struct Section {
+        let title: String
+        let text: String
+    }
+
+    let page: SettingsPage
+    let updated: String
+    let sections: [Section]
+
+    static let terms = LegalDocument(page: .terms, updated: "December 23, 2026", sections: [
+        Section(
+            title: "Using JetSpotter",
+            text: "JetSpotter is a plane spotting guessing game for iPhone and iPad. By using the app, you agree to these terms. If you do not agree with them, please do not use the app."
+        ),
+        Section(
+            title: "What you can do",
+            text: "You can use the app for free for your own personal enjoyment. Please do not use it for anything illegal, or present it as your own work."
+        ),
+        Section(
+            title: "Aircraft information",
+            text: "The app is made for fun. We try to get every aircraft right, but there may be mistakes. Do not rely on the app for flying, safety, travel or any other professional use."
+        ),
+        Section(
+            title: "Photos",
+            text: "The photos belong to the people who took them and are used under their own licenses, or are in the public domain. Each photographer, license and source is listed in Settings under Image Credit. If you want to use a photo yourself, follow its license. These terms do not limit any rights that license gives you."
+        ),
+        Section(
+            title: "Names and logos",
+            text: "Airline and manufacturer names, logos and liveries belong to their owners. They are only used to identify the aircraft. JetSpotter is not connected to, sponsored by or approved by any airline or manufacturer."
+        ),
+        Section(
+            title: "Links to other websites",
+            text: "The app links to websites such as Wikimedia Commons, Creative Commons and GitHub. We do not control them, and their own terms apply when you visit them."
+        ),
+        Section(
+            title: "No guarantees",
+            text: "The app is provided as it is. We cannot promise that it will always work, be free of mistakes or stay available. Features may change or be removed."
+        ),
+        Section(
+            title: "Responsibility",
+            text: "As far as the law allows, we are not responsible for any loss or damage that comes from using the app. Nothing in these terms takes away rights that the law gives you."
+        ),
+        Section(
+            title: "Changes to these terms",
+            text: "These terms may be updated along with the app. The date at the top shows the latest version. If you keep using the app after an update, the new terms apply."
+        ),
+    ])
+
+    static let privacy = LegalDocument(page: .privacy, updated: "December 23, 2026", sections: [
+        Section(
+            title: "In short",
+            text: "JetSpotter does not collect any personal information. There are no accounts, no ads, no analytics and no tracking."
+        ),
+        Section(
+            title: "What is saved on your device",
+            text: "The app saves your theme, your \"Restart on last page\" choice, the last page you opened, and your current round in each mode, including your guesses. This stays on your device and is not sent to us. It may be part of your own device backups. Deleting the app deletes it from your device."
+        ),
+        Section(
+            title: "Internet use",
+            text: "The game works without the internet, because all photos are inside the app. The app only leaves to a website or your email app when you tap a link or a report option."
+        ),
+        Section(
+            title: "If you report an issue",
+            text: "If you report by email, we receive your email address and whatever you write. We only use them to answer you and fix the issue. If you report on GitHub, your report and your GitHub username are public. Please do not include private information in your report."
+        ),
+        Section(
+            title: "Other websites",
+            text: "Links open websites such as Wikimedia Commons, Creative Commons and GitHub. They have their own privacy policies, and may collect information when you visit them."
+        ),
+        Section(
+            title: "Apple",
+            text: "If you chose to share app analytics with developers in your device's settings, Apple may give us crash reports and usage numbers for the app. They do not tell us who you are."
+        ),
+        Section(
+            title: "Children",
+            text: "The app does not knowingly collect information from anyone, including children. Children should ask a parent or guardian before sending a report."
+        ),
+        Section(
+            title: "Changes to this policy",
+            text: "This policy may be updated along with the app. The date at the top shows the latest version."
+        ),
+    ])
+}
+
+#Preview {
+    NavigationStack { LegalView(document: .terms) }
+}

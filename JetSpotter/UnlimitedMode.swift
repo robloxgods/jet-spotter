@@ -1,6 +1,6 @@
 import Foundation
 
-enum UnlimitedMode: String, Identifiable {
+enum UnlimitedMode: String, Codable, Identifiable {
     case easy, medium, hard, expert, airlines, turboprops
 
     var id: Self { self }

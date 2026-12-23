@@ -71,7 +71,7 @@ struct GuessingGameView: View {
                 game.nextRound()
                 scrollPosition.scrollTo(edge: .top)
             }
-                .buttonStyle(GameButtonStyle())
+            .buttonStyle(GameButtonStyle())
         }
     }
 }
@@ -157,32 +157,11 @@ private struct RoundResult: View {
             .accessibilityLabel("Photo credit")
             .popover(isPresented: $isShowingCredit) {
                 PhotoCredit(source: aircraft.source)
+                    .frame(width: 250, alignment: .leading)
+                    .padding(16)
                     .presentationCompactAdaptation(.popover)
             }
         }
-    }
-}
-
-private struct PhotoCredit: View {
-    let source: Aircraft.Source
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text("Photo by \(source.author)")
-                .font(.subheadline.weight(.semibold))
-                .fixedSize(horizontal: false, vertical: true)
-            if let license = URL(string: source.licenseUrl), !source.licenseUrl.isEmpty {
-                Link("License: \(source.license)", destination: license)
-            } else {
-                Text("License: \(source.license)")
-            }
-            if let page = URL(string: source.url) {
-                Link("View on \(source.website)", destination: page)
-            }
-        }
-        .font(.subheadline)
-        .frame(width: 250, alignment: .leading)
-        .padding(16)
     }
 }
 
@@ -307,8 +286,8 @@ private struct GuessBox: View {
         case .empty: Color(.tertiarySystemFill)
         case .correct: .gameGreen
         case .wrong: .black
-        case .foundEarlier: Color(red: 0.98, green: 0.80, blue: 0.18)
-        case .neverFound: Color(red: 0.76, green: 0.15, blue: 0.15)
+        case .foundEarlier: .gameYellow
+        case .neverFound: .gameRed
         }
     }
 
@@ -342,8 +321,11 @@ private struct GuessBox: View {
 
 // MARK: - Style
 
-private extension Color {
+/// The box colors, also shown in the tutorial.
+extension Color {
     static let gameGreen = Color(red: 0.14, green: 0.35, blue: 0.25)
+    static let gameYellow = Color(red: 0.98, green: 0.80, blue: 0.18)
+    static let gameRed = Color(red: 0.76, green: 0.15, blue: 0.15)
 }
 
 private struct GameButtonStyle: ButtonStyle {
@@ -353,7 +335,8 @@ private struct GameButtonStyle: ButtonStyle {
             .foregroundStyle(.white)
             .frame(maxWidth: .infinity)
             .frame(height: 52)
-            .background(Color.gameGreen)
+            // The same blue as the selected tab.
+            .background(Color.accentColor)
             .overlay(alignment: .bottom) {
                 Color.black.opacity(0.3).frame(height: 5)
             }

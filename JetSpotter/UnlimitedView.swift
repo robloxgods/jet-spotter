@@ -1,75 +1,28 @@
 import SwiftUI
 
 struct UnlimitedView: View {
-    var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(spacing: 24) {
-                    UnlimitedHeader()
+    @Environment(AppNavigation.self) private var navigation
 
-                    VStack(spacing: 28) {
-                        ForEach(UnlimitedCategory.allCases) { category in
-                            CategorySection(category: category)
-                        }
+    var body: some View {
+        @Bindable var navigation = navigation
+        NavigationStack(path: $navigation.unlimitedPath) {
+            BannerPage(
+                name: "Unlimited",
+                photo: "MenuUnlimited",
+                details: "Go through any amount of aircraft to practice your skills!"
+            ) {
+                VStack(spacing: 28) {
+                    ForEach(UnlimitedCategory.allCases) { category in
+                        CategorySection(category: category)
                     }
-                    .frame(maxWidth: 640)
-                    .padding(.horizontal, 16)
-                    .padding(.bottom, 32)
                 }
+                .frame(maxWidth: 640)
+                .padding(.horizontal, 16)
+                .padding(.bottom, 32)
             }
-            .ignoresSafeArea(edges: .top)
-            .background(Color(.systemBackground))
-            .navigationTitle("Unlimited")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar(removing: .title)
             .navigationDestination(for: UnlimitedMode.self) { mode in
                 GuessingGameView(game: .session(for: mode))
             }
-        }
-    }
-}
-
-/// The main banner. Its photo fades into the page background, so it follows the theme.
-private struct UnlimitedHeader: View {
-    @State private var photoHeight: CGFloat = 240
-
-    var body: some View {
-        VStack(spacing: 0) {
-            // Full width, with the height capped so it doesn't fill a landscape iPad.
-            Color.clear
-                .frame(maxWidth: .infinity)
-                .frame(height: photoHeight)
-                .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width in
-                    photoHeight = min(width / 1.6, 480)
-                }
-                .overlay {
-                    Image("MenuUnlimited")
-                        .resizable()
-                        .scaledToFill()
-                }
-                .clipped()
-                .overlay(alignment: .bottom) {
-                    LinearGradient(
-                        colors: [Color(.systemBackground).opacity(0), Color(.systemBackground)],
-                        startPoint: .top,
-                        endPoint: .bottom
-                    )
-                    .frame(height: photoHeight * 0.45)
-                }
-                .accessibilityHidden(true)
-
-            VStack(spacing: 6) {
-                Text("UNLIMITED")
-                    .font(.system(.largeTitle, weight: .black))
-                    .scaleEffect(1.25)
-                    .padding(.bottom, 4)
-                    .accessibilityAddTraits(.isHeader)
-                Text("Go through any amount of aircraft to practice your skills!")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-            }
-            .multilineTextAlignment(.center)
-            .padding(.horizontal, 24)
         }
     }
 }
@@ -191,4 +144,5 @@ private struct PressableCardStyle: ButtonStyle {
 
 #Preview {
     UnlimitedView()
+        .environment(AppNavigation())
 }
