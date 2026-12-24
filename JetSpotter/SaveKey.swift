@@ -107,7 +107,8 @@ final class SaveKeyChanges {
 /// Changing anything here makes older keys unreadable, unless they get their own steps by version.
 /// New modes, places and choices also count as a change.
 private struct SaveKeyLayout {
-    private static let newestVersion = 0
+    /// Version 1 added "Allow Image Zoom".
+    private static let newestVersion = 1
     static let changes = 64
     static let maxRounds = SaveData.unlimitedModes.count + AirportMode.allCases.count
     /// The longest numbers there is always room for, in binary. That is 67 million puzzles in
@@ -148,7 +149,7 @@ private struct SaveKeyLayout {
         coder.code(&day, below: 8_192)
         data.day = day + 20_000
 
-        run(&data.settings)
+        run(&data.settings, version: version)
         coder.choose(&data.place, from: AppPlace.allCases)
         run(&data.statistics)
 
@@ -168,7 +169,7 @@ private struct SaveKeyLayout {
         return true
     }
 
-    private mutating func run(_ settings: inout SaveData.Settings) {
+    private mutating func run(_ settings: inout SaveData.Settings, version: Int) {
         coder.choose(&settings.theme, from: AppTheme.allCases)
         coder.choose(&settings.textSize, from: TextSize.allCases)
         coder.choose(&settings.icon, from: AppIcon.allCases)
@@ -179,6 +180,7 @@ private struct SaveKeyLayout {
         coder.choose(&settings.hidesMenuBar, from: [false, true])
         coder.choose(&settings.playsHaptics, from: [false, true])
         coder.choose(&settings.usesMiles, from: [false, true])
+        if version >= 1 { coder.choose(&settings.allowsImageZoom, from: [false, true]) }
     }
 
     private mutating func run(_ statistics: inout Statistics.Summary) {

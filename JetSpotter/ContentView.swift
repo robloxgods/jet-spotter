@@ -73,8 +73,13 @@ struct ContentView: View {
         .environment(navigation)
         .dynamicTypeSize(textSize.applied(to: deviceTextSize))
         .environment(\.appTextSize, textSize.applied(to: deviceTextSize))
+        .showsFullScreenPhoto(of: navigation)
         .preferredColorScheme(theme.colorScheme)
-        .onChange(of: navigation.openPage) { Haptics.play(.press) }
+        .onChange(of: navigation.openPage) {
+            Haptics.play(.press)
+            // Only when a widget or Home Screen button opens something else.
+            if navigation.fullScreenPhoto != nil { navigation.showInFullScreen(nil) }
+        }
         .onChange(of: sceneDelegate?.requestedPlace, initial: true) {
             if let place = sceneDelegate?.takeRequest() { navigation.go(to: place) }
         }

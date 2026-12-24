@@ -76,6 +76,7 @@ struct AirportGuessView: View {
             .resizable()
             .aspectRatio(contentMode: .fit)
             .clipShape(.rect(cornerRadius: 16))
+            .opensFullScreen(ZoomablePhoto(name: game.airport.photoName(for: game.mode), label: "Airport to guess"))
             .frame(maxWidth: .infinity, maxHeight: 420)
             .accessibilityLabel("Airport to guess")
             .id(game.airport.id)

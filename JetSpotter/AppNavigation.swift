@@ -49,6 +49,8 @@ final class AppNavigation {
     var minigamesTarget: Minigame?
     /// The challenge a widget asked for. The Daily page opens it, after checking the connection.
     var requestedChallenge: DailyChallenge.Kind?
+    /// The photo that is open over everything else.
+    var fullScreenPhoto: ZoomablePhoto?
 
     private let defaults: UserDefaults
 

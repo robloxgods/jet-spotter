@@ -3,7 +3,7 @@ import SwiftUI
 /// Everything that can be found on the Settings page.
 private enum SettingsItem: Hashable {
     case theme, textSize, appIcon
-    case restart, landscape, menuBarPosition, menuBarMemory, haptics, miles
+    case restart, landscape, menuBarPosition, menuBarMemory, haptics, miles, imageZoom
     case page(SettingsPage)
     case restoreData, eraseData
     case reportIssue
@@ -19,6 +19,7 @@ private enum SettingsItem: Hashable {
         case .menuBarMemory: "Menu Bar Preference Memory"
         case .haptics: "Vibrations & Haptics"
         case .miles: "Distance in Miles"
+        case .imageZoom: "Allow Image Zoom"
         case .page(let page): page.rawValue
         case .restoreData: "Restore Data"
         case .eraseData: "Erase all Data"
@@ -40,7 +41,7 @@ private struct SettingsGroup: Identifiable {
             SettingsGroup(title: "Appearance", items: [.theme, .textSize, .appIcon]),
             SettingsGroup(
                 title: "Options",
-                items: [.restart] + (isPhone ? [.landscape, .menuBarPosition, .menuBarMemory, .haptics] : []) + [.miles]
+                items: [.restart] + (isPhone ? [.landscape, .menuBarPosition, .menuBarMemory, .haptics] : []) + [.miles, .imageZoom]
             ),
             SettingsGroup(title: "Information", items: SettingsPage.information.map(SettingsItem.page)),
             SettingsGroup(title: "Data management", items: [.restoreData, .eraseData]),
@@ -71,6 +72,7 @@ struct SettingsView: View {
     @AppStorage(MenuBarHiding.memoryKey) private var remembersMenuBar = false
     @AppStorage(Haptics.storageKey) private var playsHaptics = false
     @AppStorage(DistanceUnit.milesKey) private var usesMiles = false
+    @AppStorage(ImageZoom.storageKey) private var allowsImageZoom = false
     @State private var search = ""
     @State private var isReporting = false
     @State private var isRestoring = false
@@ -180,6 +182,12 @@ struct SettingsView: View {
                 title: item.title,
                 info: "Shows the distance of your guesses in the airport guessing games in miles instead of kilometers.",
                 isOn: $usesMiles
+            )
+        case .imageZoom:
+            OptionSwitch(
+                title: item.title,
+                info: "Allows you to zoom into certain images. May provide an advantage, which is why this is off by default.",
+                isOn: $allowsImageZoom
             )
         case .page(let page):
             NavigationLink(value: AppPage.settings(page)) {

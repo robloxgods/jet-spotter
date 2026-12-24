@@ -14,6 +14,7 @@ struct SaveData: Equatable {
         var hidesMenuBar = false
         var playsHaptics = false
         var usesMiles = false
+        var allowsImageZoom = false
     }
 
     /// The day it was saved, see DailyChallenge.day. Streaks count back from here.
@@ -47,7 +48,8 @@ extension SaveData {
             remembersMenuBar: defaults.bool(forKey: MenuBarHiding.memoryKey),
             hidesMenuBar: defaults.bool(forKey: MenuBarHiding.storageKey),
             playsHaptics: defaults.bool(forKey: Haptics.storageKey),
-            usesMiles: defaults.bool(forKey: DistanceUnit.milesKey)
+            usesMiles: defaults.bool(forKey: DistanceUnit.milesKey),
+            allowsImageZoom: defaults.bool(forKey: ImageZoom.storageKey)
         )
         data.statistics = Statistics.shared.summary(on: data.day)
         data.place = choice(AppNavigation.placeKey, or: .home)
@@ -68,6 +70,7 @@ extension SaveData {
         defaults.set(settings.hidesMenuBar, forKey: MenuBarHiding.storageKey)
         defaults.set(settings.playsHaptics, forKey: Haptics.storageKey)
         defaults.set(settings.usesMiles, forKey: DistanceUnit.milesKey)
+        defaults.set(settings.allowsImageZoom, forKey: ImageZoom.storageKey)
         Statistics.shared.replace(with: statistics, from: day)
         for (mode, id) in aircraft { GuessingGame.session(for: mode).start(with: id) }
         for (mode, id) in airports { AirportGame.session(for: mode).start(with: id) }

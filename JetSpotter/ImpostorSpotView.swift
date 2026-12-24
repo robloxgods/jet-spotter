@@ -3,6 +3,7 @@ import SwiftUI
 struct ImpostorSpotView: View {
     let game: ImpostorGame
     @State private var textHeight: CGFloat = 80
+    @AppStorage(ImageZoom.storageKey) private var allowsZoom = false
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.verticalSizeClass) private var verticalSizeClass
 
@@ -52,7 +53,9 @@ struct ImpostorSpotView: View {
         let size = photoSize(in: space)
         return layout {
             ForEach(game.round.planes) { plane in
-                PlanePhoto(plane: plane, number: number(of: plane), mark: mark(for: plane)) { pick(plane) }
+                PlanePhoto(plane: plane, number: number(of: plane), mark: mark(for: plane), allowsZoom: allowsZoom) {
+                    pick(plane)
+                }
                     .frame(width: size.width, height: size.height)
             }
         }
@@ -99,7 +102,7 @@ struct ImpostorSpotView: View {
                 .font(.headline)
             Group {
                 Text(game.isAnswered ? "Impostor: \(game.round.impostor.typeName)" : "Two of these planes are the same type.")
-                Text(game.isAnswered ? "The other two: \(game.round.other.typeName)" : "Tap the one that isn't!")
+                Text(game.isAnswered ? "The other two: \(game.round.other.typeName)" : "\(allowsZoom ? "Select" : "Tap") the one that isn't!")
             }
             .font(.subheadline)
             .foregroundStyle(.secondary)
@@ -138,6 +141,7 @@ private extension Aircraft {
 // MARK: - Photo
 
 /// One of the three photos. It glows green or red once the round is over.
+/// Tapping it picks it, or opens it in full screen if "Allow Image Zoom" is on. Then it has a Select button.
 private struct PlanePhoto: View {
     enum Mark {
         case right, wrong, none
@@ -157,12 +161,21 @@ private struct PlanePhoto: View {
     let number: Int
     /// Nil until the round is over.
     let mark: Mark?
-    let action: () -> Void
+    let allowsZoom: Bool
+    let pick: () -> Void
+    @Environment(AppNavigation.self) private var navigation: AppNavigation?
 
     private var color: Color { mark?.color ?? .clear }
 
     var body: some View {
-        Button(action: action) {
+        Button {
+            if allowsZoom {
+                Haptics.play(.press)
+                navigation?.showInFullScreen(ZoomablePhoto(name: plane.photoName, label: "Plane \(number)"))
+            } else {
+                pick()
+            }
+        } label: {
             Image(plane.photoName)
                 .resizable()
                 .aspectRatio(contentMode: .fit)
@@ -174,7 +187,7 @@ private struct PlanePhoto: View {
                 .shadow(color: color.opacity(0.9), radius: 9)
         }
         .buttonStyle(PressableCardStyle())
-        .allowsHitTesting(mark == nil)
+        .allowsHitTesting(mark == nil || allowsZoom)
         .accessibilityLabel("Plane \(number)")
         .accessibilityValue(result)
         .overlay(alignment: .bottomTrailing) {
@@ -184,11 +197,28 @@ private struct PlanePhoto: View {
                     // Smaller than elsewhere, to cover less of the plane.
                     .scaleEffect(0.75, anchor: .bottomTrailing)
                     .padding(8)
+            } else if allowsZoom {
+                selectButton
             }
         }
         .id(plane.id)
         // Not animated, so the glow of the last round is never seen around a new photo.
         .transition(.identity)
+    }
+
+    private var selectButton: some View {
+        Button(action: pick) {
+            Text("Select")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.white)
+                .padding(.horizontal, 14)
+                .frame(height: 32)
+                .background(Color.accentColor, in: .capsule)
+                .padding(8)
+                .contentShape(.rect)
+        }
+        .buttonStyle(PressableCardStyle())
+        .accessibilityLabel("Select plane \(number)")
     }
 
     @ViewBuilder

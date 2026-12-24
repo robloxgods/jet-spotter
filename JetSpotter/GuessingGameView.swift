@@ -157,9 +157,16 @@ private struct MysteryPhoto: View {
                 .aspectRatio(contentMode: .fit)
                 .scaleEffect(zoom, anchor: aircraft.zoomCenter)
                 .clipShape(.rect(cornerRadius: 16))
+                .opensFullScreen(ZoomablePhoto(name: aircraft.photoName, label: "Aircraft to guess", visiblePart: visiblePart))
                 .frame(maxWidth: .infinity, maxHeight: 420)
                 .accessibilityLabel("Aircraft to guess")
         }
+    }
+
+    /// The part that is left when the photo is zoomed in on its center.
+    private var visiblePart: CGRect {
+        let center = aircraft.zoomCenter, size = 1 / zoom
+        return CGRect(x: center.x * (1 - size), y: center.y * (1 - size), width: size, height: size)
     }
 }
 
