@@ -1369,7 +1369,7 @@
     "country": "South Korea",
     "city": "Seoul",
     "iata": "ICN",
-    "imageType": "ground",
+    "imageType": "both",
     "groundSource": {
       "website": "Wikimedia Commons",
       "url": "https://commons.wikimedia.org/wiki/File:02-NOV-2023_-_KC910_ICN-ALA_(EI-KEB_-_B767-300)_(03)_(cropped).jpg",
@@ -1377,6 +1377,14 @@
       "license": "CC BY-SA 4.0",
       "changes": "Resized",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "satelliteSource": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:%EC%9D%B8%EC%B2%9C%EA%B5%AD%EC%A0%9C%EA%B3%B5%ED%95%AD_(1472).jpeg",
+      "author": "Korea Aerospace Research Institute",
+      "license": "KOGL Type 1",
+      "licenseUrl": "http://www.kogl.or.kr/info/licenseType1.do",
+      "changes": "Cropped and resized"
     }
   },
   {
@@ -1607,6 +1615,24 @@
       "license": "CC BY-SA 4.0",
       "changes": "Resized",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": 82,
+    "location": "Toronto Pearson International Airport",
+    "longitude": -79.63056,
+    "latitude": 43.67667,
+    "country": "Canada",
+    "city": "Toronto",
+    "iata": "YYZ",
+    "imageType": "satellite",
+    "satelliteSource": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Toronto_by_Sentinel-2_(cropped).jpg",
+      "author": "Copernicus Sentinel-2, ESA",
+      "license": "CC BY-SA 3.0 IGO",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/igo/",
+      "changes": "Cropped"
     }
   }
 ]

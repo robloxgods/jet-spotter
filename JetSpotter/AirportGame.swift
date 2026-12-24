@@ -18,6 +18,8 @@ final class AirportGame {
         let outcome: Outcome
         /// The highest id in the list back then.
         let newest: Int
+        /// Everything in the list back then. Rounds from older versions don't have it.
+        let known: [Int]?
     }
 
     private static var sessions: [AirportMode: AirportGame] = [:]
@@ -142,7 +144,8 @@ final class AirportGame {
             guesses: guesses.map(\.id),
             selection: selection?.id,
             outcome: outcome,
-            newest: options.map(\.id).max() ?? 0
+            newest: options.map(\.id).max() ?? 0,
+            known: options.map(\.id)
         )
         defaults.set(try? JSONEncoder().encode(round), forKey: saveKey)
     }
@@ -158,7 +161,11 @@ final class AirportGame {
         airport = current
         upcoming = round.upcoming.compactMap { byID[$0] }
         // Airports that an update added since then are mixed in, instead of coming after all the others.
-        let added = options.filter { $0.id > round.newest }
+        let added = options.filter { option in
+            if let known = round.known { return !known.contains(option.id) }
+            // Incheon was already in the list when it got its satellite image.
+            return option.id > round.newest || (mode == .satellite && option.iata == "ICN")
+        }
         if !added.isEmpty { upcoming = (upcoming + added).shuffled() }
         guesses = round.guesses.compactMap { byID[$0] }
         selection = round.selection.flatMap { byID[$0] }

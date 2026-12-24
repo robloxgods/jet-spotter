@@ -23,8 +23,8 @@ struct HomeView: View {
     }
 }
 
-/// Apart from the turboprop, the photos are random picks from the aircraft photos that no banner
-/// or other button uses.
+/// Apart from the turboprop and the Concorde, the photos are random picks from the aircraft photos
+/// that no banner or other button uses.
 private struct HomeButtons: View {
     @Environment(AppNavigation.self) private var navigation
 
@@ -58,7 +58,13 @@ private struct HomeButtons: View {
                 photo: "Jet, Boeing 707-420, Boeing, 707, -420, BOAC",
                 title: "Airport Guess",
                 details: "Go beyond planes! Guess airports!"
-            ) { navigation.open(.minigames) }
+            ) { navigation.openMinigames(at: .airports) }
+
+            HomeButton(
+                photo: "Jet, British Aircraft Corporation Concorde, British Aircraft Corporation, Concorde, none, British Airways",
+                title: ImpostorMode.gameTitle,
+                details: ImpostorMode.question
+            ) { navigation.openMinigames(at: .impostorSpot) }
 
             HomeButton(
                 photo: "Jet, Airbus A319, Airbus, A319, none, easyJet",

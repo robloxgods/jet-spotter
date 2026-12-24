@@ -45,6 +45,8 @@ final class AppNavigation {
 
     /// The part of the Unlimited page to scroll to when it opens.
     var unlimitedTarget: UnlimitedCategory?
+    /// The same for the Minigames page.
+    var minigamesTarget: Minigame?
     /// The challenge a widget asked for. The Daily page opens it, after checking the connection.
     var requestedChallenge: DailyChallenge.Kind?
 
@@ -92,6 +94,11 @@ final class AppNavigation {
     func openUnlimited(at category: UnlimitedCategory) {
         unlimitedTarget = category
         open(.unlimited)
+    }
+
+    func openMinigames(at game: Minigame) {
+        minigamesTarget = game
+        open(.minigames)
     }
 
     /// Closes everything that is open in any tab first.

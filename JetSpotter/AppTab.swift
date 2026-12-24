@@ -17,7 +17,7 @@ enum AppTab: String, CaseIterable, Codable, Identifiable {
         case .home: "house"
         case .daily: "calendar"
         case .unlimited: "infinity"
-        case .minigames: "gamecontroller"
+        case .minigames: "airplane.departure"
         case .settings: "gearshape"
         }
     }

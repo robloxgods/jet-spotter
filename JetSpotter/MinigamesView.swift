@@ -1,40 +1,64 @@
 import SwiftUI
 
+/// The games on the Minigames page.
+enum Minigame {
+    case airports, impostorSpot
+}
+
 struct MinigamesView: View {
     @Environment(AppNavigation.self) private var navigation
 
     var body: some View {
         @Bindable var navigation = navigation
         NavigationStack(path: $navigation.minigamesPath) {
-            BannerPage(
-                name: AppTab.minigames.title,
-                photo: "MenuMinigames",
-                details: AppTab.minigames.details
-            ) {
-                VStack(spacing: 28) {
-                    DropDownSection(photo: "MenuAirports", title: "Airports", details: "Can you guess the airport?") {
-                        ForEach(AirportMode.allCases) { mode in
-                            card(for: .airport(mode), photo: mode.photo, title: mode.title, details: mode.details)
+            ScrollViewReader { scroll in
+                BannerPage(
+                    name: AppTab.minigames.title,
+                    photo: "MenuMinigames",
+                    details: AppTab.minigames.details
+                ) {
+                    VStack(spacing: 28) {
+                        DropDownSection(photo: "MenuAirports", title: "Airports", details: "Can you guess the airport?") {
+                            ForEach(AirportMode.allCases) { mode in
+                                card(for: .airport(mode), photo: mode.photo, title: mode.title, details: mode.details)
+                            }
                         }
-                    }
-                    // A bit wider than the other photos, so the whole plane fits.
-                    DropDownSection(
-                        photo: "MenuImpostor",
-                        title: ImpostorMode.gameTitle,
-                        details: ImpostorMode.question,
-                        photoAspectRatio: 2.25
-                    ) {
-                        ForEach(ImpostorMode.allCases) { mode in
-                            card(for: .impostor(mode), photo: mode.photo, title: mode.title, details: mode.details)
+                        // A bit wider than the other photos, so the whole plane fits.
+                        DropDownSection(
+                            photo: "MenuImpostor",
+                            title: ImpostorMode.gameTitle,
+                            details: ImpostorMode.question,
+                            photoAspectRatio: 2.25
+                        ) {
+                            ForEach(ImpostorMode.allCases) { mode in
+                                card(for: .impostor(mode), photo: mode.photo, title: mode.title, details: mode.details)
+                            }
                         }
+                        .id(Minigame.impostorSpot)
                     }
+                    .frame(maxWidth: 640)
+                    .padding(.horizontal, 16)
+                    .padding(.bottom, 32)
                 }
-                .frame(maxWidth: 640)
-                .padding(.horizontal, 16)
-                .padding(.bottom, 32)
+                .task(id: navigation.minigamesTarget) { await showTarget(with: scroll) }
             }
             .navigationDestination(for: AppPage.self, destination: \.view)
         }
+    }
+
+    /// Scrolls to the game a Home button asked for.
+    private func showTarget(with scroll: ScrollViewProxy) async {
+        guard let target = navigation.minigamesTarget else { return }
+        // The page may have only just opened, so its layout has to settle first.
+        try? await Task.sleep(for: .milliseconds(150))
+        guard !Task.isCancelled else { return }
+        withAnimation {
+            switch target {
+            case .airports: scroll.scrollTo(BannerPageTop(), anchor: .top)
+            case .impostorSpot: scroll.scrollTo(target, anchor: .top)
+            }
+        }
+        navigation.minigamesTarget = nil
     }
 
     private func card(for page: AppPage, photo: String, title: String, details: String) -> some View {
