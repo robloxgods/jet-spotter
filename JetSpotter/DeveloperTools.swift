@@ -45,6 +45,7 @@ struct RequestSection: View {
     }
 }
 
+/// Needs a connection, like restoring data.
 private struct RequestPopup: View {
     private enum Step {
         case enterToken, granted, denied
@@ -53,20 +54,30 @@ private struct RequestPopup: View {
     let close: () -> Void
     @State private var step = Step.enterToken
     @State private var token = ""
+    @State private var isOffline = Connection.shared.isOffline == true
     @FocusState private var isTyping: Bool
 
     var body: some View {
+        if isOffline {
+            NoConnectionMessage(action: "Using this feature") {
+                // Keeps a token that was already entered.
+                if token.isEmpty { close() } else { isOffline = false }
+            }
+        } else {
+            steps
+        }
+    }
+
+    @ViewBuilder
+    private var steps: some View {
         switch step {
         case .enterToken:
             PopupText(title: "Request", details: "Enter request token here")
             PopupCodeField(prompt: "Token", code: $token, isTyping: $isTyping)
             HStack(spacing: 10) {
                 PopupButton("Cancel", .white, action: close)
-                PopupButton("Continue", .blue) {
-                    isTyping = false
-                    step = DeveloperAccess.shared.request(with: token) ? .granted : .denied
-                }
-                .disabled(token.isEmpty)
+                PopupButton("Continue", .blue, action: checkToken)
+                    .disabled(token.isEmpty)
             }
         case .granted:
             PopupText(title: "Success", details: "Developer access granted")
@@ -75,6 +86,13 @@ private struct RequestPopup: View {
             PopupText(title: "Error", details: "Nothing was found!")
             PopupButton("OK", .white, action: close)
         }
+    }
+
+    private func checkToken() {
+        isTyping = false
+        isOffline = Connection.shared.isOffline == true
+        guard !isOffline else { return }
+        step = DeveloperAccess.shared.request(with: token) ? .granted : .denied
     }
 }
 

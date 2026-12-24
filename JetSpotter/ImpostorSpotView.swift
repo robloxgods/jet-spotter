@@ -113,7 +113,7 @@ struct ImpostorSpotView: View {
 
     private var title: String {
         guard game.isAnswered else { return ImpostorMode.question }
-        return game.isCorrect ? "Correct! +\(ImpostorGame.points) points" : "Wrong, that wasn't the Impostor"
+        return game.isCorrect ? "Correct! You found the Impostor!" : "Wrong, that wasn't the Impostor"
     }
 
     private var nextButton: some View {
