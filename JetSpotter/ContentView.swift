@@ -84,10 +84,11 @@ struct ContentView: View {
         // Without starting over, iOS leaves parts of the open pages mirrored.
         .id(readingDirection)
         .environment(navigation)
+        // Before the text size, since the photo's credit follows it.
+        .showsFullScreenPhoto(of: navigation)
         .dynamicTypeSize(textSize.applied(to: deviceTextSize))
         .environment(\.appTextSize, textSize.applied(to: deviceTextSize))
         .environment(\.locale, Localizer.shared.locale)
-        .showsFullScreenPhoto(of: navigation)
         .preferredColorScheme(theme.colorScheme)
         .onChange(of: navigation.openPage) {
             Haptics.play(.press)

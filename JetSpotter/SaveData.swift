@@ -29,6 +29,8 @@ struct SaveData: Equatable {
     /// What is being guessed in each mode, by id. Modes that are not in the middle of a round are missing.
     var aircraft: [UnlimitedMode: Int] = [:]
     var airports: [AirportMode: Int] = [:]
+    /// See MaxPhoto.
+    var hasFoundMaxPhoto = false
 }
 
 // MARK: - Reading and replacing what is saved on the device
@@ -61,6 +63,7 @@ extension SaveData {
         data.place = choice(AppNavigation.placeKey, or: .home)
         for mode in unlimitedModes { data.aircraft[mode] = GuessingGame.openAircraft(in: mode) }
         for mode in AirportMode.allCases { data.airports[mode] = AirportGame.openAirport(in: mode) }
+        data.hasFoundMaxPhoto = defaults.bool(forKey: MaxPhoto.foundKey)
         return data
     }
 
@@ -80,6 +83,7 @@ extension SaveData {
         defaults.set(settings.language.rawValue, forKey: AppLanguage.storageKey)
         defaults.set(settings.translatesManufacturers, forKey: Localizer.manufacturersKey)
         defaults.set(settings.translatesAirlines, forKey: Localizer.airlinesKey)
+        defaults.set(hasFoundMaxPhoto, forKey: MaxPhoto.foundKey)
         Statistics.shared.replace(with: statistics, from: day)
         for (mode, id) in aircraft { GuessingGame.session(for: mode).start(with: id) }
         for (mode, id) in airports { AirportGame.session(for: mode).start(with: id) }

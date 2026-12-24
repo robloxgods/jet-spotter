@@ -69,6 +69,7 @@
 "Continue" = "متابعة";
 "Are you sure you want to overwrite the current data?" = "هل تريد بالتأكيد استبدال البيانات الحالية؟";
 "This action cannot be undone." = "لا يمكن التراجع عن هذا الإجراء.";
+"You are trying to use a Save Key from an older version of the app." = "أنت تحاول استخدام مفتاح الحفظ من إصدار أقدم من التطبيق.";
 "JetSpotter Rating" = "تقييم JetSpotter";
 "Current save" = "الحفظ الحالي";
 "New save" = "الحفظ الجديد";
@@ -413,7 +414,7 @@
 "Your progress" = "تقدمك";
 "See your JetSpotter Rating, level, solved puzzles and daily streaks in Settings under Statistics." = "شاهد تقييم JetSpotter والمستوى والألغاز المحلولة والسلاسل اليومية في الإعدادات ضمن الإحصاءات.";
 "Levels and XP" = "المستويات وXP";
-"Every point of your JetSpotter Rating is also 1 XP. You start at Level 1 and need 10 XP to reach Level 2. After that, each level needs twice as much XP as the one before: 20, then 40, then 80, and so on. The bar under your rating shows your XP in this level, and it starts from 0 again when you level up." = "كل نقطة في تقييم JetSpotter تساوي أيضًا 1 XP. تبدأ من المستوى 1 وتحتاج إلى 10 XP للوصول إلى المستوى 2. بعد ذلك يحتاج كل مستوى إلى ضعف XP للمستوى السابق: 20 ثم 40 ثم 80 وهكذا. يعرض الشريط أسفل تقييمك ما لديك من XP في هذا المستوى، ويبدأ من 0 مجددًا عند الارتقاء.";
+"Every point of your JetSpotter Rating is also 1 XP. You start at Level 1 and need 10 XP to reach Level 2. After that, each level needs twice as much XP as the one before: 20, then 40, then 80, and so on. The highest is Level 25. The bar under your rating shows your XP in this level, and it starts from 0 again when you level up." = "كل نقطة في تقييم JetSpotter تساوي أيضًا 1 XP. تبدأ من المستوى 1 وتحتاج إلى 10 XP للوصول إلى المستوى 2. بعد ذلك يحتاج كل مستوى إلى ضعف XP للمستوى السابق: 20 ثم 40 ثم 80 وهكذا. أعلى مستوى هو المستوى 25. يعرض الشريط أسفل تقييمك ما لديك من XP في هذا المستوى، ويبدأ من 0 مجددًا عند الارتقاء.";
 "This code at the bottom of Statistics holds your statistics, settings and current puzzles, apart from the open Impostor Spot question. Tap it to copy it, and keep it somewhere safe. It changes as you play, so copy a new one now and then." = "يحتوي هذا الرمز أسفل الإحصاءات على إحصاءاتك وإعداداتك وألغازك الحالية، باستثناء السؤال المفتوح في اكتشف الدخيل. اضغط عليه لنسخه، واحتفظ به في مكان آمن. يتغير أثناء اللعب، لذا انسخ رمزًا جديدًا من حين لآخر.";
 "Enter a Save Key in Settings to bring back that save, also on another device. You need an internet connection for this. It replaces your current data, and guesses on open puzzles start over." = "أدخل مفتاح حفظ في الإعدادات لاسترجاع ذلك الحفظ، حتى على جهاز آخر. تحتاج إلى اتصال بالإنترنت لذلك. يستبدل بياناتك الحالية، وتبدأ التخمينات في الألغاز المفتوحة من جديد.";
 "This resets the whole app. Copy your Save Key first if you may want your progress back." = "يعيد هذا ضبط التطبيق بالكامل. انسخ مفتاح الحفظ أولًا إذا كنت قد ترغب في استرجاع تقدمك.";

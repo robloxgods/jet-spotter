@@ -69,6 +69,7 @@
 "Continue" = "继续";
 "Are you sure you want to overwrite the current data?" = "确定要覆盖当前数据吗？";
 "This action cannot be undone." = "此操作无法撤销。";
+"You are trying to use a Save Key from an older version of the app." = "你正在尝试使用旧版本应用的存档密钥。";
 "JetSpotter Rating" = "JetSpotter 评分";
 "Current save" = "当前存档";
 "New save" = "新存档";
@@ -413,7 +414,7 @@
 "Your progress" = "你的进度";
 "See your JetSpotter Rating, level, solved puzzles and daily streaks in Settings under Statistics." = "在设置的统计中查看你的 JetSpotter 评分、等级、已解谜题和每日连续记录。";
 "Levels and XP" = "等级和 XP";
-"Every point of your JetSpotter Rating is also 1 XP. You start at Level 1 and need 10 XP to reach Level 2. After that, each level needs twice as much XP as the one before: 20, then 40, then 80, and so on. The bar under your rating shows your XP in this level, and it starts from 0 again when you level up." = "JetSpotter 评分的每一分也是 1 XP。你从 1 级开始，需要 10 XP 升到 2 级。之后每一级所需的 XP 是前一级的两倍：20、40、80，以此类推。评分下方的进度条显示你在当前等级的 XP，升级后会从 0 重新开始。";
+"Every point of your JetSpotter Rating is also 1 XP. You start at Level 1 and need 10 XP to reach Level 2. After that, each level needs twice as much XP as the one before: 20, then 40, then 80, and so on. The highest is Level 25. The bar under your rating shows your XP in this level, and it starts from 0 again when you level up." = "JetSpotter 评分的每一分也是 1 XP。你从 1 级开始，需要 10 XP 升到 2 级。之后每一级所需的 XP 是前一级的两倍：20、40、80，以此类推。最高等级为 25 级。评分下方的进度条显示你在当前等级的 XP，升级后会从 0 重新开始。";
 "This code at the bottom of Statistics holds your statistics, settings and current puzzles, apart from the open Impostor Spot question. Tap it to copy it, and keep it somewhere safe. It changes as you play, so copy a new one now and then." = "统计底部的这串代码包含你的统计数据、设置和当前谜题，但不包括找出冒牌货中正在进行的题目。点按即可拷贝，请妥善保管。它会随着你游玩而变化，所以请不时拷贝新的。";
 "Enter a Save Key in Settings to bring back that save, also on another device. You need an internet connection for this. It replaces your current data, and guesses on open puzzles start over." = "在设置中输入存档密钥即可找回该存档，也可以在其他设备上使用。这需要互联网连接。它会替换你当前的数据，进行中的谜题会重新开始猜测。";
 "This resets the whole app. Copy your Save Key first if you may want your progress back." = "这会重置整个 App。如果你以后可能想找回进度，请先拷贝存档密钥。";

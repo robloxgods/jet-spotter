@@ -182,11 +182,9 @@ extension [DailyChallenge.Kind: Statistics.DailySummary] {
 }
 
 private extension StatisticsNumber {
-    /// What still fits into a Save Key. Daily challenges are saved as days, so there can't be too many.
-    var highest: Int {
-        if self == \.score { return 99_999_999 }
-        return isDaily ? 10_000 : 1_000_000
-    }
+    /// What fits into a Save Key with everything else, and what the totals can still add up.
+    /// Daily challenges are saved as days, so there can't be too many.
+    var highest: Int { isDaily ? 16_383 : 1 << 59 - 1 }
 
     private var isDaily: Bool {
         DailyChallenge.Kind.allCases.contains { kind in

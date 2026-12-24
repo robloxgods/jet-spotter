@@ -69,6 +69,7 @@
 "Continue" = "続ける";
 "Are you sure you want to overwrite the current data?" = "現在のデータを上書きしてもよろしいですか？";
 "This action cannot be undone." = "この操作は取り消せません。";
+"You are trying to use a Save Key from an older version of the app." = "古いバージョンのアプリのセーブキーを使おうとしています。";
 "JetSpotter Rating" = "JetSpotterレーティング";
 "Current save" = "現在のセーブ";
 "New save" = "新しいセーブ";
@@ -413,7 +414,7 @@
 "Your progress" = "進行状況";
 "See your JetSpotter Rating, level, solved puzzles and daily streaks in Settings under Statistics." = "JetSpotterレーティング、レベル、解いたパズル、毎日の連続記録は、設定の統計で確認できます。";
 "Levels and XP" = "レベルとXP";
-"Every point of your JetSpotter Rating is also 1 XP. You start at Level 1 and need 10 XP to reach Level 2. After that, each level needs twice as much XP as the one before: 20, then 40, then 80, and so on. The bar under your rating shows your XP in this level, and it starts from 0 again when you level up." = "JetSpotterレーティングの1ポイントは1 XPにもなります。レベル1から始まり、レベル2になるには10 XPが必要です。その後は、レベルごとに前のレベルの2倍のXPが必要です：20、40、80、と続きます。レーティングの下のバーは現在のレベルでのXPを示し、レベルが上がると0から始まります。";
+"Every point of your JetSpotter Rating is also 1 XP. You start at Level 1 and need 10 XP to reach Level 2. After that, each level needs twice as much XP as the one before: 20, then 40, then 80, and so on. The highest is Level 25. The bar under your rating shows your XP in this level, and it starts from 0 again when you level up." = "JetSpotterレーティングの1ポイントは1 XPにもなります。レベル1から始まり、レベル2になるには10 XPが必要です。その後は、レベルごとに前のレベルの2倍のXPが必要です：20、40、80、と続きます。最高はレベル25です。レーティングの下のバーは現在のレベルでのXPを示し、レベルが上がると0から始まります。";
 "This code at the bottom of Statistics holds your statistics, settings and current puzzles, apart from the open Impostor Spot question. Tap it to copy it, and keep it somewhere safe. It changes as you play, so copy a new one now and then." = "統計の一番下にあるこのコードには、統計、設定、現在のパズルが含まれます（偽物を探せの進行中の問題は除く）。タップしてコピーし、安全に保管してください。遊ぶたびに変わるので、ときどき新しいものをコピーしましょう。";
 "Enter a Save Key in Settings to bring back that save, also on another device. You need an internet connection for this. It replaces your current data, and guesses on open puzzles start over." = "設定でセーブキーを入力すると、そのセーブを復元できます。別のデバイスでも使えます。インターネット接続が必要です。現在のデータは置き換えられ、進行中のパズルの回答は最初からになります。";
 "This resets the whole app. Copy your Save Key first if you may want your progress back." = "App全体がリセットされます。進行状況を戻したくなるかもしれない場合は、先にセーブキーをコピーしてください。";

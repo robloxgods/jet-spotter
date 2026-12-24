@@ -46,6 +46,12 @@ struct RestorePopup: View {
                 title: "Are you sure you want to overwrite the current data?".translated,
                 details: "This action cannot be undone.".translated
             )
+            if SaveKey.isOlder(key) {
+                Label("You are trying to use a Save Key from an older version of the app.".translated, systemImage: "exclamationmark.triangle.fill")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.orange)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
             VStack(spacing: 8) {
                 Text("JetSpotter Rating".translated)
                     .font(.subheadline.weight(.semibold))
@@ -85,13 +91,21 @@ struct RestorePopup: View {
     }
 
     private func rating(_ title: String, _ value: Int) -> some View {
-        LabeledContent(title) {
+        HStack(spacing: 12) {
+            Text(title)
+                .layoutPriority(1)
+            Spacer(minLength: 0)
+            // Very long numbers get smaller instead of being cut off.
             Text(value, format: .number)
                 .fontWeight(.semibold)
                 .monospacedDigit()
-                .foregroundStyle(.primary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.4)
+                // Otherwise they get smaller in every popup, even if there is room.
+                .fixedSize(horizontal: false, vertical: true)
         }
         .font(.subheadline)
+        .accessibilityElement(children: .combine)
     }
 
     private func hasConnection() -> Bool {

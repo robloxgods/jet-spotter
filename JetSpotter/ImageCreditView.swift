@@ -4,6 +4,7 @@ import SwiftUI
 struct ImageCreditView: View {
     @State private var shownPhoto: CreditedPhoto?
     @State private var search = ""
+    @AppStorage(MaxPhoto.foundKey) private var hasFoundMaxPhoto = false
 
     private var sections: [(title: String, photos: [CreditedPhoto])] {
         [
@@ -12,6 +13,7 @@ struct ImageCreditView: View {
             ("Turboprop Airliners".translated, CreditedPhoto.turboprops),
             ("Airports: %@".translated(with: AirportMode.image.title), CreditedPhoto.airports(for: .image)),
             ("Airports: %@".translated(with: AirportMode.satellite.title), CreditedPhoto.airports(for: .satellite)),
+            ("\(PlayerLevel.title(of: PlayerLevel.highest)) \(MaxPhoto.label)", hasFoundMaxPhoto ? [.maxLevel] : []),
         ]
         .map { ($0, search.isEmpty ? $1 : $1.filter { $0.matches(search: search) }) }
         .filter { !$0.photos.isEmpty }
@@ -105,7 +107,17 @@ struct CreditedPhoto: Identifiable {
         }
     }
 
-    static let menus: [CreditedPhoto] = {
+    static let menus = menuPhotos.filter { $0.id != maxLevel.id }
+
+    /// See MaxPhoto.
+    static let maxLevel: CreditedPhoto = {
+        guard let photo = menuPhotos.first(where: { $0.id == "MaxLevel" }) else {
+            fatalError("The photo for the highest level is missing in menu_photos.json")
+        }
+        return photo
+    }()
+
+    private static let menuPhotos: [CreditedPhoto] = {
         struct Entry: Decodable {
             let image: String
             /// Such as "Boeing 747-8, Korean Air", or the name of an airport.

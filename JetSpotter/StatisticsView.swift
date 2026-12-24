@@ -102,7 +102,7 @@ struct StatisticsView: View {
             Text(stride(from: 0, to: key.count, by: 32).map { key.dropFirst($0).prefix(32) }.joined(separator: "\n"))
                 .font(.footnote.monospaced())
                 .foregroundStyle(.secondary)
-                .lineLimit(4)
+                .lineLimit(8)
                 .minimumScaleFactor(0.5)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.vertical, 4)
@@ -117,6 +117,9 @@ struct StatisticsView: View {
                 Text(value, format: .number)
                     .monospacedDigit()
                     .foregroundStyle(.primary)
+                    // Very long numbers get smaller instead of being cut off.
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.4)
                 if let number { EditButton(title: title, number: number) }
             }
         }

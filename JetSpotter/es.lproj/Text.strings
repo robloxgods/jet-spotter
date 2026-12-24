@@ -69,6 +69,7 @@
 "Continue" = "Continuar";
 "Are you sure you want to overwrite the current data?" = "¿Seguro que quieres sobrescribir los datos actuales?";
 "This action cannot be undone." = "Esta acción no se puede deshacer.";
+"You are trying to use a Save Key from an older version of the app." = "Estás intentando usar una clave de guardado de una versión anterior de la app.";
 "JetSpotter Rating" = "Puntuación JetSpotter";
 "Current save" = "Partida actual";
 "New save" = "Partida nueva";
@@ -413,7 +414,7 @@
 "Your progress" = "Tu progreso";
 "See your JetSpotter Rating, level, solved puzzles and daily streaks in Settings under Statistics." = "Consulta tu puntuación JetSpotter, tu nivel, los acertijos resueltos y las rachas diarias en Ajustes, en Estadísticas.";
 "Levels and XP" = "Niveles y XP";
-"Every point of your JetSpotter Rating is also 1 XP. You start at Level 1 and need 10 XP to reach Level 2. After that, each level needs twice as much XP as the one before: 20, then 40, then 80, and so on. The bar under your rating shows your XP in this level, and it starts from 0 again when you level up." = "Cada punto de tu puntuación JetSpotter es también 1 XP. Empiezas en el nivel 1 y necesitas 10 XP para llegar al nivel 2. Después, cada nivel necesita el doble de XP que el anterior: 20, luego 40, luego 80, y así sucesivamente. La barra bajo tu puntuación muestra tu XP en este nivel, y vuelve a empezar desde 0 cuando subes de nivel.";
+"Every point of your JetSpotter Rating is also 1 XP. You start at Level 1 and need 10 XP to reach Level 2. After that, each level needs twice as much XP as the one before: 20, then 40, then 80, and so on. The highest is Level 25. The bar under your rating shows your XP in this level, and it starts from 0 again when you level up." = "Cada punto de tu puntuación JetSpotter es también 1 XP. Empiezas en el nivel 1 y necesitas 10 XP para llegar al nivel 2. Después, cada nivel necesita el doble de XP que el anterior: 20, luego 40, luego 80, y así sucesivamente. El nivel más alto es el 25. La barra bajo tu puntuación muestra tu XP en este nivel, y vuelve a empezar desde 0 cuando subes de nivel.";
 "This code at the bottom of Statistics holds your statistics, settings and current puzzles, apart from the open Impostor Spot question. Tap it to copy it, and keep it somewhere safe. It changes as you play, so copy a new one now and then." = "Este código al final de Estadísticas guarda tus estadísticas, ajustes y acertijos actuales, salvo la pregunta abierta de Busca al impostor. Tócalo para copiarlo y guárdalo en un lugar seguro. Cambia mientras juegas, así que copia uno nuevo de vez en cuando.";
 "Enter a Save Key in Settings to bring back that save, also on another device. You need an internet connection for this. It replaces your current data, and guesses on open puzzles start over." = "Introduce una clave de guardado en Ajustes para recuperar esa partida, también en otro dispositivo. Necesitas conexión a internet. Reemplaza tus datos actuales, y los intentos de los acertijos abiertos empiezan de nuevo.";
 "This resets the whole app. Copy your Save Key first if you may want your progress back." = "Esto restablece toda la app. Copia antes tu clave de guardado si crees que querrás recuperar tu progreso.";

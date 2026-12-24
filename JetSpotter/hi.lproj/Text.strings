@@ -69,6 +69,7 @@
 "Continue" = "जारी रखें";
 "Are you sure you want to overwrite the current data?" = "क्या आप वाकई मौजूदा डेटा को बदलना चाहते हैं?";
 "This action cannot be undone." = "इसे वापस नहीं लाया जा सकता।";
+"You are trying to use a Save Key from an older version of the app." = "आप ऐप के पुराने वर्शन की सेव कुंजी इस्तेमाल करने की कोशिश कर रहे हैं।";
 "JetSpotter Rating" = "JetSpotter रेटिंग";
 "Current save" = "मौजूदा सेव";
 "New save" = "नया सेव";
@@ -413,7 +414,7 @@
 "Your progress" = "आपकी प्रगति";
 "See your JetSpotter Rating, level, solved puzzles and daily streaks in Settings under Statistics." = "अपनी JetSpotter रेटिंग, लेवल, हल की गई पहेलियाँ और दैनिक सिलसिले सेटिंग्स में आँकड़े के अंतर्गत देखें।";
 "Levels and XP" = "लेवल और XP";
-"Every point of your JetSpotter Rating is also 1 XP. You start at Level 1 and need 10 XP to reach Level 2. After that, each level needs twice as much XP as the one before: 20, then 40, then 80, and so on. The bar under your rating shows your XP in this level, and it starts from 0 again when you level up." = "आपकी JetSpotter रेटिंग का हर अंक 1 XP भी है। आप लेवल 1 से शुरू करते हैं और लेवल 2 तक पहुँचने के लिए 10 XP चाहिए। उसके बाद हर लेवल के लिए पिछले से दोगुने XP चाहिए: 20, फिर 40, फिर 80, और इसी तरह आगे। रेटिंग के नीचे की पट्टी इस लेवल में आपके XP दिखाती है, और लेवल बढ़ने पर फिर 0 से शुरू होती है।";
+"Every point of your JetSpotter Rating is also 1 XP. You start at Level 1 and need 10 XP to reach Level 2. After that, each level needs twice as much XP as the one before: 20, then 40, then 80, and so on. The highest is Level 25. The bar under your rating shows your XP in this level, and it starts from 0 again when you level up." = "आपकी JetSpotter रेटिंग का हर अंक 1 XP भी है। आप लेवल 1 से शुरू करते हैं और लेवल 2 तक पहुँचने के लिए 10 XP चाहिए। उसके बाद हर लेवल के लिए पिछले से दोगुने XP चाहिए: 20, फिर 40, फिर 80, और इसी तरह आगे। सबसे ऊँचा लेवल 25 है। रेटिंग के नीचे की पट्टी इस लेवल में आपके XP दिखाती है, और लेवल बढ़ने पर फिर 0 से शुरू होती है।";
 "This code at the bottom of Statistics holds your statistics, settings and current puzzles, apart from the open Impostor Spot question. Tap it to copy it, and keep it somewhere safe. It changes as you play, so copy a new one now and then." = "आँकड़े के सबसे नीचे के इस कोड में आपके आँकड़े, सेटिंग्स और मौजूदा पहेलियाँ होती हैं, बहरूपिया पहचानें के खुले सवाल को छोड़कर। कॉपी करने के लिए इस पर टैप करें, और इसे सुरक्षित रखें। खेलते समय यह बदलता रहता है, इसलिए समय-समय पर नया कॉपी करें।";
 "Enter a Save Key in Settings to bring back that save, also on another device. You need an internet connection for this. It replaces your current data, and guesses on open puzzles start over." = "उस सेव को वापस लाने के लिए सेटिंग्स में सेव कुंजी दर्ज करें, दूसरे डिवाइस पर भी। इसके लिए इंटरनेट कनेक्शन चाहिए। यह आपके मौजूदा डेटा की जगह ले लेता है, और खुली पहेलियों के अनुमान फिर से शुरू होते हैं।";
 "This resets the whole app. Copy your Save Key first if you may want your progress back." = "इससे पूरा ऐप रीसेट हो जाता है। अगर आपको अपनी प्रगति वापस चाहिए हो सकती है, तो पहले अपनी सेव कुंजी कॉपी करें।";

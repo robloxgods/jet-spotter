@@ -225,5 +225,17 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
       "changes": "Cropped"
     }
+  },
+  {
+    "image": "MaxLevel",
+    "aircraft": "Boeing 737 MAX 8-200, Ryanair",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Ryanair_737_MAX_8200_Departing_MAN.jpg",
+      "author": "Cameron Snape",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "changes": "Resized"
+    }
   }
 ]

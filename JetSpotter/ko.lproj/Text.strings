@@ -69,6 +69,7 @@
 "Continue" = "계속";
 "Are you sure you want to overwrite the current data?" = "현재 데이터를 덮어쓰시겠습니까?";
 "This action cannot be undone." = "이 작업은 취소할 수 없습니다.";
+"You are trying to use a Save Key from an older version of the app." = "이전 버전 앱의 저장 키를 사용하려고 합니다.";
 "JetSpotter Rating" = "JetSpotter 레이팅";
 "Current save" = "현재 저장";
 "New save" = "새 저장";
@@ -413,7 +414,7 @@
 "Your progress" = "진행 상황";
 "See your JetSpotter Rating, level, solved puzzles and daily streaks in Settings under Statistics." = "설정의 통계에서 JetSpotter 레이팅, 레벨, 푼 퍼즐, 매일의 연속 기록을 확인하세요.";
 "Levels and XP" = "레벨과 XP";
-"Every point of your JetSpotter Rating is also 1 XP. You start at Level 1 and need 10 XP to reach Level 2. After that, each level needs twice as much XP as the one before: 20, then 40, then 80, and so on. The bar under your rating shows your XP in this level, and it starts from 0 again when you level up." = "JetSpotter 레이팅 1점은 1 XP이기도 합니다. 레벨 1에서 시작하며 레벨 2가 되려면 10 XP가 필요합니다. 그 후에는 레벨마다 이전 레벨의 두 배의 XP가 필요합니다: 20, 40, 80 순으로 계속됩니다. 레이팅 아래의 막대는 현재 레벨의 XP를 보여 주며, 레벨이 오르면 0부터 다시 시작합니다.";
+"Every point of your JetSpotter Rating is also 1 XP. You start at Level 1 and need 10 XP to reach Level 2. After that, each level needs twice as much XP as the one before: 20, then 40, then 80, and so on. The highest is Level 25. The bar under your rating shows your XP in this level, and it starts from 0 again when you level up." = "JetSpotter 레이팅 1점은 1 XP이기도 합니다. 레벨 1에서 시작하며 레벨 2가 되려면 10 XP가 필요합니다. 그 후에는 레벨마다 이전 레벨의 두 배의 XP가 필요합니다: 20, 40, 80 순으로 계속됩니다. 가장 높은 레벨은 25입니다. 레이팅 아래의 막대는 현재 레벨의 XP를 보여 주며, 레벨이 오르면 0부터 다시 시작합니다.";
 "This code at the bottom of Statistics holds your statistics, settings and current puzzles, apart from the open Impostor Spot question. Tap it to copy it, and keep it somewhere safe. It changes as you play, so copy a new one now and then." = "통계 맨 아래에 있는 이 코드에는 통계, 설정, 현재 퍼즐이 들어 있습니다(임포스터 찾기의 진행 중인 문제는 제외). 탭하면 복사되니 안전한 곳에 보관하세요. 플레이하면서 바뀌므로 가끔 새로 복사하세요.";
 "Enter a Save Key in Settings to bring back that save, also on another device. You need an internet connection for this. It replaces your current data, and guesses on open puzzles start over." = "설정에서 저장 키를 입력하면 해당 저장을 다시 불러올 수 있으며, 다른 기기에서도 가능합니다. 인터넷 연결이 필요합니다. 현재 데이터가 대체되고, 진행 중인 퍼즐의 추측은 처음부터 다시 시작합니다.";
 "This resets the whole app. Copy your Save Key first if you may want your progress back." = "앱 전체가 초기화됩니다. 나중에 진행 상황을 되찾고 싶다면 먼저 저장 키를 복사하세요.";

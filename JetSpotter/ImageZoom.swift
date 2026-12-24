@@ -12,6 +12,8 @@ struct ZoomablePhoto {
     let label: String
     /// What the player can see of it, where 1 is the whole width and height. The rest stays hidden.
     var visiblePart = CGRect(x: 0, y: 0, width: 1, height: 1)
+    /// Shows a small credit under the photo. Photos in a puzzle have theirs on the page.
+    var source: Aircraft.Source?
 
     var image: UIImage? {
         guard let photo = UIImage(named: name) else { return nil }
@@ -119,6 +121,21 @@ private struct FullScreenPhoto: View {
             .accessibilityLabel("Close".translated)
             .padding(16)
         }
+        .overlay(alignment: .bottom) {
+            if let source = photo.source {
+                Text("\("Photo by %@".translated(with: source.author)) · \(source.license.translated)")
+                    .font(.caption)
+                    .foregroundStyle(.white.opacity(0.85))
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 6)
+                    .background(.black.opacity(0.5), in: .capsule)
+                    .padding(16)
+                    // Doesn't get in the way of zooming.
+                    .allowsHitTesting(false)
+            }
+        }
+        .keepsAppTextSize()
         .opacity(isVisible ? 1 : 0)
         .onAppear { withAnimation(.smooth(duration: 0.2)) { isVisible = true } }
         .statusBarHidden()

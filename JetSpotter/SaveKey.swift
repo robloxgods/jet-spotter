@@ -2,19 +2,22 @@ import CryptoKit
 import Foundation
 import Observation
 
-/// Turns the save data into 128 letters and numbers, and back.
+/// Turns the save data into 256 letters and numbers, and back.
 ///
 /// The data itself is in the key, so nothing has to be stored anywhere else. It is packed as
 /// tightly as possible and then encrypted. Part of the key is a seal that is worked out from
 /// the data, so made-up or mistyped keys are noticed.
 enum SaveKey {
-    static let length = 128
+    static let length = 256
+    /// The keys of older versions of the app, which can still be restored.
+    private static let olderLength = 128
 
     private static let secret = "JetSpotter/SaveKey/2/c7Qm2VxR9tLw4ZsK8nHdY3bF"
     private static let alphabet = Array("JSq7Lm0XvTa9KdRw3FzYb6HnGc1PuEs8WkVi4ZoCt5MyBhQ2UjAxNgfIOeDplr")
-    /// Together 760 bits, which is what fits into 128 characters.
+    // Together 1,520 bits, which is what fits into 256 characters. For 128 characters it is 760.
     private static let sealSize = 8
-    private static let dataSize = 87
+    private static let dataSize = 182
+    private static let olderDataSize = 87
 
     /// The key for right now.
     static var current: String {
@@ -23,29 +26,28 @@ enum SaveKey {
 
     /// The change is any number. It makes the key different, even if the data is the same.
     static func make(for data: SaveData, change: Int) -> String {
-        // Numbers are never rounded. Everything fits until a number reaches a few million,
-        // and then some of the open rounds are left out.
-        for rounds in stride(from: SaveKeyLayout.maxRounds, through: 0, by: -1) {
-            if let bytes = pack(data, change, rounds: rounds) { return seal(bytes) }
+        // Every number, open round and daily challenge always fits, even at the highest numbers.
+        var layout = SaveKeyLayout(coder: NumberCoder(), change: change)
+        var data = data
+        guard layout.run(&data), let bytes = layout.coder.packed(into: dataSize) else {
+            fatalError("The save data does not fit into a Save Key")
         }
-        fatalError("The save data does not fit into a Save Key")
+        return seal(bytes)
     }
 
     /// Nil if this isn't a real Save Key.
     static func read(_ key: String) -> SaveData? {
-        guard let bytes = open(key.filter { !$0.isWhitespace }) else { return nil }
+        guard let bytes = open(characters(of: key)) else { return nil }
         var layout = SaveKeyLayout(coder: NumberCoder(reading: bytes))
         var data = SaveData()
         guard layout.run(&data), layout.coder.isFinished else { return nil }
         return data
     }
 
-    private static func pack(_ data: SaveData, _ change: Int, rounds: Int) -> [UInt8]? {
-        var layout = SaveKeyLayout(coder: NumberCoder(), change: change, rounds: rounds)
-        var data = data
-        guard layout.run(&data) else { return nil }
-        return layout.coder.packed(into: dataSize)
-    }
+    /// Whether a key was made by an older version of the app.
+    static func isOlder(_ key: String) -> Bool { characters(of: key).count == olderLength }
+
+    private static func characters(of key: String) -> String { key.filter { !$0.isWhitespace } }
 
     // MARK: Encryption
 
@@ -69,8 +71,8 @@ enum SaveKey {
     }
 
     private static func open(_ key: String) -> [UInt8]? {
-        guard key.count == length else { return nil }
-        var number = BigNumber(size: sealSize + dataSize)
+        guard key.count == length || key.count == olderLength else { return nil }
+        var number = BigNumber(size: sealSize + (key.count == length ? dataSize : olderDataSize))
         for character in key {
             guard let digit = alphabet.firstIndex(of: character),
                   number.multiply(by: alphabet.count, adding: digit)
@@ -107,15 +109,14 @@ final class SaveKeyChanges {
 /// Changing anything here makes older keys unreadable, unless they get their own steps by version.
 /// New modes, places and choices also count as a change.
 private struct SaveKeyLayout {
-    /// Version 1 added "Allow Image Zoom", and version 2 the language options.
-    private static let newestVersion = 2
+    /// Version 1 added "Allow Image Zoom", and version 2 the language options. Version 3 has
+    /// 256 characters, with room for much higher numbers.
+    private static let newestVersion = 3
     static let changes = 64
-    static let maxRounds = SaveData.unlimitedModes.count + AirportMode.allCases.count
-    /// The longest numbers there is always room for, in binary. That is 67 million puzzles in
-    /// every mode, and 44 years of daily challenges.
-    private static let maxCountDigits = 26
-    private static let maxDailyDigits = 14
-    private static let maxScoreDigits = 40
+    /// The longest numbers there is always room for, in binary. That is a bit more than what
+    /// developer access allows, so playing on from there still counts.
+    private static let countDigits = 60
+    private static let dailyDigits = 17
 
     private static let jets = Aircraft.jets.map(\.id).sorted()
     private static let turboprops = Aircraft.turboprops.map(\.id).sorted()
@@ -136,8 +137,6 @@ private struct SaveKeyLayout {
 
     var coder: NumberCoder
     var change = 0
-    /// How many open rounds there is room for.
-    var rounds = 0
 
     /// Returns false if the key is from a version this app doesn't know.
     mutating func run(_ data: inout SaveData) -> Bool {
@@ -151,7 +150,8 @@ private struct SaveKeyLayout {
 
         run(&data.settings, version: version)
         coder.choose(&data.place, from: AppPlace.allCases)
-        run(&data.statistics)
+        run(&data.statistics, version: version)
+        if version >= 3 { coder.choose(&data.hasFoundMaxPhoto, from: [false, true]) }
 
         // Lists that grow with an update get more room. The key says how much, so older keys still work.
         var growth = Self.growth
@@ -188,21 +188,25 @@ private struct SaveKeyLayout {
         }
     }
 
-    private mutating func run(_ statistics: inout Statistics.Summary) {
-        coder.code(&statistics.score, below: 1 << Self.maxScoreDigits)
+    private mutating func run(_ statistics: inout Statistics.Summary, version: Int) {
         let counts = SaveData.unlimitedModes.map { \Statistics.Summary.solved[count: $0] }
             + AirportMode.allCases.map { \.airportsSolved[count: $0] }
             + AirportMode.allCases.map { \.airportGuesses[count: $0] }
             + ImpostorMode.allCases.map { \.impostorDone[count: $0] }
             + ImpostorMode.allCases.map { \.impostorSolved[count: $0] }
-        // They all get as much room as the largest one needs.
-        var digits = counts.map { NumberCoder.digits(of: statistics[keyPath: $0]) }.max() ?? 0
-        coder.code(&digits, below: Self.maxCountDigits + 1)
-        for count in counts { coder.code(&statistics[keyPath: count], below: 1 << digits) }
+        if version >= 3 {
+            for number in [\.score] + counts { coder.code(&statistics[keyPath: number], digits: Self.countDigits) }
+        } else {
+            coder.code(&statistics.score, digits: 40)
+            // They all have as much room as the largest one needed.
+            var digits = 0
+            coder.code(&digits, below: 27)
+            for count in counts { coder.code(&statistics[keyPath: count], digits: digits) }
+        }
 
         for kind in DailyChallenge.Kind.allCases {
             var daily = statistics.daily[of: kind]
-            coder.code(&daily.attempted, below: 1 << Self.maxDailyDigits)
+            coder.code(&daily.attempted, digits: version >= 3 ? Self.dailyDigits : 14)
             // The others can't be higher than what they are part of.
             coder.code(&daily.completed, below: daily.attempted + 1)
             coder.code(&daily.attemptStreak, below: daily.attempted + 1)
@@ -215,13 +219,12 @@ private struct SaveKeyLayout {
     /// Saved as the position in the list, since the ids have gaps. New ones always go to the end.
     private mutating func round(_ id: inout Int?, from ids: [Int], room: Int) {
         var index = id.flatMap(ids.firstIndex(of:)) ?? -1
-        var isOpen = index >= 0 && index < room && rounds > 0
+        var isOpen = index >= 0 && index < room
         coder.choose(&isOpen, from: [false, true])
         guard isOpen else {
             id = nil
             return
         }
-        rounds -= 1
         coder.code(&index, below: room)
         id = ids.indices.contains(index) ? ids[index] : nil
     }
@@ -254,14 +257,22 @@ private struct NumberCoder {
         }
     }
 
+    /// For a number with up to this many digits in binary.
+    mutating func code(_ value: inout Int, digits: Int) {
+        // In two halves, since BigNumber can't work with the longest numbers at once.
+        value = min(max(value, 0), 1 << digits - 1)
+        let half = digits / 2
+        var low = value % (1 << half), high = value >> half
+        code(&low, below: 1 << half)
+        code(&high, below: 1 << (digits - half))
+        value = high << half + low
+    }
+
     mutating func choose<Choice: Equatable>(_ choice: inout Choice, from choices: [Choice]) {
         var index = choices.firstIndex(of: choice) ?? 0
         code(&index, below: choices.count)
         choice = choices[index]
     }
-
-    /// How long a number is in binary.
-    static func digits(of value: Int) -> Int { Int.bitWidth - value.leadingZeroBitCount }
 
     /// Nil if it doesn't fit.
     func packed(into size: Int) -> [UInt8]? {
@@ -274,7 +285,8 @@ private struct NumberCoder {
     }
 }
 
-/// A whole number that is too large for Int.
+/// A whole number that is too large for Int. What it is multiplied or divided by can have up to
+/// 50 digits in binary.
 private struct BigNumber {
     /// The first byte is the largest.
     private(set) var bytes: [UInt8]
