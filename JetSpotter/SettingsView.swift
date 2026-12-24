@@ -3,7 +3,7 @@ import SwiftUI
 /// Everything that can be found on the Settings page.
 private enum SettingsItem: Hashable {
     case theme, textSize, appIcon
-    case restart, landscape, menuBarPosition, menuBarMemory, haptics
+    case restart, landscape, menuBarPosition, menuBarMemory, haptics, miles
     case page(SettingsPage)
     case reportIssue
 
@@ -17,6 +17,7 @@ private enum SettingsItem: Hashable {
         case .menuBarPosition: "Menu Bar Position"
         case .menuBarMemory: "Menu Bar Preference Memory"
         case .haptics: "Vibrations & Haptics"
+        case .miles: "Distance in Miles"
         case .page(let page): page.rawValue
         case .reportIssue: "Report Issue"
         }
@@ -36,7 +37,7 @@ private struct SettingsGroup: Identifiable {
             SettingsGroup(title: "Appearance", items: [.theme, .textSize, .appIcon]),
             SettingsGroup(
                 title: "Options",
-                items: [.restart] + (isPhone ? [.landscape, .menuBarPosition, .menuBarMemory, .haptics] : [])
+                items: [.restart] + (isPhone ? [.landscape, .menuBarPosition, .menuBarMemory, .haptics] : []) + [.miles]
             ),
             SettingsGroup(title: "Information", items: SettingsPage.information.map(SettingsItem.page)),
             SettingsGroup(
@@ -65,6 +66,7 @@ struct SettingsView: View {
     @AppStorage(MenuBarPosition.storageKey) private var menuBarPosition: MenuBarPosition = .middle
     @AppStorage(MenuBarHiding.memoryKey) private var remembersMenuBar = false
     @AppStorage(Haptics.storageKey) private var playsHaptics = false
+    @AppStorage(DistanceUnit.milesKey) private var usesMiles = false
     @State private var search = ""
     @State private var isReporting = false
 
@@ -156,6 +158,12 @@ struct SettingsView: View {
             )
         case .haptics:
             OptionSwitch(title: item.title, isOn: $playsHaptics)
+        case .miles:
+            OptionSwitch(
+                title: item.title,
+                info: "Shows the distance of your guesses in the airport guessing games in miles instead of kilometers.",
+                isOn: $usesMiles
+            )
         case .page(let page):
             NavigationLink(value: AppPage.settings(page)) {
                 SettingsLabel(title: item.title, icon: page.icon, color: .primary)

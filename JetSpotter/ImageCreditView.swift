@@ -14,6 +14,8 @@ struct ImageCreditView: View {
             section("Banners and Menus", CreditedPhoto.menus)
             section("Jet Airliners", CreditedPhoto.jets)
             section("Turboprop Airliners", CreditedPhoto.turboprops)
+            section("Airports: \(AirportMode.image.title)", CreditedPhoto.airports(for: .image))
+            section("Airports: \(AirportMode.satellite.title)", CreditedPhoto.airports(for: .satellite))
         }
         .navigationTitle(SettingsPage.imageCredit.rawValue)
         .navigationBarTitleDisplayMode(.inline)
@@ -52,6 +54,14 @@ struct CreditedPhoto: Identifiable {
 
     static let jets = Aircraft.jets.map { CreditedPhoto($0) }
     static let turboprops = Aircraft.turboprops.map { CreditedPhoto($0) }
+
+    static func airports(for mode: AirportMode) -> [CreditedPhoto] {
+        Airport.all.compactMap { airport in
+            airport.source(for: mode).map {
+                CreditedPhoto(id: airport.photoName(for: mode), title: airport.location, source: $0)
+            }
+        }
+    }
 
     static let menus: [CreditedPhoto] = {
         struct Entry: Decodable {
@@ -103,6 +113,33 @@ private struct CreditedPhotoView: View {
                     }
                 }
             }
+        }
+    }
+}
+
+/// The camera button after a round, which shows who took the photo.
+struct PhotoCreditButton: View {
+    let source: Aircraft.Source
+    @State private var isShowingCredit = false
+
+    var body: some View {
+        Button {
+            Haptics.play(.press)
+            isShowingCredit = true
+        } label: {
+            Image(systemName: "camera")
+                .font(.subheadline)
+                .frame(width: 44, height: 44)
+                .background(Color(.tertiarySystemFill), in: .circle)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Photo credit")
+        .popover(isPresented: $isShowingCredit) {
+            PhotoCredit(source: source)
+                .frame(width: 250, alignment: .leading)
+                .padding(16)
+                .keepsAppTextSize()
+                .presentationCompactAdaptation(.popover)
         }
     }
 }

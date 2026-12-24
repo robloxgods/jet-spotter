@@ -17,6 +17,8 @@ final class Statistics {
         var lostDays: Set<Int> = []
         /// Missing in saves from before the turboprop challenge.
         var turboprops: DailyDays?
+        /// By mode name. Missing in saves from before the airport modes.
+        var airports: [String: AirportCount]?
 
         subscript(kind: DailyChallenge.Kind) -> DailyDays {
             get {
@@ -40,6 +42,12 @@ final class Statistics {
         var lost: Set<Int> = []
     }
 
+    private struct AirportCount: Codable {
+        /// Skipped airports don't count, but the guesses on them do.
+        var solved = 0
+        var guesses = 0
+    }
+
     private var saved: Saved {
         didSet { defaults.set(try? JSONEncoder().encode(saved), forKey: Self.saveKey) }
     }
@@ -56,9 +64,16 @@ final class Statistics {
 
     func solved(_ mode: UnlimitedMode) -> Int { saved.solved[mode.rawValue] ?? 0 }
 
+    func solved(_ mode: AirportMode) -> Int { saved.airports?[mode.rawValue]?.solved ?? 0 }
+
+    func guesses(in mode: AirportMode) -> Int { saved.airports?[mode.rawValue]?.guesses ?? 0 }
+
+    var totalAirportGuesses: Int { AirportMode.allCases.map(guesses(in:)).reduce(0, +) }
+
     /// All modes and the daily challenges together.
     var totalSolved: Int {
-        saved.solved.values.reduce(0, +) + dailyCompleted(.jets) + dailyCompleted(.turboprops)
+        saved.solved.values.reduce(0, +) + AirportMode.allCases.map(solved).reduce(0, +)
+            + dailyCompleted(.jets) + dailyCompleted(.turboprops)
     }
 
     func dailyAttempted(_ kind: DailyChallenge.Kind) -> Int { saved[kind].attempted.count }
@@ -91,6 +106,17 @@ final class Statistics {
     func recordWin(in mode: UnlimitedMode, guessesLeft: Int) {
         saved.solved[mode.rawValue, default: 0] += 1
         saved.score += guessesLeft * mode.scoreMultiplier + 1
+    }
+
+    func recordGuess(in mode: AirportMode) {
+        saved.airports = saved.airports ?? [:]
+        saved.airports?[mode.rawValue, default: AirportCount()].guesses += 1
+    }
+
+    func recordWin(in mode: AirportMode, points: Int) {
+        saved.airports = saved.airports ?? [:]
+        saved.airports?[mode.rawValue, default: AirportCount()].solved += 1
+        saved.score += points
     }
 
     /// Called for the first guess of a daily challenge.

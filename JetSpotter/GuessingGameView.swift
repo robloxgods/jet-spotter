@@ -186,7 +186,6 @@ private extension Aircraft {
 /// Only shown once the round is over: what it was, and the photo credit.
 private struct RoundResult: View {
     let game: GuessingGame
-    @State private var isShowingCredit = false
 
     private var aircraft: Aircraft { game.aircraft }
 
@@ -212,24 +211,7 @@ private struct RoundResult: View {
 
             Spacer(minLength: 0)
 
-            Button {
-                Haptics.play(.press)
-                isShowingCredit = true
-            } label: {
-                Image(systemName: "camera")
-                    .font(.subheadline)
-                    .frame(width: 44, height: 44)
-                    .background(Color(.tertiarySystemFill), in: .circle)
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel("Photo credit")
-            .popover(isPresented: $isShowingCredit) {
-                PhotoCredit(source: aircraft.source)
-                    .frame(width: 250, alignment: .leading)
-                    .padding(16)
-                    .keepsAppTextSize()
-                    .presentationCompactAdaptation(.popover)
-            }
+            PhotoCreditButton(source: aircraft.source)
         }
     }
 }
@@ -326,20 +308,23 @@ extension Color {
     static let gameRed = Color(red: 0.76, green: 0.15, blue: 0.15)
 }
 
-private struct GameButtonStyle: ButtonStyle {
+struct GameButtonStyle: ButtonStyle {
+    /// The same blue as the selected tab.
+    var color = Color.accentColor
+    @Environment(\.isEnabled) private var isEnabled
+
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.headline)
             .foregroundStyle(.white)
             .frame(maxWidth: .infinity)
             .frame(height: 52)
-            // The same blue as the selected tab.
-            .background(Color.accentColor)
+            .background(color)
             .overlay(alignment: .bottom) {
                 Color.black.opacity(0.3).frame(height: 5)
             }
             .clipShape(.rect(cornerRadius: 10))
-            .opacity(configuration.isPressed ? 0.8 : 1)
+            .opacity(isEnabled ? (configuration.isPressed ? 0.8 : 1) : 0.4)
     }
 }
 

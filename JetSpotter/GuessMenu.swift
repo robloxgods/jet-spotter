@@ -22,7 +22,7 @@ struct GuessMenu: View {
                     Haptics.play(.press)
                     isOpen = true
                 } label: {
-                    row(selection, symbol: "chevron.down")
+                    MenuBox(text: selection, symbol: "chevron.down")
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(field.rawValue)
@@ -36,7 +36,7 @@ struct GuessMenu: View {
                     .presentationCompactAdaptation(.popover)
                 }
             } else {
-                row(GuessField.none, symbol: nil)
+                MenuBox(text: GuessField.none)
                     .opacity(0.45)
                     .accessibilityHidden(true)
                     .overlay(alignment: .trailing) { infoButton }
@@ -66,7 +66,14 @@ struct GuessMenu: View {
         }
     }
 
-    private func row(_ text: String, symbol: String?) -> some View {
+}
+
+/// The box itself, with what is picked.
+struct MenuBox: View {
+    let text: String
+    var symbol: String?
+
+    var body: some View {
         HStack(spacing: 6) {
             Text(text)
                 .lineLimit(2)
@@ -87,7 +94,7 @@ struct GuessMenu: View {
 }
 
 /// What is inside the dropdown: a search box and the options that match it.
-private struct OptionList: View {
+struct OptionList: View {
     let options: [String]
     let selection: String
     let pick: (String) -> Void

@@ -36,7 +36,7 @@ struct AirportsView: View {
             BannerPage(
                 name: "Airports",
                 photo: "MenuAirports",
-                details: "Can you guess the airport from Satellite view?"
+                details: "Can you guess the airport?"
             ) {
                 VStack(spacing: 14) {
                     ForEach(AirportMode.allCases) { mode in
@@ -52,17 +52,6 @@ struct AirportsView: View {
             }
             .navigationDestination(for: AppPage.self, destination: \.view)
         }
-    }
-}
-
-/// The page of an airport mode. The game itself isn't made yet.
-struct AirportGuessView: View {
-    let mode: AirportMode
-
-    var body: some View {
-        Color(.systemBackground)
-            .navigationTitle(mode.title)
-            .navigationBarTitleDisplayMode(.inline)
     }
 }
 

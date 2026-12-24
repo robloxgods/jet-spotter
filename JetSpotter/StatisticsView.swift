@@ -18,6 +18,19 @@ struct StatisticsView: View {
                 }
             }
 
+            Section("Puzzles done: Airports") {
+                ForEach(AirportMode.allCases) { mode in
+                    row(mode.title, statistics.solved(mode))
+                }
+                DisclosureGroup {
+                    ForEach(AirportMode.allCases) { mode in
+                        row(mode.title, statistics.guesses(in: mode))
+                    }
+                } label: {
+                    row("Total guesses", statistics.totalAirportGuesses)
+                }
+            }
+
             Section {
                 row("Total JetSpotter puzzles", statistics.totalSolved)
                     .bold()

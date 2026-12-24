@@ -5848,5 +5848,41 @@
       "license": "CC BY-SA 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
     }
+  },
+  {
+    "id": 401,
+    "type": "Jet",
+    "image": {
+      "name": "Lockheed L-1011-1"
+    },
+    "manufacturer": "Lockheed",
+    "variant": "L-1011",
+    "subvariant": "-1, -50, -100, -150, -200, -250",
+    "airline": "Delta Air Lines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:11df_-_Delta_Air_Lines_Lockheed_L-1011_TriStar_1;_N1732D@FLL;30.01.1998_(5016025629).jpg",
+      "author": "Aero Icarus",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "id": 402,
+    "type": "Jet",
+    "image": {
+      "name": "Lockheed L-1011-500"
+    },
+    "manufacturer": "Lockheed",
+    "variant": "L-1011",
+    "subvariant": "-500",
+    "airline": "Air Luxor",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:185gn_-_Air_Luxor_Lockheed_L-1011_TriStar_500;_CS-TMP@PMI;17.08.2002_(5362878581).jpg",
+      "author": "Aero Icarus",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
   }
 ]

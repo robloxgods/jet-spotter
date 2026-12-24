@@ -34,6 +34,10 @@ struct DailyChallenge: Codable, Hashable {
     }
 
     private static let secondsPerDay = 86_400.0
+    /// The aircraft added last, by their first id, and the day they join (December 25, 2026).
+    /// Starting at a midnight keeps the challenge of the day before the same with and without the update.
+    /// When adding more, change both to the new ones.
+    private static let latestAddition = (firstID: 401, day: 20_812)
 
     let kind: Kind
     /// Days since January 1, 1970, UTC.
@@ -53,7 +57,7 @@ struct DailyChallenge: Codable, Hashable {
     /// The aircraft to guess. All of them come up once, in random order, before any repeats.
     /// Jets and turboprops each have their own way of working out that order.
     func aircraft(in list: [Aircraft]) -> Aircraft {
-        let sorted = list.sorted { $0.id < $1.id }
+        let sorted = pool(from: list)
         let (round, position) = day.quotientAndRemainder(dividingBy: sorted.count)
         return switch kind {
         case .jets: Self.shuffled(sorted, round: round)[position]
@@ -64,15 +68,21 @@ struct DailyChallenge: Codable, Hashable {
     /// A random other aircraft for the button, so its photo doesn't give away the answer.
     func buttonAircraft(in list: [Aircraft]) -> Aircraft {
         let answer = aircraft(in: list)
-        let others = list
+        let others = pool(from: list)
             .filter { $0.manufacturer != answer.manufacturer || $0.variant != answer.variant }
-            .sorted { $0.id < $1.id }
         let seed: UInt64 = switch kind {
         case .jets: 0xB077_0000_0000
         case .turboprops: 0xB078_0000_0000
         }
         var random = FixedRandom(seed: UInt64(day) &+ seed)
         return others[random.next(below: others.count)]
+    }
+
+    /// The aircraft that take part on this day, always in the same order.
+    private func pool(from list: [Aircraft]) -> [Aircraft] {
+        list
+            .filter { $0.id < Self.latestAddition.firstID || day >= Self.latestAddition.day }
+            .sorted { $0.id < $1.id }
     }
 
     // MARK: Jet order
