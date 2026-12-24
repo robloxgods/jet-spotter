@@ -7,6 +7,8 @@ struct JetSpotterApp: App {
     private let connection = Connection.shared
     // Made here, so everyone gets theirs the first time the app opens.
     private let userID = UserID.value
+    // Kept here, so it stays true for as long as the app is open.
+    @State private var hasStarted = false
 
     init() {
         MenuBarHiding.resetIfNeeded()
@@ -14,7 +16,7 @@ struct JetSpotterApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            StartupView(hasStarted: $hasStarted)
         }
     }
 }

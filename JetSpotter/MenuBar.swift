@@ -23,13 +23,18 @@ enum MenuBarHiding {
     }
 }
 
-/// The hide button in the bottom corner, and the menu bar itself when it is on the left or right.
+/// The hide button in the bottom corner, and the menu bar above it when that is on the left or right.
 /// In the middle, the menu bar is the normal one from iOS.
 struct LandscapeMenu: View {
     /// The empty edge of the screen that the hide button sits in, next to the Dynamic Island.
     static let edgeWidth: CGFloat = 62
     /// The room a menu bar on the left or right takes up.
     static let barWidth: CGFloat = 76
+    /// The room at the top for the back button.
+    private static let topSpace: CGFloat = 72
+    private static let buttonSize: CGFloat = 44
+    private static let spacing: CGFloat = 6
+    private static let barPadding: CGFloat = 4
 
     let position: MenuBarPosition
     let safeArea: EdgeInsets
@@ -37,45 +42,59 @@ struct LandscapeMenu: View {
     @Environment(AppNavigation.self) private var navigation
 
     private var isOnRight: Bool { position == .right }
+    private var showsBar: Bool { position != .middle && !isHidden }
+
+    // At most 21, because the safe area also grows with the keyboard.
+    private var bottomSpace: CGFloat { min(max(safeArea.bottom, 16), 21) }
+
+    /// The bar has to clear the Dynamic Island. Without the bar, the button goes into the corner.
+    private var sideSpace: CGFloat {
+        guard showsBar else { return Self.edgeWidth - Self.buttonSize }
+        return max(isOnRight ? safeArea.trailing : safeArea.leading, Self.edgeWidth) + Self.barPadding
+    }
 
     var body: some View {
-        let edge: Edge.Set = isOnRight ? .trailing : .leading
-        let alignment: Alignment = isOnRight ? .bottomTrailing : .bottomLeading
-        ZStack(alignment: alignment) {
-            if position != .middle, !isHidden {
-                bar
-                    .padding(edge, max(isOnRight ? safeArea.trailing : safeArea.leading, Self.edgeWidth) + 4)
-                    .transition(.move(edge: isOnRight ? .trailing : .leading).combined(with: .opacity))
+        GeometryReader { screen in
+            VStack(spacing: Self.spacing) {
+                if showsBar {
+                    bar(tabHeight: tabHeight(in: screen.size.height))
+                        .transition(.move(edge: isOnRight ? .trailing : .leading).combined(with: .opacity))
+                }
+                hideButton
             }
-            hideButton
-                .padding(edge, Self.edgeWidth - 44)
+            .padding(isOnRight ? .trailing : .leading, sideSpace)
+            .padding(.bottom, bottomSpace)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: isOnRight ? .bottomTrailing : .bottomLeading)
         }
-        // At most 21, because the safe area also grows with the keyboard.
-        .padding(.bottom, min(max(safeArea.bottom, 16), 21))
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: alignment)
         .ignoresSafeArea()
     }
 
-    private var bar: some View {
+    /// Smaller on small iPhones, so the bar fits between the back button and the hide button.
+    private func tabHeight(in screenHeight: CGFloat) -> CGFloat {
+        let room = screenHeight - Self.topSpace - Self.spacing - Self.buttonSize - bottomSpace - Self.barPadding * 2
+        return min(room / CGFloat(AppTab.allCases.count), 53)
+    }
+
+    private func bar(tabHeight: CGFloat) -> some View {
         VStack(spacing: 0) {
             ForEach(AppTab.allCases) { tab in
                 Button {
                     // Like the normal menu bar, the tab that is already open goes back to its first page.
                     if navigation.tab == tab { navigation.open(tab) } else { navigation.tab = tab }
                 } label: {
-                    label(for: tab)
+                    label(for: tab, height: tabHeight)
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(navigation.tab == tab ? .isSelected : [])
             }
         }
-        .padding(4)
+        .padding(Self.barPadding)
         .menuGlass(in: .rect(cornerRadius: 30))
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Menu Bar")
     }
 
-    private func label(for tab: AppTab) -> some View {
+    private func label(for tab: AppTab, height: CGFloat) -> some View {
         let isSelected = navigation.tab == tab
         return VStack(spacing: 2) {
             Image(systemName: tab.icon)
@@ -88,7 +107,7 @@ struct LandscapeMenu: View {
                 .minimumScaleFactor(0.8)
         }
         .foregroundStyle(isSelected ? Color.accentColor : .primary)
-        .frame(width: 60, height: 53)
+        .frame(width: 60, height: height)
         .background(isSelected ? Color(.tertiarySystemFill) : .clear, in: .rect(cornerRadius: 26))
         .contentShape(.rect)
     }
@@ -100,7 +119,7 @@ struct LandscapeMenu: View {
         } label: {
             Image(systemName: hideSymbol)
                 .font(.system(size: 17, weight: .semibold))
-                .frame(width: 44, height: 44)
+                .frame(width: Self.buttonSize, height: Self.buttonSize)
                 .contentShape(.circle)
         }
         .buttonStyle(.plain)

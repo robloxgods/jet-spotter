@@ -1,0 +1,40 @@
+{
+  "images": [
+    {
+      "filename": "Light-iPhone@3x.png",
+      "idiom": "iphone",
+      "scale": "3x"
+    },
+    {
+      "appearances": [
+        {
+          "appearance": "luminosity",
+          "value": "dark"
+        }
+      ],
+      "filename": "Dark-iPhone@3x.png",
+      "idiom": "iphone",
+      "scale": "3x"
+    },
+    {
+      "filename": "Light-iPad@2x.png",
+      "idiom": "ipad",
+      "scale": "2x"
+    },
+    {
+      "appearances": [
+        {
+          "appearance": "luminosity",
+          "value": "dark"
+        }
+      ],
+      "filename": "Dark-iPad@2x.png",
+      "idiom": "ipad",
+      "scale": "2x"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}
