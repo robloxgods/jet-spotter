@@ -17,7 +17,7 @@ struct ImageCreditView: View {
         }
         .navigationTitle(SettingsPage.imageCredit.rawValue)
         .navigationBarTitleDisplayMode(.inline)
-        .sheet(item: $shownPhoto) { CreditedPhotoView(photo: $0) }
+        .sheet(item: $shownPhoto) { CreditedPhotoView(photo: $0).keepsAppTextSize() }
     }
 
     private func section(_ title: String, _ photos: [CreditedPhoto]) -> some View {

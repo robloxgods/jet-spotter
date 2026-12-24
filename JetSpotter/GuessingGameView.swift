@@ -227,86 +227,10 @@ private struct RoundResult: View {
                 PhotoCredit(source: aircraft.source)
                     .frame(width: 250, alignment: .leading)
                     .padding(16)
+                    .keepsAppTextSize()
                     .presentationCompactAdaptation(.popover)
             }
         }
-    }
-}
-
-// MARK: - Menus
-
-private struct GuessMenu: View {
-    let field: GuessField
-    let options: [String]
-    /// The chosen variant, for explaining why there are no sub-variants.
-    let variant: String
-    @Binding var selection: String
-    @State private var isShowingInfo = false
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(field.rawValue)
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(.secondary)
-
-            if !options.isEmpty {
-                Menu {
-                    Picker(field.rawValue, selection: $selection) {
-                        ForEach(options, id: \.self) { Text($0).tag($0) }
-                    }
-                } label: {
-                    row(selection, symbol: "chevron.down")
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(field.rawValue)
-                .accessibilityValue(selection)
-            } else {
-                row(GuessField.none, symbol: nil)
-                    .opacity(0.45)
-                    .accessibilityHidden(true)
-                    .overlay(alignment: .trailing) { infoButton }
-            }
-        }
-    }
-
-    private var infoButton: some View {
-        Button {
-            Haptics.play(.press)
-            isShowingInfo = true
-        } label: {
-            Image(systemName: "info.circle")
-                .frame(width: 44, height: 44)
-                .contentShape(.rect)
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel("Why \(field.rawValue) is grayed out")
-        .popover(isPresented: $isShowingInfo) {
-            Text("There are no \(field.rawValue.lowercased())s for \(variant).")
-                .font(.subheadline)
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(width: 220, alignment: .leading)
-                .padding(16)
-                .presentationCompactAdaptation(.popover)
-        }
-    }
-
-    private func row(_ text: String, symbol: String?) -> some View {
-        HStack(spacing: 6) {
-            Text(text)
-                .lineLimit(2)
-                .minimumScaleFactor(0.5)
-                .multilineTextAlignment(.leading)
-            Spacer(minLength: 0)
-            if let symbol {
-                Image(systemName: symbol)
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(.secondary)
-            }
-        }
-        .padding(.horizontal, 12)
-        .frame(height: 44)
-        .background(Color(.secondarySystemFill), in: .rect(cornerRadius: 10))
-        .contentShape(.rect)
     }
 }
 

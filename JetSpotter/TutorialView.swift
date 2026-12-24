@@ -5,7 +5,7 @@ struct TutorialView: View {
         List {
             Section("How to play") {
                 step("photo", "Look at the photo", "It starts very zoomed in. Every wrong guess zooms it out a bit, and your last guess shows the whole photo.")
-                step("list.bullet", "Pick your answer", "Choose from the menus. The variants follow the manufacturer you picked, and the sub-variants follow the variant.")
+                step("list.bullet", "Pick your answer", "Choose from the menus, or search in them. The variants follow the manufacturer you picked, and the sub-variants follow the variant.")
                 step("checkmark.circle", "Press Guess", "You have \(GuessingGame.maxGuesses) guesses for each aircraft. The button shows how many are left.")
                 step("arrow.right.circle", "Go to the next one", "When the round is over, press Next Aircraft. Press the camera button to see who took the photo.")
             }

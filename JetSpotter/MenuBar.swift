@@ -50,7 +50,8 @@ struct LandscapeMenu: View {
             hideButton
                 .padding(edge, Self.edgeWidth - 44)
         }
-        .padding(.bottom, max(safeArea.bottom, 16))
+        // At most 21, because the safe area also grows with the keyboard.
+        .padding(.bottom, min(max(safeArea.bottom, 16), 21))
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: alignment)
         .ignoresSafeArea()
     }

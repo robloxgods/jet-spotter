@@ -53,6 +53,8 @@ struct ContentView: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.verticalSizeClass) private var verticalSizeClass
     @AppStorage(AppTheme.storageKey) private var theme: AppTheme = .system
+    @AppStorage(TextSize.storageKey) private var textSize: TextSize = .normal
+    @Environment(\.dynamicTypeSize) private var deviceTextSize
     @AppStorage(MenuBarPosition.storageKey) private var menuBarPosition: MenuBarPosition = .middle
     @AppStorage(MenuBarHiding.storageKey) private var hidesMenuBar = false
     @State private var safeArea = EdgeInsets()
@@ -82,9 +84,12 @@ struct ContentView: View {
             }
         }
         .environment(navigation)
+        .dynamicTypeSize(textSize.applied(to: deviceTextSize))
+        .environment(\.appTextSize, textSize.applied(to: deviceTextSize))
         .preferredColorScheme(theme.colorScheme)
         .onChange(of: navigation.openPage) { Haptics.play(.press) }
         .onChange(of: theme) { Haptics.play(.selection) }
+        .onChange(of: textSize) { Haptics.play(.selection) }
     }
 
     private var bottomTabs: some View {

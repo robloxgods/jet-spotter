@@ -1,76 +1,95 @@
 import SwiftUI
 
+/// Everything that can be found on the Settings page.
+private enum SettingsItem: Hashable {
+    case theme, textSize, appIcon
+    case restart, landscape, menuBarPosition, menuBarMemory, haptics
+    case page(SettingsPage)
+    case reportIssue
+
+    var title: String {
+        switch self {
+        case .theme: "Theme"
+        case .textSize: "Text Size"
+        case .appIcon: "App Icon"
+        case .restart: "Restart on last page"
+        case .landscape: "Unlock Landscape mode"
+        case .menuBarPosition: "Menu Bar Position"
+        case .menuBarMemory: "Menu Bar Preference Memory"
+        case .haptics: "Vibrations & Haptics"
+        case .page(let page): page.rawValue
+        case .reportIssue: "Report Issue"
+        }
+    }
+}
+
+private struct SettingsGroup: Identifiable {
+    let title: String
+    let items: [SettingsItem]
+
+    var id: String { title }
+
+    static var all: [SettingsGroup] {
+        // iPads can always rotate, and have nothing to vibrate with.
+        let isPhone = UIDevice.current.userInterfaceIdiom == .phone
+        return [
+            SettingsGroup(title: "Appearance", items: [.theme, .textSize, .appIcon]),
+            SettingsGroup(
+                title: "Options",
+                items: [.restart] + (isPhone ? [.landscape, .menuBarPosition, .menuBarMemory, .haptics] : [])
+            ),
+            SettingsGroup(title: "Information", items: SettingsPage.information.map(SettingsItem.page)),
+            SettingsGroup(
+                title: "Help and Legal",
+                items: SettingsPage.helpAndLegal.map(SettingsItem.page) + [.reportIssue]
+            ),
+        ]
+    }
+
+    /// Only the groups and items that match. The name of a group finds everything in it.
+    static func matching(_ search: String) -> [SettingsGroup] {
+        all.compactMap { group in
+            if group.title.matches(search: search) { return group }
+            let items = group.items.filter { $0.title.matches(search: search) }
+            return items.isEmpty ? nil : SettingsGroup(title: group.title, items: items)
+        }
+    }
+}
+
 struct SettingsView: View {
     @Environment(AppNavigation.self) private var navigation
     @AppStorage(AppTheme.storageKey) private var theme: AppTheme = .system
+    @AppStorage(TextSize.storageKey) private var textSize: TextSize = .normal
     @AppStorage(AppNavigation.restartKey) private var restartsOnLastPage = false
     @AppStorage(Orientation.storageKey) private var unlocksLandscape = false
     @AppStorage(MenuBarPosition.storageKey) private var menuBarPosition: MenuBarPosition = .middle
     @AppStorage(MenuBarHiding.memoryKey) private var remembersMenuBar = false
     @AppStorage(Haptics.storageKey) private var playsHaptics = false
+    @State private var search = ""
     @State private var isReporting = false
 
     var body: some View {
         @Bindable var navigation = navigation
+        let groups = SettingsGroup.matching(search)
         NavigationStack(path: $navigation.settingsPath) {
             Form {
-                Section("Appearance") {
-                    VStack(alignment: .leading, spacing: 10) {
-                        Text("Theme")
-                        Picker("Theme", selection: $theme) {
-                            ForEach(AppTheme.allCases) { theme in
-                                Text(theme.rawValue).tag(theme)
-                            }
-                        }
-                        .pickerStyle(.segmented)
-                    }
-                    .padding(.vertical, 4)
-
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("App Icon")
-                        AppIconPicker()
-                    }
-                    .padding(.vertical, 4)
+                Section {
+                    SearchBox(prompt: "Search Settings", search: $search)
+                        .listRowInsets(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
                 }
-
-                Section("Options") {
-                    OptionSwitch(
-                        title: "Restart on last page",
-                        info: "Opens the app to where you left off instead of on the home page when you re-open it after closing.",
-                        isOn: $restartsOnLastPage
-                    )
-                    // iPads can always rotate, and have nothing to vibrate with.
-                    if UIDevice.current.userInterfaceIdiom == .phone {
-                        OptionSwitch(
-                            title: "Unlock Landscape mode",
-                            info: "Allows Landscape orientation on iPhone. May cause formatting issues",
-                            isOn: $unlocksLandscape
-                        )
-                        MenuBarPositionOption(position: $menuBarPosition, isEnabled: unlocksLandscape)
-                        OptionSwitch(
-                            title: "Menu Bar Preference Memory",
-                            info: "Remembers if you hid the menu bar in Landscape mode. When this is off, the menu bar comes back after you close the app.",
-                            isOn: $remembersMenuBar,
-                            isEnabled: unlocksLandscape
-                        )
-                        OptionSwitch(title: "Vibrations & Haptics", isOn: $playsHaptics)
+                ForEach(groups) { group in
+                    Section(group.title) {
+                        ForEach(group.items, id: \.self) { row(for: $0) }
                     }
                 }
-
-                Section("Information") {
-                    links(to: SettingsPage.information)
-                }
-
-                Section("Help and Legal") {
-                    links(to: SettingsPage.helpAndLegal)
-                    Button {
-                        Haptics.play(.press)
-                        isReporting = true
-                    } label: {
-                        SettingsLabel(title: "Report Issue", icon: "flag.fill", color: .red)
-                    }
+                if groups.isEmpty {
+                    Text("No results")
+                        .foregroundStyle(.secondary)
+                        .frame(maxWidth: .infinity)
+                        .listRowBackground(Color.clear)
                 }
             }
+            .scrollDismissesKeyboard(.immediately)
             .clearOfLandscapeMenu()
             .navigationTitle("Settings")
             .onChange(of: unlocksLandscape) { Orientation.update() }
@@ -78,14 +97,75 @@ struct SettingsView: View {
             .navigationDestination(for: AppPage.self, destination: \.view)
             .sheet(isPresented: $isReporting) {
                 ReportIssueMenu()
+                    .keepsAppTextSize()
             }
         }
     }
 
-    private func links(to pages: [SettingsPage]) -> some View {
-        ForEach(pages) { page in
+    @ViewBuilder
+    private func row(for item: SettingsItem) -> some View {
+        switch item {
+        case .theme:
+            VStack(alignment: .leading, spacing: 10) {
+                Text(item.title)
+                Picker(item.title, selection: $theme) {
+                    ForEach(AppTheme.allCases) { theme in
+                        Text(theme.rawValue).tag(theme)
+                    }
+                }
+                .pickerStyle(.segmented)
+            }
+            .padding(.vertical, 4)
+        case .textSize:
+            VStack(alignment: .leading, spacing: 10) {
+                Text(item.title)
+                Picker(item.title, selection: $textSize) {
+                    ForEach(TextSize.allCases) { size in
+                        Text("\(size.rawValue)").tag(size)
+                    }
+                }
+                .pickerStyle(.segmented)
+            }
+            .padding(.vertical, 4)
+        case .appIcon:
+            VStack(alignment: .leading, spacing: 4) {
+                Text(item.title)
+                AppIconPicker()
+            }
+            .padding(.vertical, 4)
+        case .restart:
+            OptionSwitch(
+                title: item.title,
+                info: "Opens the app to where you left off instead of on the home page when you re-open it after closing.",
+                isOn: $restartsOnLastPage
+            )
+        case .landscape:
+            OptionSwitch(
+                title: item.title,
+                info: "Allows Landscape orientation on iPhone. May cause formatting issues",
+                isOn: $unlocksLandscape
+            )
+        case .menuBarPosition:
+            MenuBarPositionOption(title: item.title, position: $menuBarPosition, isEnabled: unlocksLandscape)
+        case .menuBarMemory:
+            OptionSwitch(
+                title: item.title,
+                info: "Remembers if you hid the menu bar in Landscape mode. When this is off, the menu bar comes back after you close the app.",
+                isOn: $remembersMenuBar,
+                isEnabled: unlocksLandscape
+            )
+        case .haptics:
+            OptionSwitch(title: item.title, isOn: $playsHaptics)
+        case .page(let page):
             NavigationLink(value: AppPage.settings(page)) {
-                SettingsLabel(title: page.rawValue, icon: page.icon, color: .primary)
+                SettingsLabel(title: item.title, icon: page.icon, color: .primary)
+            }
+        case .reportIssue:
+            Button {
+                Haptics.play(.press)
+                isReporting = true
+            } label: {
+                SettingsLabel(title: item.title, icon: "flag.fill", color: .red)
             }
         }
     }
@@ -132,22 +212,21 @@ private struct OptionSwitch: View {
 
 /// Moves the menu bar in landscape. Grayed out while landscape is locked.
 private struct MenuBarPositionOption: View {
-    private static let title = "Menu Bar Position"
-
+    let title: String
     @Binding var position: MenuBarPosition
     let isEnabled: Bool
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 4) {
-                Text(Self.title)
+                Text(title)
                     .accessibilityHidden(true)
                 InfoButton(
-                    title: Self.title,
+                    title: title,
                     info: "This setting only changes the menu bar position in Landscape mode"
                 )
             }
-            Picker(Self.title, selection: $position) {
+            Picker(title, selection: $position) {
                 ForEach(MenuBarPosition.allCases) { position in
                     Text(position.rawValue).tag(position)
                 }
@@ -183,6 +262,7 @@ private struct InfoButton: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(width: 250, alignment: .leading)
                 .padding(16)
+                .keepsAppTextSize()
                 .presentationCompactAdaptation(.popover)
         }
     }
