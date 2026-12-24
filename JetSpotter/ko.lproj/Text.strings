@@ -268,7 +268,7 @@
 "Copying" = "복사";
 "When you copy your Save Key, User ID or our email address, it goes to your device's clipboard. If you use the same Apple Account on several devices, Apple may share the clipboard between them. The app only reads the clipboard when you choose to paste." = "저장 키, 사용자 ID 또는 저희 이메일 주소를 복사하면 기기의 클립보드에 저장됩니다. 여러 기기에서 같은 Apple 계정을 사용하면 Apple이 기기 간에 클립보드를 공유할 수 있습니다. 앱은 사용자가 붙여넣기를 선택할 때만 클립보드를 읽습니다.";
 "Internet use" = "인터넷 사용";
-"The Daily Challenge, Restore Data and Request in Statistics require an internet connection, so the app asks your device whether it has one. It does not send anything to check this. The Unlimited modes and the Minigames, which are the Airport modes and Impostor Spot, work without the internet, since all images are part of the app. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option." = "데일리 챌린지, 데이터 복원, 통계의 요청에는 인터넷 연결이 필요하므로 앱이 기기에 연결 여부를 확인합니다. 이를 확인하기 위해 아무것도 전송하지 않습니다. 무제한 모드와 미니게임(공항 모드와 임포스터 찾기)은 모든 이미지가 앱에 포함되어 있어 인터넷 없이 작동합니다. 앱은 저희에게 어떤 정보도 보내지 않으며, 링크나 신고 옵션을 탭할 때만 웹사이트나 이메일 앱을 엽니다.";
+"The Daily Challenge, Restore Data and Request in Statistics require an internet connection, so the app asks your device whether it has one. It does not send anything to check this. The Unlimited modes and the Minigames, which are the Airport modes and Impostor Spot, work without the internet, since all images are part of the app. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option. When you share a result, your device passes its text to the app you choose." = "데일리 챌린지, 데이터 복원, 통계의 요청에는 인터넷 연결이 필요하므로 앱이 기기에 연결 여부를 확인합니다. 이를 확인하기 위해 아무것도 전송하지 않습니다. 무제한 모드와 미니게임(공항 모드와 임포스터 찾기)은 모든 이미지가 앱에 포함되어 있어 인터넷 없이 작동합니다. 앱은 저희에게 어떤 정보도 보내지 않으며, 링크나 신고 옵션을 탭할 때만 웹사이트나 이메일 앱을 엽니다. 결과를 공유하면 기기가 해당 텍스트를 선택한 앱에 전달합니다.";
 "Language" = "언어";
 "The app looks at the language of your device so that it can use the same one. You can choose another one in Settings. All translations are part of the app, so nothing is sent anywhere to translate it. The widgets always use the language of your device." = "앱은 같은 언어를 사용할 수 있도록 기기의 언어를 확인합니다. 설정에서 다른 언어를 선택할 수 있습니다. 모든 번역은 앱에 포함되어 있으므로 번역을 위해 어디로도 전송되지 않습니다. 위젯은 항상 기기의 언어를 사용합니다.";
 "Searching" = "검색";
@@ -338,6 +338,12 @@
 "Information" = "정보";
 "Data management" = "데이터 관리";
 "Help and Legal" = "도움말 및 법적 고지";
+"I completed today's JetSpotter challenge" = "오늘의 JetSpotter 챌린지를 완료했어요!";
+"for %@ on %@!" = "%@ (%@)";
+"Guesses used: %@" = "사용한 추측: %@";
+"Jet Airliner" = "제트 여객기";
+"Turboprop" = "터보프롭";
+"Share Result" = "결과 공유";
 "Your JetSpotter Rating" = "나의 JetSpotter 레이팅";
 "Puzzles done: %@" = "푼 퍼즐: %@";
 "Total guesses" = "총 추측 횟수";
@@ -449,8 +455,6 @@
 "All Pages" = "모든 페이지";
 "Go straight to Home, Daily, Unlimited or Minigames." = "홈, 데일리, 무제한, 미니게임으로 바로 이동합니다.";
 "The time until the next challenge, and whether you completed this one." = "다음 챌린지까지 남은 시간과 이번 챌린지 완료 여부.";
-"Jet Airliner" = "제트 여객기";
-"Turboprop" = "터보프롭";
 "Next one in" = "다음까지";
 "Not completed" = "완료 안 됨";
 "Tap to play" = "탭하여 플레이";

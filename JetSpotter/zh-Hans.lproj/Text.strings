@@ -268,7 +268,7 @@
 "Copying" = "拷贝";
 "When you copy your Save Key, User ID or our email address, it goes to your device's clipboard. If you use the same Apple Account on several devices, Apple may share the clipboard between them. The app only reads the clipboard when you choose to paste." = "当你拷贝存档密钥、用户 ID 或我们的电子邮件地址时，内容会进入设备的剪贴板。如果你在多台设备上使用同一个 Apple 账户，Apple 可能会在它们之间共享剪贴板。只有在你选择粘贴时，App 才会读取剪贴板。";
 "Internet use" = "网络使用";
-"The Daily Challenge, Restore Data and Request in Statistics require an internet connection, so the app asks your device whether it has one. It does not send anything to check this. The Unlimited modes and the Minigames, which are the Airport modes and Impostor Spot, work without the internet, since all images are part of the app. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option." = "每日挑战、恢复数据和统计中的请求需要互联网连接，因此 App 会询问你的设备是否已连接。检查时不会发送任何内容。无限模式和小游戏（即机场模式和找出冒牌货）无需网络即可使用，因为所有图片都是 App 的一部分。App 不会向我们发送任何信息，只有当你点按链接或报告选项时，才会打开网站或你的邮件 App。";
+"The Daily Challenge, Restore Data and Request in Statistics require an internet connection, so the app asks your device whether it has one. It does not send anything to check this. The Unlimited modes and the Minigames, which are the Airport modes and Impostor Spot, work without the internet, since all images are part of the app. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option. When you share a result, your device passes its text to the app you choose." = "每日挑战、恢复数据和统计中的请求需要互联网连接，因此 App 会询问你的设备是否已连接。检查时不会发送任何内容。无限模式和小游戏（即机场模式和找出冒牌货）无需网络即可使用，因为所有图片都是 App 的一部分。App 不会向我们发送任何信息，只有当你点按链接或报告选项时，才会打开网站或你的邮件 App。当你分享结果时，你的设备会将其文本传给你选择的 App。";
 "Language" = "语言";
 "The app looks at the language of your device so that it can use the same one. You can choose another one in Settings. All translations are part of the app, so nothing is sent anywhere to translate it. The widgets always use the language of your device." = "App 会查看你设备的语言，以便使用相同的语言。你可以在设置中选择其他语言。所有译文都是 App 的一部分，因此不会为了翻译而向任何地方发送内容。小组件始终使用你设备的语言。";
 "Searching" = "搜索";
@@ -338,6 +338,12 @@
 "Information" = "信息";
 "Data management" = "数据管理";
 "Help and Legal" = "帮助与法律";
+"I completed today's JetSpotter challenge" = "我完成了今天的 JetSpotter 挑战！";
+"for %@ on %@!" = "%@，%@";
+"Guesses used: %@" = "已用次数：%@";
+"Jet Airliner" = "喷气客机";
+"Turboprop" = "涡桨飞机";
+"Share Result" = "分享结果";
 "Your JetSpotter Rating" = "你的 JetSpotter 评分";
 "Puzzles done: %@" = "已完成的谜题：%@";
 "Total guesses" = "猜测总次数";
@@ -449,8 +455,6 @@
 "All Pages" = "所有页面";
 "Go straight to Home, Daily, Unlimited or Minigames." = "直接前往主页、每日、无限或小游戏。";
 "The time until the next challenge, and whether you completed this one." = "距离下一个挑战的时间，以及你是否完成了本次挑战。";
-"Jet Airliner" = "喷气客机";
-"Turboprop" = "涡桨飞机";
 "Next one in" = "距离下一个";
 "Not completed" = "未完成";
 "Tap to play" = "点按开始玩";

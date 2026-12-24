@@ -268,7 +268,7 @@
 "Copying" = "النسخ";
 "When you copy your Save Key, User ID or our email address, it goes to your device's clipboard. If you use the same Apple Account on several devices, Apple may share the clipboard between them. The app only reads the clipboard when you choose to paste." = "عندما تنسخ مفتاح الحفظ أو معرّف المستخدم أو عنوان بريدنا الإلكتروني، ينتقل النص إلى حافظة جهازك. إذا كنت تستخدم حساب Apple نفسه على عدة أجهزة، فقد تشارك Apple الحافظة بينها. لا يقرأ التطبيق الحافظة إلا عندما تختار اللصق.";
 "Internet use" = "استخدام الإنترنت";
-"The Daily Challenge, Restore Data and Request in Statistics require an internet connection, so the app asks your device whether it has one. It does not send anything to check this. The Unlimited modes and the Minigames, which are the Airport modes and Impostor Spot, work without the internet, since all images are part of the app. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option." = "يتطلب التحدي اليومي واستعادة البيانات وطلب في الإحصاءات اتصالًا بالإنترنت، لذا يسأل التطبيق جهازك عما إذا كان متصلًا. لا يرسل أي شيء للتحقق من ذلك. تعمل الأوضاع اللامحدودة والألعاب المصغرة، وهي أوضاع المطارات واكتشف الدخيل، دون إنترنت لأن جميع الصور جزء من التطبيق. لا يرسل التطبيق إلينا أي معلومات، ولا يفتح موقعًا أو تطبيق بريدك إلا عندما تضغط على رابط أو خيار إبلاغ.";
+"The Daily Challenge, Restore Data and Request in Statistics require an internet connection, so the app asks your device whether it has one. It does not send anything to check this. The Unlimited modes and the Minigames, which are the Airport modes and Impostor Spot, work without the internet, since all images are part of the app. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option. When you share a result, your device passes its text to the app you choose." = "يتطلب التحدي اليومي واستعادة البيانات وطلب في الإحصاءات اتصالًا بالإنترنت، لذا يسأل التطبيق جهازك عما إذا كان متصلًا. لا يرسل أي شيء للتحقق من ذلك. تعمل الأوضاع اللامحدودة والألعاب المصغرة، وهي أوضاع المطارات واكتشف الدخيل، دون إنترنت لأن جميع الصور جزء من التطبيق. لا يرسل التطبيق إلينا أي معلومات، ولا يفتح موقعًا أو تطبيق بريدك إلا عندما تضغط على رابط أو خيار إبلاغ. عندما تشارك نتيجة، يمرر جهازك نصها إلى التطبيق الذي تختاره.";
 "Language" = "اللغة";
 "The app looks at the language of your device so that it can use the same one. You can choose another one in Settings. All translations are part of the app, so nothing is sent anywhere to translate it. The widgets always use the language of your device." = "ينظر التطبيق إلى لغة جهازك ليتمكن من استخدام اللغة نفسها. يمكنك اختيار لغة أخرى في الإعدادات. جميع الترجمات جزء من التطبيق، فلا يُرسل شيء إلى أي مكان لترجمته. تستخدم الأدوات دائمًا لغة جهازك.";
 "Searching" = "البحث";
@@ -338,6 +338,12 @@
 "Information" = "المعلومات";
 "Data management" = "إدارة البيانات";
 "Help and Legal" = "المساعدة والشؤون القانونية";
+"I completed today's JetSpotter challenge" = "أكملت تحدي JetSpotter لهذا اليوم";
+"for %@ on %@!" = "لفئة %@ في %@!";
+"Guesses used: %@" = "التخمينات المستخدمة: %@";
+"Jet Airliner" = "طائرة ركاب نفاثة";
+"Turboprop" = "طائرة مروحية توربينية";
+"Share Result" = "مشاركة النتيجة";
 "Your JetSpotter Rating" = "تقييم JetSpotter الخاص بك";
 "Puzzles done: %@" = "الألغاز المحلولة: %@";
 "Total guesses" = "إجمالي التخمينات";
@@ -449,8 +455,6 @@
 "All Pages" = "جميع الصفحات";
 "Go straight to Home, Daily, Unlimited or Minigames." = "انتقل مباشرة إلى الرئيسية أو اليومي أو بلا حدود أو ألعاب مصغرة.";
 "The time until the next challenge, and whether you completed this one." = "الوقت المتبقي للتحدي التالي، وما إذا كنت قد أكملت هذا التحدي.";
-"Jet Airliner" = "طائرة ركاب نفاثة";
-"Turboprop" = "طائرة مروحية توربينية";
 "Next one in" = "التالي خلال";
 "Not completed" = "غير مكتمل";
 "Tap to play" = "اضغط للعب";

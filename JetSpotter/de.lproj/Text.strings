@@ -268,7 +268,7 @@
 "Copying" = "Kopieren";
 "When you copy your Save Key, User ID or our email address, it goes to your device's clipboard. If you use the same Apple Account on several devices, Apple may share the clipboard between them. The app only reads the clipboard when you choose to paste." = "Wenn du deinen Speicherschlüssel, deine Benutzer-ID oder unsere E-Mail-Adresse kopierst, landet der Text in der Zwischenablage deines Geräts. Wenn du denselben Apple Account auf mehreren Geräten nutzt, kann Apple die Zwischenablage zwischen ihnen teilen. Die App liest die Zwischenablage nur, wenn du etwas einsetzt.";
 "Internet use" = "Internetnutzung";
-"The Daily Challenge, Restore Data and Request in Statistics require an internet connection, so the app asks your device whether it has one. It does not send anything to check this. The Unlimited modes and the Minigames, which are the Airport modes and Impostor Spot, work without the internet, since all images are part of the app. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option." = "Die tägliche Herausforderung, Daten wiederherstellen und Anfrage in Statistiken brauchen eine Internetverbindung, deshalb fragt die App dein Gerät, ob es eine hat. Dafür sendet sie nichts. Die unbegrenzten Modi und die Minispiele, also die Flughafenmodi und Finde den Hochstapler, funktionieren ohne Internet, da alle Bilder Teil der App sind. Die App sendet uns keine Informationen und öffnet eine Website oder deine E-Mail-App nur, wenn du auf einen Link oder eine Meldeoption tippst.";
+"The Daily Challenge, Restore Data and Request in Statistics require an internet connection, so the app asks your device whether it has one. It does not send anything to check this. The Unlimited modes and the Minigames, which are the Airport modes and Impostor Spot, work without the internet, since all images are part of the app. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option. When you share a result, your device passes its text to the app you choose." = "Die tägliche Herausforderung, Daten wiederherstellen und Anfrage in Statistiken brauchen eine Internetverbindung, deshalb fragt die App dein Gerät, ob es eine hat. Dafür sendet sie nichts. Die unbegrenzten Modi und die Minispiele, also die Flughafenmodi und Finde den Hochstapler, funktionieren ohne Internet, da alle Bilder Teil der App sind. Die App sendet uns keine Informationen und öffnet eine Website oder deine E-Mail-App nur, wenn du auf einen Link oder eine Meldeoption tippst. Wenn du ein Ergebnis teilst, übergibt dein Gerät den Text an die App, die du auswählst.";
 "Language" = "Sprache";
 "The app looks at the language of your device so that it can use the same one. You can choose another one in Settings. All translations are part of the app, so nothing is sent anywhere to translate it. The widgets always use the language of your device." = "Die App schaut nach der Sprache deines Geräts, damit sie dieselbe verwenden kann. In Einstellungen kannst du eine andere wählen. Alle Übersetzungen sind Teil der App, zum Übersetzen wird also nichts versendet. Die Widgets verwenden immer die Sprache deines Geräts.";
 "Searching" = "Suche";
@@ -338,6 +338,12 @@
 "Information" = "Informationen";
 "Data management" = "Datenverwaltung";
 "Help and Legal" = "Hilfe und Rechtliches";
+"I completed today's JetSpotter challenge" = "Ich habe die heutige JetSpotter-Herausforderung";
+"for %@ on %@!" = "für %@ am %@ geschafft!";
+"Guesses used: %@" = "Benötigte Versuche: %@";
+"Jet Airliner" = "Düsenverkehrsflugzeug";
+"Turboprop" = "Turboprop";
+"Share Result" = "Ergebnis teilen";
 "Your JetSpotter Rating" = "Deine JetSpotter-Wertung";
 "Puzzles done: %@" = "Gelöste Rätsel: %@";
 "Total guesses" = "Versuche insgesamt";
@@ -449,8 +455,6 @@
 "All Pages" = "Alle Seiten";
 "Go straight to Home, Daily, Unlimited or Minigames." = "Direkt zu Start, Täglich, Unbegrenzt oder Minispiele.";
 "The time until the next challenge, and whether you completed this one." = "Die Zeit bis zur nächsten Herausforderung und ob du diese geschafft hast.";
-"Jet Airliner" = "Düsenverkehrsflugzeug";
-"Turboprop" = "Turboprop";
 "Next one in" = "Nächste in";
 "Not completed" = "Nicht geschafft";
 "Tap to play" = "Zum Spielen tippen";

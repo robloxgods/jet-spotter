@@ -126,6 +126,9 @@ struct GuessingGameView: View {
             .buttonStyle(GameButtonStyle())
             .noConnectionPopup(isPresented: $isShowingNoConnection)
         } else if game.challenge != nil {
+            if let text = game.shareText {
+                ShareResultButton(text: text)
+            }
             Text("The next Daily Challenge starts at midnight UTC.".translated)
                 .font(.subheadline)
                 .foregroundStyle(.secondary)

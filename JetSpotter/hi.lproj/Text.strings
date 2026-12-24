@@ -268,7 +268,7 @@
 "Copying" = "कॉपी करना";
 "When you copy your Save Key, User ID or our email address, it goes to your device's clipboard. If you use the same Apple Account on several devices, Apple may share the clipboard between them. The app only reads the clipboard when you choose to paste." = "जब आप अपनी सेव कुंजी, यूज़र ID या हमारा ईमेल पता कॉपी करते हैं, तो वह आपके डिवाइस के क्लिपबोर्ड में जाता है। अगर आप कई डिवाइस पर एक ही Apple खाता इस्तेमाल करते हैं, तो Apple उनके बीच क्लिपबोर्ड साझा कर सकता है। ऐप क्लिपबोर्ड तभी पढ़ता है जब आप पेस्ट करना चुनते हैं।";
 "Internet use" = "इंटरनेट का उपयोग";
-"The Daily Challenge, Restore Data and Request in Statistics require an internet connection, so the app asks your device whether it has one. It does not send anything to check this. The Unlimited modes and the Minigames, which are the Airport modes and Impostor Spot, work without the internet, since all images are part of the app. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option." = "दैनिक चुनौती, डेटा बहाल करें और आँकड़े में अनुरोध के लिए इंटरनेट कनेक्शन ज़रूरी है, इसलिए ऐप आपके डिवाइस से पूछता है कि कनेक्शन है या नहीं। इसे जाँचने के लिए वह कुछ नहीं भेजता। असीमित मोड और मिनीगेम, यानी हवाई अड्डा मोड और बहरूपिया पहचानें, बिना इंटरनेट के चलते हैं क्योंकि सभी तस्वीरें ऐप का हिस्सा हैं। ऐप हमें कोई जानकारी नहीं भेजता, और किसी वेबसाइट या आपके ईमेल ऐप पर तभी जाता है जब आप किसी लिंक या रिपोर्ट के विकल्प पर टैप करते हैं।";
+"The Daily Challenge, Restore Data and Request in Statistics require an internet connection, so the app asks your device whether it has one. It does not send anything to check this. The Unlimited modes and the Minigames, which are the Airport modes and Impostor Spot, work without the internet, since all images are part of the app. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option. When you share a result, your device passes its text to the app you choose." = "दैनिक चुनौती, डेटा बहाल करें और आँकड़े में अनुरोध के लिए इंटरनेट कनेक्शन ज़रूरी है, इसलिए ऐप आपके डिवाइस से पूछता है कि कनेक्शन है या नहीं। इसे जाँचने के लिए वह कुछ नहीं भेजता। असीमित मोड और मिनीगेम, यानी हवाई अड्डा मोड और बहरूपिया पहचानें, बिना इंटरनेट के चलते हैं क्योंकि सभी तस्वीरें ऐप का हिस्सा हैं। ऐप हमें कोई जानकारी नहीं भेजता, और किसी वेबसाइट या आपके ईमेल ऐप पर तभी जाता है जब आप किसी लिंक या रिपोर्ट के विकल्प पर टैप करते हैं। जब आप कोई परिणाम साझा करते हैं, तो आपका डिवाइस उसका टेक्स्ट आपके चुने हुए ऐप को देता है।";
 "Language" = "भाषा";
 "The app looks at the language of your device so that it can use the same one. You can choose another one in Settings. All translations are part of the app, so nothing is sent anywhere to translate it. The widgets always use the language of your device." = "ऐप आपके डिवाइस की भाषा देखता है ताकि वही भाषा इस्तेमाल कर सके। आप सेटिंग्स में दूसरी भाषा चुन सकते हैं। सभी अनुवाद ऐप का हिस्सा हैं, इसलिए अनुवाद के लिए कहीं कुछ नहीं भेजा जाता। विजेट हमेशा आपके डिवाइस की भाषा इस्तेमाल करते हैं।";
 "Searching" = "खोज";
@@ -338,6 +338,12 @@
 "Information" = "जानकारी";
 "Data management" = "डेटा प्रबंधन";
 "Help and Legal" = "सहायता और कानूनी जानकारी";
+"I completed today's JetSpotter challenge" = "मैंने आज की JetSpotter चुनौती पूरी की!";
+"for %@ on %@!" = "%@, %@";
+"Guesses used: %@" = "इस्तेमाल किए गए अनुमान: %@";
+"Jet Airliner" = "जेट विमान";
+"Turboprop" = "टर्बोप्रॉप";
+"Share Result" = "परिणाम साझा करें";
 "Your JetSpotter Rating" = "आपकी JetSpotter रेटिंग";
 "Puzzles done: %@" = "हल की गई पहेलियाँ: %@";
 "Total guesses" = "कुल अनुमान";
@@ -449,8 +455,6 @@
 "All Pages" = "सभी पेज";
 "Go straight to Home, Daily, Unlimited or Minigames." = "सीधे होम, दैनिक, असीमित या मिनीगेम पर जाएँ।";
 "The time until the next challenge, and whether you completed this one." = "अगली चुनौती तक का समय, और आपने यह चुनौती पूरी की या नहीं।";
-"Jet Airliner" = "जेट विमान";
-"Turboprop" = "टर्बोप्रॉप";
 "Next one in" = "अगली चुनौती में";
 "Not completed" = "पूरा नहीं हुआ";
 "Tap to play" = "खेलने के लिए टैप करें";

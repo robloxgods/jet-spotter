@@ -268,7 +268,7 @@
 "Copying" = "コピー";
 "When you copy your Save Key, User ID or our email address, it goes to your device's clipboard. If you use the same Apple Account on several devices, Apple may share the clipboard between them. The app only reads the clipboard when you choose to paste." = "セーブキー、ユーザーID、私たちのメールアドレスをコピーすると、デバイスのクリップボードに入ります。複数のデバイスで同じApple Accountを使っている場合、Appleがクリップボードを共有することがあります。Appがクリップボードを読み取るのは、あなたがペーストを選んだときだけです。";
 "Internet use" = "インターネットの使用";
-"The Daily Challenge, Restore Data and Request in Statistics require an internet connection, so the app asks your device whether it has one. It does not send anything to check this. The Unlimited modes and the Minigames, which are the Airport modes and Impostor Spot, work without the internet, since all images are part of the app. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option." = "デイリーチャレンジ、データを復元、統計のリクエストにはインターネット接続が必要なため、Appは接続があるかどうかをデバイスに確認します。その確認のために何かを送信することはありません。無制限モードとミニゲーム（空港モードと偽物を探せ）は、すべての画像がAppに含まれているため、インターネットなしで動作します。Appは私たちに情報を送信せず、リンクや報告のオプションをタップしたときだけWebサイトやメールAppを開きます。";
+"The Daily Challenge, Restore Data and Request in Statistics require an internet connection, so the app asks your device whether it has one. It does not send anything to check this. The Unlimited modes and the Minigames, which are the Airport modes and Impostor Spot, work without the internet, since all images are part of the app. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option. When you share a result, your device passes its text to the app you choose." = "デイリーチャレンジ、データを復元、統計のリクエストにはインターネット接続が必要なため、Appは接続があるかどうかをデバイスに確認します。その確認のために何かを送信することはありません。無制限モードとミニゲーム（空港モードと偽物を探せ）は、すべての画像がAppに含まれているため、インターネットなしで動作します。Appは私たちに情報を送信せず、リンクや報告のオプションをタップしたときだけWebサイトやメールAppを開きます。結果を共有すると、デバイスがそのテキストを選択したAppに渡します。";
 "Language" = "言語";
 "The app looks at the language of your device so that it can use the same one. You can choose another one in Settings. All translations are part of the app, so nothing is sent anywhere to translate it. The widgets always use the language of your device." = "Appは、同じ言語を使えるようにデバイスの言語を確認します。設定で別の言語を選べます。翻訳はすべてAppに含まれているため、翻訳のために何かが送信されることはありません。ウィジェットは常にデバイスの言語を使います。";
 "Searching" = "検索";
@@ -338,6 +338,12 @@
 "Information" = "情報";
 "Data management" = "データ管理";
 "Help and Legal" = "ヘルプと法的情報";
+"I completed today's JetSpotter challenge" = "今日のJetSpotterチャレンジをクリアしました！";
+"for %@ on %@!" = "%@（%@）";
+"Guesses used: %@" = "使った回答数：%@";
+"Jet Airliner" = "ジェット旅客機";
+"Turboprop" = "ターボプロップ機";
+"Share Result" = "結果を共有";
 "Your JetSpotter Rating" = "あなたのJetSpotterレーティング";
 "Puzzles done: %@" = "解いたパズル：%@";
 "Total guesses" = "回答の合計";
@@ -449,8 +455,6 @@
 "All Pages" = "すべてのページ";
 "Go straight to Home, Daily, Unlimited or Minigames." = "ホーム、デイリー、無制限、ミニゲームへ直接移動します。";
 "The time until the next challenge, and whether you completed this one." = "次のチャレンジまでの時間と、今回のチャレンジを完了したかどうか。";
-"Jet Airliner" = "ジェット旅客機";
-"Turboprop" = "ターボプロップ機";
 "Next one in" = "次まであと";
 "Not completed" = "未完了";
 "Tap to play" = "タップしてプレイ";
