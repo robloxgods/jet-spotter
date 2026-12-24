@@ -2,12 +2,16 @@ import SwiftUI
 
 struct StatisticsView: View {
     private let statistics = Statistics.shared
+    @State private var filledLevelBar = 0.0
 
     var body: some View {
+        let level = PlayerLevel(rating: statistics.score)
         List {
             Section {
                 row("Your JetSpotter Rating", statistics.score, \.score)
                     .font(.title3.bold())
+                    .listRowSeparator(.hidden)
+                LevelBar(level: level, filled: filledLevelBar)
             }
 
             ForEach(UnlimitedCategory.allCases) { category in
@@ -71,6 +75,17 @@ struct StatisticsView: View {
         }
         .navigationTitle(SettingsPage.statistics.rawValue)
         .navigationBarTitleDisplayMode(.inline)
+        // Fills up again every time the page opens. It waits until the list has made the bar and the
+        // page has slid in, since the bar would start out full otherwise.
+        .task {
+            try? await Task.sleep(for: .seconds(0.4))
+            guard !Task.isCancelled else { return }
+            withAnimation(.easeInOut(duration: 1)) { filledLevelBar = level.progress }
+        }
+        .onDisappear { filledLevelBar = 0 }
+        .onChange(of: level) {
+            withAnimation(.easeInOut(duration: 1)) { filledLevelBar = level.progress }
+        }
     }
 
     private var saveKey: some View {
