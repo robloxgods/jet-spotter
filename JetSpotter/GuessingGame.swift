@@ -27,9 +27,13 @@ final class GuessingGame {
         let guesses: [[GuessField: String]]
         let selection: [GuessField: String]
         let outcome: Outcome
+        /// The highest id in the list back then. Missing in older saves.
+        let newest: Int?
     }
 
     static let maxGuesses = 5
+    /// The highest id there was before saves included it.
+    private static let newestInOlderSaves = 300
     /// How far the photo is zoomed in for each guess. The last guess shows all of it.
     private static let zoomLevels: [Double] = [6, 4, 2.5, 1.6, 1]
     private static var sessions: [UnlimitedMode: GuessingGame] = [:]
@@ -244,7 +248,8 @@ final class GuessingGame {
             upcoming: upcoming.map(\.id),
             guesses: guesses,
             selection: selection,
-            outcome: outcome
+            outcome: outcome,
+            newest: list.map(\.id).max()
         )
         defaults.set(try? JSONEncoder().encode(round), forKey: saveKey)
     }
@@ -260,6 +265,11 @@ final class GuessingGame {
         let byID = Dictionary(uniqueKeysWithValues: list.map { ($0.id, $0) })
         aircraft = current
         upcoming = round.upcoming.compactMap { byID[$0] }
+        // Aircraft that an update added since then are mixed in, instead of coming after all the others.
+        let added = list.filter { $0.id > round.newest ?? Self.newestInOlderSaves }
+        if challenge == nil, !added.isEmpty {
+            upcoming = (upcoming + added).shuffled()
+        }
         guesses = round.guesses
         outcome = round.outcome
         selection = round.selection
