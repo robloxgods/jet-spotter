@@ -50,7 +50,7 @@ struct LegalDocument {
     let updated: String
     let sections: [Section]
 
-    static let terms = LegalDocument(page: .terms, updated: "December 23, 2026", sections: [
+    static let terms = LegalDocument(page: .terms, updated: "December 24, 2026", sections: [
         Section(
             title: "Using JetSpotter",
             text: "JetSpotter is a plane spotting guessing game for iPhone and iPad. By using the app, you agree to these terms. If you do not agree with them, please do not use the app."
@@ -101,7 +101,7 @@ struct LegalDocument {
         ),
     ])
 
-    static let privacy = LegalDocument(page: .privacy, updated: "December 23, 2026", sections: [
+    static let privacy = LegalDocument(page: .privacy, updated: "December 24, 2026", sections: [
         Section(
             title: "In short",
             text: "JetSpotter does not collect any personal information. There are no accounts, no ads, no analytics and no tracking."
@@ -109,6 +109,10 @@ struct LegalDocument {
         Section(
             title: "What is saved on your device",
             text: "The app saves your theme, text size and app icon, your choices under Options in Settings, a random User ID, the last page you opened, your current round in each aircraft and airport mode, including your guesses, and your statistics and JetSpotter Rating. This stays on your device and is not sent to us. It may be part of your own device backups. You can delete all of it in Settings with Erase all Data, or by deleting the app."
+        ),
+        Section(
+            title: "Widgets",
+            text: "The app saves on your device whether you finished today's Daily Challenges, so its widgets can show it. This is not sent to us. It is kept in your device's keychain, which may keep it after you delete the app. Anyone who can see your Home Screen can see your widgets."
         ),
         Section(
             title: "Save Key",
@@ -120,7 +124,7 @@ struct LegalDocument {
         ),
         Section(
             title: "Internet use",
-            text: "The Daily Challenge requires an internet connection, so the app asks your device whether it has one. The Unlimited and Airport modes work without the internet, since all images are part of the app. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option."
+            text: "The Daily Challenge and Restore Data require an internet connection, so the app asks your device whether it has one. It does not send anything to check this. The Unlimited and Airport modes work without the internet, since all images are part of the app. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option."
         ),
         Section(
             title: "Location and device information",

@@ -1,24 +1,6 @@
 import SwiftUI
 
-enum AppTab: String, CaseIterable, Codable, Identifiable {
-    case home = "Home"
-    case daily = "Daily"
-    case unlimited = "Unlimited"
-    case airports = "Airports"
-    case settings = "Settings"
-
-    var id: Self { self }
-
-    var icon: String {
-        switch self {
-        case .home: "house"
-        case .daily: "calendar"
-        case .unlimited: "infinity"
-        case .airports: "airplane.departure"
-        case .settings: "gearshape"
-        }
-    }
-
+extension AppTab {
     @ViewBuilder
     var page: some View {
         switch self {
@@ -57,6 +39,7 @@ struct ContentView: View {
     @AppStorage(AppTheme.storageKey) private var theme: AppTheme = .system
     @AppStorage(TextSize.storageKey) private var textSize: TextSize = .normal
     @Environment(\.dynamicTypeSize) private var deviceTextSize
+    @Environment(\.scenePhase) private var scenePhase
     @Environment(SceneDelegate.self) private var sceneDelegate: SceneDelegate?
     @AppStorage(MenuBarPosition.storageKey) private var menuBarPosition: MenuBarPosition = .middle
     @AppStorage(MenuBarHiding.storageKey) private var hidesMenuBar = false
@@ -91,11 +74,24 @@ struct ContentView: View {
         .environment(\.appTextSize, textSize.applied(to: deviceTextSize))
         .preferredColorScheme(theme.colorScheme)
         .onChange(of: navigation.openPage) { Haptics.play(.press) }
-        .onChange(of: sceneDelegate?.requestedTab, initial: true) {
-            if let tab = sceneDelegate?.takeRequest() { navigation.open(tab) }
+        .onChange(of: sceneDelegate?.requestedPlace, initial: true) {
+            if let place = sceneDelegate?.takeRequest() { navigation.go(to: place) }
         }
+        .onChange(of: canOpenWidgetRequest, initial: true) { openWidgetRequest() }
         .onChange(of: theme) { Haptics.play(.selection) }
         .onChange(of: textSize) { Haptics.play(.selection) }
+    }
+
+    /// Only a window that is on the screen opens it, since an iPad can have more than one.
+    private var canOpenWidgetRequest: Bool {
+        WidgetRequest.shared.place != nil && scenePhase != .background
+    }
+
+    private func openWidgetRequest() {
+        guard canOpenWidgetRequest, let place = WidgetRequest.shared.place else { return }
+        WidgetRequest.shared.place = nil
+        sceneDelegate?.closePopups()
+        navigation.go(to: place)
     }
 
     private var bottomTabs: some View {

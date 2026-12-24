@@ -1,32 +1,5 @@
 import SwiftUI
 
-enum AirportMode: String, CaseIterable, Codable, Identifiable {
-    case image, satellite
-
-    var id: Self { self }
-
-    var title: String {
-        switch self {
-        case .image: "Image Guess"
-        case .satellite: "Satellite Image"
-        }
-    }
-
-    var details: String {
-        switch self {
-        case .image: "Guess the airport from a picture!"
-        case .satellite: "Guess the airport from the satellite view!"
-        }
-    }
-
-    var photo: String {
-        switch self {
-        case .image: "MenuAirportImage"
-        case .satellite: "MenuAirportSatellite"
-        }
-    }
-}
-
 struct AirportsView: View {
     @Environment(AppNavigation.self) private var navigation
 
@@ -36,7 +9,7 @@ struct AirportsView: View {
             BannerPage(
                 name: "Airports",
                 photo: "MenuAirports",
-                details: "Can you guess the airport?"
+                details: AppTab.airports.details
             ) {
                 VStack(spacing: 14) {
                     ForEach(AirportMode.allCases) { mode in

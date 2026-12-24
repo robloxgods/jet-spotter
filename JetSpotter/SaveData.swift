@@ -73,6 +73,7 @@ extension SaveData {
         for (mode, id) in airports { AirportGame.session(for: mode).start(with: id) }
         AppIconChoice.shared.change(to: settings.icon)
         Orientation.update()
+        GuessingGame.updateWidgets()
     }
 
     /// Makes the app like it was just installed.
@@ -81,6 +82,7 @@ extension SaveData {
         Statistics.shared.replace(with: Statistics.Summary(), from: DailyChallenge.today)
         AppIconChoice.shared.change(to: .concorde)
         Orientation.update()
+        GuessingGame.updateWidgets()
     }
 
     private static func removeAll(from defaults: UserDefaults, except kept: Set<String>) {
@@ -94,14 +96,7 @@ extension SaveData {
 
 // MARK: - Places
 
-/// The pages outside of Settings.
-enum AppPlace: String, CaseIterable {
-    case home
-    case daily, dailyJets, dailyTurboprops
-    case unlimited, easy, medium, hard, expert, airlines
-    case turbopropBeginner, turbopropIntermediate, turbopropAdvanced
-    case airports, airportImage, airportSatellite
-
+extension AppPlace {
     /// Nil for Settings.
     init?(tab: AppTab, page: AppPage?) {
         guard tab != .settings,

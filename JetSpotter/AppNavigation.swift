@@ -42,6 +42,8 @@ final class AppNavigation {
 
     /// The part of the Unlimited page to scroll to when it opens.
     var unlimitedTarget: UnlimitedCategory?
+    /// The challenge a widget asked for. The Daily page opens it, after checking the connection.
+    var requestedChallenge: DailyChallenge.Kind?
 
     private let defaults: UserDefaults
 
@@ -69,6 +71,19 @@ final class AppNavigation {
         case .home: break
         }
         self.tab = tab
+    }
+
+    /// Opens a page for a widget or a Home Screen button.
+    func go(to place: AppPlace) {
+        switch place.page {
+        case .airport: airportsPath = [place.page].compactMap(\.self)
+        case .unlimited: unlimitedPath = [place.page].compactMap(\.self)
+        case .daily(let challenge):
+            open(.daily)
+            requestedChallenge = challenge.kind
+        case .settings, nil: open(place.tab)
+        }
+        tab = place.tab
     }
 
     func openUnlimited(at category: UnlimitedCategory) {

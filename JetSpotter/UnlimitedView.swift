@@ -10,7 +10,7 @@ struct UnlimitedView: View {
                 BannerPage(
                     name: "Unlimited",
                     photo: "MenuUnlimited",
-                    details: "Go through any amount of aircraft to practice your skills!"
+                    details: AppTab.unlimited.details
                 ) {
                     VStack(spacing: 28) {
                         ForEach(UnlimitedCategory.allCases) { category in

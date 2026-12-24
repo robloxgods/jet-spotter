@@ -24,14 +24,23 @@ final class Connection {
 extension View {
     func noConnectionPopup(isPresented: Binding<Bool>) -> some View {
         popup(isPresented: isPresented) { close in
-            PopupText(
-                title: "No Connection",
-                details: "Playing the daily challenge requires an internet connection. Check your connection and try again."
-            )
-            PopupButton("OK", .white, action: close)
+            NoConnectionMessage(action: "Playing the daily challenge", close: close)
         }
-        .onChange(of: isPresented.wrappedValue) { _, isShown in
-            if isShown { Haptics.play(.noConnection) }
-        }
+    }
+}
+
+/// The inside of a popup.
+struct NoConnectionMessage: View {
+    /// What can't be done, such as "Restoring data".
+    let action: String
+    let close: () -> Void
+
+    var body: some View {
+        PopupText(
+            title: "No Connection",
+            details: "\(action) requires an internet connection. Check your connection and try again."
+        )
+        .onAppear { Haptics.play(.noConnection) }
+        PopupButton("OK", .white, action: close)
     }
 }

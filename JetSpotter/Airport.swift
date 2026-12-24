@@ -23,7 +23,7 @@ struct Airport: Decodable, Identifiable, Sendable {
     var nameAndCode: String { "\(location) (\(iata))" }
 
     static let all: [Airport] = {
-        guard let url = Bundle.main.url(forResource: "airports", withExtension: "json") else {
+        guard let url = Bundle.app.url(forResource: "airports", withExtension: "json") else {
             fatalError("airports.json is missing from the app")
         }
         do {

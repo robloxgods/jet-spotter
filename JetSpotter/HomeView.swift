@@ -9,7 +9,7 @@ struct HomeView: View {
             BannerPage(
                 name: "Home",
                 photo: "MenuHome",
-                details: "Welcome to JetSpotter, the plane spotting guessing game!"
+                details: AppTab.home.details
             ) {
                 VStack(spacing: 24) {
                     HomeButtons()

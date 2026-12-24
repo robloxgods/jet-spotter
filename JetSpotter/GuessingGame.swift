@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import WidgetKit
 
 /// The guessing game for one Unlimited mode, or for a daily challenge. The round is saved after every change,
 /// so it is still there after leaving the page or closing the app.
@@ -82,6 +83,29 @@ final class GuessingGame {
               round.outcome == .playing
         else { return nil }
         return round.aircraft
+    }
+
+    /// Tells the daily widgets how today's challenges went.
+    static func updateWidgets(defaults: UserDefaults = .standard) {
+        func result(of kind: DailyChallenge.Kind) -> DailyProgress.Result {
+            let key = "\(dailyKeyPrefix(kind))\(DailyChallenge.today)"
+            let round = defaults.data(forKey: key).flatMap { try? JSONDecoder().decode(SavedRound.self, from: $0) }
+            return switch round?.outcome {
+            case .playing, nil: .notCompleted
+            case .won: .completed
+            case .lost: .outOfGuesses
+            }
+        }
+        let progress = DailyProgress(
+            day: DailyChallenge.today,
+            jets: result(of: .jets),
+            turboprops: result(of: .turboprops)
+        )
+        guard progress != DailyProgress.shared else { return }
+        progress.share()
+        for kind in DailyChallenge.Kind.allCases {
+            WidgetCenter.shared.reloadTimelines(ofKind: kind.widgetName)
+        }
     }
 
     /// Call this after replacing the saved rounds.
@@ -176,6 +200,7 @@ final class GuessingGame {
             case .won: statistics.recordWin(of: challenge, guessesLeft: guessesLeft)
             case .lost: statistics.recordLoss(of: challenge)
             }
+            if outcome != .playing { Self.updateWidgets() }
         } else if outcome == .won {
             statistics.recordWin(in: mode, guessesLeft: guessesLeft)
         }

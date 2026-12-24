@@ -49,7 +49,7 @@ struct TutorialView: View {
             Section("Your progress") {
                 step("chart.bar", "Statistics", "See your JetSpotter Rating, solved puzzles and daily streaks in Settings under Statistics.")
                 step("key", "Save Key", "This code at the bottom of Statistics holds your statistics, settings and current puzzles. Tap it to copy it, and keep it somewhere safe. It changes as you play, so copy a new one now and then.")
-                step("arrow.counterclockwise", "Restore Data", "Enter a Save Key in Settings to bring back that save, also on another device. It replaces your current data, and guesses on open puzzles start over.")
+                step("arrow.counterclockwise", "Restore Data", "Enter a Save Key in Settings to bring back that save, also on another device. You need an internet connection for this. It replaces your current data, and guesses on open puzzles start over.")
                 step("trash", "Erase all Data", "This resets the whole app. Copy your Save Key first if you may want your progress back.")
             }
 
@@ -62,6 +62,7 @@ struct TutorialView: View {
                     Text("Every win adds to your JetSpotter Rating. In the aircraft modes, harder modes and more guesses left give more points, and losing never takes any away.")
                     Text("Your round is saved in every mode, so you can leave and come back to it.")
                     Text("Hold the JetSpotter icon on your Home Screen to go straight to Daily or Unlimited.")
+                    Text("There are JetSpotter widgets for your Home Screen, and one for your Lock Screen. The daily ones show the time until the next challenge and whether you completed it.")
                 }
                 .font(.subheadline)
             }

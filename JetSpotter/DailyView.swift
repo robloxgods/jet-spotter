@@ -12,7 +12,7 @@ struct DailyView: View {
             BannerPage(
                 name: "Daily",
                 photo: "MenuDaily",
-                details: "Come back every day for new aircraft to guess!"
+                details: AppTab.daily.details
             ) {
                 VStack(spacing: 20) {
                     ForEach(DailyChallenge.Kind.allCases) { kind in
@@ -28,6 +28,7 @@ struct DailyView: View {
         }
         .noConnectionPopup(isPresented: $isShowingNoConnection)
         .onChange(of: Connection.shared.isOffline, initial: true) { checkReopenedPage() }
+        .onChange(of: navigation.requestedChallenge, initial: true) { openRequestedChallenge() }
     }
 
     private func open(_ challenge: DailyChallenge) {
@@ -38,7 +39,14 @@ struct DailyView: View {
         }
     }
 
-    /// "Restart on last page" can open the challenge without the button, so that is checked too.
+    /// A widget asked for it.
+    private func openRequestedChallenge() {
+        guard let kind = navigation.requestedChallenge else { return }
+        navigation.requestedChallenge = nil
+        open(DailyChallenge(kind: kind, day: DailyChallenge.today))
+    }
+
+    /// "Restart on last page" and widgets open the challenge before iOS answers, so that is checked too.
     /// Losing the connection later doesn't close the challenge; its Guess button checks instead.
     private func checkReopenedPage() {
         guard !hasCheckedReopenedPage, let isOffline = Connection.shared.isOffline else { return }

@@ -40,7 +40,7 @@ struct Aircraft: Decodable, Identifiable, Sendable {
     static let turboprops = load("turboprops")
 
     private static func load(_ file: String) -> [Aircraft] {
-        guard let url = Bundle.main.url(forResource: file, withExtension: "json") else {
+        guard let url = Bundle.app.url(forResource: file, withExtension: "json") else {
             fatalError("\(file).json is missing from the app")
         }
         do {
