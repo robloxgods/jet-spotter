@@ -1,7 +1,7 @@
 import SwiftUI
 import WidgetKit
 
-/// The two airport modes. The space around them opens the Airports page.
+/// The two airport modes. The space around them opens the Minigames page.
 struct AirportsWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(
@@ -11,7 +11,7 @@ struct AirportsWidget: Widget {
             }
         ) { entry in
             VStack(alignment: .leading, spacing: 7) {
-                Text(AppTab.airports.rawValue)
+                Text("Airports")
                     .font(.headline)
                     .padding(.leading, 4)
                 ForEach(Array(zip(AirportMode.allCases, entry.photos)), id: \.0) { mode, photo in
@@ -22,7 +22,7 @@ struct AirportsWidget: Widget {
                 }
             }
             .padding(12)
-            .widgetURL(AppPlace.airports.link)
+            .widgetURL(AppPlace.minigames.link)
             .widgetBackground()
         }
         .configurationDisplayName("Airports")

@@ -7,7 +7,7 @@ extension AppTab {
         case .home: HomeView()
         case .daily: DailyView()
         case .unlimited: UnlimitedView()
-        case .airports: AirportsView()
+        case .minigames: MinigamesView()
         case .settings: SettingsView()
         }
     }
@@ -21,6 +21,7 @@ extension AppPage {
             case .daily(let challenge): GuessingGameView(game: .daily(challenge))
             case .unlimited(let mode): GuessingGameView(game: .session(for: mode))
             case .airport(let mode): AirportGuessView(game: .session(for: mode))
+            case .impostor(let mode): ImpostorSpotView(game: .session(for: mode))
             case .settings(.tutorial): TutorialView()
             case .settings(.statistics): StatisticsView()
             case .settings(.appInfo): AppInfoView()
@@ -97,7 +98,7 @@ struct ContentView: View {
     private var bottomTabs: some View {
         TabView(selection: $navigation.tab) {
             ForEach(AppTab.allCases) { tab in
-                Tab(tab.rawValue, systemImage: tab.icon, value: tab) {
+                Tab(tab.title, systemImage: tab.icon, value: tab) {
                     tab.page
                         .toolbarVisibility(hidesNormalMenuBar ? .hidden : .automatic, for: .tabBar)
                 }
@@ -129,7 +130,7 @@ struct ContentView: View {
     private var sidebar: some View {
         NavigationSplitView(columnVisibility: $columnVisibility) {
             List(AppTab.allCases, selection: sidebarSelection) { tab in
-                Label(tab.rawValue, systemImage: tab.icon)
+                Label(tab.title, systemImage: tab.icon)
             }
             .navigationTitle("JetSpotter")
             .navigationSplitViewColumnWidth(240)

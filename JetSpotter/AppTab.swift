@@ -4,17 +4,20 @@ enum AppTab: String, CaseIterable, Codable, Identifiable {
     case home = "Home"
     case daily = "Daily"
     case unlimited = "Unlimited"
-    case airports = "Airports"
+    /// Still saved under its old name, so a page saved by an older version opens.
+    case minigames = "Airports"
     case settings = "Settings"
 
     var id: Self { self }
+
+    var title: String { self == .minigames ? "Minigames" : rawValue }
 
     var icon: String {
         switch self {
         case .home: "house"
         case .daily: "calendar"
         case .unlimited: "infinity"
-        case .airports: "airplane.departure"
+        case .minigames: "gamecontroller"
         case .settings: "gearshape"
         }
     }
@@ -25,7 +28,7 @@ enum AppTab: String, CaseIterable, Codable, Identifiable {
         case .home: "Welcome to JetSpotter, the plane spotting guessing game!"
         case .daily: "Come back every day for new aircraft to guess!"
         case .unlimited: "Go through any amount of aircraft to practice your skills!"
-        case .airports: "Can you guess the airport?"
+        case .minigames: "Play challenges, guess airports, and more!"
         case .settings: "Configure settings and appearance!"
         }
     }

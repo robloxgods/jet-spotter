@@ -91,6 +91,7 @@ extension SaveData {
         for key in saved.keys where !kept.contains(key) { defaults.removeObject(forKey: key) }
         GuessingGame.closeSessions()
         AirportGame.closeSessions()
+        ImpostorGame.closeSessions()
     }
 }
 
@@ -109,7 +110,7 @@ extension AppPlace {
         switch self {
         case .home: .home
         case .daily, .dailyJets, .dailyTurboprops: .daily
-        case .airports, .airportImage, .airportSatellite: .airports
+        case .minigames, .airportImage, .airportSatellite, .impostorJets, .impostorTurboprops, .impostorMixed: .minigames
         default: .unlimited
         }
     }
@@ -117,11 +118,14 @@ extension AppPlace {
     /// Nil for the first page of a tab.
     var page: AppPage? {
         switch self {
-        case .home, .daily, .unlimited, .airports: nil
+        case .home, .daily, .unlimited, .minigames: nil
         case .dailyJets: .daily(DailyChallenge(kind: .jets, day: DailyChallenge.today))
         case .dailyTurboprops: .daily(DailyChallenge(kind: .turboprops, day: DailyChallenge.today))
         case .airportImage: .airport(.image)
         case .airportSatellite: .airport(.satellite)
+        case .impostorJets: .impostor(.jets)
+        case .impostorTurboprops: .impostor(.turboprops)
+        case .impostorMixed: .impostor(.mixed)
         default: UnlimitedMode(rawValue: rawValue).map(AppPage.unlimited)
         }
     }

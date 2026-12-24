@@ -168,6 +168,17 @@
     }
   },
   {
+    "image": "MenuMinigames",
+    "aircraft": "Boeing 727-200 Adv., Delta Air Lines",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Boeing_727-247-Adv,_Delta_Air_Lines_AN0200778.jpg",
+      "author": "JetPix",
+      "license": "GFDL 1.2",
+      "licenseUrl": "https://www.gnu.org/licenses/old-licenses/fdl-1.2.html"
+    }
+  },
+  {
     "image": "MenuAirports",
     "aircraft": "Toronto Pearson International Airport",
     "source": {
@@ -200,6 +211,18 @@
       "author": "NASA Johnson Space Center",
       "license": "Public domain",
       "licenseUrl": "",
+      "changes": "Cropped"
+    }
+  },
+  {
+    "image": "MenuImpostor",
+    "aircraft": "Tupolev Tu-144, Aeroflot",
+    "source": {
+      "website": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:TU_144_Sinsheim_side.JPG",
+      "author": "Neodarkshadow",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
       "changes": "Cropped"
     }
   }

@@ -108,7 +108,10 @@ final class SaveKeyChanges {
 ///
 /// Changing anything here makes older keys unreadable, unless they get their own steps by version.
 /// New modes, places and choices also count as a change.
+///
+/// Version 0 is from before Impostor Spot. New keys are always made in the newest version.
 private struct SaveKeyLayout {
+    private static let newestVersion = 1
     static let changes = 64
     static let maxRounds = SaveData.unlimitedModes.count + AirportMode.allCases.count
     static let fullPrecision = 19
@@ -139,9 +142,9 @@ private struct SaveKeyLayout {
 
     /// Returns false if the key is from a version this app doesn't know.
     mutating func run(_ data: inout SaveData) -> Bool {
-        var version = 0
+        var version = Self.newestVersion
         coder.code(&version, below: 4)
-        guard version == 0 else { return false }
+        guard version <= Self.newestVersion else { return false }
         coder.code(&change, below: Self.changes)
         var isRounded = precision < Self.fullPrecision
         coder.choose(&isRounded, from: [false, true])
@@ -151,8 +154,9 @@ private struct SaveKeyLayout {
         data.day = day + 20_000
 
         run(&data.settings)
-        coder.choose(&data.place, from: AppPlace.allCases)
-        run(&data.statistics)
+        // The first version had 16 places.
+        coder.choose(&data.place, from: version == 0 ? Array(AppPlace.allCases.prefix(16)) : AppPlace.allCases)
+        run(&data.statistics, impostorModes: version == 0 ? [] : ImpostorMode.allCases)
 
         // Lists that grow with an update get more room. The key says how much, so older keys still work.
         var growth = Self.growth
@@ -183,13 +187,14 @@ private struct SaveKeyLayout {
         coder.choose(&settings.usesMiles, from: [false, true])
     }
 
-    private mutating func run(_ statistics: inout Statistics.Summary) {
+    private mutating func run(_ statistics: inout Statistics.Summary, impostorModes: [ImpostorMode]) {
         // The rating is never rounded.
         coder.code(&statistics.score, maxDigits: 27, precision: 27)
         let modes = SaveData.unlimitedModes, airportModes = AirportMode.allCases, kinds = DailyChallenge.Kind.allCases
         var counts = modes.map { statistics.solved[$0] ?? 0 }
             + airportModes.map { statistics.airportsSolved[$0] ?? 0 }
             + kinds.map { statistics.daily[$0]?.attempted ?? 0 }
+            + impostorModes.map { statistics.impostorDone[$0] ?? 0 }
         run(&counts)
         var rest = counts[...]
         for mode in modes { statistics.solved[mode] = rest.removeFirst() }
@@ -206,6 +211,11 @@ private struct SaveKeyLayout {
             coder.code(&daily.completionStreak, below: daily.completed + 1)
             coder.choose(&daily.today, from: Statistics.Today.allCases)
             statistics.daily[kind] = daily
+        }
+        for mode in impostorModes {
+            let done = rest.removeFirst()
+            statistics.impostorDone[mode] = done
+            coder.code(&statistics.impostorSolved[mode, default: 0], below: done + 1)
         }
     }
 

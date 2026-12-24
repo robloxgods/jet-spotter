@@ -7,7 +7,10 @@ enum AppPlace: String, CaseIterable {
     case daily, dailyJets, dailyTurboprops
     case unlimited, easy, medium, hard, expert, airlines
     case turbopropBeginner, turbopropIntermediate, turbopropAdvanced
-    case airports, airportImage, airportSatellite
+    /// "airports" is what widgets from older versions still open.
+    case minigames = "airports", airportImage, airportSatellite
+    // New ones go at the end, because Save Keys use the order.
+    case impostorJets, impostorTurboprops, impostorMixed
 
     /// What a widget opens when it is tapped. iOS gives it straight to the app.
     var link: URL { URL(string: "jetspotter://\(rawValue)")! }

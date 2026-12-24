@@ -31,11 +31,18 @@ struct StatisticsView: View {
                 }
             }
 
+            Section(ImpostorMode.gameTitle) {
+                ForEach(ImpostorMode.allCases) { mode in
+                    row(mode.title, statistics.done(mode))
+                }
+                row("Total Impostor Spot challenges done", statistics.totalImpostorDone)
+            }
+
             Section {
                 row("Total JetSpotter puzzles", statistics.totalSolved)
                     .bold()
             } footer: {
-                Text("The total includes completed daily challenges.")
+                Text("The total includes completed daily challenges, and the Impostor Spot challenges where you found the Impostor.")
             }
 
             ForEach(DailyChallenge.Kind.allCases) { kind in

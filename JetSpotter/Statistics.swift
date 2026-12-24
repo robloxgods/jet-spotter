@@ -19,6 +19,8 @@ final class Statistics {
         var turboprops: DailyDays?
         /// By mode name. Missing in saves from before the airport modes.
         var airports: [String: AirportCount]?
+        /// By mode name. Missing in saves from before Impostor Spot.
+        var impostor: [String: ImpostorCount]?
 
         subscript(kind: DailyChallenge.Kind) -> DailyDays {
             get {
@@ -48,6 +50,13 @@ final class Statistics {
         var guesses = 0
     }
 
+    private struct ImpostorCount: Codable {
+        /// Every answered round.
+        var done = 0
+        /// Only the rounds where the impostor was found.
+        var solved = 0
+    }
+
     private var saved: Saved {
         didSet { defaults.set(try? JSONEncoder().encode(saved), forKey: Self.saveKey) }
     }
@@ -70,9 +79,16 @@ final class Statistics {
 
     var totalAirportGuesses: Int { AirportMode.allCases.map(guesses(in:)).reduce(0, +) }
 
+    func done(_ mode: ImpostorMode) -> Int { saved.impostor?[mode.rawValue]?.done ?? 0 }
+
+    func solved(_ mode: ImpostorMode) -> Int { saved.impostor?[mode.rawValue]?.solved ?? 0 }
+
+    var totalImpostorDone: Int { ImpostorMode.allCases.map(done).reduce(0, +) }
+
     /// All modes and the daily challenges together.
     var totalSolved: Int {
         saved.solved.values.reduce(0, +) + AirportMode.allCases.map(solved).reduce(0, +)
+            + ImpostorMode.allCases.map(solved).reduce(0, +)
             + dailyCompleted(.jets) + dailyCompleted(.turboprops)
     }
 
@@ -117,6 +133,14 @@ final class Statistics {
         saved.airports = saved.airports ?? [:]
         saved.airports?[mode.rawValue, default: AirportCount()].solved += 1
         saved.score += points
+    }
+
+    func recordRound(in mode: ImpostorMode, isCorrect: Bool) {
+        saved.impostor = saved.impostor ?? [:]
+        saved.impostor?[mode.rawValue, default: ImpostorCount()].done += 1
+        guard isCorrect else { return }
+        saved.impostor?[mode.rawValue]?.solved += 1
+        saved.score += ImpostorGame.points
     }
 
     /// Called for the first guess of a daily challenge.
@@ -167,6 +191,8 @@ extension Statistics {
         var solved: [UnlimitedMode: Int] = [:]
         var airportsSolved: [AirportMode: Int] = [:]
         var airportGuesses: [AirportMode: Int] = [:]
+        var impostorDone: [ImpostorMode: Int] = [:]
+        var impostorSolved: [ImpostorMode: Int] = [:]
         var daily: [DailyChallenge.Kind: DailySummary] = [:]
     }
 
@@ -176,6 +202,10 @@ extension Statistics {
         for mode in AirportMode.allCases {
             summary.airportsSolved[mode] = solved(mode)
             summary.airportGuesses[mode] = guesses(in: mode)
+        }
+        for mode in ImpostorMode.allCases {
+            summary.impostorDone[mode] = done(mode)
+            summary.impostorSolved[mode] = solved(mode)
         }
         for kind in DailyChallenge.Kind.allCases {
             let days = saved[kind]
@@ -201,6 +231,13 @@ extension Statistics {
             new.airports?[mode.rawValue] = AirportCount(
                 solved: summary.airportsSolved[mode] ?? 0,
                 guesses: summary.airportGuesses[mode] ?? 0
+            )
+        }
+        new.impostor = [:]
+        for mode in ImpostorMode.allCases {
+            new.impostor?[mode.rawValue] = ImpostorCount(
+                done: summary.impostorDone[mode] ?? 0,
+                solved: summary.impostorSolved[mode] ?? 0
             )
         }
         for (kind, daily) in summary.daily {

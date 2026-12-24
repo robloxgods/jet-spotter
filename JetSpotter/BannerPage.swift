@@ -3,7 +3,7 @@ import SwiftUI
 /// The scroll position of the main banner.
 struct BannerPageTop: Hashable {}
 
-/// A page with the main banner on top. Home, Daily and Unlimited all look like this.
+/// A page with the main banner on top. All tabs apart from Settings look like this.
 struct BannerPage<Content: View>: View {
     let name: String
     let photo: String

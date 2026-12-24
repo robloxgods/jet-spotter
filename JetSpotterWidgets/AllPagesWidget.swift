@@ -4,7 +4,7 @@ import WidgetKit
 /// A long button for every page of the app, apart from Settings.
 struct AllPagesWidget: Widget {
     private static let pages: [(tab: AppTab, place: AppPlace)] = [
-        (.home, .home), (.daily, .daily), (.unlimited, .unlimited), (.airports, .airports),
+        (.home, .home), (.daily, .daily), (.unlimited, .unlimited), (.minigames, .minigames),
     ]
 
     var body: some WidgetConfiguration {
@@ -27,7 +27,7 @@ struct AllPagesWidget: Widget {
             .widgetBackground()
         }
         .configurationDisplayName("All Pages")
-        .description("Go straight to Home, Daily, Unlimited or Airports.")
+        .description("Go straight to Home, Daily, Unlimited or Minigames.")
         .supportedFamilies([.systemLarge])
         .contentMarginsDisabled()
     }
@@ -42,7 +42,7 @@ private struct PageLabel: View {
             WidgetPhoto(photo: photo)
                 .frame(width: 104)
             VStack(alignment: .leading, spacing: 2) {
-                Text(tab.rawValue)
+                Text(tab.title)
                     .font(.headline)
                     .foregroundStyle(.primary)
                 Text(tab.details)

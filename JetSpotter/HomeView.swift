@@ -58,7 +58,7 @@ private struct HomeButtons: View {
                 photo: "Jet, Boeing 707-420, Boeing, 707, -420, BOAC",
                 title: "Airport Guess",
                 details: "Go beyond planes! Guess airports!"
-            ) { navigation.open(.airports) }
+            ) { navigation.open(.minigames) }
 
             HomeButton(
                 photo: "Jet, Airbus A319, Airbus, A319, none, easyJet",

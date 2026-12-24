@@ -10,6 +10,7 @@ enum AppPage: Hashable {
     case daily(DailyChallenge)
     case unlimited(UnlimitedMode)
     case airport(AirportMode)
+    case impostor(ImpostorMode)
     case settings(SettingsPage)
 }
 
@@ -29,16 +30,18 @@ final class AppNavigation {
         let daily: [DailyChallenge]?
         /// Missing in saves from before the airport modes could be opened.
         let airports: [AirportMode]?
+        /// Missing in saves from before Impostor Spot.
+        let impostor: [ImpostorMode]?
     }
 
     var tab = AppTab.home { didSet { save() } }
     var dailyPath: [AppPage] = [] { didSet { save() } }
     var unlimitedPath: [AppPage] = [] { didSet { save() } }
-    var airportsPath: [AppPage] = [] { didSet { save() } }
+    var minigamesPath: [AppPage] = [] { didSet { save() } }
     var settingsPath: [AppPage] = [] { didSet { save() } }
 
     /// Changes whenever another page opens or closes.
-    var openPage: [AnyHashable] { [tab, dailyPath, unlimitedPath, airportsPath, settingsPath] }
+    var openPage: [AnyHashable] { [tab, dailyPath, unlimitedPath, minigamesPath, settingsPath] }
 
     /// The part of the Unlimited page to scroll to when it opens.
     var unlimitedTarget: UnlimitedCategory?
@@ -55,7 +58,7 @@ final class AppNavigation {
         else { return }
         tab = page.tab
         unlimitedPath = page.unlimited.map(AppPage.unlimited)
-        airportsPath = (page.airports ?? []).map(AppPage.airport)
+        minigamesPath = (page.airports ?? []).map(AppPage.airport) + (page.impostor ?? []).map(AppPage.impostor)
         settingsPath = page.settings.map(AppPage.settings)
         // An older challenge is over, so that opens the Daily page instead.
         dailyPath = (page.daily ?? []).filter { $0.day == DailyChallenge.today }.map(AppPage.daily)
@@ -67,7 +70,7 @@ final class AppNavigation {
         case .daily: dailyPath = []
         case .unlimited: unlimitedPath = []
         case .settings: settingsPath = []
-        case .airports: airportsPath = []
+        case .minigames: minigamesPath = []
         case .home: break
         }
         self.tab = tab
@@ -76,7 +79,7 @@ final class AppNavigation {
     /// Opens a page for a widget or a Home Screen button.
     func go(to place: AppPlace) {
         switch place.page {
-        case .airport: airportsPath = [place.page].compactMap(\.self)
+        case .airport, .impostor: minigamesPath = [place.page].compactMap(\.self)
         case .unlimited: unlimitedPath = [place.page].compactMap(\.self)
         case .daily(let challenge):
             open(.daily)
@@ -93,12 +96,12 @@ final class AppNavigation {
 
     /// Closes everything that is open in any tab first.
     func reset(to place: AppPlace) {
-        (dailyPath, unlimitedPath, airportsPath, settingsPath) = ([], [], [], [])
+        (dailyPath, unlimitedPath, minigamesPath, settingsPath) = ([], [], [], [])
         let path = [place.page].compactMap(\.self)
         switch place.tab {
         case .daily: dailyPath = path
         case .unlimited: unlimitedPath = path
-        case .airports: airportsPath = path
+        case .minigames: minigamesPath = path
         case .home, .settings: break
         }
         tab = place.tab
@@ -115,7 +118,8 @@ final class AppNavigation {
             unlimited: unlimitedPath.compactMap { if case .unlimited(let mode) = $0 { mode } else { nil } },
             settings: settingsPath.compactMap { if case .settings(let page) = $0 { page } else { nil } },
             daily: dailyPath.compactMap { if case .daily(let challenge) = $0 { challenge } else { nil } },
-            airports: airportsPath.compactMap { if case .airport(let mode) = $0 { mode } else { nil } }
+            airports: minigamesPath.compactMap { if case .airport(let mode) = $0 { mode } else { nil } },
+            impostor: minigamesPath.compactMap { if case .impostor(let mode) = $0 { mode } else { nil } }
         )
         defaults.set(try? JSONEncoder().encode(page), forKey: Self.pageKey)
 
@@ -123,7 +127,7 @@ final class AppNavigation {
         case .home: []
         case .daily: dailyPath
         case .unlimited: unlimitedPath
-        case .airports: airportsPath
+        case .minigames: minigamesPath
         case .settings: settingsPath
         }
         if let place = AppPlace(tab: tab, page: path.last) {

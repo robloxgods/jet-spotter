@@ -31,7 +31,7 @@ struct TutorialView: View {
                 }
             }
 
-            Section("Airport modes") {
+            Section("Minigames: Airports") {
                 step("photo.on.rectangle", "Two ways to guess", "Image Guess shows a photo of an airport, and Satellite Image shows it from above. You see the whole picture right away.")
                 step("magnifyingglass", "Pick an airport", "Choose one from the menu, or search for its name or code, like JFK. You can guess as often as you want.")
                 step("location.north.line", "Follow the hints", "Every wrong guess shows how far away the right airport is, and an arrow points toward it. You can switch to miles in Settings.")
@@ -46,9 +46,17 @@ struct TutorialView: View {
                 color(.gameGreen, "Green", "You found the right airport.")
             }
 
+            Section("Minigames: \(ImpostorMode.gameTitle)") {
+                step("airplane", "Look at the three planes", "Two photos show the same type of plane, but the sub-variant can be different. The third one is the Impostor, a different type that looks similar.")
+                step("hand.tap", "Tap the Impostor", "You only have one try. Look at the length, engines, wings, windows and tail.")
+                step("checkmark.circle", "See the answer", "The Impostor glows green with a checkmark. If you tapped another plane, that one glows red with an X. You also see which types the planes are.")
+                step("star", "Earn points", "Finding the Impostor gives \(ImpostorGame.points) points. A wrong answer gives 0, but never takes any away.")
+                step("square.stack", "Three modes", "Play with Jet Airliners, Turboprops, or Mixed, which has both.")
+            }
+
             Section("Your progress") {
                 step("chart.bar", "Statistics", "See your JetSpotter Rating, solved puzzles and daily streaks in Settings under Statistics.")
-                step("key", "Save Key", "This code at the bottom of Statistics holds your statistics, settings and current puzzles. Tap it to copy it, and keep it somewhere safe. It changes as you play, so copy a new one now and then.")
+                step("key", "Save Key", "This code at the bottom of Statistics holds your statistics, settings and current puzzles, apart from the open Impostor Spot question. Tap it to copy it, and keep it somewhere safe. It changes as you play, so copy a new one now and then.")
                 step("arrow.counterclockwise", "Restore Data", "Enter a Save Key in Settings to bring back that save, also on another device. You need an internet connection for this. It replaces your current data, and guesses on open puzzles start over.")
                 step("trash", "Erase all Data", "This resets the whole app. Copy your Save Key first if you may want your progress back.")
             }

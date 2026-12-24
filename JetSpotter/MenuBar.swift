@@ -101,7 +101,7 @@ struct LandscapeMenu: View {
                 .symbolVariant(.fill)
                 .font(.system(size: 19, weight: .medium))
                 .frame(height: 24)
-            Text(tab.rawValue)
+            Text(tab.title)
                 .font(.system(size: 10, weight: .semibold))
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)

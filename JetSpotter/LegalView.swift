@@ -61,7 +61,7 @@ struct LegalDocument {
         ),
         Section(
             title: "Aircraft and airport information",
-            text: "The app is made for fun. We try to get every aircraft and airport right, but there may be mistakes. Distances and directions between airports are approximate, and the images may not show how an aircraft or airport looks today. Do not rely on the app for flying, navigation, safety, travel or any other professional use."
+            text: "The app is made for fun. We try to get every aircraft and airport right, but there may be mistakes. Distances and directions between airports are approximate, planes that look alike in Impostor Spot are our own choice, and the images may not show how an aircraft or airport looks today. Do not rely on the app for flying, navigation, safety, travel or any other professional use."
         ),
         Section(
             title: "Photos and satellite images",
@@ -73,7 +73,7 @@ struct LegalDocument {
         ),
         Section(
             title: "JetSpotter Rating",
-            text: "Your JetSpotter Rating, statistics and streaks are only for fun. They have no value and cannot be exchanged for anything."
+            text: "Your JetSpotter Rating, including the points from Minigames such as Impostor Spot, your statistics and your streaks are only for fun. They have no value and cannot be exchanged for anything."
         ),
         Section(
             title: "Messages on the Home page",
@@ -108,7 +108,7 @@ struct LegalDocument {
         ),
         Section(
             title: "What is saved on your device",
-            text: "The app saves your theme, text size and app icon, your choices under Options in Settings, a random User ID, the last page you opened, your current round in each aircraft and airport mode, including your guesses, and your statistics and JetSpotter Rating. This stays on your device and is not sent to us. It may be part of your own device backups. You can delete all of it in Settings with Erase all Data, or by deleting the app."
+            text: "The app saves your theme, text size and app icon, your choices under Options in Settings, a random User ID, the last page you opened, your current round in each aircraft, airport and Impostor Spot mode, including your guesses and which photos you saw recently, and your statistics and JetSpotter Rating. This stays on your device and is not sent to us. It may be part of your own device backups. You can delete all of it in Settings with Erase all Data, or by deleting the app."
         ),
         Section(
             title: "Widgets",
@@ -116,7 +116,7 @@ struct LegalDocument {
         ),
         Section(
             title: "Save Key",
-            text: "The Save Key in Statistics contains your statistics, your settings, the last page you opened and what you are currently guessing in each mode. It does not contain your User ID or your name. The app makes and reads it on your device, and it is not sent to us. Anyone you give it to can restore your data on their own device, so only share it if you want that."
+            text: "The Save Key in Statistics contains your statistics, your settings, the last page you opened and what you are currently guessing in each aircraft and airport mode. It does not contain your User ID or your name. The app makes and reads it on your device, and it is not sent to us. Anyone you give it to can restore your data on their own device, so only share it if you want that."
         ),
         Section(
             title: "Copying",
@@ -124,7 +124,7 @@ struct LegalDocument {
         ),
         Section(
             title: "Internet use",
-            text: "The Daily Challenge and Restore Data require an internet connection, so the app asks your device whether it has one. It does not send anything to check this. The Unlimited and Airport modes work without the internet, since all images are part of the app. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option."
+            text: "The Daily Challenge and Restore Data require an internet connection, so the app asks your device whether it has one. It does not send anything to check this. The Unlimited modes and the Minigames, which are the Airport modes and Impostor Spot, work without the internet, since all images are part of the app. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option."
         ),
         Section(
             title: "Location and device information",

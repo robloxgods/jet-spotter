@@ -45,6 +45,7 @@ struct DropDownSection<Content: View>: View {
     let photo: String
     let title: String
     var details: String?
+    var photoAspectRatio: CGFloat = 2.1
     @ViewBuilder let content: Content
     @State private var isExpanded = true
 
@@ -61,7 +62,7 @@ struct DropDownSection<Content: View>: View {
     }
 
     private var banner: some View {
-        PhotoCard(photo: photo, photoAspectRatio: 2.1) {
+        PhotoCard(photo: photo, photoAspectRatio: photoAspectRatio) {
             HStack {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(title)
