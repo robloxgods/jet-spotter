@@ -5,6 +5,8 @@ struct SettingsView: View {
     @AppStorage(AppTheme.storageKey) private var theme: AppTheme = .system
     @AppStorage(AppNavigation.restartKey) private var restartsOnLastPage = false
     @AppStorage(Orientation.storageKey) private var unlocksLandscape = false
+    @AppStorage(MenuBarPosition.storageKey) private var menuBarPosition: MenuBarPosition = .middle
+    @AppStorage(MenuBarHiding.memoryKey) private var remembersMenuBar = false
     @AppStorage(Haptics.storageKey) private var playsHaptics = false
     @State private var isReporting = false
 
@@ -44,6 +46,13 @@ struct SettingsView: View {
                             info: "Allows Landscape orientation on iPhone. May cause formatting issues",
                             isOn: $unlocksLandscape
                         )
+                        MenuBarPositionOption(position: $menuBarPosition, isEnabled: unlocksLandscape)
+                        OptionSwitch(
+                            title: "Menu Bar Preference Memory",
+                            info: "Remembers if you hid the menu bar in Landscape mode. When this is off, the menu bar comes back after you close the app.",
+                            isOn: $remembersMenuBar,
+                            isEnabled: unlocksLandscape
+                        )
                         OptionSwitch(title: "Vibrations & Haptics", isOn: $playsHaptics)
                     }
                 }
@@ -62,8 +71,10 @@ struct SettingsView: View {
                     }
                 }
             }
+            .clearOfLandscapeMenu()
             .navigationTitle("Settings")
             .onChange(of: unlocksLandscape) { Orientation.update() }
+            .onChange(of: menuBarPosition) { Haptics.play(.selection) }
             .navigationDestination(for: AppPage.self, destination: \.view)
             .sheet(isPresented: $isReporting) {
                 ReportIssueMenu()
@@ -85,17 +96,20 @@ private struct OptionSwitch: View {
     let title: String
     var info: String?
     @Binding var isOn: Bool
-    @State private var isShowingInfo = false
+    /// Grayed out if not. The info button still works, so it can explain what the option is for.
+    var isEnabled = true
 
     var body: some View {
         HStack(spacing: 4) {
             Text(title)
                 .accessibilityHidden(true)
-            if let info { infoButton(info) }
+            if let info { InfoButton(title: title, info: info) }
             Spacer(minLength: 0)
             toggle
+                .disabled(!isEnabled)
         }
         .frame(minHeight: 36)
+        .opacity(isEnabled ? 1 : 0.4)
     }
 
     /// iOS switches play their own haptic when touched, even if Vibrations & Haptics is off.
@@ -114,8 +128,44 @@ private struct OptionSwitch: View {
             }
             .accessibilityRepresentation { Toggle(title, isOn: $isOn) }
     }
+}
 
-    private func infoButton(_ info: String) -> some View {
+/// Moves the menu bar in landscape. Grayed out while landscape is locked.
+private struct MenuBarPositionOption: View {
+    private static let title = "Menu Bar Position"
+
+    @Binding var position: MenuBarPosition
+    let isEnabled: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 4) {
+                Text(Self.title)
+                    .accessibilityHidden(true)
+                InfoButton(
+                    title: Self.title,
+                    info: "This setting only changes the menu bar position in Landscape mode"
+                )
+            }
+            Picker(Self.title, selection: $position) {
+                ForEach(MenuBarPosition.allCases) { position in
+                    Text(position.rawValue).tag(position)
+                }
+            }
+            .pickerStyle(.segmented)
+            .disabled(!isEnabled)
+        }
+        .padding(.bottom, 4)
+        .opacity(isEnabled ? 1 : 0.4)
+    }
+}
+
+private struct InfoButton: View {
+    let title: String
+    let info: String
+    @State private var isShowingInfo = false
+
+    var body: some View {
         Button {
             Haptics.play(.press)
             isShowingInfo = true

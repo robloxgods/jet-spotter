@@ -20,6 +20,7 @@ struct BannerPage<Content: View>: View {
             .frame(maxWidth: .infinity)
         }
         .ignoresSafeArea(edges: .top)
+        .clearOfLandscapeMenu()
         .background(Color(.systemBackground))
         .navigationTitle(name)
         .navigationBarTitleDisplayMode(.inline)

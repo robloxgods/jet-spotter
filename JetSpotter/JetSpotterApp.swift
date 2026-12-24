@@ -8,6 +8,10 @@ struct JetSpotterApp: App {
     // Made here, so everyone gets theirs the first time the app opens.
     private let userID = UserID.value
 
+    init() {
+        MenuBarHiding.resetIfNeeded()
+    }
+
     var body: some Scene {
         WindowGroup {
             ContentView()

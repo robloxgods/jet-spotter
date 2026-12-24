@@ -34,27 +34,43 @@ enum AppTab: String, CaseIterable, Codable, Identifiable {
 extension AppPage {
     @ViewBuilder
     var view: some View {
-        switch self {
-        case .daily(let challenge): GuessingGameView(game: .daily(challenge))
-        case .unlimited(let mode): GuessingGameView(game: .session(for: mode))
-        case .settings(.tutorial): TutorialView()
-        case .settings(.statistics): StatisticsView()
-        case .settings(.imageCredit): ImageCreditView()
-        case .settings(.terms): LegalView(document: .terms)
-        case .settings(.privacy): LegalView(document: .privacy)
+        Group {
+            switch self {
+            case .daily(let challenge): GuessingGameView(game: .daily(challenge))
+            case .unlimited(let mode): GuessingGameView(game: .session(for: mode))
+            case .settings(.tutorial): TutorialView()
+            case .settings(.statistics): StatisticsView()
+            case .settings(.imageCredit): ImageCreditView()
+            case .settings(.terms): LegalView(document: .terms)
+            case .settings(.privacy): LegalView(document: .privacy)
+            }
         }
+        .clearOfLandscapeMenu()
     }
 }
 
 struct ContentView: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
     @AppStorage(AppTheme.storageKey) private var theme: AppTheme = .system
+    @AppStorage(MenuBarPosition.storageKey) private var menuBarPosition: MenuBarPosition = .middle
+    @AppStorage(MenuBarHiding.storageKey) private var hidesMenuBar = false
+    @State private var safeArea = EdgeInsets()
     @State private var navigation = AppNavigation()
     @State private var columnVisibility: NavigationSplitViewVisibility = .all
 
     // A narrow iPad window has no room for a sidebar, so it uses the bottom tabs.
     private var usesSidebar: Bool {
         UIDevice.current.userInterfaceIdiom == .pad && horizontalSizeClass == .regular
+    }
+
+    private var isLandscapePhone: Bool {
+        UIDevice.current.userInterfaceIdiom == .phone && verticalSizeClass == .compact
+    }
+
+    /// The menu bar from iOS is only replaced on the left and right, which it can't do.
+    private var hidesNormalMenuBar: Bool {
+        isLandscapePhone && (hidesMenuBar || menuBarPosition != .middle)
     }
 
     var body: some View {
@@ -76,9 +92,31 @@ struct ContentView: View {
             ForEach(AppTab.allCases) { tab in
                 Tab(tab.rawValue, systemImage: tab.icon, value: tab) {
                     tab.page
+                        .toolbarVisibility(hidesNormalMenuBar ? .hidden : .automatic, for: .tabBar)
                 }
             }
         }
+        .environment(\.landscapeMenuSpace, menuSpace)
+        .onGeometryChange(for: EdgeInsets.self, of: \.safeAreaInsets) { safeArea = $0 }
+        .overlay {
+            if isLandscapePhone {
+                LandscapeMenu(position: menuBarPosition, safeArea: safeArea, isHidden: $hidesMenuBar)
+            }
+        }
+    }
+
+    /// The room for the menu bar on the left or right, and for its hide button on iPhones
+    /// without an empty edge there.
+    private var menuSpace: EdgeInsets {
+        var space = EdgeInsets()
+        guard isLandscapePhone else { return space }
+        let bar = menuBarPosition == .middle || hidesMenuBar ? 0 : LandscapeMenu.barWidth
+        if menuBarPosition == .right {
+            space.trailing = max(LandscapeMenu.edgeWidth - safeArea.trailing, 0) + bar
+        } else {
+            space.leading = max(LandscapeMenu.edgeWidth - safeArea.leading, 0) + bar
+        }
+        return space
     }
 
     private var sidebar: some View {
