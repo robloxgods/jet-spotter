@@ -70,6 +70,8 @@ final class Localizer: @unchecked Sendable {
         case places = "Places"
         case manufacturers = "Manufacturers"
         case airlines = "Airlines"
+        /// The quiz questions and their answers.
+        case quiz = "Quiz"
     }
 
     /// Never "device", but the language that it stands for.

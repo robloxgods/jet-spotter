@@ -21,6 +21,8 @@ final class Statistics {
         var airports: [String: AirportCount]?
         /// By mode name. Missing in saves from before Impostor Spot.
         var impostor: [String: ImpostorCount]?
+        /// Answered questions by mode name, right or wrong. Missing in saves from before the Quizzes.
+        var quiz: [String: Int]?
 
         subscript(kind: DailyChallenge.Kind) -> DailyDays {
             get {
@@ -85,7 +87,12 @@ final class Statistics {
 
     var totalImpostorDone: Int { ImpostorMode.allCases.map(done).reduce(0, +) }
 
-    /// All modes and the daily challenges together.
+    /// Every answered question, right or wrong.
+    func answered(_ mode: QuizMode) -> Int { saved.quiz?[mode.rawValue] ?? 0 }
+
+    var totalAnswered: Int { QuizMode.allCases.map(answered).reduce(0, +) }
+
+    /// All modes and the daily challenges together. Quizzes have their own total.
     var totalSolved: Int {
         saved.solved.values.reduce(0, +) + AirportMode.allCases.map(solved).reduce(0, +)
             + ImpostorMode.allCases.map(solved).reduce(0, +)
@@ -143,6 +150,12 @@ final class Statistics {
         saved.score += ImpostorGame.points
     }
 
+    func recordAnswer(in mode: QuizMode, isCorrect: Bool) {
+        saved.quiz = saved.quiz ?? [:]
+        saved.quiz?[mode.rawValue, default: 0] += 1
+        if isCorrect { saved.score += mode.points }
+    }
+
     /// Called for the first guess of a daily challenge.
     func recordAttempt(of challenge: DailyChallenge) {
         saved[challenge.kind].attempted.insert(challenge.day)
@@ -193,6 +206,7 @@ extension Statistics {
         var airportGuesses: [AirportMode: Int] = [:]
         var impostorDone: [ImpostorMode: Int] = [:]
         var impostorSolved: [ImpostorMode: Int] = [:]
+        var quizAnswered: [QuizMode: Int] = [:]
         var daily: [DailyChallenge.Kind: DailySummary] = [:]
     }
 
@@ -207,6 +221,7 @@ extension Statistics {
             summary.impostorDone[mode] = done(mode)
             summary.impostorSolved[mode] = solved(mode)
         }
+        for mode in QuizMode.allCases { summary.quizAnswered[mode] = answered(mode) }
         for kind in DailyChallenge.Kind.allCases {
             let days = saved[kind]
             summary.daily[kind] = DailySummary(
@@ -240,6 +255,8 @@ extension Statistics {
                 solved: summary.impostorSolved[mode] ?? 0
             )
         }
+        new.quiz = [:]
+        for mode in QuizMode.allCases { new.quiz?[mode.rawValue] = summary.quizAnswered[mode] ?? 0 }
         for (kind, daily) in summary.daily {
             new[kind] = DailyDays(
                 attempted: Self.days(daily.attempted, streak: daily.attemptStreak, upTo: daily.today == .notStarted ? day - 1 : day),

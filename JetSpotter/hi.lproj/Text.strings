@@ -238,7 +238,7 @@
 "What you can do" = "आप क्या कर सकते हैं";
 "You can use the app for free for your own personal enjoyment. Please do not use it for anything illegal, or present it as your own work." = "आप अपने निजी मनोरंजन के लिए ऐप का मुफ़्त उपयोग कर सकते हैं। कृपया इसका उपयोग किसी गैरकानूनी काम के लिए न करें और इसे अपना काम बताकर पेश न करें।";
 "Aircraft and airport information" = "विमानों और हवाई अड्डों की जानकारी";
-"The app is made for fun. We try to get every aircraft and airport right, but there may be mistakes. Distances and directions between airports are approximate, planes that look alike in Impostor Spot are our own choice, and the images may not show how an aircraft or airport looks today. Do not rely on the app for flying, navigation, safety, travel or any other professional use." = "यह ऐप मनोरंजन के लिए बनाया गया है। हम हर विमान और हवाई अड्डे की सही जानकारी देने की कोशिश करते हैं, लेकिन ग़लतियाँ हो सकती हैं। हवाई अड्डों के बीच की दूरियाँ और दिशाएँ अनुमानित हैं, बहरूपिया पहचानें में एक जैसे दिखने वाले विमान हमारी अपनी पसंद हैं, और हो सकता है कि तस्वीरें विमान या हवाई अड्डे का आज का रूप न दिखाएँ। उड़ान, नेविगेशन, सुरक्षा, यात्रा या किसी अन्य पेशेवर उपयोग के लिए ऐप पर निर्भर न रहें।";
+"The app is made for fun. We try to get every aircraft, airport and quiz answer right, but there may be mistakes. Distances and directions between airports are approximate, planes that look alike in Impostor Spot are our own choice, and the images may not show how an aircraft or airport looks today. Do not rely on the app for flying, navigation, safety, travel or any other professional use." = "यह ऐप मनोरंजन के लिए बनाया गया है। हम हर विमान, हवाई अड्डे और क्विज़ के जवाब की सही जानकारी देने की कोशिश करते हैं, लेकिन ग़लतियाँ हो सकती हैं। हवाई अड्डों के बीच की दूरियाँ और दिशाएँ अनुमानित हैं, बहरूपिया पहचानें में एक जैसे दिखने वाले विमान हमारी अपनी पसंद हैं, और हो सकता है कि तस्वीरें विमान या हवाई अड्डे का आज का रूप न दिखाएँ। उड़ान, नेविगेशन, सुरक्षा, यात्रा या किसी अन्य पेशेवर उपयोग के लिए ऐप पर निर्भर न रहें।";
 "Photos and satellite images" = "तस्वीरें और सैटेलाइट तस्वीरें";
 "The photos and satellite images, some of which were taken from planes, belong to the people and organizations that made them and are used under their own licenses, or are in the public domain. Each author, license and source is listed in Settings under Image Credit, along with any changes we made. If you want to use an image yourself, follow its license. These terms do not limit any rights that license gives you." = "तस्वीरें और सैटेलाइट तस्वीरें, जिनमें से कुछ विमानों से ली गई थीं, उन्हें बनाने वाले लोगों और संगठनों की हैं और उनके अपने लाइसेंस के तहत इस्तेमाल होती हैं, या सार्वजनिक डोमेन में हैं। हर लेखक, लाइसेंस और स्रोत, हमारे किए बदलावों के साथ, सेटिंग्स में तस्वीरों का श्रेय के अंतर्गत दिया गया है। अगर आप कोई तस्वीर खुद इस्तेमाल करना चाहते हैं, तो उसके लाइसेंस का पालन करें। ये शर्तें उस लाइसेंस से मिले किसी अधिकार को सीमित नहीं करतीं।";
 "Names and logos" = "नाम और लोगो";
@@ -261,14 +261,14 @@
 "In short" = "संक्षेप में";
 "JetSpotter does not collect any personal information. There are no accounts, no ads, no analytics and no tracking." = "JetSpotter कोई निजी जानकारी इकट्ठा नहीं करता। कोई खाता, विज्ञापन, विश्लेषण या ट्रैकिंग नहीं है।";
 "What is saved on your device" = "आपके डिवाइस पर क्या सहेजा जाता है";
-"The app saves your theme, text size and app icon, your choices under Options in Settings such as your language, a random User ID, the last page you opened, your current round in each aircraft, airport and Impostor Spot mode, including your guesses and which photos you saw recently, and your statistics and JetSpotter Rating. This stays on your device and is not sent to us. It may be part of your own device backups. You can delete all of it in Settings with Erase all Data, or by deleting the app." = "ऐप आपकी थीम, टेक्स्ट का आकार और ऐप आइकन, सेटिंग्स में विकल्प के अंतर्गत आपकी पसंद जैसे आपकी भाषा, एक रैंडम यूज़र ID, आपका खोला हुआ आख़िरी पेज, हर विमान, हवाई अड्डा और बहरूपिया पहचानें मोड में आपका मौजूदा राउंड, जिसमें आपके अनुमान और हाल में देखी तस्वीरें शामिल हैं, और आपके आँकड़े तथा JetSpotter रेटिंग सहेजता है। यह सब आपके डिवाइस पर रहता है और हमें नहीं भेजा जाता। यह आपके अपने डिवाइस बैकअप का हिस्सा हो सकता है। आप सेटिंग्स में सारा डेटा मिटाएँ से, या ऐप हटाकर, सब कुछ मिटा सकते हैं।";
+"The app saves your theme, text size and app icon, your choices under Options in Settings such as your language, a random User ID, the last page you opened, your current round in each aircraft, airport, Impostor Spot and quiz mode, including your guesses and which photos you saw recently, and your statistics and JetSpotter Rating. This stays on your device and is not sent to us. It may be part of your own device backups. You can delete all of it in Settings with Erase all Data, or by deleting the app." = "ऐप आपकी थीम, टेक्स्ट का आकार और ऐप आइकन, सेटिंग्स में विकल्प के अंतर्गत आपकी पसंद जैसे आपकी भाषा, एक रैंडम यूज़र ID, आपका खोला हुआ आख़िरी पेज, हर विमान, हवाई अड्डा, बहरूपिया पहचानें और क्विज़ मोड में आपका मौजूदा राउंड, जिसमें आपके अनुमान और हाल में देखी तस्वीरें शामिल हैं, और आपके आँकड़े तथा JetSpotter रेटिंग सहेजता है। यह सब आपके डिवाइस पर रहता है और हमें नहीं भेजा जाता। यह आपके अपने डिवाइस बैकअप का हिस्सा हो सकता है। आप सेटिंग्स में सारा डेटा मिटाएँ से, या ऐप हटाकर, सब कुछ मिटा सकते हैं।";
 "Widgets" = "विजेट";
 "The app saves on your device whether you finished today's Daily Challenges, so its widgets can show it. This is not sent to us. It is kept in your device's keychain, which may keep it after you delete the app. Anyone who can see your Home Screen can see your widgets." = "ऐप आपके डिवाइस पर सहेजता है कि आपने आज की दैनिक चुनौतियाँ पूरी कीं या नहीं, ताकि उसके विजेट इसे दिखा सकें। यह हमें नहीं भेजा जाता। यह आपके डिवाइस की कीचेन में रखा जाता है, जो ऐप हटाने के बाद भी इसे रख सकती है। जो भी आपकी होम स्क्रीन देख सकता है, वह आपके विजेट देख सकता है।";
-"The Save Key in Statistics contains your statistics, your settings, the last page you opened and what you are currently guessing in each aircraft and airport mode. It does not contain your User ID or your name. The app makes and reads it on your device, and it is not sent to us. Anyone you give it to can restore your data on their own device, so only share it if you want that." = "आँकड़े में मौजूद सेव कुंजी में आपके आँकड़े, आपकी सेटिंग्स, आपका खोला हुआ आख़िरी पेज और हर विमान और हवाई अड्डा मोड में आप अभी जो पहचान रहे हैं, वह होता है। इसमें आपकी यूज़र ID या आपका नाम नहीं होता। ऐप इसे आपके डिवाइस पर बनाता और पढ़ता है, और यह हमें नहीं भेजी जाती। जिसे भी आप यह देंगे, वह अपने डिवाइस पर आपका डेटा बहाल कर सकता है, इसलिए इसे तभी साझा करें जब आप ऐसा चाहते हों।";
+"The Save Key in Statistics contains your statistics, your settings, the last page you opened and what you are currently guessing in each aircraft, airport and quiz mode. It does not contain your User ID or your name. The app makes and reads it on your device, and it is not sent to us. Anyone you give it to can restore your data on their own device, so only share it if you want that." = "आँकड़े में मौजूद सेव कुंजी में आपके आँकड़े, आपकी सेटिंग्स, आपका खोला हुआ आख़िरी पेज और हर विमान, हवाई अड्डा और क्विज़ मोड में आप अभी जो पहचान रहे हैं, वह होता है। इसमें आपकी यूज़र ID या आपका नाम नहीं होता। ऐप इसे आपके डिवाइस पर बनाता और पढ़ता है, और यह हमें नहीं भेजी जाती। जिसे भी आप यह देंगे, वह अपने डिवाइस पर आपका डेटा बहाल कर सकता है, इसलिए इसे तभी साझा करें जब आप ऐसा चाहते हों।";
 "Copying" = "कॉपी करना";
 "When you copy your Save Key, User ID or our email address, it goes to your device's clipboard. If you use the same Apple Account on several devices, Apple may share the clipboard between them. The app only reads the clipboard when you choose to paste." = "जब आप अपनी सेव कुंजी, यूज़र ID या हमारा ईमेल पता कॉपी करते हैं, तो वह आपके डिवाइस के क्लिपबोर्ड में जाता है। अगर आप कई डिवाइस पर एक ही Apple खाता इस्तेमाल करते हैं, तो Apple उनके बीच क्लिपबोर्ड साझा कर सकता है। ऐप क्लिपबोर्ड तभी पढ़ता है जब आप पेस्ट करना चुनते हैं।";
 "Internet use" = "इंटरनेट का उपयोग";
-"The Daily Challenge, Restore Data and Request in Statistics require an internet connection, so the app asks your device whether it has one. It does not send anything to check this. The Unlimited modes and the Minigames, which are the Airport modes and Impostor Spot, work without the internet, since all images are part of the app. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option. When you share a result, your device passes its text to the app you choose." = "दैनिक चुनौती, डेटा बहाल करें और आँकड़े में अनुरोध के लिए इंटरनेट कनेक्शन ज़रूरी है, इसलिए ऐप आपके डिवाइस से पूछता है कि कनेक्शन है या नहीं। इसे जाँचने के लिए वह कुछ नहीं भेजता। असीमित मोड और मिनीगेम, यानी हवाई अड्डा मोड और बहरूपिया पहचानें, बिना इंटरनेट के चलते हैं क्योंकि सभी तस्वीरें ऐप का हिस्सा हैं। ऐप हमें कोई जानकारी नहीं भेजता, और किसी वेबसाइट या आपके ईमेल ऐप पर तभी जाता है जब आप किसी लिंक या रिपोर्ट के विकल्प पर टैप करते हैं। जब आप कोई परिणाम साझा करते हैं, तो आपका डिवाइस उसका टेक्स्ट आपके चुने हुए ऐप को देता है।";
+"The Daily Challenge, Restore Data and Request in Statistics require an internet connection, so the app asks your device whether it has one. It does not send anything to check this. The Unlimited modes and the Minigames, which are the Airport modes, Impostor Spot and Quizzes, work without the internet, since all images are part of the app. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option. When you share a result, your device passes its text to the app you choose." = "दैनिक चुनौती, डेटा बहाल करें और आँकड़े में अनुरोध के लिए इंटरनेट कनेक्शन ज़रूरी है, इसलिए ऐप आपके डिवाइस से पूछता है कि कनेक्शन है या नहीं। इसे जाँचने के लिए वह कुछ नहीं भेजता। असीमित मोड और मिनीगेम, यानी हवाई अड्डा मोड, बहरूपिया पहचानें और क्विज़, बिना इंटरनेट के चलते हैं क्योंकि सभी तस्वीरें ऐप का हिस्सा हैं। ऐप हमें कोई जानकारी नहीं भेजता, और किसी वेबसाइट या आपके ईमेल ऐप पर तभी जाता है जब आप किसी लिंक या रिपोर्ट के विकल्प पर टैप करते हैं। जब आप कोई परिणाम साझा करते हैं, तो आपका डिवाइस उसका टेक्स्ट आपके चुने हुए ऐप को देता है।";
 "Language" = "भाषा";
 "The app looks at the language of your device so that it can use the same one. You can choose another one in Settings. All translations are part of the app, so nothing is sent anywhere to translate it. The widgets always use the language of your device." = "ऐप आपके डिवाइस की भाषा देखता है ताकि वही भाषा इस्तेमाल कर सके। आप सेटिंग्स में दूसरी भाषा चुन सकते हैं। सभी अनुवाद ऐप का हिस्सा हैं, इसलिए अनुवाद के लिए कहीं कुछ नहीं भेजा जाता। विजेट हमेशा आपके डिवाइस की भाषा इस्तेमाल करते हैं।";
 "Searching" = "खोज";
@@ -296,6 +296,12 @@
 "Collapse %@" = "समेटें: %@";
 "Expand %@" = "फैलाएँ: %@";
 "Level %@" = "लेवल %@";
+"Quizzes" = "क्विज़";
+"Test your non visual knowledge!" = "अपने ग़ैर-दृश्य ज्ञान को परखें!";
+"Casual" = "कैज़ुअल";
+"Thorough" = "गहन";
+"Simple quiz questions to test your knowledge!" = "अपना ज्ञान परखने के लिए आसान सवाल!";
+"Deeper questions, deeper knowledge required!" = "गहरे सवाल, जिनके लिए गहरा ज्ञान चाहिए!";
 "No email app found" = "कोई ईमेल ऐप नहीं मिला";
 "You can send your report to %@." = "आप अपनी रिपोर्ट %@ पर भेज सकते हैं।";
 "Copy Address" = "पता कॉपी करें";
@@ -348,6 +354,7 @@
 "Puzzles done: %@" = "हल की गई पहेलियाँ: %@";
 "Total guesses" = "कुल अनुमान";
 "Total Impostor Spot challenges done" = "बहरूपिया पहचानें की कुल चुनौतियाँ";
+"Total questions answered" = "कुल जवाब दिए गए सवाल";
 "Total JetSpotter puzzles" = "कुल JetSpotter पहेलियाँ";
 "The total includes completed daily challenges, and the Impostor Spot challenges where you found the Impostor." = "कुल में पूरी की गई दैनिक चुनौतियाँ और बहरूपिया पहचानें की वे चुनौतियाँ शामिल हैं जिनमें आपने बहरूपिया ढूँढ लिया।";
 "Total attempted" = "कुल कोशिशें";
@@ -408,6 +415,9 @@
 "Finding the Impostor gives %@ points. A wrong answer gives 0, but never takes any away." = "बहरूपिया ढूँढने पर %@ अंक मिलते हैं। गलत जवाब पर 0 मिलता है, लेकिन अंक कभी नहीं घटते।";
 "Three modes" = "तीन मोड";
 "Play with Jet Airliners, Turboprops, or Mixed, which has both." = "जेट विमान, टर्बोप्रॉप, या दोनों वाले मिश्रित के साथ खेलें।";
+"Answer the question" = "सवाल का जवाब दें";
+"Casual questions have 4 choices. Thorough ones have 5 and are much harder. You only have one try, and the right answer glows green." = "कैज़ुअल सवालों में 4 विकल्प होते हैं। गहन सवालों में 5 होते हैं और वे कहीं ज़्यादा कठिन हैं। आपके पास सिर्फ़ एक मौक़ा है, और सही जवाब हरे रंग में चमकता है।";
+"A right answer gives %@ points in Casual and %@ in Thorough. A wrong answer gives 0, but never takes any away." = "सही जवाब पर कैज़ुअल में %@ और गहन में %@ अंक मिलते हैं। गलत जवाब पर 0 मिलता है, लेकिन अंक कभी नहीं घटते।";
 "Image zoom" = "तस्वीर ज़ूम";
 "Turn it on" = "इसे चालू करें";
 "Turn on Allow Image Zoom under Options in Settings. It is off at first, since it may give you an advantage." = "सेटिंग्स में विकल्प के अंतर्गत तस्वीर ज़ूम की अनुमति दें चालू करें। यह शुरू में बंद होता है, क्योंकि इससे आपको फ़ायदा मिल सकता है।";
@@ -433,7 +443,7 @@
 "Your round is saved in every mode, so you can leave and come back to it." = "हर मोड में आपका राउंड सहेजा जाता है, इसलिए आप जाकर वापस आ सकते हैं।";
 "You can search in Settings, in this Tutorial and in Image Credit." = "आप सेटिंग्स में, इस ट्यूटोरियल में और तस्वीरों का श्रेय में खोज सकते हैं।";
 "Hold the JetSpotter icon on your Home Screen to go straight to Daily or Unlimited." = "सीधे दैनिक या असीमित पर जाने के लिए अपनी होम स्क्रीन पर JetSpotter का आइकन दबाकर रखें।";
-"There are JetSpotter widgets for your Home Screen, and one for your Lock Screen. The daily ones show the time until the next challenge and whether you completed it." = "आपकी होम स्क्रीन के लिए JetSpotter विजेट हैं, और एक लॉक स्क्रीन के लिए। दैनिक विजेट अगली चुनौती तक का समय और यह दिखाते हैं कि आपने उसे पूरा किया या नहीं।";
+"There are JetSpotter widgets for your Home Screen, and two for your Lock Screen. The daily ones show the time until the next challenge and whether you completed it." = "आपकी होम स्क्रीन के लिए JetSpotter विजेट हैं, और दो लॉक स्क्रीन के लिए। दैनिक विजेट अगली चुनौती तक का समय और यह दिखाते हैं कि आपने उसे पूरा किया या नहीं।";
 "Easy" = "आसान";
 "Medium" = "मध्यम";
 "Hard" = "कठिन";
@@ -454,6 +464,9 @@
 "Guess an airport from a picture or from above." = "तस्वीर से या ऊपर से देखकर हवाई अड्डा पहचानें।";
 "All Pages" = "सभी पेज";
 "Go straight to Home, Daily, Unlimited or Minigames." = "सीधे होम, दैनिक, असीमित या मिनीगेम पर जाएँ।";
+"The time until the next challenges, and whether you finished today's." = "अगली चुनौतियों तक का समय और आपने आज की चुनौतियाँ ख़त्म कीं या नहीं।";
+"Challenge Completed!" = "चुनौती पूरी हुई!";
+"Challenge Available!" = "चुनौती उपलब्ध है!";
 "The time until the next challenge, and whether you completed this one." = "अगली चुनौती तक का समय, और आपने यह चुनौती पूरी की या नहीं।";
 "Next one in" = "अगली चुनौती में";
 "Not completed" = "पूरा नहीं हुआ";

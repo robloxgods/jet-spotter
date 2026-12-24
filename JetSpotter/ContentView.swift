@@ -22,6 +22,7 @@ extension AppPage {
             case .unlimited(let mode): GuessingGameView(game: .session(for: mode))
             case .airport(let mode): AirportGuessView(game: .session(for: mode))
             case .impostor(let mode): ImpostorSpotView(game: .session(for: mode))
+            case .quiz(let mode): QuizView(game: .session(for: mode))
             case .settings(.tutorial): TutorialView()
             case .settings(.statistics): StatisticsView()
             case .settings(.appInfo): AppInfoView()

@@ -2,7 +2,7 @@ import SwiftUI
 
 /// The games on the Minigames page.
 enum Minigame {
-    case airports, impostorSpot
+    case airports, impostorSpot, quizzes
 }
 
 struct MinigamesView: View {
@@ -35,6 +35,17 @@ struct MinigamesView: View {
                             }
                         }
                         .id(Minigame.impostorSpot)
+                        // A random photo of a jet airliner, like the ones of the modes.
+                        DropDownSection(
+                            photo: "Jet, Boeing 737-300, Boeing, 737, -300, US Airways",
+                            title: QuizMode.gameTitle,
+                            details: QuizMode.details
+                        ) {
+                            ForEach(QuizMode.allCases) { mode in
+                                card(for: .quiz(mode), photo: mode.photo, title: mode.title, details: mode.details)
+                            }
+                        }
+                        .id(Minigame.quizzes)
                     }
                     .frame(maxWidth: 640)
                     .padding(.horizontal, 16)
@@ -55,7 +66,7 @@ struct MinigamesView: View {
         withAnimation {
             switch target {
             case .airports: scroll.scrollTo(BannerPageTop(), anchor: .top)
-            case .impostorSpot: scroll.scrollTo(target, anchor: .top)
+            case .impostorSpot, .quizzes: scroll.scrollTo(target, anchor: .top)
             }
         }
         navigation.minigamesTarget = nil

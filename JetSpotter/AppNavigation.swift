@@ -11,6 +11,7 @@ enum AppPage: Hashable {
     case unlimited(UnlimitedMode)
     case airport(AirportMode)
     case impostor(ImpostorMode)
+    case quiz(QuizMode)
     case settings(SettingsPage)
 }
 
@@ -32,6 +33,8 @@ final class AppNavigation {
         let airports: [AirportMode]?
         /// Missing in saves from before Impostor Spot.
         let impostor: [ImpostorMode]?
+        /// Missing in saves from before the Quizzes.
+        let quiz: [QuizMode]?
     }
 
     var tab = AppTab.home { didSet { save() } }
@@ -63,6 +66,7 @@ final class AppNavigation {
         tab = page.tab
         unlimitedPath = page.unlimited.map(AppPage.unlimited)
         minigamesPath = (page.airports ?? []).map(AppPage.airport) + (page.impostor ?? []).map(AppPage.impostor)
+            + (page.quiz ?? []).map(AppPage.quiz)
         settingsPath = page.settings.map(AppPage.settings)
         // An older challenge is over, so that opens the Daily page instead.
         dailyPath = (page.daily ?? []).filter { $0.day == DailyChallenge.today }.map(AppPage.daily)
@@ -83,7 +87,7 @@ final class AppNavigation {
     /// Opens a page for a widget or a Home Screen button.
     func go(to place: AppPlace) {
         switch place.page {
-        case .airport, .impostor: minigamesPath = [place.page].compactMap(\.self)
+        case .airport, .impostor, .quiz: minigamesPath = [place.page].compactMap(\.self)
         case .unlimited: unlimitedPath = [place.page].compactMap(\.self)
         case .daily(let challenge):
             open(.daily)
@@ -128,7 +132,8 @@ final class AppNavigation {
             settings: settingsPath.compactMap { if case .settings(let page) = $0 { page } else { nil } },
             daily: dailyPath.compactMap { if case .daily(let challenge) = $0 { challenge } else { nil } },
             airports: minigamesPath.compactMap { if case .airport(let mode) = $0 { mode } else { nil } },
-            impostor: minigamesPath.compactMap { if case .impostor(let mode) = $0 { mode } else { nil } }
+            impostor: minigamesPath.compactMap { if case .impostor(let mode) = $0 { mode } else { nil } },
+            quiz: minigamesPath.compactMap { if case .quiz(let mode) = $0 { mode } else { nil } }
         )
         defaults.set(try? JSONEncoder().encode(page), forKey: Self.pageKey)
 

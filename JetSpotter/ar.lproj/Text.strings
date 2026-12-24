@@ -238,7 +238,7 @@
 "What you can do" = "ما يمكنك فعله";
 "You can use the app for free for your own personal enjoyment. Please do not use it for anything illegal, or present it as your own work." = "يمكنك استخدام التطبيق مجانًا لمتعتك الشخصية. يُرجى عدم استخدامه لأي غرض غير قانوني أو تقديمه على أنه من عملك.";
 "Aircraft and airport information" = "معلومات الطائرات والمطارات";
-"The app is made for fun. We try to get every aircraft and airport right, but there may be mistakes. Distances and directions between airports are approximate, planes that look alike in Impostor Spot are our own choice, and the images may not show how an aircraft or airport looks today. Do not rely on the app for flying, navigation, safety, travel or any other professional use." = "صُنع التطبيق للمتعة. نحاول أن تكون معلومات كل طائرة ومطار صحيحة، لكن قد توجد أخطاء. المسافات والاتجاهات بين المطارات تقريبية، والطائرات المتشابهة في اكتشف الدخيل من اختيارنا، وقد لا تُظهر الصور شكل الطائرة أو المطار اليوم. لا تعتمد على التطبيق في الطيران أو الملاحة أو السلامة أو السفر أو أي استخدام مهني آخر.";
+"The app is made for fun. We try to get every aircraft, airport and quiz answer right, but there may be mistakes. Distances and directions between airports are approximate, planes that look alike in Impostor Spot are our own choice, and the images may not show how an aircraft or airport looks today. Do not rely on the app for flying, navigation, safety, travel or any other professional use." = "صُنع التطبيق للمتعة. نحاول أن تكون معلومات كل طائرة ومطار وإجابة اختبار صحيحة، لكن قد توجد أخطاء. المسافات والاتجاهات بين المطارات تقريبية، والطائرات المتشابهة في اكتشف الدخيل من اختيارنا، وقد لا تُظهر الصور شكل الطائرة أو المطار اليوم. لا تعتمد على التطبيق في الطيران أو الملاحة أو السلامة أو السفر أو أي استخدام مهني آخر.";
 "Photos and satellite images" = "الصور وصور الأقمار الصناعية";
 "The photos and satellite images, some of which were taken from planes, belong to the people and organizations that made them and are used under their own licenses, or are in the public domain. Each author, license and source is listed in Settings under Image Credit, along with any changes we made. If you want to use an image yourself, follow its license. These terms do not limit any rights that license gives you." = "الصور وصور الأقمار الصناعية، وبعضها التُقط من طائرات، ملك للأشخاص والمؤسسات التي صنعتها، وتُستخدم بموجب تراخيصها الخاصة أو هي ملكية عامة. كل مؤلف وترخيص ومصدر مدرج في الإعدادات ضمن حقوق الصور، مع أي تغييرات أجريناها. إذا أردت استخدام صورة بنفسك، فاتبع ترخيصها. لا تقيّد هذه الشروط أي حقوق يمنحك إياها ذلك الترخيص.";
 "Names and logos" = "الأسماء والشعارات";
@@ -261,14 +261,14 @@
 "In short" = "باختصار";
 "JetSpotter does not collect any personal information. There are no accounts, no ads, no analytics and no tracking." = "لا يجمع JetSpotter أي معلومات شخصية. لا توجد حسابات ولا إعلانات ولا تحليلات ولا تتبع.";
 "What is saved on your device" = "ما يُحفظ على جهازك";
-"The app saves your theme, text size and app icon, your choices under Options in Settings such as your language, a random User ID, the last page you opened, your current round in each aircraft, airport and Impostor Spot mode, including your guesses and which photos you saw recently, and your statistics and JetSpotter Rating. This stays on your device and is not sent to us. It may be part of your own device backups. You can delete all of it in Settings with Erase all Data, or by deleting the app." = "يحفظ التطبيق السمة وحجم النص وأيقونة التطبيق، واختياراتك ضمن الخيارات في الإعدادات مثل لغتك، ومعرّف مستخدم عشوائيًا، وآخر صفحة فتحتها، وجولتك الحالية في كل وضع من أوضاع الطائرات والمطارات واكتشف الدخيل، بما في ذلك تخميناتك والصور التي رأيتها مؤخرًا، وإحصاءاتك وتقييم JetSpotter. يبقى كل هذا على جهازك ولا يُرسل إلينا. قد يكون جزءًا من النسخ الاحتياطية لجهازك. يمكنك حذفه كله في الإعدادات باستخدام مسح جميع البيانات، أو بحذف التطبيق.";
+"The app saves your theme, text size and app icon, your choices under Options in Settings such as your language, a random User ID, the last page you opened, your current round in each aircraft, airport, Impostor Spot and quiz mode, including your guesses and which photos you saw recently, and your statistics and JetSpotter Rating. This stays on your device and is not sent to us. It may be part of your own device backups. You can delete all of it in Settings with Erase all Data, or by deleting the app." = "يحفظ التطبيق السمة وحجم النص وأيقونة التطبيق، واختياراتك ضمن الخيارات في الإعدادات مثل لغتك، ومعرّف مستخدم عشوائيًا، وآخر صفحة فتحتها، وجولتك الحالية في كل وضع من أوضاع الطائرات والمطارات واكتشف الدخيل والاختبارات، بما في ذلك تخميناتك والصور التي رأيتها مؤخرًا، وإحصاءاتك وتقييم JetSpotter. يبقى كل هذا على جهازك ولا يُرسل إلينا. قد يكون جزءًا من النسخ الاحتياطية لجهازك. يمكنك حذفه كله في الإعدادات باستخدام مسح جميع البيانات، أو بحذف التطبيق.";
 "Widgets" = "الأدوات";
 "The app saves on your device whether you finished today's Daily Challenges, so its widgets can show it. This is not sent to us. It is kept in your device's keychain, which may keep it after you delete the app. Anyone who can see your Home Screen can see your widgets." = "يحفظ التطبيق على جهازك ما إذا كنت قد أنهيت تحديات اليوم، لتتمكن أدواته من عرض ذلك. لا يُرسل هذا إلينا. يُحفظ في سلسلة المفاتيح على جهازك، وقد تبقى المعلومة بعد حذف التطبيق. يمكن لأي شخص يرى شاشتك الرئيسية أن يرى أدواتك.";
-"The Save Key in Statistics contains your statistics, your settings, the last page you opened and what you are currently guessing in each aircraft and airport mode. It does not contain your User ID or your name. The app makes and reads it on your device, and it is not sent to us. Anyone you give it to can restore your data on their own device, so only share it if you want that." = "يحتوي مفتاح الحفظ في الإحصاءات على إحصاءاتك وإعداداتك وآخر صفحة فتحتها وما تخمّنه حاليًا في كل وضع من أوضاع الطائرات والمطارات. لا يحتوي على معرّف المستخدم أو اسمك. ينشئه التطبيق ويقرؤه على جهازك، ولا يُرسل إلينا. يمكن لأي شخص تعطيه إياه أن يستعيد بياناتك على جهازه، لذا لا تشاركه إلا إذا أردت ذلك.";
+"The Save Key in Statistics contains your statistics, your settings, the last page you opened and what you are currently guessing in each aircraft, airport and quiz mode. It does not contain your User ID or your name. The app makes and reads it on your device, and it is not sent to us. Anyone you give it to can restore your data on their own device, so only share it if you want that." = "يحتوي مفتاح الحفظ في الإحصاءات على إحصاءاتك وإعداداتك وآخر صفحة فتحتها وما تخمّنه حاليًا في كل وضع من أوضاع الطائرات والمطارات والاختبارات. لا يحتوي على معرّف المستخدم أو اسمك. ينشئه التطبيق ويقرؤه على جهازك، ولا يُرسل إلينا. يمكن لأي شخص تعطيه إياه أن يستعيد بياناتك على جهازه، لذا لا تشاركه إلا إذا أردت ذلك.";
 "Copying" = "النسخ";
 "When you copy your Save Key, User ID or our email address, it goes to your device's clipboard. If you use the same Apple Account on several devices, Apple may share the clipboard between them. The app only reads the clipboard when you choose to paste." = "عندما تنسخ مفتاح الحفظ أو معرّف المستخدم أو عنوان بريدنا الإلكتروني، ينتقل النص إلى حافظة جهازك. إذا كنت تستخدم حساب Apple نفسه على عدة أجهزة، فقد تشارك Apple الحافظة بينها. لا يقرأ التطبيق الحافظة إلا عندما تختار اللصق.";
 "Internet use" = "استخدام الإنترنت";
-"The Daily Challenge, Restore Data and Request in Statistics require an internet connection, so the app asks your device whether it has one. It does not send anything to check this. The Unlimited modes and the Minigames, which are the Airport modes and Impostor Spot, work without the internet, since all images are part of the app. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option. When you share a result, your device passes its text to the app you choose." = "يتطلب التحدي اليومي واستعادة البيانات وطلب في الإحصاءات اتصالًا بالإنترنت، لذا يسأل التطبيق جهازك عما إذا كان متصلًا. لا يرسل أي شيء للتحقق من ذلك. تعمل الأوضاع اللامحدودة والألعاب المصغرة، وهي أوضاع المطارات واكتشف الدخيل، دون إنترنت لأن جميع الصور جزء من التطبيق. لا يرسل التطبيق إلينا أي معلومات، ولا يفتح موقعًا أو تطبيق بريدك إلا عندما تضغط على رابط أو خيار إبلاغ. عندما تشارك نتيجة، يمرر جهازك نصها إلى التطبيق الذي تختاره.";
+"The Daily Challenge, Restore Data and Request in Statistics require an internet connection, so the app asks your device whether it has one. It does not send anything to check this. The Unlimited modes and the Minigames, which are the Airport modes, Impostor Spot and Quizzes, work without the internet, since all images are part of the app. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option. When you share a result, your device passes its text to the app you choose." = "يتطلب التحدي اليومي واستعادة البيانات وطلب في الإحصاءات اتصالًا بالإنترنت، لذا يسأل التطبيق جهازك عما إذا كان متصلًا. لا يرسل أي شيء للتحقق من ذلك. تعمل الأوضاع اللامحدودة والألعاب المصغرة، وهي أوضاع المطارات واكتشف الدخيل والاختبارات، دون إنترنت لأن جميع الصور جزء من التطبيق. لا يرسل التطبيق إلينا أي معلومات، ولا يفتح موقعًا أو تطبيق بريدك إلا عندما تضغط على رابط أو خيار إبلاغ. عندما تشارك نتيجة، يمرر جهازك نصها إلى التطبيق الذي تختاره.";
 "Language" = "اللغة";
 "The app looks at the language of your device so that it can use the same one. You can choose another one in Settings. All translations are part of the app, so nothing is sent anywhere to translate it. The widgets always use the language of your device." = "ينظر التطبيق إلى لغة جهازك ليتمكن من استخدام اللغة نفسها. يمكنك اختيار لغة أخرى في الإعدادات. جميع الترجمات جزء من التطبيق، فلا يُرسل شيء إلى أي مكان لترجمته. تستخدم الأدوات دائمًا لغة جهازك.";
 "Searching" = "البحث";
@@ -296,6 +296,12 @@
 "Collapse %@" = "طي: %@";
 "Expand %@" = "توسيع: %@";
 "Level %@" = "المستوى %@";
+"Quizzes" = "اختبارات";
+"Test your non visual knowledge!" = "اختبر معلوماتك غير البصرية!";
+"Casual" = "خفيف";
+"Thorough" = "معمّق";
+"Simple quiz questions to test your knowledge!" = "أسئلة بسيطة لاختبار معلوماتك!";
+"Deeper questions, deeper knowledge required!" = "أسئلة أعمق تتطلب معرفة أعمق!";
 "No email app found" = "لم يتم العثور على تطبيق بريد";
 "You can send your report to %@." = "يمكنك إرسال بلاغك إلى %@.";
 "Copy Address" = "نسخ العنوان";
@@ -348,6 +354,7 @@
 "Puzzles done: %@" = "الألغاز المحلولة: %@";
 "Total guesses" = "إجمالي التخمينات";
 "Total Impostor Spot challenges done" = "إجمالي تحديات اكتشف الدخيل";
+"Total questions answered" = "إجمالي الأسئلة المجابة";
 "Total JetSpotter puzzles" = "إجمالي ألغاز JetSpotter";
 "The total includes completed daily challenges, and the Impostor Spot challenges where you found the Impostor." = "يشمل الإجمالي التحديات اليومية المكتملة وتحديات اكتشف الدخيل التي وجدت فيها الدخيل.";
 "Total attempted" = "إجمالي المحاولات";
@@ -408,6 +415,9 @@
 "Finding the Impostor gives %@ points. A wrong answer gives 0, but never takes any away." = "يمنح العثور على الدخيل %@ نقطة. تمنح الإجابة الخاطئة 0، لكنها لا تخصم شيئًا أبدًا.";
 "Three modes" = "ثلاثة أوضاع";
 "Play with Jet Airliners, Turboprops, or Mixed, which has both." = "العب مع طائرات الركاب النفاثة أو الطائرات المروحية التوربينية أو مختلط الذي يجمعهما.";
+"Answer the question" = "أجب عن السؤال";
+"Casual questions have 4 choices. Thorough ones have 5 and are much harder. You only have one try, and the right answer glows green." = "لأسئلة خفيف 4 خيارات. أما أسئلة معمّق فلها 5 وهي أصعب بكثير. لديك محاولة واحدة فقط، وتتوهج الإجابة الصحيحة بالأخضر.";
+"A right answer gives %@ points in Casual and %@ in Thorough. A wrong answer gives 0, but never takes any away." = "تمنح الإجابة الصحيحة %@ نقطة في خفيف و%@ في معمّق. تمنح الإجابة الخاطئة 0، لكنها لا تخصم شيئًا أبدًا.";
 "Image zoom" = "تكبير الصور";
 "Turn it on" = "فعّله";
 "Turn on Allow Image Zoom under Options in Settings. It is off at first, since it may give you an advantage." = "فعّل السماح بتكبير الصور ضمن الخيارات في الإعدادات. يكون متوقفًا في البداية لأنه قد يمنحك أفضلية.";
@@ -433,7 +443,7 @@
 "Your round is saved in every mode, so you can leave and come back to it." = "تُحفظ جولتك في كل وضع، لذا يمكنك المغادرة والعودة إليها.";
 "You can search in Settings, in this Tutorial and in Image Credit." = "يمكنك البحث في الإعدادات وفي هذا الدليل وفي حقوق الصور.";
 "Hold the JetSpotter icon on your Home Screen to go straight to Daily or Unlimited." = "اضغط مطولًا على أيقونة JetSpotter في شاشتك الرئيسية للانتقال مباشرة إلى اليومي أو بلا حدود.";
-"There are JetSpotter widgets for your Home Screen, and one for your Lock Screen. The daily ones show the time until the next challenge and whether you completed it." = "توجد أدوات JetSpotter لشاشتك الرئيسية، وأداة لشاشة القفل. تعرض الأدوات اليومية الوقت المتبقي للتحدي التالي وما إذا كنت قد أكملته.";
+"There are JetSpotter widgets for your Home Screen, and two for your Lock Screen. The daily ones show the time until the next challenge and whether you completed it." = "توجد أدوات JetSpotter لشاشتك الرئيسية، وأداتان لشاشة القفل. تعرض الأدوات اليومية الوقت المتبقي للتحدي التالي وما إذا كنت قد أكملته.";
 "Easy" = "سهل";
 "Medium" = "متوسط";
 "Hard" = "صعب";
@@ -454,6 +464,9 @@
 "Guess an airport from a picture or from above." = "خمّن مطارًا من صورة أو من الأعلى.";
 "All Pages" = "جميع الصفحات";
 "Go straight to Home, Daily, Unlimited or Minigames." = "انتقل مباشرة إلى الرئيسية أو اليومي أو بلا حدود أو ألعاب مصغرة.";
+"The time until the next challenges, and whether you finished today's." = "الوقت المتبقي للتحديات التالية وما إذا كنت قد أنهيت تحديات اليوم.";
+"Challenge Completed!" = "اكتمل التحدي!";
+"Challenge Available!" = "التحدي متاح!";
 "The time until the next challenge, and whether you completed this one." = "الوقت المتبقي للتحدي التالي، وما إذا كنت قد أكملت هذا التحدي.";
 "Next one in" = "التالي خلال";
 "Not completed" = "غير مكتمل";

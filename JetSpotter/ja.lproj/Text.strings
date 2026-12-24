@@ -238,7 +238,7 @@
 "What you can do" = "できること";
 "You can use the app for free for your own personal enjoyment. Please do not use it for anything illegal, or present it as your own work." = "個人の楽しみのために、Appを無料で使用できます。違法な目的に使ったり、自分の作品として公開したりしないでください。";
 "Aircraft and airport information" = "航空機と空港の情報";
-"The app is made for fun. We try to get every aircraft and airport right, but there may be mistakes. Distances and directions between airports are approximate, planes that look alike in Impostor Spot are our own choice, and the images may not show how an aircraft or airport looks today. Do not rely on the app for flying, navigation, safety, travel or any other professional use." = "このAppは楽しむために作られています。すべての航空機と空港が正しくなるよう努めていますが、間違いがあるかもしれません。空港間の距離と方向はおおよそのもので、偽物を探せの似ている飛行機は私たちが独自に選んだものです。また、画像は航空機や空港の現在の姿と異なる場合があります。飛行、航法、安全、旅行、その他の業務目的でAppに頼らないでください。";
+"The app is made for fun. We try to get every aircraft, airport and quiz answer right, but there may be mistakes. Distances and directions between airports are approximate, planes that look alike in Impostor Spot are our own choice, and the images may not show how an aircraft or airport looks today. Do not rely on the app for flying, navigation, safety, travel or any other professional use." = "このAppは楽しむために作られています。すべての航空機、空港、クイズの答えが正しくなるよう努めていますが、間違いがあるかもしれません。空港間の距離と方向はおおよそのもので、偽物を探せの似ている飛行機は私たちが独自に選んだものです。また、画像は航空機や空港の現在の姿と異なる場合があります。飛行、航法、安全、旅行、その他の業務目的でAppに頼らないでください。";
 "Photos and satellite images" = "写真と衛星画像";
 "The photos and satellite images, some of which were taken from planes, belong to the people and organizations that made them and are used under their own licenses, or are in the public domain. Each author, license and source is listed in Settings under Image Credit, along with any changes we made. If you want to use an image yourself, follow its license. These terms do not limit any rights that license gives you." = "写真と衛星画像（一部は飛行機から撮影されたもの）は、作成した個人や団体に帰属し、それぞれのライセンスに基づいて使用しているか、パブリックドメインです。作者、ライセンス、出典は、変更点とともに、設定の画像クレジットに記載しています。画像を自分で使いたい場合は、そのライセンスに従ってください。この規約は、ライセンスが与える権利を制限しません。";
 "Names and logos" = "名称とロゴ";
@@ -261,14 +261,14 @@
 "In short" = "要約";
 "JetSpotter does not collect any personal information. There are no accounts, no ads, no analytics and no tracking." = "JetSpotterは個人情報を一切収集しません。アカウント、広告、分析、トラッキングはありません。";
 "What is saved on your device" = "デバイスに保存されるもの";
-"The app saves your theme, text size and app icon, your choices under Options in Settings such as your language, a random User ID, the last page you opened, your current round in each aircraft, airport and Impostor Spot mode, including your guesses and which photos you saw recently, and your statistics and JetSpotter Rating. This stays on your device and is not sent to us. It may be part of your own device backups. You can delete all of it in Settings with Erase all Data, or by deleting the app." = "Appは、テーマ、文字サイズ、Appアイコン、設定のオプションでの選択（言語など）、ランダムなユーザーID、最後に開いたページ、各航空機モード、空港モード、偽物を探せモードの現在のラウンド（回答内容や最近見た写真を含む）、統計とJetSpotterレーティングを保存します。これらはデバイスに残り、私たちには送信されません。デバイスのバックアップに含まれることがあります。設定のすべてのデータを消去、またはAppの削除で、すべて削除できます。";
+"The app saves your theme, text size and app icon, your choices under Options in Settings such as your language, a random User ID, the last page you opened, your current round in each aircraft, airport, Impostor Spot and quiz mode, including your guesses and which photos you saw recently, and your statistics and JetSpotter Rating. This stays on your device and is not sent to us. It may be part of your own device backups. You can delete all of it in Settings with Erase all Data, or by deleting the app." = "Appは、テーマ、文字サイズ、Appアイコン、設定のオプションでの選択（言語など）、ランダムなユーザーID、最後に開いたページ、各航空機モード、空港モード、偽物を探せモード、クイズの現在のラウンド（回答内容や最近見た写真を含む）、統計とJetSpotterレーティングを保存します。これらはデバイスに残り、私たちには送信されません。デバイスのバックアップに含まれることがあります。設定のすべてのデータを消去、またはAppの削除で、すべて削除できます。";
 "Widgets" = "ウィジェット";
 "The app saves on your device whether you finished today's Daily Challenges, so its widgets can show it. This is not sent to us. It is kept in your device's keychain, which may keep it after you delete the app. Anyone who can see your Home Screen can see your widgets." = "ウィジェットで表示できるように、今日のデイリーチャレンジを終えたかどうかをデバイスに保存します。これは私たちには送信されません。デバイスのキーチェーンに保存され、Appを削除した後も残ることがあります。ホーム画面を見られる人は、ウィジェットも見ることができます。";
-"The Save Key in Statistics contains your statistics, your settings, the last page you opened and what you are currently guessing in each aircraft and airport mode. It does not contain your User ID or your name. The app makes and reads it on your device, and it is not sent to us. Anyone you give it to can restore your data on their own device, so only share it if you want that." = "統計にあるセーブキーには、統計、設定、最後に開いたページ、各航空機モードと空港モードで当てている内容が含まれます。ユーザーIDや名前は含まれません。Appがデバイス上で作成し読み取るもので、私たちには送信されません。キーを受け取った人は自分のデバイスであなたのデータを復元できるので、それでよい場合にのみ共有してください。";
+"The Save Key in Statistics contains your statistics, your settings, the last page you opened and what you are currently guessing in each aircraft, airport and quiz mode. It does not contain your User ID or your name. The app makes and reads it on your device, and it is not sent to us. Anyone you give it to can restore your data on their own device, so only share it if you want that." = "統計にあるセーブキーには、統計、設定、最後に開いたページ、各航空機モード、空港モード、クイズで当てている内容が含まれます。ユーザーIDや名前は含まれません。Appがデバイス上で作成し読み取るもので、私たちには送信されません。キーを受け取った人は自分のデバイスであなたのデータを復元できるので、それでよい場合にのみ共有してください。";
 "Copying" = "コピー";
 "When you copy your Save Key, User ID or our email address, it goes to your device's clipboard. If you use the same Apple Account on several devices, Apple may share the clipboard between them. The app only reads the clipboard when you choose to paste." = "セーブキー、ユーザーID、私たちのメールアドレスをコピーすると、デバイスのクリップボードに入ります。複数のデバイスで同じApple Accountを使っている場合、Appleがクリップボードを共有することがあります。Appがクリップボードを読み取るのは、あなたがペーストを選んだときだけです。";
 "Internet use" = "インターネットの使用";
-"The Daily Challenge, Restore Data and Request in Statistics require an internet connection, so the app asks your device whether it has one. It does not send anything to check this. The Unlimited modes and the Minigames, which are the Airport modes and Impostor Spot, work without the internet, since all images are part of the app. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option. When you share a result, your device passes its text to the app you choose." = "デイリーチャレンジ、データを復元、統計のリクエストにはインターネット接続が必要なため、Appは接続があるかどうかをデバイスに確認します。その確認のために何かを送信することはありません。無制限モードとミニゲーム（空港モードと偽物を探せ）は、すべての画像がAppに含まれているため、インターネットなしで動作します。Appは私たちに情報を送信せず、リンクや報告のオプションをタップしたときだけWebサイトやメールAppを開きます。結果を共有すると、デバイスがそのテキストを選択したAppに渡します。";
+"The Daily Challenge, Restore Data and Request in Statistics require an internet connection, so the app asks your device whether it has one. It does not send anything to check this. The Unlimited modes and the Minigames, which are the Airport modes, Impostor Spot and Quizzes, work without the internet, since all images are part of the app. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option. When you share a result, your device passes its text to the app you choose." = "デイリーチャレンジ、データを復元、統計のリクエストにはインターネット接続が必要なため、Appは接続があるかどうかをデバイスに確認します。その確認のために何かを送信することはありません。無制限モードとミニゲーム（空港モード、偽物を探せ、クイズ）は、すべての画像がAppに含まれているため、インターネットなしで動作します。Appは私たちに情報を送信せず、リンクや報告のオプションをタップしたときだけWebサイトやメールAppを開きます。結果を共有すると、デバイスがそのテキストを選択したAppに渡します。";
 "Language" = "言語";
 "The app looks at the language of your device so that it can use the same one. You can choose another one in Settings. All translations are part of the app, so nothing is sent anywhere to translate it. The widgets always use the language of your device." = "Appは、同じ言語を使えるようにデバイスの言語を確認します。設定で別の言語を選べます。翻訳はすべてAppに含まれているため、翻訳のために何かが送信されることはありません。ウィジェットは常にデバイスの言語を使います。";
 "Searching" = "検索";
@@ -296,6 +296,12 @@
 "Collapse %@" = "%@を閉じる";
 "Expand %@" = "%@を開く";
 "Level %@" = "レベル%@";
+"Quizzes" = "クイズ";
+"Test your non visual knowledge!" = "見た目以外の知識を試そう！";
+"Casual" = "カジュアル";
+"Thorough" = "じっくり";
+"Simple quiz questions to test your knowledge!" = "かんたんなクイズで知識を試そう！";
+"Deeper questions, deeper knowledge required!" = "より深い質問には、より深い知識が必要！";
 "No email app found" = "メールAppが見つかりません";
 "You can send your report to %@." = "報告は%@に送れます。";
 "Copy Address" = "アドレスをコピー";
@@ -348,6 +354,7 @@
 "Puzzles done: %@" = "解いたパズル：%@";
 "Total guesses" = "回答の合計";
 "Total Impostor Spot challenges done" = "偽物を探せチャレンジの合計";
+"Total questions answered" = "回答した問題の合計";
 "Total JetSpotter puzzles" = "JetSpotterパズルの合計";
 "The total includes completed daily challenges, and the Impostor Spot challenges where you found the Impostor." = "合計には、完了したデイリーチャレンジと、偽物を見つけた偽物を探せチャレンジが含まれます。";
 "Total attempted" = "挑戦の合計";
@@ -408,6 +415,9 @@
 "Finding the Impostor gives %@ points. A wrong answer gives 0, but never takes any away." = "偽物を見つけると%@ポイント。間違えると0ポイントですが、減ることはありません。";
 "Three modes" = "3つのモード";
 "Play with Jet Airliners, Turboprops, or Mixed, which has both." = "ジェット旅客機、ターボプロップ機、または両方が出るミックスで遊べます。";
+"Answer the question" = "質問に答える";
+"Casual questions have 4 choices. Thorough ones have 5 and are much harder. You only have one try, and the right answer glows green." = "カジュアルの問題は4択です。じっくりは5択で、ずっと難しくなります。回答は1回だけで、正解は緑に光ります。";
+"A right answer gives %@ points in Casual and %@ in Thorough. A wrong answer gives 0, but never takes any away." = "正解すると、カジュアルで%@ポイント、じっくりで%@ポイント。間違えると0ポイントですが、減ることはありません。";
 "Image zoom" = "画像の拡大";
 "Turn it on" = "オンにする";
 "Turn on Allow Image Zoom under Options in Settings. It is off at first, since it may give you an advantage." = "設定のオプションで画像の拡大を許可をオンにします。有利になることがあるため、最初はオフです。";
@@ -433,7 +443,7 @@
 "Your round is saved in every mode, so you can leave and come back to it." = "ラウンドはすべてのモードで保存されるので、離れてもまた続けられます。";
 "You can search in Settings, in this Tutorial and in Image Credit." = "設定、このチュートリアル、画像クレジットで検索できます。";
 "Hold the JetSpotter icon on your Home Screen to go straight to Daily or Unlimited." = "ホーム画面のJetSpotterアイコンを長押しすると、デイリーや無制限に直接移動できます。";
-"There are JetSpotter widgets for your Home Screen, and one for your Lock Screen. The daily ones show the time until the next challenge and whether you completed it." = "ホーム画面用のJetSpotterウィジェットと、ロック画面用のウィジェットが1つあります。デイリーのウィジェットには、次のチャレンジまでの時間と完了したかどうかが表示されます。";
+"There are JetSpotter widgets for your Home Screen, and two for your Lock Screen. The daily ones show the time until the next challenge and whether you completed it." = "ホーム画面用のJetSpotterウィジェットと、ロック画面用のウィジェットが2つあります。デイリーのウィジェットには、次のチャレンジまでの時間と完了したかどうかが表示されます。";
 "Easy" = "かんたん";
 "Medium" = "ふつう";
 "Hard" = "むずかしい";
@@ -454,6 +464,9 @@
 "Guess an airport from a picture or from above." = "写真や上空からの眺めで空港を当てよう。";
 "All Pages" = "すべてのページ";
 "Go straight to Home, Daily, Unlimited or Minigames." = "ホーム、デイリー、無制限、ミニゲームへ直接移動します。";
+"The time until the next challenges, and whether you finished today's." = "次のチャレンジまでの時間と、今日のチャレンジを終えたかどうか。";
+"Challenge Completed!" = "チャレンジ完了！";
+"Challenge Available!" = "チャレンジ公開中！";
 "The time until the next challenge, and whether you completed this one." = "次のチャレンジまでの時間と、今回のチャレンジを完了したかどうか。";
 "Next one in" = "次まであと";
 "Not completed" = "未完了";

@@ -152,6 +152,10 @@ private struct TutorialSection: Identifiable {
                 .step("star", "Earn points".translated, "Finding the Impostor gives %@ points. A wrong answer gives 0, but never takes any away.".translated(with: "\(ImpostorGame.points)")),
                 .step("square.stack", "Three modes".translated, "Play with Jet Airliners, Turboprops, or Mixed, which has both.".translated),
             ]),
+            TutorialSection("Minigames: %@".translated(with: QuizMode.gameTitle), [
+                .step("questionmark.circle", "Answer the question".translated, "Casual questions have 4 choices. Thorough ones have 5 and are much harder. You only have one try, and the right answer glows green.".translated),
+                .step("star", "Earn points".translated, "A right answer gives %@ points in Casual and %@ in Thorough. A wrong answer gives 0, but never takes any away.".translated(with: "\(QuizMode.casual.points)", "\(QuizMode.thorough.points)")),
+            ]),
             TutorialSection("Image zoom".translated, [
                 .step("plus.magnifyingglass", "Turn it on".translated, "Turn on Allow Image Zoom under Options in Settings. It is off at first, since it may give you an advantage.".translated),
                 .step("arrow.up.left.and.arrow.down.right", "Look closer".translated, "Tap a photo or its magnifying glass to open it in full screen. Pinch or double tap to zoom, drag to look around, and press the X to close it. While a puzzle is still zoomed in, you only see that part of the photo.".translated),
@@ -176,7 +180,7 @@ private struct TutorialSection: Identifiable {
                 "Your round is saved in every mode, so you can leave and come back to it.".translated,
                 "You can search in Settings, in this Tutorial and in Image Credit.".translated,
                 "Hold the JetSpotter icon on your Home Screen to go straight to Daily or Unlimited.".translated,
-                "There are JetSpotter widgets for your Home Screen, and one for your Lock Screen. The daily ones show the time until the next challenge and whether you completed it.".translated,
+                "There are JetSpotter widgets for your Home Screen, and two for your Lock Screen. The daily ones show the time until the next challenge and whether you completed it.".translated,
             ].map { TutorialRow(details: $0) }),
         ]
     }

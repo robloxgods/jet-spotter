@@ -29,6 +29,8 @@ struct SaveData: Equatable {
     /// What is being guessed in each mode, by id. Modes that are not in the middle of a round are missing.
     var aircraft: [UnlimitedMode: Int] = [:]
     var airports: [AirportMode: Int] = [:]
+    /// The question that isn't answered yet in each quiz, by id.
+    var quizzes: [QuizMode: Int] = [:]
     /// See MaxPhoto.
     var hasFoundMaxPhoto = false
 }
@@ -63,6 +65,7 @@ extension SaveData {
         data.place = choice(AppNavigation.placeKey, or: .home)
         for mode in unlimitedModes { data.aircraft[mode] = GuessingGame.openAircraft(in: mode) }
         for mode in AirportMode.allCases { data.airports[mode] = AirportGame.openAirport(in: mode) }
+        for mode in QuizMode.allCases { data.quizzes[mode] = QuizGame.openQuestion(in: mode) }
         data.hasFoundMaxPhoto = defaults.bool(forKey: MaxPhoto.foundKey)
         return data
     }
@@ -87,6 +90,7 @@ extension SaveData {
         Statistics.shared.replace(with: statistics, from: day)
         for (mode, id) in aircraft { GuessingGame.session(for: mode).start(with: id) }
         for (mode, id) in airports { AirportGame.session(for: mode).start(with: id) }
+        for (mode, id) in quizzes { QuizGame.session(for: mode).start(with: id) }
         AppIconChoice.shared.change(to: settings.icon)
         Orientation.update()
         GuessingGame.updateWidgets()
@@ -108,6 +112,7 @@ extension SaveData {
         GuessingGame.closeSessions()
         AirportGame.closeSessions()
         ImpostorGame.closeSessions()
+        QuizGame.closeSessions()
     }
 }
 
@@ -126,7 +131,8 @@ extension AppPlace {
         switch self {
         case .home: .home
         case .daily, .dailyJets, .dailyTurboprops: .daily
-        case .minigames, .airportImage, .airportSatellite, .impostorJets, .impostorTurboprops, .impostorMixed: .minigames
+        case .minigames, .airportImage, .airportSatellite, .impostorJets, .impostorTurboprops, .impostorMixed,
+             .quizCasual, .quizThorough: .minigames
         default: .unlimited
         }
     }
@@ -142,9 +148,13 @@ extension AppPlace {
         case .impostorJets: .impostor(.jets)
         case .impostorTurboprops: .impostor(.turboprops)
         case .impostorMixed: .impostor(.mixed)
+        case .quizCasual: .quiz(.casual)
+        case .quizThorough: .quiz(.thorough)
         default: UnlimitedMode(rawValue: rawValue).map(AppPage.unlimited)
         }
     }
+
+    var quiz: QuizMode? { if case .quiz(let mode)? = page { mode } else { nil } }
 
     private func hasSamePage(as other: AppPage?) -> Bool {
         // The day doesn't matter, since only today's challenge can be opened.

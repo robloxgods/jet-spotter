@@ -184,7 +184,7 @@ extension [DailyChallenge.Kind: Statistics.DailySummary] {
 private extension StatisticsNumber {
     /// What fits into a Save Key with everything else, and what the totals can still add up.
     /// Daily challenges are saved as days, so there can't be too many.
-    var highest: Int { isDaily ? 16_383 : 1 << 59 - 1 }
+    var highest: Int { isDaily ? 16_383 : 1 << 53 - 1 }
 
     private var isDaily: Bool {
         DailyChallenge.Kind.allCases.contains { kind in
@@ -243,6 +243,7 @@ enum Puzzle {
     case aircraft(GuessingGame)
     case airport(AirportGame)
     case impostor(ImpostorGame)
+    case quiz(QuizGame)
 }
 
 private struct AnswerBar: View {
@@ -282,6 +283,7 @@ private extension Puzzle {
         case .aircraft(let game): "\(game.title) \(game.aircraft.id)"
         case .airport(let game): "\(game.mode) \(game.airport.id)"
         case .impostor(let game): "\(game.mode) \(game.round.planes.map(\.id))"
+        case .quiz(let game): "\(game.mode) \(game.question.id)"
         }
     }
 
@@ -295,6 +297,8 @@ private extension Puzzle {
             "Plane %@, the %@".translated(
                 with: "\((game.round.planes.firstIndex { $0.id == game.round.impostor.id } ?? 0) + 1)", game.round.impostor.title
             )
+        case .quiz(let game):
+            game.question.text(ofOption: QuizGame.rightOption)
         }
     }
 }

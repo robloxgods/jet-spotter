@@ -67,6 +67,12 @@ private struct HomeButtons: View {
             ) { navigation.openMinigames(at: .impostorSpot) }
 
             HomeButton(
+                photo: "Turboprop, De Havilland Canada Dash 8-300, De Havilland Canada, Dash 8, -300, LIAT",
+                title: QuizMode.gameTitle,
+                details: QuizMode.details
+            ) { navigation.openMinigames(at: .quizzes) }
+
+            HomeButton(
                 photo: "Jet, Airbus A319, Airbus, A319, none, easyJet",
                 title: "How to Play".translated,
                 details: "Take a quick tutorial on how to play!".translated

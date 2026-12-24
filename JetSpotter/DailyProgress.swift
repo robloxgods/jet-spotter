@@ -21,6 +21,11 @@ struct DailyProgress: Codable, Equatable {
         }
     }
 
+    /// Whether both challenges are over, no matter how they went.
+    func isFinished(on day: Int) -> Bool {
+        DailyChallenge.Kind.allCases.allSatisfy { result(of: DailyChallenge(kind: $0, day: day)) != .notCompleted }
+    }
+
     // MARK: Sharing
 
     private static var item: [CFString: Any] {
@@ -51,6 +56,10 @@ struct DailyProgress: Codable, Equatable {
             SecItemAdd(Self.item.merging(values) { $1 } as CFDictionary, nil)
         }
     }
+}
+
+extension DailyProgress {
+    static let lockScreenWidgetName = "DailyLockScreen"
 }
 
 extension DailyChallenge.Kind {

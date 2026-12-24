@@ -10,5 +10,6 @@ struct JetSpotterWidgets: WidgetBundle {
         DailyWidget(challenge: .turboprops)
         AllPagesWidget()
         LockScreenWidget()
+        DailyLockScreenWidget()
     }
 }

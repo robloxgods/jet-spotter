@@ -42,6 +42,16 @@ struct StatisticsView: View {
                 row("Total Impostor Spot challenges done".translated, statistics.totalImpostorDone)
             }
 
+            Section(QuizMode.gameTitle) {
+                DisclosureGroup {
+                    ForEach(QuizMode.allCases) { mode in
+                        row(mode.title, statistics.answered(mode), \.quizAnswered[count: mode])
+                    }
+                } label: {
+                    row("Total questions answered".translated, statistics.totalAnswered)
+                }
+            }
+
             Section {
                 row("Total JetSpotter puzzles".translated, statistics.totalSolved)
                     .bold()

@@ -106,6 +106,7 @@ final class GuessingGame {
         for kind in DailyChallenge.Kind.allCases {
             WidgetCenter.shared.reloadTimelines(ofKind: kind.widgetName)
         }
+        WidgetCenter.shared.reloadTimelines(ofKind: DailyProgress.lockScreenWidgetName)
     }
 
     /// Call this after replacing the saved rounds.

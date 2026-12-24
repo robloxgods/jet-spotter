@@ -238,7 +238,7 @@
 "What you can do" = "할 수 있는 일";
 "You can use the app for free for your own personal enjoyment. Please do not use it for anything illegal, or present it as your own work." = "개인적인 즐거움을 위해 앱을 무료로 사용할 수 있습니다. 불법적인 용도로 사용하거나 자신의 작품인 것처럼 내세우지 마세요.";
 "Aircraft and airport information" = "항공기 및 공항 정보";
-"The app is made for fun. We try to get every aircraft and airport right, but there may be mistakes. Distances and directions between airports are approximate, planes that look alike in Impostor Spot are our own choice, and the images may not show how an aircraft or airport looks today. Do not rely on the app for flying, navigation, safety, travel or any other professional use." = "이 앱은 재미를 위해 만들어졌습니다. 모든 항공기와 공항이 정확하도록 노력하지만 오류가 있을 수 있습니다. 공항 간 거리와 방향은 근사치이고, 임포스터 찾기에서 비슷해 보이는 비행기는 저희가 직접 고른 것이며, 이미지가 항공기나 공항의 현재 모습과 다를 수 있습니다. 비행, 항법, 안전, 여행 또는 기타 전문적인 용도로 앱에 의존하지 마세요.";
+"The app is made for fun. We try to get every aircraft, airport and quiz answer right, but there may be mistakes. Distances and directions between airports are approximate, planes that look alike in Impostor Spot are our own choice, and the images may not show how an aircraft or airport looks today. Do not rely on the app for flying, navigation, safety, travel or any other professional use." = "이 앱은 재미를 위해 만들어졌습니다. 모든 항공기, 공항, 퀴즈 정답이 정확하도록 노력하지만 오류가 있을 수 있습니다. 공항 간 거리와 방향은 근사치이고, 임포스터 찾기에서 비슷해 보이는 비행기는 저희가 직접 고른 것이며, 이미지가 항공기나 공항의 현재 모습과 다를 수 있습니다. 비행, 항법, 안전, 여행 또는 기타 전문적인 용도로 앱에 의존하지 마세요.";
 "Photos and satellite images" = "사진 및 위성 사진";
 "The photos and satellite images, some of which were taken from planes, belong to the people and organizations that made them and are used under their own licenses, or are in the public domain. Each author, license and source is listed in Settings under Image Credit, along with any changes we made. If you want to use an image yourself, follow its license. These terms do not limit any rights that license gives you." = "사진과 위성 사진(일부는 비행기에서 촬영)은 이를 만든 개인과 단체의 소유이며, 각각의 라이선스에 따라 사용되거나 퍼블릭 도메인에 속합니다. 모든 작성자, 라이선스, 출처는 저희가 변경한 내용과 함께 설정의 이미지 출처에 나와 있습니다. 이미지를 직접 사용하려면 해당 라이선스를 따르세요. 이 약관은 그 라이선스가 부여하는 권리를 제한하지 않습니다.";
 "Names and logos" = "이름 및 로고";
@@ -261,14 +261,14 @@
 "In short" = "요약";
 "JetSpotter does not collect any personal information. There are no accounts, no ads, no analytics and no tracking." = "JetSpotter는 어떤 개인정보도 수집하지 않습니다. 계정, 광고, 분석, 추적이 없습니다.";
 "What is saved on your device" = "기기에 저장되는 내용";
-"The app saves your theme, text size and app icon, your choices under Options in Settings such as your language, a random User ID, the last page you opened, your current round in each aircraft, airport and Impostor Spot mode, including your guesses and which photos you saw recently, and your statistics and JetSpotter Rating. This stays on your device and is not sent to us. It may be part of your own device backups. You can delete all of it in Settings with Erase all Data, or by deleting the app." = "앱은 테마, 텍스트 크기, 앱 아이콘, 언어 등 설정의 옵션에서 선택한 내용, 무작위 사용자 ID, 마지막으로 연 페이지, 각 항공기, 공항, 임포스터 찾기 모드의 현재 라운드(추측과 최근에 본 사진 포함), 통계와 JetSpotter 레이팅을 저장합니다. 이 내용은 기기에 남아 있으며 저희에게 전송되지 않습니다. 사용자의 기기 백업에 포함될 수 있습니다. 설정의 모든 데이터 지우기를 사용하거나 앱을 삭제하면 모두 삭제할 수 있습니다.";
+"The app saves your theme, text size and app icon, your choices under Options in Settings such as your language, a random User ID, the last page you opened, your current round in each aircraft, airport, Impostor Spot and quiz mode, including your guesses and which photos you saw recently, and your statistics and JetSpotter Rating. This stays on your device and is not sent to us. It may be part of your own device backups. You can delete all of it in Settings with Erase all Data, or by deleting the app." = "앱은 테마, 텍스트 크기, 앱 아이콘, 언어 등 설정의 옵션에서 선택한 내용, 무작위 사용자 ID, 마지막으로 연 페이지, 각 항공기, 공항, 임포스터 찾기, 퀴즈 모드의 현재 라운드(추측과 최근에 본 사진 포함), 통계와 JetSpotter 레이팅을 저장합니다. 이 내용은 기기에 남아 있으며 저희에게 전송되지 않습니다. 사용자의 기기 백업에 포함될 수 있습니다. 설정의 모든 데이터 지우기를 사용하거나 앱을 삭제하면 모두 삭제할 수 있습니다.";
 "Widgets" = "위젯";
 "The app saves on your device whether you finished today's Daily Challenges, so its widgets can show it. This is not sent to us. It is kept in your device's keychain, which may keep it after you delete the app. Anyone who can see your Home Screen can see your widgets." = "앱은 위젯에 표시할 수 있도록 오늘의 데일리 챌린지를 마쳤는지를 기기에 저장합니다. 이 내용은 저희에게 전송되지 않습니다. 기기의 키체인에 보관되며 앱을 삭제한 후에도 남아 있을 수 있습니다. 홈 화면을 볼 수 있는 사람은 위젯도 볼 수 있습니다.";
-"The Save Key in Statistics contains your statistics, your settings, the last page you opened and what you are currently guessing in each aircraft and airport mode. It does not contain your User ID or your name. The app makes and reads it on your device, and it is not sent to us. Anyone you give it to can restore your data on their own device, so only share it if you want that." = "통계의 저장 키에는 통계, 설정, 마지막으로 연 페이지, 각 항공기 및 공항 모드에서 현재 맞히고 있는 내용이 들어 있습니다. 사용자 ID나 이름은 들어 있지 않습니다. 앱이 기기에서 만들고 읽으며 저희에게 전송되지 않습니다. 키를 받은 사람은 자신의 기기에서 데이터를 복원할 수 있으므로, 원하는 경우에만 공유하세요.";
+"The Save Key in Statistics contains your statistics, your settings, the last page you opened and what you are currently guessing in each aircraft, airport and quiz mode. It does not contain your User ID or your name. The app makes and reads it on your device, and it is not sent to us. Anyone you give it to can restore your data on their own device, so only share it if you want that." = "통계의 저장 키에는 통계, 설정, 마지막으로 연 페이지, 각 항공기, 공항, 퀴즈 모드에서 현재 맞히고 있는 내용이 들어 있습니다. 사용자 ID나 이름은 들어 있지 않습니다. 앱이 기기에서 만들고 읽으며 저희에게 전송되지 않습니다. 키를 받은 사람은 자신의 기기에서 데이터를 복원할 수 있으므로, 원하는 경우에만 공유하세요.";
 "Copying" = "복사";
 "When you copy your Save Key, User ID or our email address, it goes to your device's clipboard. If you use the same Apple Account on several devices, Apple may share the clipboard between them. The app only reads the clipboard when you choose to paste." = "저장 키, 사용자 ID 또는 저희 이메일 주소를 복사하면 기기의 클립보드에 저장됩니다. 여러 기기에서 같은 Apple 계정을 사용하면 Apple이 기기 간에 클립보드를 공유할 수 있습니다. 앱은 사용자가 붙여넣기를 선택할 때만 클립보드를 읽습니다.";
 "Internet use" = "인터넷 사용";
-"The Daily Challenge, Restore Data and Request in Statistics require an internet connection, so the app asks your device whether it has one. It does not send anything to check this. The Unlimited modes and the Minigames, which are the Airport modes and Impostor Spot, work without the internet, since all images are part of the app. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option. When you share a result, your device passes its text to the app you choose." = "데일리 챌린지, 데이터 복원, 통계의 요청에는 인터넷 연결이 필요하므로 앱이 기기에 연결 여부를 확인합니다. 이를 확인하기 위해 아무것도 전송하지 않습니다. 무제한 모드와 미니게임(공항 모드와 임포스터 찾기)은 모든 이미지가 앱에 포함되어 있어 인터넷 없이 작동합니다. 앱은 저희에게 어떤 정보도 보내지 않으며, 링크나 신고 옵션을 탭할 때만 웹사이트나 이메일 앱을 엽니다. 결과를 공유하면 기기가 해당 텍스트를 선택한 앱에 전달합니다.";
+"The Daily Challenge, Restore Data and Request in Statistics require an internet connection, so the app asks your device whether it has one. It does not send anything to check this. The Unlimited modes and the Minigames, which are the Airport modes, Impostor Spot and Quizzes, work without the internet, since all images are part of the app. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option. When you share a result, your device passes its text to the app you choose." = "데일리 챌린지, 데이터 복원, 통계의 요청에는 인터넷 연결이 필요하므로 앱이 기기에 연결 여부를 확인합니다. 이를 확인하기 위해 아무것도 전송하지 않습니다. 무제한 모드와 미니게임(공항 모드, 임포스터 찾기, 퀴즈)은 모든 이미지가 앱에 포함되어 있어 인터넷 없이 작동합니다. 앱은 저희에게 어떤 정보도 보내지 않으며, 링크나 신고 옵션을 탭할 때만 웹사이트나 이메일 앱을 엽니다. 결과를 공유하면 기기가 해당 텍스트를 선택한 앱에 전달합니다.";
 "Language" = "언어";
 "The app looks at the language of your device so that it can use the same one. You can choose another one in Settings. All translations are part of the app, so nothing is sent anywhere to translate it. The widgets always use the language of your device." = "앱은 같은 언어를 사용할 수 있도록 기기의 언어를 확인합니다. 설정에서 다른 언어를 선택할 수 있습니다. 모든 번역은 앱에 포함되어 있으므로 번역을 위해 어디로도 전송되지 않습니다. 위젯은 항상 기기의 언어를 사용합니다.";
 "Searching" = "검색";
@@ -296,6 +296,12 @@
 "Collapse %@" = "%@ 접기";
 "Expand %@" = "%@ 펼치기";
 "Level %@" = "레벨 %@";
+"Quizzes" = "퀴즈";
+"Test your non visual knowledge!" = "눈으로 볼 수 없는 지식을 시험해 보세요!";
+"Casual" = "캐주얼";
+"Thorough" = "심층";
+"Simple quiz questions to test your knowledge!" = "간단한 퀴즈로 지식을 시험해 보세요!";
+"Deeper questions, deeper knowledge required!" = "더 깊은 질문, 더 깊은 지식이 필요합니다!";
 "No email app found" = "이메일 앱을 찾을 수 없음";
 "You can send your report to %@." = "%@(으)로 신고를 보낼 수 있습니다.";
 "Copy Address" = "주소 복사";
@@ -348,6 +354,7 @@
 "Puzzles done: %@" = "푼 퍼즐: %@";
 "Total guesses" = "총 추측 횟수";
 "Total Impostor Spot challenges done" = "총 임포스터 찾기 챌린지 수";
+"Total questions answered" = "답한 문제 합계";
 "Total JetSpotter puzzles" = "총 JetSpotter 퍼즐 수";
 "The total includes completed daily challenges, and the Impostor Spot challenges where you found the Impostor." = "합계에는 완료한 데일리 챌린지와 임포스터를 찾은 임포스터 찾기 챌린지가 포함됩니다.";
 "Total attempted" = "총 시도";
@@ -408,6 +415,9 @@
 "Finding the Impostor gives %@ points. A wrong answer gives 0, but never takes any away." = "임포스터를 찾으면 %@점을 받습니다. 틀리면 0점이지만 점수가 깎이지는 않습니다.";
 "Three modes" = "세 가지 모드";
 "Play with Jet Airliners, Turboprops, or Mixed, which has both." = "제트 여객기, 터보프롭 또는 둘 다 나오는 혼합으로 플레이하세요.";
+"Answer the question" = "질문에 답하기";
+"Casual questions have 4 choices. Thorough ones have 5 and are much harder. You only have one try, and the right answer glows green." = "캐주얼 문제는 선택지가 4개입니다. 심층 문제는 5개이고 훨씬 어렵습니다. 기회는 한 번뿐이며, 정답은 초록색으로 빛납니다.";
+"A right answer gives %@ points in Casual and %@ in Thorough. A wrong answer gives 0, but never takes any away." = "정답을 맞히면 캐주얼에서 %@점, 심층에서 %@점을 받습니다. 틀리면 0점이지만 점수가 깎이지는 않습니다.";
 "Image zoom" = "이미지 확대";
 "Turn it on" = "켜기";
 "Turn on Allow Image Zoom under Options in Settings. It is off at first, since it may give you an advantage." = "설정의 옵션에서 이미지 확대 허용을 켜세요. 유리해질 수 있어 처음에는 꺼져 있습니다.";
@@ -433,7 +443,7 @@
 "Your round is saved in every mode, so you can leave and come back to it." = "모든 모드에서 라운드가 저장되므로 나갔다가 다시 돌아올 수 있습니다.";
 "You can search in Settings, in this Tutorial and in Image Credit." = "설정, 이 튜토리얼, 이미지 출처에서 검색할 수 있습니다.";
 "Hold the JetSpotter icon on your Home Screen to go straight to Daily or Unlimited." = "홈 화면에서 JetSpotter 아이콘을 길게 누르면 데일리나 무제한으로 바로 갈 수 있습니다.";
-"There are JetSpotter widgets for your Home Screen, and one for your Lock Screen. The daily ones show the time until the next challenge and whether you completed it." = "홈 화면용 JetSpotter 위젯과 잠금 화면용 위젯 하나가 있습니다. 데일리 위젯은 다음 챌린지까지 남은 시간과 완료 여부를 보여 줍니다.";
+"There are JetSpotter widgets for your Home Screen, and two for your Lock Screen. The daily ones show the time until the next challenge and whether you completed it." = "홈 화면용 JetSpotter 위젯과 잠금 화면용 위젯 두 개가 있습니다. 데일리 위젯은 다음 챌린지까지 남은 시간과 완료 여부를 보여 줍니다.";
 "Easy" = "쉬움";
 "Medium" = "보통";
 "Hard" = "어려움";
@@ -454,6 +464,9 @@
 "Guess an airport from a picture or from above." = "사진이나 위에서 본 모습으로 공항을 맞혀 보세요.";
 "All Pages" = "모든 페이지";
 "Go straight to Home, Daily, Unlimited or Minigames." = "홈, 데일리, 무제한, 미니게임으로 바로 이동합니다.";
+"The time until the next challenges, and whether you finished today's." = "다음 챌린지까지 남은 시간과 오늘의 챌린지를 끝냈는지 여부.";
+"Challenge Completed!" = "챌린지 완료!";
+"Challenge Available!" = "챌린지 가능!";
 "The time until the next challenge, and whether you completed this one." = "다음 챌린지까지 남은 시간과 이번 챌린지 완료 여부.";
 "Next one in" = "다음까지";
 "Not completed" = "완료 안 됨";

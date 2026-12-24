@@ -44,8 +44,10 @@ enum SaveKey {
         return data
     }
 
-    /// Whether a key was made by an older version of the app.
-    static func isOlder(_ key: String) -> Bool { characters(of: key).count == olderLength }
+    /// Whether a real key was made by an older version of the app.
+    static func isOlder(_ key: String) -> Bool {
+        open(characters(of: key)).map { SaveKeyLayout.isOlder(NumberCoder(reading: $0)) } ?? false
+    }
 
     private static func characters(of key: String) -> String { key.filter { !$0.isWhitespace } }
 
@@ -110,17 +112,20 @@ final class SaveKeyChanges {
 /// New modes, places and choices also count as a change.
 private struct SaveKeyLayout {
     /// Version 1 added "Allow Image Zoom", and version 2 the language options. Version 3 has
-    /// 256 characters, with room for much higher numbers.
-    private static let newestVersion = 3
+    /// 256 characters, with room for much higher numbers. Version 4 added the Quizzes. The numbers
+    /// had to get a bit shorter for that.
+    private static let newestVersion = 4
     static let changes = 64
     /// The longest numbers there is always room for, in binary. That is a bit more than what
     /// developer access allows, so playing on from there still counts.
-    private static let countDigits = 60
+    private static let countDigits = 54
+    private static let countDigitsInVersion3 = 60
     private static let dailyDigits = 17
 
     private static let jets = Aircraft.jets.map(\.id).sorted()
     private static let turboprops = Aircraft.turboprops.map(\.id).sorted()
     private static let airports = Airport.all.map(\.id).sorted()
+    private static let quizzes = Dictionary(uniqueKeysWithValues: QuizMode.allCases.map { ($0, $0.questions.map(\.id).sorted()) })
 
     private static let maxGrowth = 7
     /// How many times the lists needed more room since this was made.
@@ -128,6 +133,7 @@ private struct SaveKeyLayout {
         jets.count <= room(for: 352, after: $0)
             && turboprops.count <= room(for: 96, after: $0)
             && airports.count <= room(for: 96, after: $0)
+            && quizzes.values.allSatisfy { [growth = $0] in $0.count <= room(for: 96, after: growth) }
     } ?? maxGrowth
 
     /// A quarter more every time.
@@ -137,6 +143,13 @@ private struct SaveKeyLayout {
 
     var coder: NumberCoder
     var change = 0
+
+    /// The version is always the first number.
+    static func isOlder(_ coder: NumberCoder) -> Bool {
+        var coder = coder, version = newestVersion
+        coder.code(&version, below: 16)
+        return version < newestVersion
+    }
 
     /// Returns false if the key is from a version this app doesn't know.
     mutating func run(_ data: inout SaveData) -> Bool {
@@ -149,7 +162,7 @@ private struct SaveKeyLayout {
         data.day = day + 20_000
 
         run(&data.settings, version: version)
-        coder.choose(&data.place, from: AppPlace.allCases)
+        coder.choose(&data.place, from: version >= 4 ? AppPlace.allCases : AppPlace.allCases.filter { $0.quiz == nil })
         run(&data.statistics, version: version)
         if version >= 3 { coder.choose(&data.hasFoundMaxPhoto, from: [false, true]) }
 
@@ -165,6 +178,11 @@ private struct SaveKeyLayout {
         }
         for mode in AirportMode.allCases {
             round(&data.airports[mode], from: Self.airports, room: Self.room(for: 96, after: growth))
+        }
+        if version >= 4 {
+            for mode in QuizMode.allCases {
+                round(&data.quizzes[mode], from: Self.quizzes[mode] ?? [], room: Self.room(for: 96, after: growth))
+            }
         }
         return true
     }
@@ -194,8 +212,15 @@ private struct SaveKeyLayout {
             + AirportMode.allCases.map { \.airportGuesses[count: $0] }
             + ImpostorMode.allCases.map { \.impostorDone[count: $0] }
             + ImpostorMode.allCases.map { \.impostorSolved[count: $0] }
-        if version >= 3 {
-            for number in [\.score] + counts { coder.code(&statistics[keyPath: number], digits: Self.countDigits) }
+        if version >= 4 {
+            let quizzes = QuizMode.allCases.map { \Statistics.Summary.quizAnswered[count: $0] }
+            for number in [\.score] + counts + quizzes {
+                coder.code(&statistics[keyPath: number], digits: Self.countDigits)
+            }
+        } else if version == 3 {
+            for number in [\.score] + counts {
+                coder.code(&statistics[keyPath: number], digits: Self.countDigitsInVersion3)
+            }
         } else {
             coder.code(&statistics.score, digits: 40)
             // They all have as much room as the largest one needed.
