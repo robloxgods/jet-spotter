@@ -121,3 +121,29 @@ struct PopupButton: View {
         .opacity(isEnabled ? 1 : 0.4)
     }
 }
+
+/// For codes made of letters and numbers, such as a Save Key.
+struct PopupCodeField: View {
+    let prompt: String
+    @Binding var code: String
+    var isTyping: FocusState<Bool>.Binding
+
+    var body: some View {
+        TextField(prompt, text: $code, axis: .vertical)
+            .font(.subheadline.monospaced())
+            .lineLimit(3...4)
+            .autocorrectionDisabled()
+            .textInputAutocapitalization(.never)
+            .keyboardType(.asciiCapable)
+            .submitLabel(.done)
+            .focused(isTyping)
+            .padding(12)
+            .background(Color(.tertiarySystemFill), in: .rect(cornerRadius: 12))
+            .onChange(of: code) { old, new in
+                // A field with several lines gets a new line from the done key.
+                guard new.contains(where: \.isWhitespace) else { return }
+                code = new.filter { !$0.isWhitespace }
+                if code == old { isTyping.wrappedValue = false }
+            }
+    }
+}

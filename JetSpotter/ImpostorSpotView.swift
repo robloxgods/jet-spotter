@@ -37,6 +37,7 @@ struct ImpostorSpotView: View {
             }
             .scrollBounceBehavior(.basedOnSize)
         }
+        .answerBar(for: .impostor(game))
         .background(Color(.systemBackground))
         .navigationTitle("\(ImpostorMode.gameTitle): \(game.mode.title)")
         .navigationBarTitleDisplayMode(.inline)

@@ -18,6 +18,7 @@ struct GuessingGameView: View {
                 stacked
             }
         }
+        .answerBar(for: .aircraft(game))
         .background(Color(.systemBackground))
         .navigationTitle(game.title)
         .navigationBarTitleDisplayMode(.inline)

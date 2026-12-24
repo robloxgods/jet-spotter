@@ -71,23 +71,8 @@ struct RestorePopup: View {
 
     private var keyField: some View {
         VStack(alignment: .leading, spacing: 6) {
-            TextField("Save Key", text: $key, axis: .vertical)
-                .font(.subheadline.monospaced())
-                .lineLimit(3...4)
-                .autocorrectionDisabled()
-                .textInputAutocapitalization(.never)
-                .keyboardType(.asciiCapable)
-                .submitLabel(.done)
-                .focused($isTyping)
-                .padding(12)
-                .background(Color(.tertiarySystemFill), in: .rect(cornerRadius: 12))
-                .onChange(of: key) { old, new in
-                    isInvalid = false
-                    // A field with several lines gets a new line from the done key.
-                    guard new.contains(where: \.isWhitespace) else { return }
-                    key = new.filter { !$0.isWhitespace }
-                    if key == old { isTyping = false }
-                }
+            PopupCodeField(prompt: "Save Key", code: $key, isTyping: $isTyping)
+                .onChange(of: key) { isInvalid = false }
             if isInvalid {
                 Text("This Save Key is not valid. Check it and try again.")
                     .font(.footnote)

@@ -16,6 +16,7 @@ struct AirportGuessView: View {
                 stacked
             }
         }
+        .answerBar(for: .airport(game))
         .background(Color(.systemBackground))
         .navigationTitle(game.mode.title)
         .navigationBarTitleDisplayMode(.inline)

@@ -6,25 +6,25 @@ struct StatisticsView: View {
     var body: some View {
         List {
             Section {
-                row("Your JetSpotter Rating", statistics.score)
+                row("Your JetSpotter Rating", statistics.score, \.score)
                     .font(.title3.bold())
             }
 
             ForEach(UnlimitedCategory.allCases) { category in
                 Section("Puzzles done: \(category.title)") {
                     ForEach(category.modes) { mode in
-                        row(mode.title, statistics.solved(mode))
+                        row(mode.title, statistics.solved(mode), \.solved[count: mode])
                     }
                 }
             }
 
             Section("Puzzles done: Airports") {
                 ForEach(AirportMode.allCases) { mode in
-                    row(mode.title, statistics.solved(mode))
+                    row(mode.title, statistics.solved(mode), \.airportsSolved[count: mode])
                 }
                 DisclosureGroup {
                     ForEach(AirportMode.allCases) { mode in
-                        row(mode.title, statistics.guesses(in: mode))
+                        row(mode.title, statistics.guesses(in: mode), \.airportGuesses[count: mode])
                     }
                 } label: {
                     row("Total guesses", statistics.totalAirportGuesses)
@@ -33,7 +33,7 @@ struct StatisticsView: View {
 
             Section(ImpostorMode.gameTitle) {
                 ForEach(ImpostorMode.allCases) { mode in
-                    row(mode.title, statistics.done(mode))
+                    row(mode.title, statistics.done(mode), \.impostorDone[count: mode])
                 }
                 row("Total Impostor Spot challenges done", statistics.totalImpostorDone)
             }
@@ -47,10 +47,10 @@ struct StatisticsView: View {
 
             ForEach(DailyChallenge.Kind.allCases) { kind in
                 Section(kind.title) {
-                    row("Total attempted", statistics.dailyAttempted(kind))
-                    row("Total completed", statistics.dailyCompleted(kind))
-                    row("Completion streak", statistics.completionStreak(kind))
-                    row("Attempt streak", statistics.attemptStreak(kind))
+                    row("Total attempted", statistics.dailyAttempted(kind), \.daily[of: kind].attempted)
+                    row("Total completed", statistics.dailyCompleted(kind), \.daily[of: kind].completed)
+                    row("Completion streak", statistics.completionStreak(kind), \.daily[of: kind].completionStreak)
+                    row("Attempt streak", statistics.attemptStreak(kind), \.daily[of: kind].attemptStreak)
                 }
             }
 
@@ -66,6 +66,8 @@ struct StatisticsView: View {
 
                 saveKey
             }
+
+            RequestSection()
         }
         .navigationTitle(SettingsPage.statistics.rawValue)
         .navigationBarTitleDisplayMode(.inline)
@@ -93,11 +95,15 @@ struct StatisticsView: View {
         }
     }
 
-    private func row(_ title: String, _ value: Int) -> some View {
+    /// Totals of other numbers don't have a number of their own.
+    private func row(_ title: String, _ value: Int, _ number: StatisticsNumber? = nil) -> some View {
         LabeledContent(title) {
-            Text(value, format: .number)
-                .monospacedDigit()
-                .foregroundStyle(.primary)
+            HStack(spacing: 10) {
+                Text(value, format: .number)
+                    .monospacedDigit()
+                    .foregroundStyle(.primary)
+                if let number { EditButton(title: title, number: number) }
+            }
         }
     }
 }
