@@ -38,6 +38,7 @@ extension AppPage {
             switch self {
             case .daily(let challenge): GuessingGameView(game: .daily(challenge))
             case .unlimited(let mode): GuessingGameView(game: .session(for: mode))
+            case .airport(let mode): AirportGuessView(mode: mode)
             case .settings(.tutorial): TutorialView()
             case .settings(.statistics): StatisticsView()
             case .settings(.appInfo): AppInfoView()

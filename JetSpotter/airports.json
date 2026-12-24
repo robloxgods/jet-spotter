@@ -1,0 +1,2405 @@
+[
+  {
+    "id": 1,
+    "location": "Hartsfield–Jackson Atlanta International Airport",
+    "longitude": -84.42806,
+    "latitude": 33.63667,
+    "country": "United States",
+    "city": "Atlanta",
+    "iata": "ATL"
+  },
+  {
+    "id": 2,
+    "location": "Los Angeles International Airport",
+    "longitude": -118.40806,
+    "latitude": 33.9425,
+    "country": "United States",
+    "city": "Los Angeles",
+    "iata": "LAX"
+  },
+  {
+    "id": 3,
+    "location": "O'Hare International Airport",
+    "longitude": -87.90472,
+    "latitude": 41.97861,
+    "country": "United States",
+    "city": "Chicago",
+    "iata": "ORD"
+  },
+  {
+    "id": 4,
+    "location": "Midway International Airport",
+    "longitude": -87.7525,
+    "latitude": 41.78611,
+    "country": "United States",
+    "city": "Chicago",
+    "iata": "MDW"
+  },
+  {
+    "id": 5,
+    "location": "Dallas Fort Worth International Airport",
+    "longitude": -97.03806,
+    "latitude": 32.89694,
+    "country": "United States",
+    "city": "Dallas",
+    "iata": "DFW"
+  },
+  {
+    "id": 6,
+    "location": "Denver International Airport",
+    "longitude": -104.67306,
+    "latitude": 39.86167,
+    "country": "United States",
+    "city": "Denver",
+    "iata": "DEN"
+  },
+  {
+    "id": 7,
+    "location": "John F. Kennedy International Airport",
+    "longitude": -73.77889,
+    "latitude": 40.63972,
+    "country": "United States",
+    "city": "New York City",
+    "iata": "JFK"
+  },
+  {
+    "id": 8,
+    "location": "LaGuardia Airport",
+    "longitude": -73.875,
+    "latitude": 40.775,
+    "country": "United States",
+    "city": "New York City",
+    "iata": "LGA"
+  },
+  {
+    "id": 9,
+    "location": "Newark Liberty International Airport",
+    "longitude": -74.16861,
+    "latitude": 40.6925,
+    "country": "United States",
+    "city": "Newark",
+    "iata": "EWR"
+  },
+  {
+    "id": 10,
+    "location": "San Francisco International Airport",
+    "longitude": -122.375,
+    "latitude": 37.61889,
+    "country": "United States",
+    "city": "San Francisco",
+    "iata": "SFO"
+  },
+  {
+    "id": 11,
+    "location": "Seattle–Tacoma International Airport",
+    "longitude": -122.30944,
+    "latitude": 47.44889,
+    "country": "United States",
+    "city": "Seattle",
+    "iata": "SEA"
+  },
+  {
+    "id": 12,
+    "location": "Harry Reid International Airport",
+    "longitude": -115.15222,
+    "latitude": 36.08,
+    "country": "United States",
+    "city": "Las Vegas",
+    "iata": "LAS"
+  },
+  {
+    "id": 13,
+    "location": "Orlando International Airport",
+    "longitude": -81.30889,
+    "latitude": 28.42944,
+    "country": "United States",
+    "city": "Orlando",
+    "iata": "MCO"
+  },
+  {
+    "id": 14,
+    "location": "Miami International Airport",
+    "longitude": -80.29056,
+    "latitude": 25.79333,
+    "country": "United States",
+    "city": "Miami",
+    "iata": "MIA"
+  },
+  {
+    "id": 15,
+    "location": "Fort Lauderdale–Hollywood International Airport",
+    "longitude": -80.15278,
+    "latitude": 26.0725,
+    "country": "United States",
+    "city": "Fort Lauderdale",
+    "iata": "FLL"
+  },
+  {
+    "id": 16,
+    "location": "Tampa International Airport",
+    "longitude": -82.53472,
+    "latitude": 27.97972,
+    "country": "United States",
+    "city": "Tampa",
+    "iata": "TPA"
+  },
+  {
+    "id": 17,
+    "location": "Charlotte Douglas International Airport",
+    "longitude": -80.94306,
+    "latitude": 35.21389,
+    "country": "United States",
+    "city": "Charlotte",
+    "iata": "CLT"
+  },
+  {
+    "id": 18,
+    "location": "Phoenix Sky Harbor International Airport",
+    "longitude": -112.01167,
+    "latitude": 33.43417,
+    "country": "United States",
+    "city": "Phoenix",
+    "iata": "PHX"
+  },
+  {
+    "id": 19,
+    "location": "George Bush Intercontinental Airport",
+    "longitude": -95.34139,
+    "latitude": 29.98444,
+    "country": "United States",
+    "city": "Houston",
+    "iata": "IAH"
+  },
+  {
+    "id": 20,
+    "location": "William P. Hobby Airport",
+    "longitude": -95.27889,
+    "latitude": 29.64556,
+    "country": "United States",
+    "city": "Houston",
+    "iata": "HOU"
+  },
+  {
+    "id": 21,
+    "location": "Logan International Airport",
+    "longitude": -71.00639,
+    "latitude": 42.36306,
+    "country": "United States",
+    "city": "Boston",
+    "iata": "BOS"
+  },
+  {
+    "id": 22,
+    "location": "Minneapolis–Saint Paul International Airport",
+    "longitude": -93.22167,
+    "latitude": 44.88194,
+    "country": "United States",
+    "city": "Minneapolis",
+    "iata": "MSP"
+  },
+  {
+    "id": 23,
+    "location": "Detroit Metropolitan Airport",
+    "longitude": -83.35333,
+    "latitude": 42.2125,
+    "country": "United States",
+    "city": "Detroit",
+    "iata": "DTW"
+  },
+  {
+    "id": 24,
+    "location": "Philadelphia International Airport",
+    "longitude": -75.24111,
+    "latitude": 39.87194,
+    "country": "United States",
+    "city": "Philadelphia",
+    "iata": "PHL"
+  },
+  {
+    "id": 25,
+    "location": "Baltimore/Washington International Airport",
+    "longitude": -76.66833,
+    "latitude": 39.17528,
+    "country": "United States",
+    "city": "Baltimore",
+    "iata": "BWI"
+  },
+  {
+    "id": 26,
+    "location": "Ronald Reagan Washington National Airport",
+    "longitude": -77.03778,
+    "latitude": 38.85222,
+    "country": "United States",
+    "city": "Washington, D.C.",
+    "iata": "DCA"
+  },
+  {
+    "id": 27,
+    "location": "Dulles International Airport",
+    "longitude": -77.45583,
+    "latitude": 38.94444,
+    "country": "United States",
+    "city": "Washington, D.C.",
+    "iata": "IAD"
+  },
+  {
+    "id": 28,
+    "location": "Salt Lake City International Airport",
+    "longitude": -111.97778,
+    "latitude": 40.78833,
+    "country": "United States",
+    "city": "Salt Lake City",
+    "iata": "SLC"
+  },
+  {
+    "id": 29,
+    "location": "San Diego International Airport",
+    "longitude": -117.18972,
+    "latitude": 32.73361,
+    "country": "United States",
+    "city": "San Diego",
+    "iata": "SAN"
+  },
+  {
+    "id": 30,
+    "location": "Portland International Airport",
+    "longitude": -122.5975,
+    "latitude": 45.58861,
+    "country": "United States",
+    "city": "Portland",
+    "iata": "PDX"
+  },
+  {
+    "id": 31,
+    "location": "St. Louis Lambert International Airport",
+    "longitude": -90.36139,
+    "latitude": 38.74722,
+    "country": "United States",
+    "city": "St. Louis",
+    "iata": "STL"
+  },
+  {
+    "id": 32,
+    "location": "Nashville International Airport",
+    "longitude": -86.68194,
+    "latitude": 36.12667,
+    "country": "United States",
+    "city": "Nashville",
+    "iata": "BNA"
+  },
+  {
+    "id": 33,
+    "location": "Austin–Bergstrom International Airport",
+    "longitude": -97.67,
+    "latitude": 30.19444,
+    "country": "United States",
+    "city": "Austin",
+    "iata": "AUS"
+  },
+  {
+    "id": 34,
+    "location": "San Jose International Airport",
+    "longitude": -121.92861,
+    "latitude": 37.36306,
+    "country": "United States",
+    "city": "San Jose",
+    "iata": "SJC"
+  },
+  {
+    "id": 35,
+    "location": "Oakland San Francisco Bay Airport",
+    "longitude": -122.22083,
+    "latitude": 37.72139,
+    "country": "United States",
+    "city": "Oakland",
+    "iata": "OAK"
+  },
+  {
+    "id": 36,
+    "location": "Sacramento International Airport",
+    "longitude": -121.59083,
+    "latitude": 38.69556,
+    "country": "United States",
+    "city": "Sacramento",
+    "iata": "SMF"
+  },
+  {
+    "id": 37,
+    "location": "Louis Armstrong New Orleans International Airport",
+    "longitude": -90.25806,
+    "latitude": 29.99333,
+    "country": "United States",
+    "city": "New Orleans",
+    "iata": "MSY"
+  },
+  {
+    "id": 38,
+    "location": "Kansas City International Airport",
+    "longitude": -94.71389,
+    "latitude": 39.2975,
+    "country": "United States",
+    "city": "Kansas City",
+    "iata": "MCI"
+  },
+  {
+    "id": 39,
+    "location": "Cleveland Hopkins International Airport",
+    "longitude": -81.84972,
+    "latitude": 41.41167,
+    "country": "United States",
+    "city": "Cleveland",
+    "iata": "CLE"
+  },
+  {
+    "id": 40,
+    "location": "Pittsburgh International Airport",
+    "longitude": -80.246,
+    "latitude": 40.496,
+    "country": "United States",
+    "city": "Pittsburgh",
+    "iata": "PIT"
+  },
+  {
+    "id": 41,
+    "location": "Cincinnati/Northern Kentucky International Airport",
+    "longitude": -84.66778,
+    "latitude": 39.04889,
+    "country": "United States",
+    "city": "Cincinnati",
+    "iata": "CVG"
+  },
+  {
+    "id": 42,
+    "location": "Indianapolis International Airport",
+    "longitude": -86.29444,
+    "latitude": 39.71722,
+    "country": "United States",
+    "city": "Indianapolis",
+    "iata": "IND"
+  },
+  {
+    "id": 43,
+    "location": "Memphis International Airport",
+    "longitude": -89.97667,
+    "latitude": 35.0425,
+    "country": "United States",
+    "city": "Memphis",
+    "iata": "MEM"
+  },
+  {
+    "id": 44,
+    "location": "Louisville Muhammad Ali International Airport",
+    "longitude": -85.73639,
+    "latitude": 38.17417,
+    "country": "United States",
+    "city": "Louisville",
+    "iata": "SDF"
+  },
+  {
+    "id": 45,
+    "location": "Ted Stevens Anchorage International Airport",
+    "longitude": -149.99833,
+    "latitude": 61.17417,
+    "country": "United States",
+    "city": "Anchorage",
+    "iata": "ANC"
+  },
+  {
+    "id": 46,
+    "location": "Daniel K. Inouye International Airport",
+    "longitude": -157.9225,
+    "latitude": 21.31861,
+    "country": "United States",
+    "city": "Honolulu",
+    "iata": "HNL"
+  },
+  {
+    "id": 47,
+    "location": "Kahului Airport",
+    "longitude": -156.43056,
+    "latitude": 20.89861,
+    "country": "United States",
+    "city": "Kahului",
+    "iata": "OGG"
+  },
+  {
+    "id": 48,
+    "location": "Toronto Pearson International Airport",
+    "longitude": -79.63056,
+    "latitude": 43.67611,
+    "country": "Canada",
+    "city": "Toronto",
+    "iata": "YYZ"
+  },
+  {
+    "id": 49,
+    "location": "Billy Bishop Toronto City Airport",
+    "longitude": -79.39611,
+    "latitude": 43.6275,
+    "country": "Canada",
+    "city": "Toronto",
+    "iata": "YTZ"
+  },
+  {
+    "id": 50,
+    "location": "Vancouver International Airport",
+    "longitude": -123.1825,
+    "latitude": 49.19472,
+    "country": "Canada",
+    "city": "Vancouver",
+    "iata": "YVR"
+  },
+  {
+    "id": 51,
+    "location": "Montréal–Trudeau International Airport",
+    "longitude": -73.74083,
+    "latitude": 45.47056,
+    "country": "Canada",
+    "city": "Montreal",
+    "iata": "YUL"
+  },
+  {
+    "id": 52,
+    "location": "Calgary International Airport",
+    "longitude": -114.02028,
+    "latitude": 51.11389,
+    "country": "Canada",
+    "city": "Calgary",
+    "iata": "YYC"
+  },
+  {
+    "id": 53,
+    "location": "Edmonton International Airport",
+    "longitude": -113.57944,
+    "latitude": 53.31,
+    "country": "Canada",
+    "city": "Edmonton",
+    "iata": "YEG"
+  },
+  {
+    "id": 54,
+    "location": "Ottawa Macdonald–Cartier International Airport",
+    "longitude": -75.66722,
+    "latitude": 45.3225,
+    "country": "Canada",
+    "city": "Ottawa",
+    "iata": "YOW"
+  },
+  {
+    "id": 55,
+    "location": "Winnipeg Richardson International Airport",
+    "longitude": -97.24,
+    "latitude": 49.91,
+    "country": "Canada",
+    "city": "Winnipeg",
+    "iata": "YWG"
+  },
+  {
+    "id": 56,
+    "location": "Halifax Stanfield International Airport",
+    "longitude": -63.51028,
+    "latitude": 44.87972,
+    "country": "Canada",
+    "city": "Halifax",
+    "iata": "YHZ"
+  },
+  {
+    "id": 57,
+    "location": "Québec City Jean Lesage International Airport",
+    "longitude": -71.39333,
+    "latitude": 46.79111,
+    "country": "Canada",
+    "city": "Quebec City",
+    "iata": "YQB"
+  },
+  {
+    "id": 58,
+    "location": "Mexico City International Airport",
+    "longitude": -99.07194,
+    "latitude": 19.43611,
+    "country": "Mexico",
+    "city": "Mexico City",
+    "iata": "MEX"
+  },
+  {
+    "id": 59,
+    "location": "Cancún International Airport",
+    "longitude": -86.87694,
+    "latitude": 21.03667,
+    "country": "Mexico",
+    "city": "Cancún",
+    "iata": "CUN"
+  },
+  {
+    "id": 60,
+    "location": "Guadalajara International Airport",
+    "longitude": -103.31111,
+    "latitude": 20.52167,
+    "country": "Mexico",
+    "city": "Guadalajara",
+    "iata": "GDL"
+  },
+  {
+    "id": 61,
+    "location": "Monterrey International Airport",
+    "longitude": -100.10639,
+    "latitude": 25.77833,
+    "country": "Mexico",
+    "city": "Monterrey",
+    "iata": "MTY"
+  },
+  {
+    "id": 62,
+    "location": "Tijuana International Airport",
+    "longitude": -116.97,
+    "latitude": 32.54083,
+    "country": "Mexico",
+    "city": "Tijuana",
+    "iata": "TIJ"
+  },
+  {
+    "id": 63,
+    "location": "Tocumen International Airport",
+    "longitude": -79.38361,
+    "latitude": 9.07139,
+    "country": "Panama",
+    "city": "Panama City",
+    "iata": "PTY"
+  },
+  {
+    "id": 64,
+    "location": "Juan Santamaría International Airport",
+    "longitude": -84.20889,
+    "latitude": 9.99389,
+    "country": "Costa Rica",
+    "city": "San José",
+    "iata": "SJO"
+  },
+  {
+    "id": 65,
+    "location": "José Martí International Airport",
+    "longitude": -82.40917,
+    "latitude": 22.98917,
+    "country": "Cuba",
+    "city": "Havana",
+    "iata": "HAV"
+  },
+  {
+    "id": 66,
+    "location": "Sangster International Airport",
+    "longitude": -77.91333,
+    "latitude": 18.50361,
+    "country": "Jamaica",
+    "city": "Montego Bay",
+    "iata": "MBJ"
+  },
+  {
+    "id": 67,
+    "location": "Lynden Pindling International Airport",
+    "longitude": -77.46611,
+    "latitude": 25.03889,
+    "country": "Bahamas",
+    "city": "Nassau",
+    "iata": "NAS"
+  },
+  {
+    "id": 68,
+    "location": "Punta Cana International Airport",
+    "longitude": -68.35194,
+    "latitude": 18.56667,
+    "country": "Dominican Republic",
+    "city": "Punta Cana",
+    "iata": "PUJ"
+  },
+  {
+    "id": 69,
+    "location": "Luis Muñoz Marín International Airport",
+    "longitude": -66.00194,
+    "latitude": 18.43917,
+    "country": "Puerto Rico",
+    "city": "San Juan",
+    "iata": "SJU"
+  },
+  {
+    "id": 70,
+    "location": "Princess Juliana International Airport",
+    "longitude": -63.10944,
+    "latitude": 18.04083,
+    "country": "Sint Maarten",
+    "city": "Philipsburg",
+    "iata": "SXM"
+  },
+  {
+    "id": 71,
+    "location": "São Paulo/Guarulhos International Airport",
+    "longitude": -46.47306,
+    "latitude": -23.43556,
+    "country": "Brazil",
+    "city": "São Paulo",
+    "iata": "GRU"
+  },
+  {
+    "id": 72,
+    "location": "São Paulo–Congonhas Airport",
+    "longitude": -46.65639,
+    "latitude": -23.62611,
+    "country": "Brazil",
+    "city": "São Paulo",
+    "iata": "CGH"
+  },
+  {
+    "id": 73,
+    "location": "Rio de Janeiro/Galeão International Airport",
+    "longitude": -43.25056,
+    "latitude": -22.81,
+    "country": "Brazil",
+    "city": "Rio de Janeiro",
+    "iata": "GIG"
+  },
+  {
+    "id": 74,
+    "location": "Santos Dumont Airport",
+    "longitude": -43.1625,
+    "latitude": -22.91,
+    "country": "Brazil",
+    "city": "Rio de Janeiro",
+    "iata": "SDU"
+  },
+  {
+    "id": 75,
+    "location": "Brasília International Airport",
+    "longitude": -47.91861,
+    "latitude": -15.87111,
+    "country": "Brazil",
+    "city": "Brasília",
+    "iata": "BSB"
+  },
+  {
+    "id": 76,
+    "location": "Ezeiza International Airport",
+    "longitude": -58.53583,
+    "latitude": -34.82222,
+    "country": "Argentina",
+    "city": "Buenos Aires",
+    "iata": "EZE"
+  },
+  {
+    "id": 77,
+    "location": "Aeroparque Jorge Newbery",
+    "longitude": -58.41639,
+    "latitude": -34.55889,
+    "country": "Argentina",
+    "city": "Buenos Aires",
+    "iata": "AEP"
+  },
+  {
+    "id": 78,
+    "location": "Arturo Merino Benítez International Airport",
+    "longitude": -70.78556,
+    "latitude": -33.39278,
+    "country": "Chile",
+    "city": "Santiago",
+    "iata": "SCL"
+  },
+  {
+    "id": 79,
+    "location": "Jorge Chávez International Airport",
+    "longitude": -77.11444,
+    "latitude": -12.02194,
+    "country": "Peru",
+    "city": "Lima",
+    "iata": "LIM"
+  },
+  {
+    "id": 80,
+    "location": "El Dorado International Airport",
+    "longitude": -74.14694,
+    "latitude": 4.70139,
+    "country": "Colombia",
+    "city": "Bogotá",
+    "iata": "BOG"
+  },
+  {
+    "id": 81,
+    "location": "José María Córdova International Airport",
+    "longitude": -75.42667,
+    "latitude": 6.16722,
+    "country": "Colombia",
+    "city": "Medellín",
+    "iata": "MDE"
+  },
+  {
+    "id": 82,
+    "location": "Mariscal Sucre International Airport",
+    "longitude": -78.3586,
+    "latitude": -0.1133,
+    "country": "Ecuador",
+    "city": "Quito",
+    "iata": "UIO"
+  },
+  {
+    "id": 83,
+    "location": "Simón Bolívar International Airport",
+    "longitude": -66.99056,
+    "latitude": 10.60306,
+    "country": "Venezuela",
+    "city": "Caracas",
+    "iata": "CCS"
+  },
+  {
+    "id": 84,
+    "location": "Carrasco International Airport",
+    "longitude": -56.03083,
+    "latitude": -34.83833,
+    "country": "Uruguay",
+    "city": "Montevideo",
+    "iata": "MVD"
+  },
+  {
+    "id": 85,
+    "location": "El Alto International Airport",
+    "longitude": -68.19222,
+    "latitude": -16.51333,
+    "country": "Bolivia",
+    "city": "La Paz",
+    "iata": "LPB"
+  },
+  {
+    "id": 86,
+    "location": "Heathrow Airport",
+    "longitude": -0.46139,
+    "latitude": 51.4775,
+    "country": "United Kingdom",
+    "city": "London",
+    "iata": "LHR"
+  },
+  {
+    "id": 87,
+    "location": "Gatwick Airport",
+    "longitude": -0.19028,
+    "latitude": 51.14722,
+    "country": "United Kingdom",
+    "city": "London",
+    "iata": "LGW"
+  },
+  {
+    "id": 88,
+    "location": "London Stansted Airport",
+    "longitude": 0.235,
+    "latitude": 51.885,
+    "country": "United Kingdom",
+    "city": "London",
+    "iata": "STN"
+  },
+  {
+    "id": 89,
+    "location": "Luton Airport",
+    "longitude": -0.36833,
+    "latitude": 51.87472,
+    "country": "United Kingdom",
+    "city": "London",
+    "iata": "LTN"
+  },
+  {
+    "id": 90,
+    "location": "London City Airport",
+    "longitude": 0.05528,
+    "latitude": 51.50528,
+    "country": "United Kingdom",
+    "city": "London",
+    "iata": "LCY"
+  },
+  {
+    "id": 91,
+    "location": "Manchester Airport",
+    "longitude": -2.275,
+    "latitude": 53.35389,
+    "country": "United Kingdom",
+    "city": "Manchester",
+    "iata": "MAN"
+  },
+  {
+    "id": 92,
+    "location": "Birmingham Airport",
+    "longitude": -1.74806,
+    "latitude": 52.45389,
+    "country": "United Kingdom",
+    "city": "Birmingham",
+    "iata": "BHX"
+  },
+  {
+    "id": 93,
+    "location": "Edinburgh Airport",
+    "longitude": -3.3725,
+    "latitude": 55.95,
+    "country": "United Kingdom",
+    "city": "Edinburgh",
+    "iata": "EDI"
+  },
+  {
+    "id": 94,
+    "location": "Glasgow Airport",
+    "longitude": -4.43306,
+    "latitude": 55.87194,
+    "country": "United Kingdom",
+    "city": "Glasgow",
+    "iata": "GLA"
+  },
+  {
+    "id": 95,
+    "location": "Gibraltar International Airport",
+    "longitude": -5.34972,
+    "latitude": 36.15111,
+    "country": "Gibraltar",
+    "city": "Gibraltar",
+    "iata": "GIB"
+  },
+  {
+    "id": 96,
+    "location": "Dublin Airport",
+    "longitude": -6.27,
+    "latitude": 53.42139,
+    "country": "Ireland",
+    "city": "Dublin",
+    "iata": "DUB"
+  },
+  {
+    "id": 97,
+    "location": "Paris Charles de Gaulle Airport",
+    "longitude": 2.54778,
+    "latitude": 49.00972,
+    "country": "France",
+    "city": "Paris",
+    "iata": "CDG"
+  },
+  {
+    "id": 98,
+    "location": "Paris Orly Airport",
+    "longitude": 2.37944,
+    "latitude": 48.72333,
+    "country": "France",
+    "city": "Paris",
+    "iata": "ORY"
+  },
+  {
+    "id": 99,
+    "location": "Nice Côte d'Azur Airport",
+    "longitude": 7.215,
+    "latitude": 43.66528,
+    "country": "France",
+    "city": "Nice",
+    "iata": "NCE"
+  },
+  {
+    "id": 100,
+    "location": "Lyon–Saint-Exupéry Airport",
+    "longitude": 5.08111,
+    "latitude": 45.72556,
+    "country": "France",
+    "city": "Lyon",
+    "iata": "LYS"
+  },
+  {
+    "id": 101,
+    "location": "Marseille Provence Airport",
+    "longitude": 5.215,
+    "latitude": 43.43667,
+    "country": "France",
+    "city": "Marseille",
+    "iata": "MRS"
+  },
+  {
+    "id": 102,
+    "location": "Toulouse–Blagnac Airport",
+    "longitude": 1.36778,
+    "latitude": 43.635,
+    "country": "France",
+    "city": "Toulouse",
+    "iata": "TLS"
+  },
+  {
+    "id": 103,
+    "location": "Frankfurt Airport",
+    "longitude": 8.57056,
+    "latitude": 50.03333,
+    "country": "Germany",
+    "city": "Frankfurt",
+    "iata": "FRA"
+  },
+  {
+    "id": 104,
+    "location": "Munich Airport",
+    "longitude": 11.78611,
+    "latitude": 48.35389,
+    "country": "Germany",
+    "city": "Munich",
+    "iata": "MUC"
+  },
+  {
+    "id": 105,
+    "location": "Berlin Brandenburg Airport",
+    "longitude": 13.50333,
+    "latitude": 52.36667,
+    "country": "Germany",
+    "city": "Berlin",
+    "iata": "BER"
+  },
+  {
+    "id": 106,
+    "location": "Düsseldorf Airport",
+    "longitude": 6.76667,
+    "latitude": 51.28944,
+    "country": "Germany",
+    "city": "Düsseldorf",
+    "iata": "DUS"
+  },
+  {
+    "id": 107,
+    "location": "Hamburg Airport",
+    "longitude": 9.99111,
+    "latitude": 53.63028,
+    "country": "Germany",
+    "city": "Hamburg",
+    "iata": "HAM"
+  },
+  {
+    "id": 108,
+    "location": "Cologne Bonn Airport",
+    "longitude": 7.14278,
+    "latitude": 50.86583,
+    "country": "Germany",
+    "city": "Cologne",
+    "iata": "CGN"
+  },
+  {
+    "id": 109,
+    "location": "Stuttgart Airport",
+    "longitude": 9.22194,
+    "latitude": 48.69,
+    "country": "Germany",
+    "city": "Stuttgart",
+    "iata": "STR"
+  },
+  {
+    "id": 110,
+    "location": "Leipzig/Halle Airport",
+    "longitude": 12.23639,
+    "latitude": 51.42389,
+    "country": "Germany",
+    "city": "Leipzig",
+    "iata": "LEJ"
+  },
+  {
+    "id": 111,
+    "location": "Amsterdam Airport Schiphol",
+    "longitude": 4.765,
+    "latitude": 52.3,
+    "country": "Netherlands",
+    "city": "Amsterdam",
+    "iata": "AMS"
+  },
+  {
+    "id": 112,
+    "location": "Brussels Airport",
+    "longitude": 4.48444,
+    "latitude": 50.90139,
+    "country": "Belgium",
+    "city": "Brussels",
+    "iata": "BRU"
+  },
+  {
+    "id": 113,
+    "location": "Luxembourg Airport",
+    "longitude": 6.20444,
+    "latitude": 49.62333,
+    "country": "Luxembourg",
+    "city": "Luxembourg City",
+    "iata": "LUX"
+  },
+  {
+    "id": 114,
+    "location": "Zurich Airport",
+    "longitude": 8.54917,
+    "latitude": 47.46472,
+    "country": "Switzerland",
+    "city": "Zurich",
+    "iata": "ZRH"
+  },
+  {
+    "id": 115,
+    "location": "Geneva Airport",
+    "longitude": 6.10921,
+    "latitude": 46.23756,
+    "country": "Switzerland",
+    "city": "Geneva",
+    "iata": "GVA"
+  },
+  {
+    "id": 116,
+    "location": "Vienna International Airport",
+    "longitude": 16.56972,
+    "latitude": 48.11028,
+    "country": "Austria",
+    "city": "Vienna",
+    "iata": "VIE"
+  },
+  {
+    "id": 117,
+    "location": "Innsbruck Airport",
+    "longitude": 11.34389,
+    "latitude": 47.26028,
+    "country": "Austria",
+    "city": "Innsbruck",
+    "iata": "INN"
+  },
+  {
+    "id": 118,
+    "location": "Rome Fiumicino Airport",
+    "longitude": 12.23889,
+    "latitude": 41.80028,
+    "country": "Italy",
+    "city": "Rome",
+    "iata": "FCO"
+  },
+  {
+    "id": 119,
+    "location": "Milan Malpensa Airport",
+    "longitude": 8.72306,
+    "latitude": 45.63,
+    "country": "Italy",
+    "city": "Milan",
+    "iata": "MXP"
+  },
+  {
+    "id": 120,
+    "location": "Milan Linate Airport",
+    "longitude": 9.27833,
+    "latitude": 45.44944,
+    "country": "Italy",
+    "city": "Milan",
+    "iata": "LIN"
+  },
+  {
+    "id": 121,
+    "location": "Venice Marco Polo Airport",
+    "longitude": 12.35194,
+    "latitude": 45.50528,
+    "country": "Italy",
+    "city": "Venice",
+    "iata": "VCE"
+  },
+  {
+    "id": 122,
+    "location": "Naples International Airport",
+    "longitude": 14.29083,
+    "latitude": 40.88444,
+    "country": "Italy",
+    "city": "Naples",
+    "iata": "NAP"
+  },
+  {
+    "id": 123,
+    "location": "Madrid–Barajas Airport",
+    "longitude": -3.56083,
+    "latitude": 40.47222,
+    "country": "Spain",
+    "city": "Madrid",
+    "iata": "MAD"
+  },
+  {
+    "id": 124,
+    "location": "Josep Tarradellas Barcelona–El Prat Airport",
+    "longitude": 2.07833,
+    "latitude": 41.29694,
+    "country": "Spain",
+    "city": "Barcelona",
+    "iata": "BCN"
+  },
+  {
+    "id": 125,
+    "location": "Palma de Mallorca Airport",
+    "longitude": 2.73889,
+    "latitude": 39.55167,
+    "country": "Spain",
+    "city": "Palma de Mallorca",
+    "iata": "PMI"
+  },
+  {
+    "id": 126,
+    "location": "Málaga Airport",
+    "longitude": -4.49917,
+    "latitude": 36.675,
+    "country": "Spain",
+    "city": "Málaga",
+    "iata": "AGP"
+  },
+  {
+    "id": 127,
+    "location": "Tenerife South Airport",
+    "longitude": -16.5725,
+    "latitude": 28.04444,
+    "country": "Spain",
+    "city": "Santa Cruz de Tenerife",
+    "iata": "TFS"
+  },
+  {
+    "id": 128,
+    "location": "Gran Canaria Airport",
+    "longitude": -15.38667,
+    "latitude": 27.93194,
+    "country": "Spain",
+    "city": "Las Palmas",
+    "iata": "LPA"
+  },
+  {
+    "id": 129,
+    "location": "Lisbon Airport",
+    "longitude": -9.13417,
+    "latitude": 38.77417,
+    "country": "Portugal",
+    "city": "Lisbon",
+    "iata": "LIS"
+  },
+  {
+    "id": 130,
+    "location": "Porto Airport",
+    "longitude": -8.67806,
+    "latitude": 41.23556,
+    "country": "Portugal",
+    "city": "Porto",
+    "iata": "OPO"
+  },
+  {
+    "id": 131,
+    "location": "Madeira Airport",
+    "longitude": -16.77806,
+    "latitude": 32.69417,
+    "country": "Portugal",
+    "city": "Funchal",
+    "iata": "FNC"
+  },
+  {
+    "id": 132,
+    "location": "Malta International Airport",
+    "longitude": 14.4775,
+    "latitude": 35.8575,
+    "country": "Malta",
+    "city": "Valletta",
+    "iata": "MLA"
+  },
+  {
+    "id": 133,
+    "location": "Athens International Airport",
+    "longitude": 23.94722,
+    "latitude": 37.93639,
+    "country": "Greece",
+    "city": "Athens",
+    "iata": "ATH"
+  },
+  {
+    "id": 134,
+    "location": "Thessaloniki Airport",
+    "longitude": 22.97092,
+    "latitude": 40.51972,
+    "country": "Greece",
+    "city": "Thessaloniki",
+    "iata": "SKG"
+  },
+  {
+    "id": 135,
+    "location": "Copenhagen Airport",
+    "longitude": 12.65611,
+    "latitude": 55.61806,
+    "country": "Denmark",
+    "city": "Copenhagen",
+    "iata": "CPH"
+  },
+  {
+    "id": 136,
+    "location": "Stockholm Arlanda Airport",
+    "longitude": 17.91861,
+    "latitude": 59.65194,
+    "country": "Sweden",
+    "city": "Stockholm",
+    "iata": "ARN"
+  },
+  {
+    "id": 137,
+    "location": "Göteborg Landvetter Airport",
+    "longitude": 12.29111,
+    "latitude": 57.66,
+    "country": "Sweden",
+    "city": "Gothenburg",
+    "iata": "GOT"
+  },
+  {
+    "id": 138,
+    "location": "Oslo Airport, Gardermoen",
+    "longitude": 11.08389,
+    "latitude": 60.20278,
+    "country": "Norway",
+    "city": "Oslo",
+    "iata": "OSL"
+  },
+  {
+    "id": 139,
+    "location": "Bergen Airport, Flesland",
+    "longitude": 5.21806,
+    "latitude": 60.29361,
+    "country": "Norway",
+    "city": "Bergen",
+    "iata": "BGO"
+  },
+  {
+    "id": 140,
+    "location": "Helsinki Airport",
+    "longitude": 24.96333,
+    "latitude": 60.31722,
+    "country": "Finland",
+    "city": "Helsinki",
+    "iata": "HEL"
+  },
+  {
+    "id": 141,
+    "location": "Keflavík International Airport",
+    "longitude": -22.60556,
+    "latitude": 63.985,
+    "country": "Iceland",
+    "city": "Reykjavík",
+    "iata": "KEF"
+  },
+  {
+    "id": 142,
+    "location": "Warsaw Chopin Airport",
+    "longitude": 20.96722,
+    "latitude": 52.16583,
+    "country": "Poland",
+    "city": "Warsaw",
+    "iata": "WAW"
+  },
+  {
+    "id": 143,
+    "location": "Kraków John Paul II International Airport",
+    "longitude": 19.78472,
+    "latitude": 50.07778,
+    "country": "Poland",
+    "city": "Kraków",
+    "iata": "KRK"
+  },
+  {
+    "id": 144,
+    "location": "Václav Havel Airport Prague",
+    "longitude": 14.2632,
+    "latitude": 50.1018,
+    "country": "Czech Republic",
+    "city": "Prague",
+    "iata": "PRG"
+  },
+  {
+    "id": 145,
+    "location": "Budapest Ferenc Liszt International Airport",
+    "longitude": 19.26194,
+    "latitude": 47.43944,
+    "country": "Hungary",
+    "city": "Budapest",
+    "iata": "BUD"
+  },
+  {
+    "id": 146,
+    "location": "Bucharest Henri Coandă International Airport",
+    "longitude": 26.085,
+    "latitude": 44.57111,
+    "country": "Romania",
+    "city": "Bucharest",
+    "iata": "OTP"
+  },
+  {
+    "id": 147,
+    "location": "Sofia Airport",
+    "longitude": 23.40833,
+    "latitude": 42.695,
+    "country": "Bulgaria",
+    "city": "Sofia",
+    "iata": "SOF"
+  },
+  {
+    "id": 148,
+    "location": "Belgrade Nikola Tesla Airport",
+    "longitude": 20.30694,
+    "latitude": 44.81944,
+    "country": "Serbia",
+    "city": "Belgrade",
+    "iata": "BEG"
+  },
+  {
+    "id": 149,
+    "location": "Zagreb Airport",
+    "longitude": 16.06889,
+    "latitude": 45.74306,
+    "country": "Croatia",
+    "city": "Zagreb",
+    "iata": "ZAG"
+  },
+  {
+    "id": 150,
+    "location": "Dubrovnik Airport",
+    "longitude": 18.26833,
+    "latitude": 42.56139,
+    "country": "Croatia",
+    "city": "Dubrovnik",
+    "iata": "DBV"
+  },
+  {
+    "id": 151,
+    "location": "Ljubljana Airport",
+    "longitude": 14.45611,
+    "latitude": 46.22444,
+    "country": "Slovenia",
+    "city": "Ljubljana",
+    "iata": "LJU"
+  },
+  {
+    "id": 152,
+    "location": "Riga International Airport",
+    "longitude": 23.97111,
+    "latitude": 56.92361,
+    "country": "Latvia",
+    "city": "Riga",
+    "iata": "RIX"
+  },
+  {
+    "id": 153,
+    "location": "Tallinn Airport",
+    "longitude": 24.8325,
+    "latitude": 59.41333,
+    "country": "Estonia",
+    "city": "Tallinn",
+    "iata": "TLL"
+  },
+  {
+    "id": 154,
+    "location": "Vilnius Airport",
+    "longitude": 25.28778,
+    "latitude": 54.63694,
+    "country": "Lithuania",
+    "city": "Vilnius",
+    "iata": "VNO"
+  },
+  {
+    "id": 155,
+    "location": "Boryspil International Airport",
+    "longitude": 30.89333,
+    "latitude": 50.34472,
+    "country": "Ukraine",
+    "city": "Kyiv",
+    "iata": "KBP"
+  },
+  {
+    "id": 156,
+    "location": "Sheremetyevo International Airport",
+    "longitude": 37.41472,
+    "latitude": 55.97278,
+    "country": "Russia",
+    "city": "Moscow",
+    "iata": "SVO"
+  },
+  {
+    "id": 157,
+    "location": "Moscow Domodedovo Airport",
+    "longitude": 37.90611,
+    "latitude": 55.40861,
+    "country": "Russia",
+    "city": "Moscow",
+    "iata": "DME"
+  },
+  {
+    "id": 158,
+    "location": "Vnukovo International Airport",
+    "longitude": 37.2675,
+    "latitude": 55.59611,
+    "country": "Russia",
+    "city": "Moscow",
+    "iata": "VKO"
+  },
+  {
+    "id": 159,
+    "location": "Pulkovo Airport",
+    "longitude": 30.2625,
+    "latitude": 59.80028,
+    "country": "Russia",
+    "city": "Saint Petersburg",
+    "iata": "LED"
+  },
+  {
+    "id": 160,
+    "location": "Tolmachevo Airport",
+    "longitude": 82.65056,
+    "latitude": 55.0125,
+    "country": "Russia",
+    "city": "Novosibirsk",
+    "iata": "OVB"
+  },
+  {
+    "id": 161,
+    "location": "Istanbul Airport",
+    "longitude": 28.72778,
+    "latitude": 41.26222,
+    "country": "Turkey",
+    "city": "Istanbul",
+    "iata": "IST"
+  },
+  {
+    "id": 162,
+    "location": "Sabiha Gökçen International Airport",
+    "longitude": 29.30917,
+    "latitude": 40.89833,
+    "country": "Turkey",
+    "city": "Istanbul",
+    "iata": "SAW"
+  },
+  {
+    "id": 163,
+    "location": "Antalya Airport",
+    "longitude": 30.79278,
+    "latitude": 36.90028,
+    "country": "Turkey",
+    "city": "Antalya",
+    "iata": "AYT"
+  },
+  {
+    "id": 164,
+    "location": "Ankara Esenboğa Airport",
+    "longitude": 32.995,
+    "latitude": 40.12806,
+    "country": "Turkey",
+    "city": "Ankara",
+    "iata": "ESB"
+  },
+  {
+    "id": 165,
+    "location": "Tbilisi International Airport",
+    "longitude": 44.95472,
+    "latitude": 41.66917,
+    "country": "Georgia",
+    "city": "Tbilisi",
+    "iata": "TBS"
+  },
+  {
+    "id": 166,
+    "location": "Heydar Aliyev International Airport",
+    "longitude": 50.04667,
+    "latitude": 40.4675,
+    "country": "Azerbaijan",
+    "city": "Baku",
+    "iata": "GYD"
+  },
+  {
+    "id": 167,
+    "location": "Zvartnots International Airport",
+    "longitude": 44.39583,
+    "latitude": 40.14722,
+    "country": "Armenia",
+    "city": "Yerevan",
+    "iata": "EVN"
+  },
+  {
+    "id": 168,
+    "location": "Ben Gurion Airport",
+    "longitude": 34.88278,
+    "latitude": 32.00944,
+    "country": "Israel",
+    "city": "Tel Aviv",
+    "iata": "TLV"
+  },
+  {
+    "id": 169,
+    "location": "Queen Alia International Airport",
+    "longitude": 35.99333,
+    "latitude": 31.7225,
+    "country": "Jordan",
+    "city": "Amman",
+    "iata": "AMM"
+  },
+  {
+    "id": 170,
+    "location": "Beirut–Rafic Hariri International Airport",
+    "longitude": 35.48833,
+    "latitude": 33.82111,
+    "country": "Lebanon",
+    "city": "Beirut",
+    "iata": "BEY"
+  },
+  {
+    "id": 171,
+    "location": "Dubai International Airport",
+    "longitude": 55.36444,
+    "latitude": 25.25278,
+    "country": "United Arab Emirates",
+    "city": "Dubai",
+    "iata": "DXB"
+  },
+  {
+    "id": 172,
+    "location": "Al Maktoum International Airport",
+    "longitude": 55.16038,
+    "latitude": 24.88828,
+    "country": "United Arab Emirates",
+    "city": "Dubai",
+    "iata": "DWC"
+  },
+  {
+    "id": 173,
+    "location": "Zayed International Airport",
+    "longitude": 54.65111,
+    "latitude": 24.43306,
+    "country": "United Arab Emirates",
+    "city": "Abu Dhabi",
+    "iata": "AUH"
+  },
+  {
+    "id": 174,
+    "location": "Hamad International Airport",
+    "longitude": 51.60806,
+    "latitude": 25.27306,
+    "country": "Qatar",
+    "city": "Doha",
+    "iata": "DOH"
+  },
+  {
+    "id": 175,
+    "location": "Bahrain International Airport",
+    "longitude": 50.63361,
+    "latitude": 26.27083,
+    "country": "Bahrain",
+    "city": "Manama",
+    "iata": "BAH"
+  },
+  {
+    "id": 176,
+    "location": "Kuwait International Airport",
+    "longitude": 47.98,
+    "latitude": 29.22667,
+    "country": "Kuwait",
+    "city": "Kuwait City",
+    "iata": "KWI"
+  },
+  {
+    "id": 177,
+    "location": "Muscat International Airport",
+    "longitude": 58.28444,
+    "latitude": 23.59333,
+    "country": "Oman",
+    "city": "Muscat",
+    "iata": "MCT"
+  },
+  {
+    "id": 178,
+    "location": "King Khalid International Airport",
+    "longitude": 46.69889,
+    "latitude": 24.95778,
+    "country": "Saudi Arabia",
+    "city": "Riyadh",
+    "iata": "RUH"
+  },
+  {
+    "id": 179,
+    "location": "King Abdulaziz International Airport",
+    "longitude": 39.15667,
+    "latitude": 21.67944,
+    "country": "Saudi Arabia",
+    "city": "Jeddah",
+    "iata": "JED"
+  },
+  {
+    "id": 180,
+    "location": "King Fahd International Airport",
+    "longitude": 49.79858,
+    "latitude": 26.47119,
+    "country": "Saudi Arabia",
+    "city": "Dammam",
+    "iata": "DMM"
+  },
+  {
+    "id": 181,
+    "location": "Imam Khomeini International Airport",
+    "longitude": 51.15222,
+    "latitude": 35.41611,
+    "country": "Iran",
+    "city": "Tehran",
+    "iata": "IKA"
+  },
+  {
+    "id": 182,
+    "location": "Almaty International Airport",
+    "longitude": 77.04472,
+    "latitude": 43.35528,
+    "country": "Kazakhstan",
+    "city": "Almaty",
+    "iata": "ALA"
+  },
+  {
+    "id": 183,
+    "location": "Tashkent International Airport",
+    "longitude": 69.28111,
+    "latitude": 41.25778,
+    "country": "Uzbekistan",
+    "city": "Tashkent",
+    "iata": "TAS"
+  },
+  {
+    "id": 184,
+    "location": "Jinnah International Airport",
+    "longitude": 67.16083,
+    "latitude": 24.90667,
+    "country": "Pakistan",
+    "city": "Karachi",
+    "iata": "KHI"
+  },
+  {
+    "id": 185,
+    "location": "Islamabad International Airport",
+    "longitude": 72.82565,
+    "latitude": 33.54908,
+    "country": "Pakistan",
+    "city": "Islamabad",
+    "iata": "ISB"
+  },
+  {
+    "id": 186,
+    "location": "Indira Gandhi International Airport",
+    "longitude": 77.11222,
+    "latitude": 28.56861,
+    "country": "India",
+    "city": "Delhi",
+    "iata": "DEL"
+  },
+  {
+    "id": 187,
+    "location": "Chhatrapati Shivaji Maharaj International Airport",
+    "longitude": 72.86806,
+    "latitude": 19.08861,
+    "country": "India",
+    "city": "Mumbai",
+    "iata": "BOM"
+  },
+  {
+    "id": 188,
+    "location": "Kempegowda International Airport",
+    "longitude": 77.70556,
+    "latitude": 13.19889,
+    "country": "India",
+    "city": "Bengaluru",
+    "iata": "BLR"
+  },
+  {
+    "id": 189,
+    "location": "Chennai International Airport",
+    "longitude": 80.16361,
+    "latitude": 12.98222,
+    "country": "India",
+    "city": "Chennai",
+    "iata": "MAA"
+  },
+  {
+    "id": 190,
+    "location": "Rajiv Gandhi International Airport",
+    "longitude": 78.43194,
+    "latitude": 17.23,
+    "country": "India",
+    "city": "Hyderabad",
+    "iata": "HYD"
+  },
+  {
+    "id": 191,
+    "location": "Netaji Subhas Chandra Bose International Airport",
+    "longitude": 88.44667,
+    "latitude": 22.65472,
+    "country": "India",
+    "city": "Kolkata",
+    "iata": "CCU"
+  },
+  {
+    "id": 192,
+    "location": "Tribhuvan International Airport",
+    "longitude": 85.35889,
+    "latitude": 27.69639,
+    "country": "Nepal",
+    "city": "Kathmandu",
+    "iata": "KTM"
+  },
+  {
+    "id": 193,
+    "location": "Paro International Airport",
+    "longitude": 89.42056,
+    "latitude": 27.40889,
+    "country": "Bhutan",
+    "city": "Paro",
+    "iata": "PBH"
+  },
+  {
+    "id": 194,
+    "location": "Hazrat Shahjalal International Airport",
+    "longitude": 90.40056,
+    "latitude": 23.84278,
+    "country": "Bangladesh",
+    "city": "Dhaka",
+    "iata": "DAC"
+  },
+  {
+    "id": 195,
+    "location": "Bandaranaike International Airport",
+    "longitude": 79.88361,
+    "latitude": 7.18111,
+    "country": "Sri Lanka",
+    "city": "Colombo",
+    "iata": "CMB"
+  },
+  {
+    "id": 196,
+    "location": "Velana International Airport",
+    "longitude": 73.52889,
+    "latitude": 4.19167,
+    "country": "Maldives",
+    "city": "Malé",
+    "iata": "MLE"
+  },
+  {
+    "id": 197,
+    "location": "Suvarnabhumi Airport",
+    "longitude": 100.75,
+    "latitude": 13.6925,
+    "country": "Thailand",
+    "city": "Bangkok",
+    "iata": "BKK"
+  },
+  {
+    "id": 198,
+    "location": "Don Mueang International Airport",
+    "longitude": 100.60667,
+    "latitude": 13.9125,
+    "country": "Thailand",
+    "city": "Bangkok",
+    "iata": "DMK"
+  },
+  {
+    "id": 199,
+    "location": "Phuket International Airport",
+    "longitude": 98.31667,
+    "latitude": 8.11306,
+    "country": "Thailand",
+    "city": "Phuket",
+    "iata": "HKT"
+  },
+  {
+    "id": 200,
+    "location": "Tan Son Nhat International Airport",
+    "longitude": 106.65194,
+    "latitude": 10.81889,
+    "country": "Vietnam",
+    "city": "Ho Chi Minh City",
+    "iata": "SGN"
+  },
+  {
+    "id": 201,
+    "location": "Noi Bai International Airport",
+    "longitude": 105.80306,
+    "latitude": 21.21389,
+    "country": "Vietnam",
+    "city": "Hanoi",
+    "iata": "HAN"
+  },
+  {
+    "id": 202,
+    "location": "Da Nang International Airport",
+    "longitude": 108.19944,
+    "latitude": 16.04389,
+    "country": "Vietnam",
+    "city": "Da Nang",
+    "iata": "DAD"
+  },
+  {
+    "id": 203,
+    "location": "Techo International Airport",
+    "longitude": 104.91661,
+    "latitude": 11.36292,
+    "country": "Cambodia",
+    "city": "Phnom Penh",
+    "iata": "KTI"
+  },
+  {
+    "id": 204,
+    "location": "Kuala Lumpur International Airport",
+    "longitude": 101.69806,
+    "latitude": 2.74333,
+    "country": "Malaysia",
+    "city": "Kuala Lumpur",
+    "iata": "KUL"
+  },
+  {
+    "id": 205,
+    "location": "Penang International Airport",
+    "longitude": 100.27686,
+    "latitude": 5.29714,
+    "country": "Malaysia",
+    "city": "Penang",
+    "iata": "PEN"
+  },
+  {
+    "id": 206,
+    "location": "Changi Airport",
+    "longitude": 103.98944,
+    "latitude": 1.35917,
+    "country": "Singapore",
+    "city": "Singapore",
+    "iata": "SIN"
+  },
+  {
+    "id": 207,
+    "location": "Soekarno–Hatta International Airport",
+    "longitude": 106.65583,
+    "latitude": -6.12556,
+    "country": "Indonesia",
+    "city": "Jakarta",
+    "iata": "CGK"
+  },
+  {
+    "id": 208,
+    "location": "Ngurah Rai International Airport",
+    "longitude": 115.1675,
+    "latitude": -8.74806,
+    "country": "Indonesia",
+    "city": "Denpasar",
+    "iata": "DPS"
+  },
+  {
+    "id": 209,
+    "location": "Ninoy Aquino International Airport",
+    "longitude": 121.01972,
+    "latitude": 14.50833,
+    "country": "Philippines",
+    "city": "Manila",
+    "iata": "MNL"
+  },
+  {
+    "id": 210,
+    "location": "Mactan–Cebu International Airport",
+    "longitude": 123.97889,
+    "latitude": 10.30722,
+    "country": "Philippines",
+    "city": "Cebu",
+    "iata": "CEB"
+  },
+  {
+    "id": 211,
+    "location": "Beijing Capital International Airport",
+    "longitude": 116.5975,
+    "latitude": 40.0725,
+    "country": "China",
+    "city": "Beijing",
+    "iata": "PEK"
+  },
+  {
+    "id": 212,
+    "location": "Beijing Daxing International Airport",
+    "longitude": 116.41056,
+    "latitude": 39.50917,
+    "country": "China",
+    "city": "Beijing",
+    "iata": "PKX"
+  },
+  {
+    "id": 213,
+    "location": "Shanghai Pudong International Airport",
+    "longitude": 121.80528,
+    "latitude": 31.14333,
+    "country": "China",
+    "city": "Shanghai",
+    "iata": "PVG"
+  },
+  {
+    "id": 214,
+    "location": "Shanghai Hongqiao International Airport",
+    "longitude": 121.33639,
+    "latitude": 31.19806,
+    "country": "China",
+    "city": "Shanghai",
+    "iata": "SHA"
+  },
+  {
+    "id": 215,
+    "location": "Guangzhou Baiyun International Airport",
+    "longitude": 113.29889,
+    "latitude": 23.3925,
+    "country": "China",
+    "city": "Guangzhou",
+    "iata": "CAN"
+  },
+  {
+    "id": 216,
+    "location": "Shenzhen Bao'an International Airport",
+    "longitude": 113.81083,
+    "latitude": 22.63944,
+    "country": "China",
+    "city": "Shenzhen",
+    "iata": "SZX"
+  },
+  {
+    "id": 217,
+    "location": "Chengdu Shuangliu International Airport",
+    "longitude": 103.94694,
+    "latitude": 30.57833,
+    "country": "China",
+    "city": "Chengdu",
+    "iata": "CTU"
+  },
+  {
+    "id": 218,
+    "location": "Chengdu Tianfu International Airport",
+    "longitude": 104.445,
+    "latitude": 30.319,
+    "country": "China",
+    "city": "Chengdu",
+    "iata": "TFU"
+  },
+  {
+    "id": 219,
+    "location": "Kunming Changshui International Airport",
+    "longitude": 102.92917,
+    "latitude": 25.10194,
+    "country": "China",
+    "city": "Kunming",
+    "iata": "KMG"
+  },
+  {
+    "id": 220,
+    "location": "Xi'an Xianyang International Airport",
+    "longitude": 108.75656,
+    "latitude": 34.43781,
+    "country": "China",
+    "city": "Xi'an",
+    "iata": "XIY"
+  },
+  {
+    "id": 221,
+    "location": "Hong Kong International Airport",
+    "longitude": 113.91444,
+    "latitude": 22.30889,
+    "country": "Hong Kong",
+    "city": "Hong Kong",
+    "iata": "HKG"
+  },
+  {
+    "id": 222,
+    "location": "Macau International Airport",
+    "longitude": 113.59139,
+    "latitude": 22.14944,
+    "country": "Macau",
+    "city": "Macau",
+    "iata": "MFM"
+  },
+  {
+    "id": 223,
+    "location": "Taoyuan International Airport",
+    "longitude": 121.22389,
+    "latitude": 25.07639,
+    "country": "Taiwan",
+    "city": "Taipei",
+    "iata": "TPE"
+  },
+  {
+    "id": 224,
+    "location": "Songshan Airport",
+    "longitude": 121.55167,
+    "latitude": 25.06944,
+    "country": "Taiwan",
+    "city": "Taipei",
+    "iata": "TSA"
+  },
+  {
+    "id": 225,
+    "location": "Kaohsiung International Airport",
+    "longitude": 120.35,
+    "latitude": 22.57694,
+    "country": "Taiwan",
+    "city": "Kaohsiung",
+    "iata": "KHH"
+  },
+  {
+    "id": 226,
+    "location": "Incheon International Airport",
+    "longitude": 126.44,
+    "latitude": 37.46333,
+    "country": "South Korea",
+    "city": "Seoul",
+    "iata": "ICN"
+  },
+  {
+    "id": 227,
+    "location": "Gimpo International Airport",
+    "longitude": 126.79056,
+    "latitude": 37.55806,
+    "country": "South Korea",
+    "city": "Seoul",
+    "iata": "GMP"
+  },
+  {
+    "id": 228,
+    "location": "Gimhae International Airport",
+    "longitude": 128.93806,
+    "latitude": 35.18056,
+    "country": "South Korea",
+    "city": "Busan",
+    "iata": "PUS"
+  },
+  {
+    "id": 229,
+    "location": "Jeju International Airport",
+    "longitude": 126.49278,
+    "latitude": 33.51222,
+    "country": "South Korea",
+    "city": "Jeju City",
+    "iata": "CJU"
+  },
+  {
+    "id": 230,
+    "location": "Haneda Airport",
+    "longitude": 139.78111,
+    "latitude": 35.55333,
+    "country": "Japan",
+    "city": "Tokyo",
+    "iata": "HND"
+  },
+  {
+    "id": 231,
+    "location": "Narita International Airport",
+    "longitude": 140.38556,
+    "latitude": 35.76528,
+    "country": "Japan",
+    "city": "Tokyo",
+    "iata": "NRT"
+  },
+  {
+    "id": 232,
+    "location": "Kansai International Airport",
+    "longitude": 135.23028,
+    "latitude": 34.43056,
+    "country": "Japan",
+    "city": "Osaka",
+    "iata": "KIX"
+  },
+  {
+    "id": 233,
+    "location": "Itami Airport",
+    "longitude": 135.43917,
+    "latitude": 34.78444,
+    "country": "Japan",
+    "city": "Osaka",
+    "iata": "ITM"
+  },
+  {
+    "id": 234,
+    "location": "Chubu Centrair International Airport",
+    "longitude": 136.80528,
+    "latitude": 34.85833,
+    "country": "Japan",
+    "city": "Nagoya",
+    "iata": "NGO"
+  },
+  {
+    "id": 235,
+    "location": "New Chitose Airport",
+    "longitude": 141.6925,
+    "latitude": 42.77528,
+    "country": "Japan",
+    "city": "Sapporo",
+    "iata": "CTS"
+  },
+  {
+    "id": 236,
+    "location": "Fukuoka Airport",
+    "longitude": 130.45167,
+    "latitude": 33.58444,
+    "country": "Japan",
+    "city": "Fukuoka",
+    "iata": "FUK"
+  },
+  {
+    "id": 237,
+    "location": "Naha Airport",
+    "longitude": 127.64583,
+    "latitude": 26.19583,
+    "country": "Japan",
+    "city": "Naha",
+    "iata": "OKA"
+  },
+  {
+    "id": 238,
+    "location": "Chinggis Khaan International Airport",
+    "longitude": 106.82139,
+    "latitude": 47.65139,
+    "country": "Mongolia",
+    "city": "Ulaanbaatar",
+    "iata": "UBN"
+  },
+  {
+    "id": 239,
+    "location": "Sydney Airport",
+    "longitude": 151.17722,
+    "latitude": -33.94611,
+    "country": "Australia",
+    "city": "Sydney",
+    "iata": "SYD"
+  },
+  {
+    "id": 240,
+    "location": "Melbourne Airport",
+    "longitude": 144.84333,
+    "latitude": -37.67333,
+    "country": "Australia",
+    "city": "Melbourne",
+    "iata": "MEL"
+  },
+  {
+    "id": 241,
+    "location": "Brisbane Airport",
+    "longitude": 153.11833,
+    "latitude": -27.38333,
+    "country": "Australia",
+    "city": "Brisbane",
+    "iata": "BNE"
+  },
+  {
+    "id": 242,
+    "location": "Perth Airport",
+    "longitude": 115.965,
+    "latitude": -31.94,
+    "country": "Australia",
+    "city": "Perth",
+    "iata": "PER"
+  },
+  {
+    "id": 243,
+    "location": "Adelaide Airport",
+    "longitude": 138.53056,
+    "latitude": -34.945,
+    "country": "Australia",
+    "city": "Adelaide",
+    "iata": "ADL"
+  },
+  {
+    "id": 244,
+    "location": "Auckland Airport",
+    "longitude": 174.79167,
+    "latitude": -37.00806,
+    "country": "New Zealand",
+    "city": "Auckland",
+    "iata": "AKL"
+  },
+  {
+    "id": 245,
+    "location": "Wellington Airport",
+    "longitude": 174.80528,
+    "latitude": -41.32722,
+    "country": "New Zealand",
+    "city": "Wellington",
+    "iata": "WLG"
+  },
+  {
+    "id": 246,
+    "location": "Christchurch Airport",
+    "longitude": 172.53222,
+    "latitude": -43.48944,
+    "country": "New Zealand",
+    "city": "Christchurch",
+    "iata": "CHC"
+  },
+  {
+    "id": 247,
+    "location": "Queenstown Airport",
+    "longitude": 168.73917,
+    "latitude": -45.02111,
+    "country": "New Zealand",
+    "city": "Queenstown",
+    "iata": "ZQN"
+  },
+  {
+    "id": 248,
+    "location": "Nadi International Airport",
+    "longitude": 177.44333,
+    "latitude": -17.75528,
+    "country": "Fiji",
+    "city": "Nadi",
+    "iata": "NAN"
+  },
+  {
+    "id": 249,
+    "location": "Faa'a International Airport",
+    "longitude": -149.61139,
+    "latitude": -17.55667,
+    "country": "French Polynesia",
+    "city": "Papeete",
+    "iata": "PPT"
+  },
+  {
+    "id": 250,
+    "location": "Cairo International Airport",
+    "longitude": 31.40556,
+    "latitude": 30.12194,
+    "country": "Egypt",
+    "city": "Cairo",
+    "iata": "CAI"
+  },
+  {
+    "id": 251,
+    "location": "Mohammed V International Airport",
+    "longitude": -7.58972,
+    "latitude": 33.36722,
+    "country": "Morocco",
+    "city": "Casablanca",
+    "iata": "CMN"
+  },
+  {
+    "id": 252,
+    "location": "Marrakesh Menara Airport",
+    "longitude": -8.03639,
+    "latitude": 31.60694,
+    "country": "Morocco",
+    "city": "Marrakesh",
+    "iata": "RAK"
+  },
+  {
+    "id": 253,
+    "location": "Houari Boumediene Airport",
+    "longitude": 3.21541,
+    "latitude": 36.69101,
+    "country": "Algeria",
+    "city": "Algiers",
+    "iata": "ALG"
+  },
+  {
+    "id": 254,
+    "location": "Tunis–Carthage International Airport",
+    "longitude": 10.22722,
+    "latitude": 36.85111,
+    "country": "Tunisia",
+    "city": "Tunis",
+    "iata": "TUN"
+  },
+  {
+    "id": 255,
+    "location": "Addis Ababa Bole International Airport",
+    "longitude": 38.79944,
+    "latitude": 8.97778,
+    "country": "Ethiopia",
+    "city": "Addis Ababa",
+    "iata": "ADD"
+  },
+  {
+    "id": 256,
+    "location": "Jomo Kenyatta International Airport",
+    "longitude": 36.92583,
+    "latitude": -1.31861,
+    "country": "Kenya",
+    "city": "Nairobi",
+    "iata": "NBO"
+  },
+  {
+    "id": 257,
+    "location": "Julius Nyerere International Airport",
+    "longitude": 39.20278,
+    "latitude": -6.87806,
+    "country": "Tanzania",
+    "city": "Dar es Salaam",
+    "iata": "DAR"
+  },
+  {
+    "id": 258,
+    "location": "Kigali International Airport",
+    "longitude": 30.13839,
+    "latitude": -1.96845,
+    "country": "Rwanda",
+    "city": "Kigali",
+    "iata": "KGL"
+  },
+  {
+    "id": 259,
+    "location": "Murtala Muhammed International Airport",
+    "longitude": 3.32111,
+    "latitude": 6.57722,
+    "country": "Nigeria",
+    "city": "Lagos",
+    "iata": "LOS"
+  },
+  {
+    "id": 260,
+    "location": "Nnamdi Azikiwe International Airport",
+    "longitude": 7.26319,
+    "latitude": 9.00681,
+    "country": "Nigeria",
+    "city": "Abuja",
+    "iata": "ABV"
+  },
+  {
+    "id": 261,
+    "location": "Accra International Airport",
+    "longitude": -0.16739,
+    "latitude": 5.60467,
+    "country": "Ghana",
+    "city": "Accra",
+    "iata": "ACC"
+  },
+  {
+    "id": 262,
+    "location": "Blaise Diagne International Airport",
+    "longitude": -17.06889,
+    "latitude": 14.67083,
+    "country": "Senegal",
+    "city": "Dakar",
+    "iata": "DSS"
+  },
+  {
+    "id": 263,
+    "location": "O. R. Tambo International Airport",
+    "longitude": 28.25,
+    "latitude": -26.13333,
+    "country": "South Africa",
+    "city": "Johannesburg",
+    "iata": "JNB"
+  },
+  {
+    "id": 264,
+    "location": "Cape Town International Airport",
+    "longitude": 18.59722,
+    "latitude": -33.96944,
+    "country": "South Africa",
+    "city": "Cape Town",
+    "iata": "CPT"
+  },
+  {
+    "id": 265,
+    "location": "King Shaka International Airport",
+    "longitude": 31.10833,
+    "latitude": -29.61667,
+    "country": "South Africa",
+    "city": "Durban",
+    "iata": "DUR"
+  },
+  {
+    "id": 266,
+    "location": "Sir Seewoosagur Ramgoolam International Airport",
+    "longitude": 57.68302,
+    "latitude": -20.43003,
+    "country": "Mauritius",
+    "city": "Port Louis",
+    "iata": "MRU"
+  },
+  {
+    "id": 267,
+    "location": "Seychelles International Airport",
+    "longitude": 55.52185,
+    "latitude": -4.67434,
+    "country": "Seychelles",
+    "city": "Victoria",
+    "iata": "SEZ"
+  }
+]

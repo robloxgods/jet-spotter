@@ -9,6 +9,7 @@ import Observation
 enum AppPage: Hashable {
     case daily(DailyChallenge)
     case unlimited(UnlimitedMode)
+    case airport(AirportMode)
     case settings(SettingsPage)
 }
 
@@ -25,15 +26,18 @@ final class AppNavigation {
         let settings: [SettingsPage]
         /// Missing in saves from before the daily challenge.
         let daily: [DailyChallenge]?
+        /// Missing in saves from before the airport modes could be opened.
+        let airports: [AirportMode]?
     }
 
     var tab = AppTab.home { didSet { save() } }
     var dailyPath: [AppPage] = [] { didSet { save() } }
     var unlimitedPath: [AppPage] = [] { didSet { save() } }
+    var airportsPath: [AppPage] = [] { didSet { save() } }
     var settingsPath: [AppPage] = [] { didSet { save() } }
 
     /// Changes whenever another page opens or closes.
-    var openPage: [AnyHashable] { [tab, dailyPath, unlimitedPath, settingsPath] }
+    var openPage: [AnyHashable] { [tab, dailyPath, unlimitedPath, airportsPath, settingsPath] }
 
     /// The part of the Unlimited page to scroll to when it opens.
     var unlimitedTarget: UnlimitedCategory?
@@ -48,6 +52,7 @@ final class AppNavigation {
         else { return }
         tab = page.tab
         unlimitedPath = page.unlimited.map(AppPage.unlimited)
+        airportsPath = (page.airports ?? []).map(AppPage.airport)
         settingsPath = page.settings.map(AppPage.settings)
         // An older challenge is over, so that opens the Daily page instead.
         dailyPath = (page.daily ?? []).filter { $0.day == DailyChallenge.today }.map(AppPage.daily)
@@ -59,7 +64,8 @@ final class AppNavigation {
         case .daily: dailyPath = []
         case .unlimited: unlimitedPath = []
         case .settings: settingsPath = []
-        case .home, .airports: break
+        case .airports: airportsPath = []
+        case .home: break
         }
         self.tab = tab
     }
@@ -79,7 +85,8 @@ final class AppNavigation {
             tab: tab,
             unlimited: unlimitedPath.compactMap { if case .unlimited(let mode) = $0 { mode } else { nil } },
             settings: settingsPath.compactMap { if case .settings(let page) = $0 { page } else { nil } },
-            daily: dailyPath.compactMap { if case .daily(let challenge) = $0 { challenge } else { nil } }
+            daily: dailyPath.compactMap { if case .daily(let challenge) = $0 { challenge } else { nil } },
+            airports: airportsPath.compactMap { if case .airport(let mode) = $0 { mode } else { nil } }
         )
         defaults.set(try? JSONEncoder().encode(page), forKey: Self.pageKey)
     }

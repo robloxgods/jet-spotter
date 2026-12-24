@@ -1,7 +1,6 @@
 import SwiftUI
 
-/// The airport modes. Neither is made yet, so both are grayed out.
-enum AirportMode: String, CaseIterable, Identifiable {
+enum AirportMode: String, CaseIterable, Codable, Identifiable {
     case image, satellite
 
     var id: Self { self }
@@ -29,11 +28,11 @@ enum AirportMode: String, CaseIterable, Identifiable {
 }
 
 struct AirportsView: View {
-    // Nothing opens from here yet, but every tab needs the same path type. See `AppPage`.
-    @State private var path: [AppPage] = []
+    @Environment(AppNavigation.self) private var navigation
 
     var body: some View {
-        NavigationStack(path: $path) {
+        @Bindable var navigation = navigation
+        NavigationStack(path: $navigation.airportsPath) {
             BannerPage(
                 name: "Airports",
                 photo: "MenuAirports",
@@ -41,21 +40,33 @@ struct AirportsView: View {
             ) {
                 VStack(spacing: 14) {
                     ForEach(AirportMode.allCases) { mode in
-                        Button {} label: {
-                            ModeCard(photo: mode.photo, title: mode.title, details: mode.details, isAvailable: false)
+                        NavigationLink(value: AppPage.airport(mode)) {
+                            ModeCard(photo: mode.photo, title: mode.title, details: mode.details)
                         }
                         .buttonStyle(PressableCardStyle())
-                        .disabled(true)
                     }
                 }
                 .frame(maxWidth: 640)
                 .padding(.horizontal, 30)
                 .padding(.bottom, 32)
             }
+            .navigationDestination(for: AppPage.self, destination: \.view)
         }
+    }
+}
+
+/// The page of an airport mode. The game itself isn't made yet.
+struct AirportGuessView: View {
+    let mode: AirportMode
+
+    var body: some View {
+        Color(.systemBackground)
+            .navigationTitle(mode.title)
+            .navigationBarTitleDisplayMode(.inline)
     }
 }
 
 #Preview {
     AirportsView()
+        .environment(AppNavigation())
 }

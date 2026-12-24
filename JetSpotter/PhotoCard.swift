@@ -19,12 +19,11 @@ struct PhotoCard<Content: View>: View {
     }
 }
 
-/// The card of a game mode. Modes that aren't made yet are grayed out.
+/// The card of a game mode.
 struct ModeCard: View {
     let photo: String
     let title: String
     let details: String
-    var isAvailable = true
 
     var body: some View {
         PhotoCard(photo: photo, photoAspectRatio: 2.6) {
@@ -34,17 +33,10 @@ struct ModeCard: View {
                 Text(details)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
-                if !isAvailable {
-                    Label("This mode will be added later", systemImage: "clock")
-                        .font(.footnote.weight(.semibold))
-                        .padding(.top, 3)
-                }
             }
             .multilineTextAlignment(.leading)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .grayscale(isAvailable ? 0 : 1)
-        .opacity(isAvailable ? 1 : 0.55)
     }
 }
 
