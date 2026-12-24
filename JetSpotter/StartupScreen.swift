@@ -5,6 +5,7 @@ import SwiftUI
 struct StartupView: View {
     @Binding var hasStarted: Bool
     @State private var loadsApp = false
+    @State private var isFading = false
 
     var body: some View {
         ZStack {
@@ -14,6 +15,8 @@ struct StartupView: View {
             }
             if !hasStarted {
                 StartupLogo()
+                    .opacity(isFading ? 0 : 1)
+                    .allowsHitTesting(!isFading)
             }
         }
         .task {
@@ -22,7 +25,11 @@ struct StartupView: View {
             try? await Task.sleep(for: .milliseconds(50))
             loadsApp = true
             try? await Task.sleep(for: .seconds(1))
-            withAnimation(.easeOut(duration: 0.3)) { hasStarted = true }
+            withAnimation(.easeInOut(duration: 0.5)) {
+                isFading = true
+            } completion: {
+                hasStarted = true
+            }
         }
     }
 }

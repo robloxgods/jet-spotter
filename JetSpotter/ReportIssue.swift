@@ -3,6 +3,7 @@ import SwiftUI
 enum Contact {
     static let email = "unknownyayuseryay@gmail.com"
     static let emailLink = URL(string: "mailto:\(email)?subject=JetSpotter%20issue")!
+    static let repositoryLink = URL(string: "https://github.com/robloxgods/jet-spotter")!
     static let githubLink = URL(string: "https://github.com/robloxgods/jet-spotter/issues/new")!
 }
 

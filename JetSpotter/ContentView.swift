@@ -40,6 +40,7 @@ extension AppPage {
             case .unlimited(let mode): GuessingGameView(game: .session(for: mode))
             case .settings(.tutorial): TutorialView()
             case .settings(.statistics): StatisticsView()
+            case .settings(.appInfo): AppInfoView()
             case .settings(.imageCredit): ImageCreditView()
             case .settings(.terms): LegalView(document: .terms)
             case .settings(.privacy): LegalView(document: .privacy)
