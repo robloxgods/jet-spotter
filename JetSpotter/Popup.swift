@@ -131,7 +131,7 @@ struct PopupCodeField: View {
     var body: some View {
         TextField(prompt, text: $code, axis: .vertical)
             .font(.subheadline.monospaced())
-            .lineLimit(3...4)
+            .lineLimit(3...6)
             .autocorrectionDisabled()
             .textInputAutocapitalization(.never)
             .keyboardType(.asciiCapable)

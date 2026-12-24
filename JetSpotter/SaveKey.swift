@@ -2,19 +2,19 @@ import CryptoKit
 import Foundation
 import Observation
 
-/// Turns the save data into 64 letters and numbers, and back.
+/// Turns the save data into 128 letters and numbers, and back.
 ///
 /// The data itself is in the key, so nothing has to be stored anywhere else. It is packed as
 /// tightly as possible and then encrypted. Part of the key is a seal that is worked out from
 /// the data, so made-up or mistyped keys are noticed.
 enum SaveKey {
-    static let length = 64
+    static let length = 128
 
-    private static let secret = "JetSpotter/SaveKey/1/c7Qm2VxR9tLw4ZsK8nHdY3bF"
+    private static let secret = "JetSpotter/SaveKey/2/c7Qm2VxR9tLw4ZsK8nHdY3bF"
     private static let alphabet = Array("JSq7Lm0XvTa9KdRw3FzYb6HnGc1PuEs8WkVi4ZoCt5MyBhQ2UjAxNgfIOeDplr")
-    /// Together 376 bits, which is what fits into 64 characters.
-    private static let sealSize = 5
-    private static let dataSize = 42
+    /// Together 760 bits, which is what fits into 128 characters.
+    private static let sealSize = 8
+    private static let dataSize = 87
 
     /// The key for right now.
     static var current: String {
@@ -23,13 +23,10 @@ enum SaveKey {
 
     /// The change is any number. It makes the key different, even if the data is the same.
     static func make(for data: SaveData, change: Int) -> String {
-        // Everything normally fits. With many thousands of puzzles, the open rounds are left out
-        // first, and after that large numbers are rounded.
+        // Numbers are never rounded. Everything fits until a number reaches a few million,
+        // and then some of the open rounds are left out.
         for rounds in stride(from: SaveKeyLayout.maxRounds, through: 0, by: -1) {
-            if let bytes = pack(data, change, rounds: rounds, precision: SaveKeyLayout.fullPrecision) { return seal(bytes) }
-        }
-        for precision in stride(from: SaveKeyLayout.fullPrecision - 1, through: 0, by: -1) {
-            if let bytes = pack(data, change, rounds: 0, precision: precision) { return seal(bytes) }
+            if let bytes = pack(data, change, rounds: rounds) { return seal(bytes) }
         }
         fatalError("The save data does not fit into a Save Key")
     }
@@ -43,8 +40,8 @@ enum SaveKey {
         return data
     }
 
-    private static func pack(_ data: SaveData, _ change: Int, rounds: Int, precision: Int) -> [UInt8]? {
-        var layout = SaveKeyLayout(coder: NumberCoder(), change: change, rounds: rounds, precision: precision)
+    private static func pack(_ data: SaveData, _ change: Int, rounds: Int) -> [UInt8]? {
+        var layout = SaveKeyLayout(coder: NumberCoder(), change: change, rounds: rounds)
         var data = data
         guard layout.run(&data) else { return nil }
         return layout.coder.packed(into: dataSize)
@@ -59,7 +56,8 @@ enum SaveKey {
 
     /// The seal is also what the encryption starts from, so any change to the data changes the whole key.
     private static func encrypt(_ bytes: [UInt8], seal: [UInt8]) -> [UInt8] {
-        let pad = hash("pad", seal + [0]) + hash("pad", seal + [1])
+        // Every hash is 32 bytes long.
+        let pad = (0...UInt8(bytes.count / 32)).flatMap { hash("pad", seal + [$0]) }
         return zip(bytes, pad).map { $0 ^ $1 }
     }
 
@@ -108,13 +106,15 @@ final class SaveKeyChanges {
 ///
 /// Changing anything here makes older keys unreadable, unless they get their own steps by version.
 /// New modes, places and choices also count as a change.
-///
-/// Version 0 is from before Impostor Spot. New keys are always made in the newest version.
 private struct SaveKeyLayout {
-    private static let newestVersion = 1
+    private static let newestVersion = 0
     static let changes = 64
     static let maxRounds = SaveData.unlimitedModes.count + AirportMode.allCases.count
-    static let fullPrecision = 19
+    /// The longest numbers there is always room for, in binary. That is 67 million puzzles in
+    /// every mode, and 44 years of daily challenges.
+    private static let maxCountDigits = 26
+    private static let maxDailyDigits = 14
+    private static let maxScoreDigits = 40
 
     private static let jets = Aircraft.jets.map(\.id).sorted()
     private static let turboprops = Aircraft.turboprops.map(\.id).sorted()
@@ -137,26 +137,20 @@ private struct SaveKeyLayout {
     var change = 0
     /// How many open rounds there is room for.
     var rounds = 0
-    /// How many digits large numbers keep, in binary.
-    var precision = fullPrecision
 
     /// Returns false if the key is from a version this app doesn't know.
     mutating func run(_ data: inout SaveData) -> Bool {
         var version = Self.newestVersion
-        coder.code(&version, below: 4)
+        coder.code(&version, below: 16)
         guard version <= Self.newestVersion else { return false }
         coder.code(&change, below: Self.changes)
-        var isRounded = precision < Self.fullPrecision
-        coder.choose(&isRounded, from: [false, true])
-        if isRounded { coder.code(&precision, below: Self.fullPrecision) }
         var day = data.day - 20_000
         coder.code(&day, below: 8_192)
         data.day = day + 20_000
 
         run(&data.settings)
-        // The first version had 16 places.
-        coder.choose(&data.place, from: version == 0 ? Array(AppPlace.allCases.prefix(16)) : AppPlace.allCases)
-        run(&data.statistics, impostorModes: version == 0 ? [] : ImpostorMode.allCases)
+        coder.choose(&data.place, from: AppPlace.allCases)
+        run(&data.statistics)
 
         // Lists that grow with an update get more room. The key says how much, so older keys still work.
         var growth = Self.growth
@@ -187,54 +181,27 @@ private struct SaveKeyLayout {
         coder.choose(&settings.usesMiles, from: [false, true])
     }
 
-    private mutating func run(_ statistics: inout Statistics.Summary, impostorModes: [ImpostorMode]) {
-        // The rating is never rounded.
-        coder.code(&statistics.score, maxDigits: 27, precision: 27)
-        let modes = SaveData.unlimitedModes, airportModes = AirportMode.allCases, kinds = DailyChallenge.Kind.allCases
-        var counts = modes.map { statistics.solved[$0] ?? 0 }
-            + airportModes.map { statistics.airportsSolved[$0] ?? 0 }
-            + kinds.map { statistics.daily[$0]?.attempted ?? 0 }
-            + impostorModes.map { statistics.impostorDone[$0] ?? 0 }
-        run(&counts)
-        var rest = counts[...]
-        for mode in modes { statistics.solved[mode] = rest.removeFirst() }
-        for mode in airportModes {
-            statistics.airportsSolved[mode] = rest.removeFirst()
-            coder.code(&statistics.airportGuesses[mode, default: 0], maxDigits: Self.fullPrecision + 1, precision: precision)
-        }
-        for kind in kinds {
-            var daily = statistics.daily[kind] ?? .init()
-            daily.attempted = rest.removeFirst()
+    private mutating func run(_ statistics: inout Statistics.Summary) {
+        coder.code(&statistics.score, below: 1 << Self.maxScoreDigits)
+        let counts = SaveData.unlimitedModes.map { \Statistics.Summary.solved[count: $0] }
+            + AirportMode.allCases.map { \.airportsSolved[count: $0] }
+            + AirportMode.allCases.map { \.airportGuesses[count: $0] }
+            + ImpostorMode.allCases.map { \.impostorDone[count: $0] }
+            + ImpostorMode.allCases.map { \.impostorSolved[count: $0] }
+        // They all get as much room as the largest one needs.
+        var digits = counts.map { NumberCoder.digits(of: statistics[keyPath: $0]) }.max() ?? 0
+        coder.code(&digits, below: Self.maxCountDigits + 1)
+        for count in counts { coder.code(&statistics[keyPath: count], below: 1 << digits) }
+
+        for kind in DailyChallenge.Kind.allCases {
+            var daily = statistics.daily[of: kind]
+            coder.code(&daily.attempted, below: 1 << Self.maxDailyDigits)
             // The others can't be higher than what they are part of.
             coder.code(&daily.completed, below: daily.attempted + 1)
             coder.code(&daily.attemptStreak, below: daily.attempted + 1)
             coder.code(&daily.completionStreak, below: daily.completed + 1)
             coder.choose(&daily.today, from: Statistics.Today.allCases)
-            statistics.daily[kind] = daily
-        }
-        for mode in impostorModes {
-            let done = rest.removeFirst()
-            statistics.impostorDone[mode] = done
-            coder.code(&statistics.impostorSolved[mode, default: 0], below: done + 1)
-        }
-    }
-
-    /// Several numbers, after the largest of them. If they are all about as large, it is shortest to
-    /// save each as one of the numbers up to the largest. Otherwise each gets its own length.
-    private mutating func run(_ counts: inout [Int]) {
-        var largest = counts.max() ?? 0
-        coder.code(&largest, maxDigits: Self.fullPrecision + 1, precision: precision)
-        let maxDigits = NumberCoder.digits(of: largest)
-        let evenSize = Double(counts.count) * log2(Double(largest + 1))
-        let ownSize = counts.reduce(0) { $0 + log2(Double(maxDigits + 1)) + Double(max(NumberCoder.digits(of: $1) - 1, 0)) }
-        var isEven = precision == Self.fullPrecision && evenSize <= ownSize
-        coder.choose(&isEven, from: [false, true])
-        for index in counts.indices {
-            if isEven {
-                coder.code(&counts[index], below: largest + 1)
-            } else {
-                coder.code(&counts[index], maxDigits: maxDigits, precision: precision)
-            }
+            statistics.daily[of: kind] = daily
         }
     }
 
@@ -286,24 +253,7 @@ private struct NumberCoder {
         choice = choices[index]
     }
 
-    /// For numbers without a known limit. Small ones take up less room.
-    mutating func code(_ value: inout Int, maxDigits: Int, precision: Int) {
-        value = min(max(value, 0), 1 << maxDigits - 1)
-        var digits = Self.digits(of: value)
-        code(&digits, below: maxDigits + 1)
-        guard digits > 1 else {
-            value = digits
-            return
-        }
-        // The first digit is always a one.
-        let kept = min(digits - 1, precision)
-        let dropped = digits - 1 - kept
-        var rest = value >> dropped & (1 << kept - 1)
-        code(&rest, below: 1 << kept)
-        value = (1 << kept | rest) << dropped
-    }
-
-    /// In binary.
+    /// How long a number is in binary.
     static func digits(of value: Int) -> Int { Int.bitWidth - value.leadingZeroBitCount }
 
     /// Nil if it doesn't fit.

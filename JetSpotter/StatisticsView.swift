@@ -83,11 +83,11 @@ struct StatisticsView: View {
                     info: "Your save key saves your current data and constantly updates. We recommend keeping this safe."
                 )
             }
-            // Two lines of the same length. Copying gives it in one piece.
-            Text("\(key.prefix(SaveKey.length / 2))\n\(key.suffix(SaveKey.length / 2))")
+            // Lines of the same length. Copying gives it in one piece.
+            Text(stride(from: 0, to: key.count, by: 32).map { key.dropFirst($0).prefix(32) }.joined(separator: "\n"))
                 .font(.footnote.monospaced())
                 .foregroundStyle(.secondary)
-                .lineLimit(2)
+                .lineLimit(4)
                 .minimumScaleFactor(0.5)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.vertical, 4)

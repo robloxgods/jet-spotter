@@ -15,7 +15,7 @@ struct RequestSection: View {
                     Haptics.play(.press)
                     isRequesting = true
                 } label: {
-                    Text("Req")
+                    Text("Request")
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .contentShape(.rect)
                 }
@@ -72,7 +72,7 @@ private struct RequestPopup: View {
             PopupText(title: "Success", details: "Developer access granted")
             PopupButton("OK", .white, action: close)
         case .denied:
-            PopupText(title: "ERROR", details: "Nothing was found!")
+            PopupText(title: "Error", details: "Nothing was found!")
             PopupButton("OK", .white, action: close)
         }
     }
@@ -165,7 +165,7 @@ private extension StatisticsNumber {
     /// What still fits into a Save Key. Daily challenges are saved as days, so there can't be too many.
     var highest: Int {
         if self == \.score { return 99_999_999 }
-        return isDaily ? 10_000 : 500_000
+        return isDaily ? 10_000 : 1_000_000
     }
 
     private var isDaily: Bool {
