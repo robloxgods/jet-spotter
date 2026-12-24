@@ -5,6 +5,7 @@ private enum SettingsItem: Hashable {
     case theme, textSize, appIcon
     case restart, landscape, menuBarPosition, menuBarMemory, haptics, miles
     case page(SettingsPage)
+    case restoreData, eraseData
     case reportIssue
 
     var title: String {
@@ -19,6 +20,8 @@ private enum SettingsItem: Hashable {
         case .haptics: "Vibrations & Haptics"
         case .miles: "Distance in Miles"
         case .page(let page): page.rawValue
+        case .restoreData: "Restore Data"
+        case .eraseData: "Erase all Data"
         case .reportIssue: "Report Issue"
         }
     }
@@ -40,6 +43,7 @@ private struct SettingsGroup: Identifiable {
                 items: [.restart] + (isPhone ? [.landscape, .menuBarPosition, .menuBarMemory, .haptics] : []) + [.miles]
             ),
             SettingsGroup(title: "Information", items: SettingsPage.information.map(SettingsItem.page)),
+            SettingsGroup(title: "Data management", items: [.restoreData, .eraseData]),
             SettingsGroup(
                 title: "Help and Legal",
                 items: SettingsPage.helpAndLegal.map(SettingsItem.page) + [.reportIssue]
@@ -69,6 +73,8 @@ struct SettingsView: View {
     @AppStorage(DistanceUnit.milesKey) private var usesMiles = false
     @State private var search = ""
     @State private var isReporting = false
+    @State private var isRestoring = false
+    @State private var isErasing = false
 
     var body: some View {
         @Bindable var navigation = navigation
@@ -101,7 +107,19 @@ struct SettingsView: View {
                 ReportIssueMenu()
                     .keepsAppTextSize()
             }
+            .popup(isPresented: $isRestoring) { close in
+                RestorePopup(close: close) { leave(for: $0.place) }
+            }
+            .popup(isPresented: $isErasing) { close in
+                ErasePopup(close: close) { leave(for: .home) }
+            }
         }
+    }
+
+    /// The other tabs may still have pages open with the old data, so this closes them all.
+    private func leave(for place: AppPlace) {
+        search = ""
+        navigation.reset(to: place)
     }
 
     @ViewBuilder
@@ -167,6 +185,20 @@ struct SettingsView: View {
         case .page(let page):
             NavigationLink(value: AppPage.settings(page)) {
                 SettingsLabel(title: item.title, icon: page.icon, color: .primary)
+            }
+        case .restoreData:
+            Button {
+                Haptics.play(.press)
+                isRestoring = true
+            } label: {
+                SettingsLabel(title: item.title, icon: "arrow.counterclockwise", color: .primary)
+            }
+        case .eraseData:
+            Button {
+                Haptics.play(.press)
+                isErasing = true
+            } label: {
+                SettingsLabel(title: item.title, icon: "trash", color: .red)
             }
         case .reportIssue:
             Button {
@@ -247,7 +279,7 @@ private struct MenuBarPositionOption: View {
     }
 }
 
-private struct InfoButton: View {
+struct InfoButton: View {
     let title: String
     let info: String
     @State private var isShowingInfo = false

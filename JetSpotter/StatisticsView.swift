@@ -56,10 +56,34 @@ struct StatisticsView: View {
                         .minimumScaleFactor(0.5)
                 }
                 .copyMenu(for: UserID.value)
+
+                saveKey
             }
         }
         .navigationTitle(SettingsPage.statistics.rawValue)
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private var saveKey: some View {
+        let key = SaveKey.current
+        return VStack(alignment: .leading, spacing: 2) {
+            HStack(spacing: 4) {
+                Text("Save Key")
+                InfoButton(
+                    title: "Save Key",
+                    info: "Your save key saves your current data and constantly updates. We recommend keeping this safe."
+                )
+            }
+            // Two lines of the same length. Copying gives it in one piece.
+            Text("\(key.prefix(SaveKey.length / 2))\n\(key.suffix(SaveKey.length / 2))")
+                .font(.footnote.monospaced())
+                .foregroundStyle(.secondary)
+                .lineLimit(2)
+                .minimumScaleFactor(0.5)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.vertical, 4)
+                .copyMenu(for: key)
+        }
     }
 
     private func row(_ title: String, _ value: Int) -> some View {

@@ -126,12 +126,98 @@ final class Statistics {
 
     /// Turboprop challenges score double.
     func recordWin(of challenge: DailyChallenge, guessesLeft: Int) {
-        guard !saved[challenge.kind].completed.contains(challenge.day) else { return }
+        guard !isOver(challenge) else { return }
         saved[challenge.kind].completed.insert(challenge.day)
         saved.score += (guessesLeft * 10 + 50) * (challenge.kind == .turboprops ? 2 : 1)
     }
 
     func recordLoss(of challenge: DailyChallenge) {
+        guard !isOver(challenge) else { return }
         saved[challenge.kind].lost.insert(challenge.day)
+    }
+
+    /// Restoring a Save Key brings back the result of a challenge but not its guesses, so it can be
+    /// played again. Only the first result counts.
+    private func isOver(_ challenge: DailyChallenge) -> Bool {
+        let days = saved[challenge.kind]
+        return days.completed.contains(challenge.day) || days.lost.contains(challenge.day)
+    }
+}
+
+// MARK: - Save Key
+
+extension Statistics {
+    /// How far the challenge of the day is.
+    enum Today: CaseIterable {
+        case notStarted, attempted, completed, lost
+    }
+
+    struct DailySummary: Equatable {
+        var attempted = 0
+        var completed = 0
+        /// Up to today, or up to yesterday if today is still open.
+        var attemptStreak = 0
+        var completionStreak = 0
+        var today = Today.notStarted
+    }
+
+    /// Everything on the Statistics page. It has no list of days, which would be too much for a Save Key.
+    struct Summary: Equatable {
+        var score = 0
+        var solved: [UnlimitedMode: Int] = [:]
+        var airportsSolved: [AirportMode: Int] = [:]
+        var airportGuesses: [AirportMode: Int] = [:]
+        var daily: [DailyChallenge.Kind: DailySummary] = [:]
+    }
+
+    func summary(on today: Int) -> Summary {
+        var summary = Summary(score: score)
+        for mode in SaveData.unlimitedModes { summary.solved[mode] = solved(mode) }
+        for mode in AirportMode.allCases {
+            summary.airportsSolved[mode] = solved(mode)
+            summary.airportGuesses[mode] = guesses(in: mode)
+        }
+        for kind in DailyChallenge.Kind.allCases {
+            let days = saved[kind]
+            summary.daily[kind] = DailySummary(
+                attempted: days.attempted.count,
+                completed: days.completed.count,
+                attemptStreak: streak(of: days.attempted, on: today),
+                completionStreak: streak(of: days.completed, on: today),
+                today: days.completed.contains(today) ? .completed
+                    : days.lost.contains(today) ? .lost
+                    : days.attempted.contains(today) ? .attempted : .notStarted
+            )
+        }
+        return summary
+    }
+
+    /// The day is when the summary was made.
+    func replace(with summary: Summary, from day: Int) {
+        var new = Saved(score: summary.score)
+        for (mode, count) in summary.solved where count > 0 { new.solved[mode.rawValue] = count }
+        new.airports = [:]
+        for mode in AirportMode.allCases {
+            new.airports?[mode.rawValue] = AirportCount(
+                solved: summary.airportsSolved[mode] ?? 0,
+                guesses: summary.airportGuesses[mode] ?? 0
+            )
+        }
+        for (kind, daily) in summary.daily {
+            new[kind] = DailyDays(
+                attempted: Self.days(daily.attempted, streak: daily.attemptStreak, upTo: daily.today == .notStarted ? day - 1 : day),
+                completed: Self.days(daily.completed, streak: daily.completionStreak, upTo: daily.today == .completed ? day : day - 1),
+                lost: daily.today == .lost ? [day] : []
+            )
+        }
+        saved = new
+    }
+
+    /// The days of the streak are known. The others only have to be counted, so they get
+    /// days before 1970 with gaps, where they never touch a streak.
+    private static func days(_ count: Int, streak: Int, upTo last: Int) -> Set<Int> {
+        let recent = (0..<streak).map { last - $0 }
+        let older = (0..<max(count - streak, 0)).map { -2 * ($0 + 1) }
+        return Set(recent + older)
     }
 }

@@ -34,8 +34,32 @@ enum AppIcon: String, CaseIterable, Identifiable {
     }
 }
 
+/// The icon in use, for everything that has to notice when it changes.
+@Observable
+final class AppIconChoice {
+    static let shared = AppIconChoice()
+
+    private(set) var icon = AppIcon.current
+
+    /// Returns false if iOS didn't allow it.
+    func set(_ new: AppIcon) async -> Bool {
+        guard new != icon else { return true }
+        icon = new
+        do {
+            try await UIApplication.shared.setAlternateIconName(new.alternateName)
+            return true
+        } catch {
+            icon = .current
+            return false
+        }
+    }
+
+    func change(to new: AppIcon) {
+        Task { _ = await set(new) }
+    }
+}
+
 struct AppIconPicker: View {
-    @State private var selection = AppIcon.current
     @State private var isShowingError = false
 
     var body: some View {
@@ -78,17 +102,13 @@ struct AppIconPicker: View {
         .contentShape(.rect)
     }
 
+    private var selection: AppIcon { AppIconChoice.shared.icon }
+
     private func select(_ icon: AppIcon) {
         guard icon != selection else { return }
-        selection = icon
         Haptics.play(.selection)
         Task {
-            do {
-                try await UIApplication.shared.setAlternateIconName(icon.alternateName)
-            } catch {
-                selection = .current
-                isShowingError = true
-            }
+            isShowingError = await !AppIconChoice.shared.set(icon)
         }
     }
 }

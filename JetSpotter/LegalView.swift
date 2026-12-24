@@ -84,6 +84,10 @@ struct LegalDocument {
             text: "The app is provided as it is. We cannot promise that it will always work, be free of mistakes or stay available. Features may change or be removed."
         ),
         Section(
+            title: "Save Keys and your data",
+            text: "Your progress is only on your device. A Save Key is a copy of it from one moment, and you are responsible for keeping it safe. We cannot recover lost data or lost keys. Restoring a key or erasing all data replaces what is on your device and cannot be undone. A key may not work in an older version of the app."
+        ),
+        Section(
             title: "Responsibility",
             text: "As far as the law allows, we are not responsible for any loss or damage that comes from using the app. Nothing in these terms takes away rights that the law gives you."
         ),
@@ -100,7 +104,11 @@ struct LegalDocument {
         ),
         Section(
             title: "What is saved on your device",
-            text: "The app saves your theme, text size and app icon, your choices under Options in Settings, a random User ID, the last page you opened, your current round in each aircraft and airport mode, including your guesses, and your statistics and score. This stays on your device and is not sent to us. It may be part of your own device backups. Deleting the app deletes it from your device."
+            text: "The app saves your theme, text size and app icon, your choices under Options in Settings, a random User ID, the last page you opened, your current round in each aircraft and airport mode, including your guesses, and your statistics and score. This stays on your device and is not sent to us. It may be part of your own device backups. You can delete all of it in Settings with Erase all Data, or by deleting the app."
+        ),
+        Section(
+            title: "Save Key",
+            text: "The Save Key in Statistics contains your statistics, your settings, the last page you opened and what you are currently guessing in each mode. It does not contain your User ID or your name. The app makes and reads it on your device, and it is not sent to us. Anyone you give it to can restore your data on their own device, so only share it if you want that."
         ),
         Section(
             title: "Internet use",

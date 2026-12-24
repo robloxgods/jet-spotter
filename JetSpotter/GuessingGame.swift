@@ -75,6 +75,21 @@ final class GuessingGame {
         return game
     }
 
+    /// The aircraft of a round that isn't over yet, without opening the game.
+    static func openAircraft(in mode: UnlimitedMode, defaults: UserDefaults = .standard) -> Int? {
+        guard let data = defaults.data(forKey: "round.\(mode.rawValue)"),
+              let round = try? JSONDecoder().decode(SavedRound.self, from: data),
+              round.outcome == .playing
+        else { return nil }
+        return round.aircraft
+    }
+
+    /// Call this after replacing the saved rounds.
+    static func closeSessions() {
+        sessions = [:]
+        dailySessions = [:]
+    }
+
     init(
         mode: UnlimitedMode,
         challenge: DailyChallenge? = nil,
@@ -180,6 +195,17 @@ final class GuessingGame {
             upcoming = list.filter { $0.id != aircraft.id }.shuffled()
         }
         aircraft = upcoming.removeLast()
+        guesses = []
+        outcome = .playing
+        resetSelection()
+        save()
+    }
+
+    /// Starts over with a certain aircraft, and all others in random order after it.
+    func start(with id: Int) {
+        guard challenge == nil, let chosen = list.first(where: { $0.id == id }) else { return }
+        aircraft = chosen
+        upcoming = list.filter { $0.id != id }.shuffled()
         guesses = []
         outcome = .playing
         resetSelection()

@@ -44,6 +44,20 @@ final class AirportGame {
         return game
     }
 
+    /// The airport of a round that isn't over yet, without opening the game.
+    static func openAirport(in mode: AirportMode, defaults: UserDefaults = .standard) -> Int? {
+        guard let data = defaults.data(forKey: "round.airport.\(mode.rawValue)"),
+              let round = try? JSONDecoder().decode(SavedRound.self, from: data),
+              round.outcome == .playing
+        else { return nil }
+        return round.airport
+    }
+
+    /// Call this after replacing the saved rounds.
+    static func closeSessions() {
+        sessions = [:]
+    }
+
     init(mode: AirportMode, list: [Airport], defaults: UserDefaults = .standard, statistics: Statistics = .shared) {
         self.mode = mode
         self.defaults = defaults
@@ -100,6 +114,17 @@ final class AirportGame {
             upcoming = options.filter { $0.id != airport.id }.shuffled()
         }
         airport = upcoming.removeLast()
+        guesses = []
+        selection = nil
+        outcome = .playing
+        save()
+    }
+
+    /// Starts over with a certain airport, and all others in random order after it.
+    func start(with id: Int) {
+        guard let chosen = options.first(where: { $0.id == id }) else { return }
+        airport = chosen
+        upcoming = options.filter { $0.id != id }.shuffled()
         guesses = []
         selection = nil
         outcome = .playing

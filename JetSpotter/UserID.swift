@@ -1,15 +1,16 @@
 import SwiftUI
 
-/// A random ID, made the first time the app opens. It stays the same until the app is deleted.
+/// A random ID, made the first time the app opens. It stays the same until the app is deleted
+/// or all data is erased.
 enum UserID {
-    private static let storageKey = "userID"
+    static let storageKey = "userID"
 
-    static let value: String = {
+    static var value: String {
         if let saved = UserDefaults.standard.string(forKey: storageKey) { return saved }
         let new = UUID().uuidString
         UserDefaults.standard.set(new, forKey: storageKey)
         return new
-    }()
+    }
 }
 
 extension View {

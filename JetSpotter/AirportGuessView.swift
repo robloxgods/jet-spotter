@@ -19,8 +19,18 @@ struct AirportGuessView: View {
         .background(Color(.systemBackground))
         .navigationTitle(game.mode.title)
         .navigationBarTitleDisplayMode(.inline)
-        .skipConfirmation(isPresented: $isConfirmingSkip) {
-            withAnimation(.smooth) { game.skip() }
+        .popup(isPresented: $isConfirmingSkip) { close in
+            PopupText(
+                title: "Are you sure",
+                details: "Skipping this question will erase all progress in this airport guess!"
+            )
+            HStack(spacing: 10) {
+                PopupButton("Cancel", .white, action: close)
+                PopupButton("Confirm", .red) {
+                    close()
+                    withAnimation(.smooth) { game.skip() }
+                }
+            }
         }
     }
 
@@ -301,96 +311,6 @@ enum DistanceUnit {
         case .kilometers: "\(kilometers.rounded().formatted(.number.precision(.fractionLength(0)))) km"
         case .miles: "\((kilometers / 1.609344).rounded().formatted(.number.precision(.fractionLength(0)))) mi"
         }
-    }
-}
-
-// MARK: - Skipping
-
-private extension View {
-    func skipConfirmation(isPresented: Binding<Bool>, skip: @escaping () -> Void) -> some View {
-        modifier(SkipConfirmation(isPresented: isPresented, skip: skip))
-    }
-}
-
-/// Asks before skipping. The alert from iOS can't have a white and a red button.
-private struct SkipConfirmation: ViewModifier {
-    @Binding var isPresented: Bool
-    let skip: () -> Void
-
-    func body(content: Content) -> some View {
-        content.fullScreenCover(isPresented: $isPresented) {
-            SkipQuestion { isConfirmed in
-                close()
-                if isConfirmed { skip() }
-            }
-            .keepsAppTextSize()
-            .presentationBackground(.clear)
-        }
-        // It fades in by itself instead of sliding up.
-        .transaction(value: isPresented) { $0.disablesAnimations = true }
-    }
-
-    private func close() {
-        var transaction = Transaction()
-        transaction.disablesAnimations = true
-        withTransaction(transaction) { isPresented = false }
-    }
-}
-
-private struct SkipQuestion: View {
-    let answer: (Bool) -> Void
-    @State private var isVisible = false
-
-    var body: some View {
-        ZStack {
-            Color.black.opacity(0.45)
-                .ignoresSafeArea()
-                .accessibilityHidden(true)
-            VStack(spacing: 18) {
-                VStack(spacing: 8) {
-                    Text("Are you sure")
-                        .font(.title3.bold())
-                        .accessibilityAddTraits(.isHeader)
-                    Text("Skipping this question will erase all progress in this airport guess!")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                }
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
-
-                HStack(spacing: 10) {
-                    button("Cancel", fill: .white, text: .black, isConfirmed: false)
-                    button("Confirm", fill: .red, text: .white, isConfirmed: true)
-                }
-            }
-            .padding(20)
-            .frame(maxWidth: 330)
-            .background(Color(.secondarySystemBackground), in: .rect(cornerRadius: 24))
-            .padding(24)
-            .scaleEffect(isVisible ? 1 : 0.94)
-        }
-        .opacity(isVisible ? 1 : 0)
-        .onAppear { withAnimation(.smooth(duration: 0.2)) { isVisible = true } }
-        .accessibilityAddTraits(.isModal)
-    }
-
-    private func button(_ title: String, fill: Color, text: Color, isConfirmed: Bool) -> some View {
-        Button {
-            Haptics.play(.press)
-            answer(isConfirmed)
-        } label: {
-            Text(title)
-                .font(.headline)
-                .foregroundStyle(text)
-                .frame(maxWidth: .infinity)
-                .frame(height: 48)
-                .background(fill, in: .rect(cornerRadius: 14))
-                .overlay {
-                    RoundedRectangle(cornerRadius: 14).strokeBorder(Color(white: 0.5).opacity(0.3), lineWidth: 1)
-                }
-                .contentShape(.rect)
-        }
-        .buttonStyle(PressableCardStyle())
     }
 }
 

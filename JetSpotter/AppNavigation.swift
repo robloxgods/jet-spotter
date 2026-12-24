@@ -18,6 +18,7 @@ enum AppPage: Hashable {
 @MainActor @Observable
 final class AppNavigation {
     static let restartKey = "restartOnLastPage"
+    static let placeKey = "lastPlace"
     private static let pageKey = "lastPage"
 
     private struct SavedPage: Codable {
@@ -75,6 +76,19 @@ final class AppNavigation {
         open(.unlimited)
     }
 
+    /// Closes everything that is open in any tab first.
+    func reset(to place: AppPlace) {
+        (dailyPath, unlimitedPath, airportsPath, settingsPath) = ([], [], [], [])
+        let path = [place.page].compactMap(\.self)
+        switch place.tab {
+        case .daily: dailyPath = path
+        case .unlimited: unlimitedPath = path
+        case .airports: airportsPath = path
+        case .home, .settings: break
+        }
+        tab = place.tab
+    }
+
     func openTutorial() {
         settingsPath = [.settings(.tutorial)]
         tab = .settings
@@ -89,5 +103,16 @@ final class AppNavigation {
             airports: airportsPath.compactMap { if case .airport(let mode) = $0 { mode } else { nil } }
         )
         defaults.set(try? JSONEncoder().encode(page), forKey: Self.pageKey)
+
+        let path: [AppPage] = switch tab {
+        case .home: []
+        case .daily: dailyPath
+        case .unlimited: unlimitedPath
+        case .airports: airportsPath
+        case .settings: settingsPath
+        }
+        if let place = AppPlace(tab: tab, page: path.last) {
+            defaults.set(place.rawValue, forKey: Self.placeKey)
+        }
     }
 }
