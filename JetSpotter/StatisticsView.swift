@@ -6,7 +6,7 @@ struct StatisticsView: View {
     var body: some View {
         List {
             Section {
-                row("Score", statistics.score)
+                row("Your JetSpotter Rating", statistics.score)
                     .font(.title3.bold())
             }
 
@@ -25,11 +25,24 @@ struct StatisticsView: View {
                 Text("The total includes completed daily challenges.")
             }
 
-            Section("Daily Challenge") {
-                row("Total attempted", statistics.dailyAttempted)
-                row("Total completed", statistics.dailyCompleted)
-                row("Completion streak", statistics.completionStreak())
-                row("Attempt streak", statistics.attemptStreak())
+            ForEach(DailyChallenge.Kind.allCases) { kind in
+                Section(kind.title) {
+                    row("Total attempted", statistics.dailyAttempted(kind))
+                    row("Total completed", statistics.dailyCompleted(kind))
+                    row("Completion streak", statistics.completionStreak(kind))
+                    row("Attempt streak", statistics.attemptStreak(kind))
+                }
+            }
+
+            Section("User Information") {
+                LabeledContent("User ID") {
+                    // Small enough that the whole ID fits next to its name on an iPhone.
+                    Text(UserID.value)
+                        .font(.caption.monospaced())
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.5)
+                }
+                .copyMenu(for: UserID.value)
             }
         }
         .navigationTitle(SettingsPage.statistics.rawValue)

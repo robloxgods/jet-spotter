@@ -1,0 +1,33 @@
+import UIKit
+
+/// iPhones stay in portrait unless "Unlock Landscape mode" is on. iPads can always rotate.
+enum Orientation {
+    static let storageKey = "unlocksLandscape"
+
+    static var allowed: UIInterfaceOrientationMask {
+        if UIDevice.current.userInterfaceIdiom == .pad { return .all }
+        return UserDefaults.standard.bool(forKey: storageKey) ? .allButUpsideDown : .portrait
+    }
+
+    /// Call this after the option changes. Turning it off in landscape rotates back to portrait.
+    static func update() {
+        for case let scene as UIWindowScene in UIApplication.shared.connectedScenes {
+            for window in scene.windows {
+                window.rootViewController?.setNeedsUpdateOfSupportedInterfaceOrientations()
+            }
+            if allowed == .portrait {
+                scene.requestGeometryUpdate(.iOS(interfaceOrientations: .portrait))
+            }
+        }
+    }
+}
+
+final class AppDelegate: NSObject, UIApplicationDelegate {
+    /// This wins over the orientations in the build settings, where iPhone only has portrait.
+    func application(
+        _ application: UIApplication,
+        supportedInterfaceOrientationsFor window: UIWindow?
+    ) -> UIInterfaceOrientationMask {
+        Orientation.allowed
+    }
+}

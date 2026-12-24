@@ -33,7 +33,7 @@ final class GuessingGame {
     /// How far the photo is zoomed in for each guess. The last guess shows all of it.
     private static let zoomLevels: [Double] = [6, 4, 2.5, 1.6, 1]
     private static var sessions: [UnlimitedMode: GuessingGame] = [:]
-    private static var dailySession: GuessingGame?
+    private static var dailySessions: [DailyChallenge.Kind: GuessingGame] = [:]
 
     /// Decides what to guess. Daily challenges are based on Hard.
     let mode: UnlimitedMode
@@ -65,9 +65,9 @@ final class GuessingGame {
 
     /// The game of a daily challenge, continued from where it was left.
     static func daily(_ challenge: DailyChallenge) -> GuessingGame {
-        if let game = dailySession, game.challenge == challenge { return game }
-        let game = GuessingGame(mode: .hard, challenge: challenge, list: Aircraft.jets)
-        dailySession = game
+        if let game = dailySessions[challenge.kind], game.challenge == challenge { return game }
+        let game = GuessingGame(mode: .hard, challenge: challenge, list: challenge.kind.aircraft)
+        dailySessions[challenge.kind] = game
         return game
     }
 
@@ -105,7 +105,7 @@ final class GuessingGame {
         }
     }
 
-    var title: String { challenge == nil ? mode.title : "Daily Challenge" }
+    var title: String { challenge?.kind.title ?? mode.title }
 
     var fields: [GuessField] { mode.fields }
 
@@ -162,6 +162,12 @@ final class GuessingGame {
         }
     }
 
+    /// Whether the last guess got at least one part right.
+    var lastGuessFoundSomething: Bool {
+        guard let guess = guesses.last else { return false }
+        return fields.contains { isCorrect(guess, $0) }
+    }
+
     func nextRound() {
         // A daily challenge has only one aircraft.
         guard outcome != .playing, challenge == nil else { return }
@@ -209,18 +215,24 @@ final class GuessingGame {
 
     // MARK: Saving
 
-    private static let dailyKeyPrefix = "round.daily."
+    private static func dailyKeyPrefix(_ kind: DailyChallenge.Kind) -> String {
+        switch kind {
+        case .jets: "round.daily."
+        case .turboprops: "round.dailyTurboprop."
+        }
+    }
 
     private var saveKey: String {
-        challenge.map { "\(Self.dailyKeyPrefix)\($0.day)" } ?? "round.\(mode.rawValue)"
+        challenge.map { "\(Self.dailyKeyPrefix($0.kind))\($0.day)" } ?? "round.\(mode.rawValue)"
     }
 
     /// Each day has its own save, so rounds from earlier days are no longer needed.
     /// Yesterday's is kept, since it may still be open at midnight.
     private func removeOldChallenges() {
         guard let challenge else { return }
-        for key in defaults.dictionaryRepresentation().keys where key.hasPrefix(Self.dailyKeyPrefix) {
-            if let day = Int(key.dropFirst(Self.dailyKeyPrefix.count)), day < challenge.day - 1 {
+        let prefix = Self.dailyKeyPrefix(challenge.kind)
+        for key in defaults.dictionaryRepresentation().keys where key.hasPrefix(prefix) {
+            if let day = Int(key.dropFirst(prefix.count)), day < challenge.day - 1 {
                 defaults.removeObject(forKey: key)
             }
         }

@@ -84,6 +84,7 @@ struct DropDownSection<Content: View>: View {
                 Spacer()
                 // Only the arrow is tappable, not the whole banner.
                 Button {
+                    Haptics.play(.press)
                     withAnimation(.snappy) { isExpanded.toggle() }
                 } label: {
                     Image(systemName: "chevron.down")

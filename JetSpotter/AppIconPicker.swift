@@ -81,6 +81,7 @@ struct AppIconPicker: View {
     private func select(_ icon: AppIcon) {
         guard icon != selection else { return }
         selection = icon
+        Haptics.play(.selection)
         Task {
             do {
                 try await UIApplication.shared.setAlternateIconName(icon.alternateName)

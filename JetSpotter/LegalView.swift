@@ -96,7 +96,7 @@ struct LegalDocument {
         ),
         Section(
             title: "What is saved on your device",
-            text: "The app saves your theme, your \"Restart on last page\" choice, the last page you opened, your current round in each mode, including your guesses, and your statistics and score. This stays on your device and is not sent to us. It may be part of your own device backups. Deleting the app deletes it from your device."
+            text: "The app saves your theme, your choices under Options in Settings, a random User ID, the last page you opened, your current round in each mode, including your guesses, and your statistics and score. This stays on your device and is not sent to us. It may be part of your own device backups. Deleting the app deletes it from your device."
         ),
         Section(
             title: "Internet use",

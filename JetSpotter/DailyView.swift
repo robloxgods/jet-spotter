@@ -12,10 +12,12 @@ struct DailyView: View {
             BannerPage(
                 name: "Daily",
                 photo: "MenuDaily",
-                details: "Come back every day for a new aircraft to guess!"
+                details: "Come back every day for new aircraft to guess!"
             ) {
                 VStack(spacing: 20) {
-                    ChallengeButton(challenge: today, open: open)
+                    ForEach(DailyChallenge.Kind.allCases) { kind in
+                        ChallengeButton(challenge: DailyChallenge(kind: kind, day: today), open: open)
+                    }
                     Countdown(today: $today)
                 }
                 .frame(maxWidth: 640)
@@ -56,11 +58,11 @@ private struct ChallengeButton: View {
         Button {
             open(challenge)
         } label: {
-            PhotoCard(photo: challenge.buttonAircraft(in: Aircraft.jets).photoName, photoAspectRatio: 1.9) {
+            PhotoCard(photo: challenge.buttonAircraft(in: challenge.kind.aircraft).photoName, photoAspectRatio: 1.9) {
                 VStack(alignment: .leading, spacing: 3) {
-                    Text("Daily Challenge")
+                    Text(challenge.kind.title)
                         .font(.headline)
-                    Text("Play today's daily challenge")
+                    Text(challenge.kind.details)
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                     result
@@ -88,15 +90,15 @@ private struct ChallengeButton: View {
     }
 }
 
-/// Counts down to the next challenge, and moves the page on to it when it starts.
+/// Counts down to the next challenges, and moves the page on to them when they start.
 private struct Countdown: View {
-    @Binding var today: DailyChallenge
+    @Binding var today: Int
 
     var body: some View {
         // Starts on a whole second, so the last tick is exactly at midnight.
         TimelineView(.periodic(from: Date(timeIntervalSince1970: 0), by: 1)) { context in
-            let current = DailyChallenge(date: context.date)
-            let seconds = max(0, Int(current.end.timeIntervalSince(context.date).rounded(.up)))
+            let current = DailyChallenge.day(at: context.date)
+            let seconds = max(0, Int(DailyChallenge.end(of: current).timeIntervalSince(context.date).rounded(.up)))
             VStack(spacing: 10) {
                 VStack(spacing: 2) {
                     Text("Time until next Daily Challenge")

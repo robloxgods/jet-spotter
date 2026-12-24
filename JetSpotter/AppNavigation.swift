@@ -32,6 +32,9 @@ final class AppNavigation {
     var unlimitedPath: [AppPage] = [] { didSet { save() } }
     var settingsPath: [AppPage] = [] { didSet { save() } }
 
+    /// Changes whenever another page opens or closes.
+    var openPage: [AnyHashable] { [tab, dailyPath, unlimitedPath, settingsPath] }
+
     /// The part of the Unlimited page to scroll to when it opens.
     var unlimitedTarget: UnlimitedCategory?
 
@@ -47,7 +50,7 @@ final class AppNavigation {
         unlimitedPath = page.unlimited.map(AppPage.unlimited)
         settingsPath = page.settings.map(AppPage.settings)
         // An older challenge is over, so that opens the Daily page instead.
-        dailyPath = (page.daily ?? []).filter { $0 == .today }.map(AppPage.daily)
+        dailyPath = (page.daily ?? []).filter { $0.day == DailyChallenge.today }.map(AppPage.daily)
     }
 
     /// Opens the first page of a tab, even if something else was still open there.

@@ -5,20 +5,31 @@ struct GuessingGameView: View {
     @State private var scrollPosition = ScrollPosition(edge: .top)
     @State private var isShowingNoConnection = false
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
+
+    /// Only iPhones are this low, and only in landscape.
+    private var isLandscapePhone: Bool { verticalSizeClass == .compact }
 
     var body: some View {
+        Group {
+            if isLandscapePhone {
+                sideBySide
+            } else {
+                stacked
+            }
+        }
+        .background(Color(.systemBackground))
+        .navigationTitle(game.title)
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private var stacked: some View {
         ScrollView {
             VStack(spacing: 14) {
                 VStack(spacing: 8) {
-                    // A new view for each aircraft, so the next photo appears already zoomed in.
-                    MysteryPhoto(aircraft: game.aircraft, zoom: game.zoom)
-                        .id(game.aircraft.id)
-
-                    if game.outcome != .playing {
-                        RoundResult(game: game)
-                    }
+                    photo
+                    result
                 }
-
                 menus
                 mainButton
                 GuessGrid(game: game)
@@ -28,15 +39,54 @@ struct GuessingGameView: View {
             .frame(maxWidth: .infinity)
         }
         .scrollPosition($scrollPosition)
-        .background(Color(.systemBackground))
-        .navigationTitle(game.title)
-        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    /// The photo stays in place on the left while the right half scrolls.
+    private var sideBySide: some View {
+        HStack(spacing: 16) {
+            photo
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            ScrollView {
+                VStack(spacing: 14) {
+                    result
+                    menus
+                    mainButton
+                    GuessGrid(game: game)
+                }
+                .padding(.vertical, 8)
+            }
+            .scrollPosition($scrollPosition)
+            .frame(maxWidth: .infinity)
+        }
+        .padding(.horizontal, 16)
+    }
+
+    private var photo: some View {
+        // A new view for each aircraft, so the next photo appears already zoomed in.
+        MysteryPhoto(aircraft: game.aircraft, zoom: game.zoom)
+            .id(game.aircraft.id)
+    }
+
+    @ViewBuilder
+    private var result: some View {
+        if game.outcome != .playing {
+            RoundResult(game: game)
+        }
+    }
+
+    private func guess() {
+        withAnimation(.smooth(duration: 0.7)) { game.submitGuess() }
+        switch game.outcome {
+        case .won: Haptics.play(.win)
+        case .lost: Haptics.play(.loss)
+        case .playing: Haptics.play(game.lastGuessFoundSomething ? .somethingCorrect : .nothingCorrect)
+        }
     }
 
     private var menus: some View {
         // Side by side on iPad, two in a row on iPhone where more would be too narrow to read.
         let fields = game.fields
-        let perRow = sizeClass == .regular ? fields.count : 2
+        let perRow = sizeClass == .regular && !isLandscapePhone ? fields.count : 2
         return VStack(spacing: 10) {
             ForEach(Array(stride(from: 0, to: fields.count, by: perRow)), id: \.self) { start in
                 HStack(spacing: 10) {
@@ -54,7 +104,10 @@ struct GuessingGameView: View {
             variant: game.selection[.variant] ?? "",
             selection: Binding(
                 get: { game.selection[field] ?? "" },
-                set: { game.select($0, for: field) }
+                set: {
+                    Haptics.play(.selection)
+                    game.select($0, for: field)
+                }
             )
         )
     }
@@ -66,7 +119,7 @@ struct GuessingGameView: View {
                 if game.challenge != nil, Connection.shared.isOffline == true {
                     isShowingNoConnection = true
                 } else {
-                    withAnimation(.smooth(duration: 0.7)) { game.submitGuess() }
+                    guess()
                 }
             }
             .buttonStyle(GameButtonStyle())
@@ -81,6 +134,7 @@ struct GuessingGameView: View {
         } else {
             // Not animated, so the new photo is never seen zooming in from its full view.
             Button("Next Aircraft") {
+                Haptics.play(.nextAircraft)
                 game.nextRound()
                 scrollPosition.scrollTo(edge: .top)
             }
@@ -159,6 +213,7 @@ private struct RoundResult: View {
             Spacer(minLength: 0)
 
             Button {
+                Haptics.play(.press)
                 isShowingCredit = true
             } label: {
                 Image(systemName: "camera")
@@ -216,6 +271,7 @@ private struct GuessMenu: View {
 
     private var infoButton: some View {
         Button {
+            Haptics.play(.press)
             isShowingInfo = true
         } label: {
             Image(systemName: "info.circle")

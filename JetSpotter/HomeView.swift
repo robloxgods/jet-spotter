@@ -30,7 +30,7 @@ private struct HomeButtons: View {
             HomeButton(
                 photo: "Jet, Boeing 767-300ER, Boeing, 767, -300ER, Austrian Airlines",
                 title: "Daily Challenge",
-                details: "Play the daily challenge! One per day, resets at midnight UTC!"
+                details: "Play the daily challenge! One jet airliner, and one turboprop a day, resets at midnight UTC"
             ) { navigation.open(.daily) }
 
             DropDownSection(

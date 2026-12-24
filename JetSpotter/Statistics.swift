@@ -11,10 +11,33 @@ final class Statistics {
         var score = 0
         /// Solved puzzles by mode name.
         var solved: [String: Int] = [:]
-        // The days of daily challenges, see DailyChallenge.day.
+        // The days of the jet challenges, see DailyChallenge.day.
         var attemptedDays: Set<Int> = []
         var completedDays: Set<Int> = []
         var lostDays: Set<Int> = []
+        /// Missing in saves from before the turboprop challenge.
+        var turboprops: DailyDays?
+
+        subscript(kind: DailyChallenge.Kind) -> DailyDays {
+            get {
+                switch kind {
+                case .jets: DailyDays(attempted: attemptedDays, completed: completedDays, lost: lostDays)
+                case .turboprops: turboprops ?? DailyDays()
+                }
+            }
+            set {
+                switch kind {
+                case .jets: (attemptedDays, completedDays, lostDays) = (newValue.attempted, newValue.completed, newValue.lost)
+                case .turboprops: turboprops = newValue
+                }
+            }
+        }
+    }
+
+    private struct DailyDays: Codable {
+        var attempted: Set<Int> = []
+        var completed: Set<Int> = []
+        var lost: Set<Int> = []
     }
 
     private var saved: Saved {
@@ -34,19 +57,21 @@ final class Statistics {
     func solved(_ mode: UnlimitedMode) -> Int { saved.solved[mode.rawValue] ?? 0 }
 
     /// All modes and the daily challenges together.
-    var totalSolved: Int { saved.solved.values.reduce(0, +) + dailyCompleted }
+    var totalSolved: Int {
+        saved.solved.values.reduce(0, +) + dailyCompleted(.jets) + dailyCompleted(.turboprops)
+    }
 
-    var dailyAttempted: Int { saved.attemptedDays.count }
+    func dailyAttempted(_ kind: DailyChallenge.Kind) -> Int { saved[kind].attempted.count }
 
-    var dailyCompleted: Int { saved.completedDays.count }
+    func dailyCompleted(_ kind: DailyChallenge.Kind) -> Int { saved[kind].completed.count }
 
-    func attemptStreak(on today: DailyChallenge = .today) -> Int {
-        streak(of: saved.attemptedDays, on: today.day)
+    func attemptStreak(_ kind: DailyChallenge.Kind, on today: Int = DailyChallenge.today) -> Int {
+        streak(of: saved[kind].attempted, on: today)
     }
 
     /// Running out of guesses ends this streak right away.
-    func completionStreak(on today: DailyChallenge = .today) -> Int {
-        saved.lostDays.contains(today.day) ? 0 : streak(of: saved.completedDays, on: today.day)
+    func completionStreak(_ kind: DailyChallenge.Kind, on today: Int = DailyChallenge.today) -> Int {
+        saved[kind].lost.contains(today) ? 0 : streak(of: saved[kind].completed, on: today)
     }
 
     /// Days in a row up to today. Today's challenge may still be open, so a streak
@@ -70,16 +95,17 @@ final class Statistics {
 
     /// Called for the first guess of a daily challenge.
     func recordAttempt(of challenge: DailyChallenge) {
-        saved.attemptedDays.insert(challenge.day)
+        saved[challenge.kind].attempted.insert(challenge.day)
     }
 
+    /// Turboprop challenges score double.
     func recordWin(of challenge: DailyChallenge, guessesLeft: Int) {
-        guard !saved.completedDays.contains(challenge.day) else { return }
-        saved.completedDays.insert(challenge.day)
-        saved.score += guessesLeft * 10 + 50
+        guard !saved[challenge.kind].completed.contains(challenge.day) else { return }
+        saved[challenge.kind].completed.insert(challenge.day)
+        saved.score += (guessesLeft * 10 + 50) * (challenge.kind == .turboprops ? 2 : 1)
     }
 
     func recordLoss(of challenge: DailyChallenge) {
-        saved.lostDays.insert(challenge.day)
+        saved[challenge.kind].lost.insert(challenge.day)
     }
 }

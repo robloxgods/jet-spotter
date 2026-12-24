@@ -1,0 +1,62 @@
+import SwiftUI
+
+/// A random ID, made the first time the app opens. It stays the same until the app is deleted.
+enum UserID {
+    private static let storageKey = "userID"
+
+    static let value: String = {
+        if let saved = UserDefaults.standard.string(forKey: storageKey) { return saved }
+        let new = UUID().uuidString
+        UserDefaults.standard.set(new, forKey: storageKey)
+        return new
+    }()
+}
+
+extension View {
+    /// Tapping this shows the small "Copy" menu that iOS also shows for selected text.
+    func copyMenu(for text: String) -> some View {
+        contentShape(.rect)
+            .overlay { CopyMenuArea(text: text) }
+            .accessibilityElement(children: .combine)
+            .accessibilityAction(named: "Copy") { UIPasteboard.general.string = text }
+    }
+}
+
+private struct CopyMenuArea: UIViewRepresentable {
+    let text: String
+
+    func makeUIView(context: Context) -> CopyMenuView { CopyMenuView() }
+
+    func updateUIView(_ view: CopyMenuView, context: Context) { view.text = text }
+}
+
+private final class CopyMenuView: UIView, UIEditMenuInteractionDelegate {
+    var text = ""
+    private lazy var menu = UIEditMenuInteraction(delegate: self)
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        addInteraction(menu)
+        addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(showMenu)))
+    }
+
+    required init?(coder: NSCoder) { fatalError("Only made in code") }
+
+    @objc private func showMenu(_ tap: UITapGestureRecognizer) {
+        Haptics.play(.press)
+        menu.presentEditMenu(with: UIEditMenuConfiguration(identifier: nil, sourcePoint: tap.location(in: self)))
+    }
+
+    func editMenuInteraction(
+        _ interaction: UIEditMenuInteraction,
+        menuFor configuration: UIEditMenuConfiguration,
+        suggestedActions: [UIMenuElement]
+    ) -> UIMenu? {
+        UIMenu(children: [
+            UIAction(title: "Copy") { [text] _ in
+                UIPasteboard.general.string = text
+                Haptics.play(.press)
+            },
+        ])
+    }
+}

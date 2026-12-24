@@ -27,7 +27,10 @@ struct ImageCreditView: View {
                     Text(photo.title)
                         .font(.headline)
                     PhotoCredit(source: photo.source)
-                    Button("View Image", systemImage: "photo") { shownPhoto = photo }
+                    Button("View Image", systemImage: "photo") {
+                        Haptics.play(.press)
+                        shownPhoto = photo
+                    }
                         .font(.subheadline.weight(.semibold))
                         .buttonStyle(.bordered)
                         .padding(.top, 2)
@@ -94,7 +97,10 @@ private struct CreditedPhotoView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }
+                    Button("Done") {
+                        Haptics.play(.press)
+                        dismiss()
+                    }
                 }
             }
         }

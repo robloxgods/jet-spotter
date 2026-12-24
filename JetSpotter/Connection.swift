@@ -28,5 +28,8 @@ extension View {
         } message: {
             Text("Playing the daily challenge requires an internet connection. Check your connection and try again.")
         }
+        .onChange(of: isPresented.wrappedValue) { _, isShown in
+            if isShown { Haptics.play(.noConnection) }
+        }
     }
 }

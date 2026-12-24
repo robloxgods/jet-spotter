@@ -40,7 +40,10 @@ struct ReportIssueMenu: View {
         .presentationDetents([.height(height)])
         .presentationSizing(.fitted)
         .alert("No email app found", isPresented: $hasNoEmailApp) {
-            Button("Copy Address") { UIPasteboard.general.string = Contact.email }
+            Button("Copy Address") {
+                Haptics.play(.press)
+                UIPasteboard.general.string = Contact.email
+            }
             Button("OK", role: .cancel) {}
         } message: {
             Text("You can send your report to \(Contact.email).")
@@ -48,7 +51,10 @@ struct ReportIssueMenu: View {
     }
 
     private func option(_ title: String, color: Color, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
+        Button {
+            Haptics.play(.press)
+            action()
+        } label: {
             Text(title)
                 .font(.body.weight(.semibold))
                 .foregroundStyle(color)

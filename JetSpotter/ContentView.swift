@@ -67,6 +67,8 @@ struct ContentView: View {
         }
         .environment(navigation)
         .preferredColorScheme(theme.colorScheme)
+        .onChange(of: navigation.openPage) { Haptics.play(.press) }
+        .onChange(of: theme) { Haptics.play(.selection) }
     }
 
     private var bottomTabs: some View {
