@@ -60,20 +60,24 @@ struct LegalDocument {
             text: "You can use the app for free for your own personal enjoyment. Please do not use it for anything illegal, or present it as your own work."
         ),
         Section(
-            title: "Aircraft information",
-            text: "The app is made for fun. We try to get every aircraft right, but there may be mistakes. Do not rely on the app for flying, safety, travel or any other professional use."
+            title: "Aircraft and airport information",
+            text: "The app is made for fun. We try to get every aircraft and airport right, but there may be mistakes. Distances and directions between airports are approximate, and the images may not show how an aircraft or airport looks today. Do not rely on the app for flying, navigation, safety, travel or any other professional use."
         ),
         Section(
-            title: "Photos",
-            text: "The photos belong to the people who took them and are used under their own licenses, or are in the public domain. Each photographer, license and source is listed in Settings under Image Credit. If you want to use a photo yourself, follow its license. These terms do not limit any rights that license gives you."
+            title: "Photos and satellite images",
+            text: "The photos and satellite images, some of which were taken from planes, belong to the people and organizations that made them and are used under their own licenses, or are in the public domain. Each author, license and source is listed in Settings under Image Credit, along with any changes we made. If you want to use an image yourself, follow its license. These terms do not limit any rights that license gives you."
         ),
         Section(
             title: "Names and logos",
-            text: "Airline and manufacturer names, logos and liveries belong to their owners. They are only used to identify the aircraft. JetSpotter is not connected to, sponsored by or approved by any airline or manufacturer."
+            text: "Airline, manufacturer and airport names, logos and liveries belong to their owners. They are only used to identify the aircraft and airports. JetSpotter is not connected to, sponsored by or approved by any airline, manufacturer or airport."
+        ),
+        Section(
+            title: "Messages on the Home page",
+            text: "The short messages at the bottom of the Home page are jokes. Please do not take them as facts, promises or advice."
         ),
         Section(
             title: "Links to other websites",
-            text: "The app links to websites such as Wikimedia Commons, Creative Commons and GitHub. We do not control them, and their own terms apply when you visit them."
+            text: "The app links to websites such as Wikimedia Commons, Creative Commons, GitHub and the mapping agencies that the satellite images come from. We do not control them, and their own terms apply when you visit them."
         ),
         Section(
             title: "No guarantees",
@@ -96,11 +100,15 @@ struct LegalDocument {
         ),
         Section(
             title: "What is saved on your device",
-            text: "The app saves your theme and text size, your choices under Options in Settings, a random User ID, the last page you opened, your current round in each mode, including your guesses, and your statistics and score. This stays on your device and is not sent to us. It may be part of your own device backups. Deleting the app deletes it from your device."
+            text: "The app saves your theme, text size and app icon, your choices under Options in Settings, a random User ID, the last page you opened, your current round in each aircraft and airport mode, including your guesses, and your statistics and score. This stays on your device and is not sent to us. It may be part of your own device backups. Deleting the app deletes it from your device."
         ),
         Section(
             title: "Internet use",
-            text: "The Daily Challenge requires an internet connection. The Unlimited modes work without the internet. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option."
+            text: "The Daily Challenge requires an internet connection. The Unlimited and Airport modes work without the internet, since all images are part of the app. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option."
+        ),
+        Section(
+            title: "Location and device information",
+            text: "The app never asks for or uses your location. The distances in the Airport modes are between the airport you guessed and the correct one. The App Info page shows your device model and iOS version, which are not sent to us."
         ),
         Section(
             title: "If you report an issue",
@@ -108,7 +116,7 @@ struct LegalDocument {
         ),
         Section(
             title: "Other websites",
-            text: "Links open websites such as Wikimedia Commons, Creative Commons and GitHub. They have their own privacy policies, and may collect information when you visit them."
+            text: "Links open websites such as Wikimedia Commons, Creative Commons, GitHub and the mapping agencies that the satellite images come from. They have their own privacy policies, and may collect information when you visit them."
         ),
         Section(
             title: "Apple",

@@ -11,10 +11,13 @@ struct HomeView: View {
                 photo: "MenuHome",
                 details: "Welcome to JetSpotter, the plane spotting guessing game!"
             ) {
-                HomeButtons()
-                    .frame(maxWidth: 640)
-                    .padding(.horizontal, 16)
-                    .padding(.bottom, 32)
+                VStack(spacing: 24) {
+                    HomeButtons()
+                    HomeMessage()
+                }
+                .frame(maxWidth: 640)
+                .padding(.horizontal, 16)
+                .padding(.bottom, 32)
             }
         }
     }

@@ -19,6 +19,9 @@ struct Airport: Decodable, Identifiable, Sendable {
     let groundSource: Aircraft.Source?
     let satelliteSource: Aircraft.Source?
 
+    /// Such as "Changi Airport (SIN)".
+    var nameAndCode: String { "\(location) (\(iata))" }
+
     static let all: [Airport] = {
         guard let url = Bundle.main.url(forResource: "airports", withExtension: "json") else {
             fatalError("airports.json is missing from the app")

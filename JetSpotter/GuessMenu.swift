@@ -102,7 +102,10 @@ struct OptionList: View {
     @ScaledMetric(relativeTo: .body) private var rowHeight: CGFloat = 44
 
     private var results: [String] {
-        options.filter { $0.matches(search: search) }
+        let found = options.filter { $0.matches(search: search) }
+        // The airport with exactly this code comes first, since the letters can be in other names too.
+        let code = "(\(search.trimmingCharacters(in: .whitespaces).uppercased()))"
+        return found.filter { $0.hasSuffix(code) } + found.filter { !$0.hasSuffix(code) }
     }
 
     /// Stays the same while searching, so the dropdown doesn't jump around.

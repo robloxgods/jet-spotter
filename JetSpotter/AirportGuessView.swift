@@ -116,7 +116,7 @@ struct AirportGuessView: View {
 
 // MARK: - Menu
 
-/// The box to pick an airport from. It only shows names, since the city and code would give too much away.
+/// The box to pick an airport from. It leaves out the city and country, which would give too much away.
 private struct AirportMenu: View {
     let options: [Airport]
     let selection: Airport?
@@ -132,14 +132,14 @@ private struct AirportMenu: View {
                 Haptics.play(.press)
                 isOpen = true
             } label: {
-                MenuBox(text: selection?.location ?? "Choose an airport", symbol: "chevron.down")
+                MenuBox(text: selection?.nameAndCode ?? "Choose an airport", symbol: "chevron.down")
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Airport")
-            .accessibilityValue(selection?.location ?? "None chosen")
+            .accessibilityValue(selection?.nameAndCode ?? "None chosen")
             .popover(isPresented: $isOpen) {
-                OptionList(options: options.map(\.location), selection: selection?.location ?? "") { name in
-                    if let airport = options.first(where: { $0.location == name }) { pick(airport) }
+                OptionList(options: options.map(\.nameAndCode), selection: selection?.nameAndCode ?? "") { name in
+                    if let airport = options.first(where: { $0.nameAndCode == name }) { pick(airport) }
                     isOpen = false
                 }
                 .keepsAppTextSize()
@@ -230,7 +230,7 @@ private struct AirportGuessRow: View {
         let kilometers = guess.kilometers(to: answer)
         let color = isCorrect ? DistanceColor.correct : DistanceColor(kilometers: kilometers)
         HStack(spacing: 8) {
-            Text(guess.location)
+            Text(guess.nameAndCode)
                 .font(.subheadline.weight(.medium))
                 .lineLimit(2)
                 .minimumScaleFactor(0.6)
@@ -261,8 +261,8 @@ private struct AirportGuessRow: View {
     }
 
     private func description(for kilometers: Double) -> String {
-        if isCorrect { return "\(guess.location), correct" }
-        return "\(guess.location), \(unit.text(forKilometers: kilometers)) away, go \(guess.direction(to: answer))"
+        if isCorrect { return "\(guess.nameAndCode), correct" }
+        return "\(guess.nameAndCode), \(unit.text(forKilometers: kilometers)) away, go \(guess.direction(to: answer))"
     }
 }
 
