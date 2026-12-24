@@ -9,6 +9,8 @@ enum MenuBarPosition: String, CaseIterable, Identifiable {
     static let storageKey = "menuBarPosition"
 
     var id: Self { self }
+
+    var title: String { rawValue.translated }
 }
 
 /// Whether the menu bar was hidden with the button in landscape.
@@ -91,7 +93,7 @@ struct LandscapeMenu: View {
         .padding(Self.barPadding)
         .menuGlass(in: .rect(cornerRadius: 30))
         .accessibilityElement(children: .contain)
-        .accessibilityLabel("Menu Bar")
+        .accessibilityLabel("Menu Bar".translated)
     }
 
     private func label(for tab: AppTab, height: CGFloat) -> some View {
@@ -124,7 +126,7 @@ struct LandscapeMenu: View {
         }
         .buttonStyle(.plain)
         .menuGlass(in: .circle)
-        .accessibilityLabel(isHidden ? "Show menu bar" : "Hide menu bar")
+        .accessibilityLabel(isHidden ? "Show menu bar".translated : "Hide menu bar".translated)
     }
 
     /// No arrows on the left and right, where they would look like a second back button.

@@ -87,7 +87,7 @@ struct DropDownSection<Content: View>: View {
                         .background(Color(.tertiarySystemFill), in: .circle)
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("\(isExpanded ? "Collapse" : "Expand") \(title)")
+                .accessibilityLabel((isExpanded ? "Collapse %@" : "Expand %@").translated(with: title))
             }
         }
     }

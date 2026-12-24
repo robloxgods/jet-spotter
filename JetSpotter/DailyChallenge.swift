@@ -13,15 +13,15 @@ struct DailyChallenge: Codable, Hashable {
 
         var title: String {
             switch self {
-            case .jets: "Daily Challenge - Jet Airliner"
-            case .turboprops: "Daily Challenge - Turboprop"
+            case .jets: "Daily Challenge - Jet Airliner".translated
+            case .turboprops: "Daily Challenge - Turboprop".translated
             }
         }
 
         var details: String {
             switch self {
-            case .jets: "Play today's daily challenge for Jet Airliners"
-            case .turboprops: "Play today's daily challenge for Turboprops"
+            case .jets: "Play today's daily challenge for Jet Airliners".translated
+            case .turboprops: "Play today's daily challenge for Turboprops".translated
             }
         }
 

@@ -1,0 +1,26 @@
+/* Only the names that differ from the English ones. */
+
+"Airbus" = "空中客车";
+"Antonov" = "安东诺夫";
+"Beechcraft" = "比奇";
+"Boeing" = "波音";
+"Bombardier" = "庞巴迪";
+"Bristol" = "布里斯托尔";
+"British Aerospace" = "英国宇航";
+"British Aircraft Corporation" = "英国飞机公司";
+"Convair" = "康维尔";
+"De Havilland Canada" = "加拿大德哈维兰";
+"Dornier" = "多尼尔";
+"Embraer" = "巴西航空工业";
+"Fairchild" = "费尔柴尔德";
+"Fokker" = "福克";
+"Handley Page" = "汉德利·佩季";
+"Hawker Siddeley" = "霍克·西德利";
+"Ilyushin" = "伊留申";
+"Lockheed" = "洛克希德";
+"McDonnell Douglas" = "麦克唐纳·道格拉斯";
+"NAMC" = "日本航空机制造";
+"Saab" = "萨博";
+"Short" = "肖特";
+"Tupolev" = "图波列夫";
+"Vickers" = "维克斯";

@@ -73,6 +73,8 @@ struct WidgetPhoto: View {
 extension View {
     func widgetBackground() -> some View {
         containerBackground(Color(.secondarySystemGroupedBackground), for: .widget)
+            .environment(\.locale, Localizer.shared.locale)
+            .environment(\.layoutDirection, Localizer.shared.language.isRightToLeft ? .rightToLeft : .leftToRight)
             // The widgets can't grow, so very large text wouldn't fit.
             .dynamicTypeSize(...DynamicTypeSize.xLarge)
     }

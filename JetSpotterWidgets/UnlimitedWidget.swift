@@ -14,7 +14,7 @@ struct UnlimitedWidget: Widget {
             WidgetPhoto(photo: entry.photos.first)
                 .overlay(alignment: .bottom) {
                     Button(intent: OpenPlaceIntent(.unlimited)) {
-                        Text("Guess")
+                        Text("Guess".translated)
                             .font(.headline)
                             .foregroundStyle(.white)
                             .frame(maxWidth: .infinity)
@@ -27,8 +27,8 @@ struct UnlimitedWidget: Widget {
                 .widgetURL(AppPlace.unlimited.link)
                 .widgetBackground()
         }
-        .configurationDisplayName("Unlimited")
-        .description("A new jet airliner every hour. Can you guess it?")
+        .configurationDisplayName("Unlimited".translated)
+        .description("A new jet airliner every hour. Can you guess it?".translated)
         .supportedFamilies([.systemSmall])
         .contentMarginsDisabled()
     }

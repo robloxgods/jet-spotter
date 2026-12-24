@@ -22,6 +22,9 @@ struct Airport: Decodable, Identifiable, Sendable {
     /// Such as "Changi Airport (SIN)".
     var nameAndCode: String { "\(location) (\(iata))" }
 
+    /// The same in the language of the app.
+    var titleAndCode: String { "\(location.placeName) (\(iata))" }
+
     static let all: [Airport] = {
         guard let url = Bundle.app.url(forResource: "airports", withExtension: "json") else {
             fatalError("airports.json is missing from the app")
@@ -86,6 +89,19 @@ extension Airport {
     /// Clockwise, starting at the top.
     enum Direction: CaseIterable {
         case north, northeast, east, southeast, south, southwest, west, northwest
+
+        var title: String {
+            switch self {
+            case .north: "north".translated
+            case .northeast: "northeast".translated
+            case .east: "east".translated
+            case .southeast: "southeast".translated
+            case .south: "south".translated
+            case .southwest: "southwest".translated
+            case .west: "west".translated
+            case .northwest: "northwest".translated
+            }
+        }
 
         var arrow: String {
             switch self {

@@ -22,6 +22,20 @@ enum Orientation {
     }
 }
 
+/// Turns the whole app around for languages that are read from right to left. By itself, iOS would
+/// only look at the language of the device.
+enum ReadingDirection {
+    static func update() {
+        let isRightToLeft = Localizer.shared.language.isRightToLeft
+        for case let scene as UIWindowScene in UIApplication.shared.connectedScenes {
+            for window in scene.windows {
+                window.traitOverrides.layoutDirection = isRightToLeft ? .rightToLeft : .leftToRight
+                window.updateTraitsIfNeeded()
+            }
+        }
+    }
+}
+
 final class AppDelegate: NSObject, UIApplicationDelegate {
     func application(
         _ application: UIApplication,

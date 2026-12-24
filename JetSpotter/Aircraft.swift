@@ -34,6 +34,19 @@ struct Aircraft: Decodable, Identifiable, Sendable {
             .decomposedStringWithCanonicalMapping
     }
 
+    /// Such as "Boeing 747-300", in the language of the app. Only the manufacturer can be translated.
+    var title: String { Self.title(of: image.name, by: manufacturer) }
+
+    /// Such as "Boeing 747-300, Qantas".
+    var titleWithAirline: String { [title, airline.airlineName].joinedName }
+
+    /// The name has to start with the manufacturer.
+    static func title(of name: String, by manufacturer: String) -> String {
+        let translated = manufacturer.manufacturerName
+        guard translated != manufacturer, name.hasPrefix("\(manufacturer) ") else { return name.leftToRight }
+        return "\(translated) \(name.dropFirst(manufacturer.count + 1).description.leftToRight)"
+    }
+
     /// The daily challenge is picked from this list, so adding to it changes every upcoming day.
     static let jets = load("aircraft")
     /// Kept apart from the jets, so they never come up in the daily challenge.

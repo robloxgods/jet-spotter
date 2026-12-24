@@ -8,7 +8,7 @@ struct UnlimitedView: View {
         NavigationStack(path: $navigation.unlimitedPath) {
             ScrollViewReader { scroll in
                 BannerPage(
-                    name: "Unlimited",
+                    name: AppTab.unlimited.title,
                     photo: "MenuUnlimited",
                     details: AppTab.unlimited.details
                 ) {

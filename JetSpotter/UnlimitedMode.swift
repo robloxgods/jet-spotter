@@ -8,27 +8,29 @@ enum UnlimitedMode: String, Codable, Identifiable {
 
     var title: String {
         switch self {
-        case .easy: "Easy"
-        case .medium: "Medium"
-        case .hard: "Hard"
-        case .expert: "Expert"
-        case .airlines: "Airlines"
-        case .turbopropBeginner: "Beginner"
-        case .turbopropIntermediate: "Intermediate"
-        case .turbopropAdvanced: "Advanced"
+        case .easy: "Easy".translated
+        case .medium: "Medium".translated
+        case .hard: "Hard".translated
+        case .expert: "Expert".translated
+        case .airlines: "Airlines".translated
+        case .turbopropBeginner: "Beginner".translated
+        case .turbopropIntermediate: "Intermediate".translated
+        case .turbopropAdvanced: "Advanced".translated
         }
     }
 
     var details: String {
         switch self {
-        case .easy: "Easiest mode, Western manufacturers only (Boeing, Airbus & McDonnell Douglas), no sub-variants"
-        case .medium: "Slightly harder, Much more manufacturers, no sub-variants"
-        case .hard: "A bigger challenge, Includes airlines, still no sub-variants"
-        case .expert: "Biggest challenge for experts, Includes all manufacturers, sub-variants, and airlines"
-        case .airlines: "Guess the airline only!"
-        case .turbopropBeginner: "Challenge yourself with basic Turboprops!"
-        case .turbopropIntermediate: "Increased difficulty, also Identify the airline"
-        case .turbopropAdvanced: "Can you also identify the sub-variant?"
+        case .easy:
+            "Easiest mode, Western manufacturers only (%@, %@ & %@), no sub-variants"
+                .translated(with: "Boeing".manufacturerName, "Airbus".manufacturerName, "McDonnell Douglas".manufacturerName)
+        case .medium: "Slightly harder, Much more manufacturers, no sub-variants".translated
+        case .hard: "A bigger challenge, Includes airlines, still no sub-variants".translated
+        case .expert: "Biggest challenge for experts, Includes all manufacturers, sub-variants, and airlines".translated
+        case .airlines: "Guess the airline only!".translated
+        case .turbopropBeginner: "Challenge yourself with basic Turboprops!".translated
+        case .turbopropIntermediate: "Increased difficulty, also Identify the airline".translated
+        case .turbopropAdvanced: "Can you also identify the sub-variant?".translated
         }
     }
 
@@ -84,8 +86,8 @@ enum UnlimitedCategory: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .jets: "Jet Airliners"
-        case .turboprops: "Turboprop Airliners"
+        case .jets: "Jet Airliners".translated
+        case .turboprops: "Turboprop Airliners".translated
         }
     }
 

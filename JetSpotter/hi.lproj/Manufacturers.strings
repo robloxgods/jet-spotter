@@ -1,0 +1,19 @@
+/* Only the names that differ from the English ones. */
+
+"ATR" = "एटीआर";
+"Airbus" = "एयरबस";
+"Antonov" = "एंटोनोव";
+"Beechcraft" = "बीचक्राफ़्ट";
+"Boeing" = "बोइंग";
+"Bombardier" = "बॉम्बार्डियर";
+"British Aerospace" = "ब्रिटिश एयरोस्पेस";
+"De Havilland Canada" = "डी हैविलैंड कनाडा";
+"Dornier" = "डोर्नियर";
+"Embraer" = "एम्ब्रेयर";
+"Fokker" = "फ़ोकर";
+"Ilyushin" = "इल्यूशिन";
+"Lockheed" = "लॉकहीड";
+"McDonnell Douglas" = "मैकडॉनेल डगलस";
+"Saab" = "साब";
+"Tupolev" = "टुपोलेव";
+"Vickers" = "विकर्स";

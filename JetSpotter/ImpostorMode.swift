@@ -3,24 +3,24 @@ import Foundation
 enum ImpostorMode: String, CaseIterable, Codable, Identifiable {
     case jets, turboprops, mixed
 
-    static let gameTitle = "Impostor Spot"
-    static let question = "Which Impostor is sus?"
+    static var gameTitle: String { "Impostor Spot".translated }
+    static var question: String { "Which Impostor is sus?".translated }
 
     var id: Self { self }
 
     var title: String {
         switch self {
-        case .jets: "Jet Airliners"
-        case .turboprops: "Turboprops"
-        case .mixed: "Mixed"
+        case .jets: "Jet Airliners".translated
+        case .turboprops: "Turboprops".translated
+        case .mixed: "Mixed".translated
         }
     }
 
     var details: String {
         switch self {
-        case .jets: "Spot the Impostor from Jet Airliners!"
-        case .turboprops: "Spot the Impostor from Turboprops!"
-        case .mixed: "Spot the Impostor from Jets and Turboprops!"
+        case .jets: "Spot the Impostor from Jet Airliners!".translated
+        case .turboprops: "Spot the Impostor from Turboprops!".translated
+        case .mixed: "Spot the Impostor from Jets and Turboprops!".translated
         }
     }
 

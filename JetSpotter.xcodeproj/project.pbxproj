@@ -48,6 +48,7 @@
 				Airport.swift,
 				AirportMode.swift,
 				AppBundle.swift,
+				AppLanguage.swift,
 				AppPlace.swift,
 				AppTab.swift,
 				DailyChallenge.swift,
@@ -181,6 +182,15 @@
 			knownRegions = (
 				en,
 				Base,
+				fr,
+				es,
+				"zh-Hans",
+				ja,
+				ko,
+				de,
+				pt,
+				ar,
+				hi,
 			);
 			mainGroup = A10000000000000000000004;
 			minimizedProjectReferenceProxies = 1;

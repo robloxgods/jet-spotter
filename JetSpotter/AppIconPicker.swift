@@ -77,8 +77,8 @@ struct AppIconPicker: View {
         }
         .padding(.vertical, 6)
         .popup(isPresented: $isShowingError) { close in
-            PopupText(title: "Icon Not Changed", details: "The app icon could not be changed. Please try again.")
-            PopupButton("OK", .white, action: close)
+            PopupText(title: "Icon Not Changed".translated, details: "The app icon could not be changed. Please try again.".translated)
+            PopupButton("OK".translated, .white, action: close)
         }
     }
 

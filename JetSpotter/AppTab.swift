@@ -10,7 +10,7 @@ enum AppTab: String, CaseIterable, Codable, Identifiable {
 
     var id: Self { self }
 
-    var title: String { self == .minigames ? "Minigames" : rawValue }
+    var title: String { (self == .minigames ? "Minigames" : rawValue).translated }
 
     var icon: String {
         switch self {
@@ -25,11 +25,11 @@ enum AppTab: String, CaseIterable, Codable, Identifiable {
     /// The text under the title on its page, and in the widget with all pages.
     var details: String {
         switch self {
-        case .home: "Welcome to JetSpotter, the plane spotting guessing game!"
-        case .daily: "Come back every day for new aircraft to guess!"
-        case .unlimited: "Go through any amount of aircraft to practice your skills!"
-        case .minigames: "Play challenges, guess airports, and more!"
-        case .settings: "Configure settings and appearance!"
+        case .home: "Welcome to JetSpotter, the plane spotting guessing game!".translated
+        case .daily: "Come back every day for new aircraft to guess!".translated
+        case .unlimited: "Go through any amount of aircraft to practice your skills!".translated
+        case .minigames: "Play challenges, guess airports, and more!".translated
+        case .settings: "Configure settings and appearance!".translated
         }
     }
 }

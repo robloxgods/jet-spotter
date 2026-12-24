@@ -15,27 +15,27 @@ struct ReportIssuePopup: View {
 
     var body: some View {
         if hasNoEmailApp {
-            PopupText(title: "No email app found", details: "You can send your report to \(Contact.email).")
+            PopupText(title: "No email app found".translated, details: "You can send your report to %@.".translated(with: Contact.email))
             HStack(spacing: 10) {
-                PopupButton("OK", .white, action: close)
-                PopupButton("Copy Address", .blue) {
+                PopupButton("OK".translated, .white, action: close)
+                PopupButton("Copy Address".translated, .blue) {
                     UIPasteboard.general.string = Contact.email
                     close()
                 }
             }
         } else {
-            PopupText(title: "Report Issue")
+            PopupText(title: "Report Issue".translated)
             VStack(spacing: 10) {
-                PopupButton("Report via GitHub", .red) {
+                PopupButton("Report via GitHub".translated, .red) {
                     openURL(Contact.githubLink)
                     close()
                 }
-                PopupButton("Report via Email", .red) {
+                PopupButton("Report via Email".translated, .red) {
                     openURL(Contact.emailLink) { opened in
                         if opened { close() } else { hasNoEmailApp = true }
                     }
                 }
-                PopupButton("Cancel", .white, action: close)
+                PopupButton("Cancel".translated, .white, action: close)
             }
         }
     }

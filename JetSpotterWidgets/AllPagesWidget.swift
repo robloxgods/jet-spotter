@@ -26,8 +26,8 @@ struct AllPagesWidget: Widget {
             .padding(12)
             .widgetBackground()
         }
-        .configurationDisplayName("All Pages")
-        .description("Go straight to Home, Daily, Unlimited or Minigames.")
+        .configurationDisplayName("All Pages".translated)
+        .description("Go straight to Home, Daily, Unlimited or Minigames.".translated)
         .supportedFamilies([.systemLarge])
         .contentMarginsDisabled()
     }

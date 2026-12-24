@@ -11,7 +11,7 @@ struct AirportsWidget: Widget {
             }
         ) { entry in
             VStack(alignment: .leading, spacing: 7) {
-                Text("Airports")
+                Text("Airports".translated)
                     .font(.headline)
                     .padding(.leading, 4)
                 ForEach(Array(zip(AirportMode.allCases, entry.photos)), id: \.0) { mode, photo in
@@ -25,8 +25,8 @@ struct AirportsWidget: Widget {
             .widgetURL(AppPlace.minigames.link)
             .widgetBackground()
         }
-        .configurationDisplayName("Airports")
-        .description("Guess an airport from a picture or from above.")
+        .configurationDisplayName("Airports".translated)
+        .description("Guess an airport from a picture or from above.".translated)
         .supportedFamilies([.systemSmall])
         .contentMarginsDisabled()
     }

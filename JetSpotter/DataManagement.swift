@@ -19,7 +19,9 @@ struct RestorePopup: View {
 
     var body: some View {
         if isOffline {
-            NoConnectionMessage(action: "Restoring data") {
+            NoConnectionMessage(
+                details: "Restoring data requires an internet connection. Check your connection and try again.".translated
+            ) {
                 // Keeps a key that was already entered.
                 if key.isEmpty { close() } else { isOffline = false }
             }
@@ -32,37 +34,37 @@ struct RestorePopup: View {
     private var steps: some View {
         switch step {
         case .enterKey:
-            PopupText(title: "Restore Data", details: "Enter your previous Save Key.")
+            PopupText(title: "Restore Data".translated, details: "Enter your previous Save Key.".translated)
             keyField
             HStack(spacing: 10) {
-                PopupButton("Cancel", .white, action: close)
-                PopupButton("Continue", .blue, action: checkKey)
+                PopupButton("Cancel".translated, .white, action: close)
+                PopupButton("Continue".translated, .blue, action: checkKey)
                     .disabled(key.isEmpty)
             }
         case .confirm(let data):
             PopupText(
-                title: "Are you sure you want to overwrite the current data?",
-                details: "This action cannot be undone."
+                title: "Are you sure you want to overwrite the current data?".translated,
+                details: "This action cannot be undone.".translated
             )
             VStack(spacing: 8) {
-                Text("JetSpotter Rating")
+                Text("JetSpotter Rating".translated)
                     .font(.subheadline.weight(.semibold))
-                rating("Current save", Statistics.shared.score)
-                rating("New save", data.statistics.score)
+                rating("Current save".translated, Statistics.shared.score)
+                rating("New save".translated, data.statistics.score)
             }
             .padding(14)
             .background(Color(.tertiarySystemFill), in: .rect(cornerRadius: 14))
             HStack(spacing: 10) {
-                PopupButton("Cancel", .white, action: close)
-                PopupButton("Confirm", .red) {
+                PopupButton("Cancel".translated, .white, action: close)
+                PopupButton("Confirm".translated, .red) {
                     guard hasConnection() else { return }
                     data.restore()
                     step = .done(data)
                 }
             }
         case .done(let data):
-            PopupText(title: "Success", details: "Your data has been restored.")
-            PopupButton("OK", .white) {
+            PopupText(title: "Success".translated, details: "Your data has been restored.".translated)
+            PopupButton("OK".translated, .white) {
                 close()
                 finish(data)
             }
@@ -71,10 +73,10 @@ struct RestorePopup: View {
 
     private var keyField: some View {
         VStack(alignment: .leading, spacing: 6) {
-            PopupCodeField(prompt: "Save Key", code: $key, isTyping: $isTyping)
+            PopupCodeField(prompt: "Save Key".translated, code: $key, isTyping: $isTyping)
                 .onChange(of: key) { isInvalid = false }
             if isInvalid {
-                Text("This Save Key is not valid. Check it and try again.")
+                Text("This Save Key is not valid. Check it and try again.".translated)
                     .font(.footnote)
                     .foregroundStyle(.red)
                     .fixedSize(horizontal: false, vertical: true)
@@ -117,21 +119,21 @@ struct ErasePopup: View {
     var body: some View {
         if isDone {
             PopupText(
-                title: "Success",
-                details: "All data has been erased and the app has been reverted to its default setting"
+                title: "Success".translated,
+                details: "All data has been erased and the app has been reverted to its default setting".translated
             )
-            PopupButton("OK", .white) {
+            PopupButton("OK".translated, .white) {
                 close()
                 finish()
             }
         } else {
             PopupText(
-                title: "Are you sure?",
-                details: "This will erase all data and reset the app to its default state. This action cannot be undone"
+                title: "Are you sure?".translated,
+                details: "This will erase all data and reset the app to its default state. This action cannot be undone".translated
             )
             HStack(spacing: 10) {
-                PopupButton("Cancel", .white, action: close)
-                PopupButton("Confirm", .red) {
+                PopupButton("Cancel".translated, .white, action: close)
+                PopupButton("Confirm".translated, .red) {
                     SaveData.eraseAll()
                     isDone = true
                 }

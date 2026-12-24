@@ -81,7 +81,7 @@ private struct OpensFullScreen: ViewModifier {
             }
             .buttonStyle(PressableCardStyle())
             .accessibilityLabel(photo.label)
-            .accessibilityHint("Shows the photo in full screen")
+            .accessibilityHint("Shows the photo in full screen".translated)
         } else {
             content
         }
@@ -116,7 +116,7 @@ private struct FullScreenPhoto: View {
                     .contentShape(.circle)
             }
             .buttonStyle(PressableCardStyle())
-            .accessibilityLabel("Close")
+            .accessibilityLabel("Close".translated)
             .padding(16)
         }
         .opacity(isVisible ? 1 : 0)

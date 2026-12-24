@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The search box in the guess dropdowns and at the top of Settings, without a background.
+/// The search box in the guess dropdowns and at the top of lists such as Settings, without a background.
 struct SearchBox: View {
     let prompt: String
     @Binding var search: String
@@ -26,7 +26,7 @@ struct SearchBox: View {
                         .contentShape(.rect)
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Clear search")
+                .accessibilityLabel("Clear search".translated)
             }
         }
         .padding(.leading, 10)
@@ -34,5 +34,15 @@ struct SearchBox: View {
         .frame(minHeight: 40)
         .contentShape(.rect)
         .onTapGesture { isSearching = true }
+    }
+}
+
+/// The row of a list that is shown instead of everything the search didn't find.
+struct NoSearchResults: View {
+    var body: some View {
+        Text("No results".translated)
+            .foregroundStyle(.secondary)
+            .frame(maxWidth: .infinity)
+            .listRowBackground(Color.clear)
     }
 }

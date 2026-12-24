@@ -9,6 +9,8 @@ enum AppTheme: String, CaseIterable, Identifiable {
 
     var id: Self { self }
 
+    var title: String { rawValue.translated }
+
     /// nil follows the device's own setting.
     var colorScheme: ColorScheme? {
         switch self {

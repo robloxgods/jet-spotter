@@ -13,7 +13,7 @@ struct GuessMenu: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(field.rawValue)
+            Text(field.title)
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(.secondary)
 
@@ -22,13 +22,16 @@ struct GuessMenu: View {
                     Haptics.play(.press)
                     isOpen = true
                 } label: {
-                    MenuBox(text: selection, symbol: "chevron.down")
+                    MenuBox(text: field.title(of: selection), symbol: "chevron.down")
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel(field.rawValue)
-                .accessibilityValue(selection)
+                .accessibilityLabel(field.title)
+                .accessibilityValue(field.title(of: selection))
                 .popover(isPresented: $isOpen) {
-                    OptionList(options: options, selection: selection) { option in
+                    OptionList(
+                        options: options.map { MenuOption(id: $0, title: field.title(of: $0), isFirst: $0 == GuessField.none) },
+                        selection: selection
+                    ) { option in
                         if option != selection { selection = option }
                         isOpen = false
                     }
@@ -36,7 +39,7 @@ struct GuessMenu: View {
                     .presentationCompactAdaptation(.popover)
                 }
             } else {
-                MenuBox(text: GuessField.none)
+                MenuBox(text: GuessField.none.translated)
                     .opacity(0.45)
                     .accessibilityHidden(true)
                     .overlay(alignment: .trailing) { infoButton }
@@ -54,9 +57,10 @@ struct GuessMenu: View {
                 .contentShape(.rect)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("Why \(field.rawValue) is grayed out")
+        .accessibilityLabel("Why %@ is grayed out".translated(with: field.title))
         .popover(isPresented: $isShowingInfo) {
-            Text("There are no \(field.rawValue.lowercased())s for \(variant).")
+            // Only sub-variants can be missing.
+            Text("There are no sub-variants for %@.".translated(with: variant.leftToRight))
                 .font(.subheadline)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(width: 220, alignment: .leading)
@@ -93,19 +97,36 @@ struct MenuBox: View {
     }
 }
 
+/// An option in the dropdown.
+struct MenuOption: Identifiable {
+    /// The English name.
+    let id: String
+    /// The name in the language of the app.
+    let title: String
+    /// Stays above the others.
+    var isFirst = false
+}
+
 /// What is inside the dropdown: a search box and the options that match it.
 struct OptionList: View {
-    let options: [String]
+    let options: [MenuOption]
     let selection: String
     let pick: (String) -> Void
     @State private var search = ""
     @ScaledMetric(relativeTo: .body) private var rowHeight: CGFloat = 44
 
-    private var results: [String] {
-        let found = options.filter { $0.matches(search: search) }
+    /// The English name can be searched for too, in every language.
+    private var results: [MenuOption] {
+        let found = options
+            .filter { $0.title.matches(search: search) || $0.id.matches(search: search) }
+            .sorted {
+                if $0.isFirst != $1.isFirst { return $0.isFirst }
+                let order = $0.title.compare($1.title, options: [.caseInsensitive, .numeric], locale: Localizer.shared.locale)
+                return order == .orderedAscending
+            }
         // The airport with exactly this code comes first, since the letters can be in other names too.
         let code = "(\(search.trimmingCharacters(in: .whitespaces).uppercased()))"
-        return found.filter { $0.hasSuffix(code) } + found.filter { !$0.hasSuffix(code) }
+        return found.filter { $0.id.hasSuffix(code) } + found.filter { !$0.id.hasSuffix(code) }
     }
 
     /// Stays the same while searching, so the dropdown doesn't jump around.
@@ -115,7 +136,7 @@ struct OptionList: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            SearchBox(prompt: "Search", search: $search)
+            SearchBox(prompt: "Search".translated, search: $search)
                 .background(Color(.tertiarySystemFill), in: .capsule)
                 .padding(10)
             Divider()
@@ -128,17 +149,17 @@ struct OptionList: View {
         ScrollViewReader { reader in
             ScrollView {
                 LazyVStack(spacing: 0) {
-                    ForEach(results, id: \.self) { option in
-                        Button { pick(option) } label: { row(option) }
+                    ForEach(results) { option in
+                        Button { pick(option.id) } label: { row(option) }
                             .buttonStyle(.plain)
-                            .accessibilityAddTraits(option == selection ? .isSelected : [])
+                            .accessibilityAddTraits(option.id == selection ? .isSelected : [])
                     }
                 }
             }
             .frame(minHeight: 44, idealHeight: listHeight, maxHeight: listHeight)
             .overlay {
                 if results.isEmpty {
-                    Text("No results")
+                    Text("No results".translated)
                         .foregroundStyle(.secondary)
                 }
             }
@@ -147,19 +168,19 @@ struct OptionList: View {
                 if search.isEmpty {
                     reader.scrollTo(selection, anchor: .center)
                 } else if let first = results.first {
-                    reader.scrollTo(first, anchor: .top)
+                    reader.scrollTo(first.id, anchor: .top)
                 }
             }
         }
     }
 
-    private func row(_ option: String) -> some View {
+    private func row(_ option: MenuOption) -> some View {
         HStack(spacing: 8) {
             Image(systemName: "checkmark")
                 .font(.subheadline.weight(.semibold))
-                .opacity(option == selection ? 1 : 0)
+                .opacity(option.id == selection ? 1 : 0)
                 .accessibilityHidden(true)
-            Text(option)
+            Text(option.title)
                 .multilineTextAlignment(.leading)
             Spacer(minLength: 0)
         }

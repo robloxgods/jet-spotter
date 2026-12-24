@@ -12,6 +12,8 @@ enum SettingsPage: String, CaseIterable, Codable, Identifiable {
 
     var id: Self { self }
 
+    var title: String { rawValue.translated }
+
     var icon: String {
         switch self {
         case .tutorial: "questionmark.circle"

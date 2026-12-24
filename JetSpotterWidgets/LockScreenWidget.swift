@@ -12,7 +12,7 @@ struct LockScreenWidget: Widget {
                 .containerBackground(.clear, for: .widget)
         }
         .configurationDisplayName("JetSpotter")
-        .description("Opens JetSpotter.")
+        .description("Opens JetSpotter.".translated)
         .supportedFamilies([.accessoryCircular])
         .contentMarginsDisabled()
     }

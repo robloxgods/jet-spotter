@@ -1,116 +1,184 @@
 import SwiftUI
 
 struct TutorialView: View {
+    @State private var search = ""
+
     var body: some View {
+        let sections = TutorialSection.matching(search)
         List {
-            Section("How to play") {
-                step("photo", "Look at the photo", "It starts very zoomed in. Every wrong guess zooms it out a bit, and your last guess shows the whole photo.")
-                step("list.bullet", "Pick your answer", "Choose from the menus, or search in them. The variants follow the manufacturer you picked, and the sub-variants follow the variant.")
-                step("checkmark.circle", "Press Guess", "You have \(GuessingGame.maxGuesses) guesses for each aircraft. The button shows how many are left.")
-                step("arrow.right.circle", "Go to the next one", "When the round is over, press Next Aircraft. Press the camera button to see who took the photo.")
+            Section {
+                SearchBox(prompt: "Search Tutorial".translated, search: $search)
+                    .listRowInsets(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
             }
-
-            Section("What the colors mean") {
-                color(.gameGreen, "Green", "This part is right.")
-                color(.black, "Black", "This part is wrong.")
-                color(.gameYellow, "Yellow", "Shown in the answer row when you run out of guesses. You guessed this part right earlier.")
-                color(.gameRed, "Red", "Shown in the answer row when you run out of guesses. You never guessed this part right.")
-            }
-
-            ForEach(UnlimitedCategory.allCases) { category in
-                Section("\(category.title) modes") {
-                    ForEach(category.modes) { mode in
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(mode.title)
-                                .font(.headline)
-                            Text("Guess the \(mode.fields.map { $0.rawValue.lowercased() }.formatted(.list(type: .and))).")
-                                .font(.subheadline)
-                                .foregroundStyle(.secondary)
-                        }
-                    }
+            ForEach(sections) { section in
+                Section(section.title) {
+                    ForEach(section.rows, content: TutorialRowView.init)
                 }
             }
-
-            Section("Minigames: Airports") {
-                step("photo.on.rectangle", "Two ways to guess", "Image Guess shows a photo of an airport, and Satellite Image shows it from above. You see the whole picture right away.")
-                step("magnifyingglass", "Pick an airport", "Choose one from the menu, or search for its name or code, like JFK. You can guess as often as you want.")
-                step("location.north.line", "Follow the hints", "Every wrong guess shows how far away the right airport is, and an arrow points toward it. You can switch to miles in Settings.")
-                step("star", "Earn points", "The first try gives 100 points. Every wrong guess takes 5 away, but you always get at least 10.")
-                step("forward.fill", "Skip it", "Press the skip button to see the answer. You get no points, and your guesses on that airport are erased.")
-            }
-
-            Section("What the distance colors mean") {
-                color(Color(red: 0.10, green: 0.36, blue: 0.90), "Blue", "Your guess is far away. The darker the blue, the further.")
-                color(.white, "White", "Your guess is about 5,000 km (3,100 mi) away.")
-                color(Color(red: 0.86, green: 0.11, blue: 0.11), "Red", "Your guess is close. The darker the red, the closer.")
-                color(.gameGreen, "Green", "You found the right airport.")
-            }
-
-            Section("Minigames: \(ImpostorMode.gameTitle)") {
-                step("airplane", "Look at the three planes", "Two photos show the same type of plane, but the sub-variant can be different. The third one is the Impostor, a different type that looks similar.")
-                step("hand.tap", "Tap the Impostor", "You only have one try. Look at the length, engines, wings, windows and tail.")
-                step("checkmark.circle", "See the answer", "The Impostor glows green with a checkmark. If you tapped another plane, that one glows red with an X. You also see which types the planes are.")
-                step("star", "Earn points", "Finding the Impostor gives \(ImpostorGame.points) points. A wrong answer gives 0, but never takes any away.")
-                step("square.stack", "Three modes", "Play with Jet Airliners, Turboprops, or Mixed, which has both.")
-            }
-
-            Section("Your progress") {
-                step("chart.bar", "Statistics", "See your JetSpotter Rating, level, solved puzzles and daily streaks in Settings under Statistics.")
-                step("arrow.up.circle", "Levels and XP", "Every point of your JetSpotter Rating is also 1 XP. You start at Level 1 and need 10 XP to reach Level 2. After that, each level needs twice as much XP as the one before: 20, then 40, then 80, and so on. The bar under your rating shows your XP in this level, and it starts from 0 again when you level up.")
-                step("key", "Save Key", "This code at the bottom of Statistics holds your statistics, settings and current puzzles, apart from the open Impostor Spot question. Tap it to copy it, and keep it somewhere safe. It changes as you play, so copy a new one now and then.")
-                step("arrow.counterclockwise", "Restore Data", "Enter a Save Key in Settings to bring back that save, also on another device. You need an internet connection for this. It replaces your current data, and guesses on open puzzles start over.")
-                step("trash", "Erase all Data", "This resets the whole app. Copy your Save Key first if you may want your progress back.")
-            }
-
-            Section("Good to know") {
-                Group {
-                    Text("If a variant has no sub-variants, that menu is grayed out.")
-                    Text("Some aircraft have no airline. Pick \"None\" at the top of the airline menu for those.")
-                    Text("Sub-variants that look almost the same are grouped together, like the 747 -100/-200/SR.")
-                    Text("There are two Daily Challenges, a jet airliner and a turboprop. You guess the manufacturer, variant and airline. Everyone gets the same aircraft, and new ones start at midnight UTC. You need an internet connection to play them.")
-                    Text("Every win adds to your JetSpotter Rating. In the aircraft modes, harder modes and more guesses left give more points, and losing never takes any away.")
-                    Text("Your round is saved in every mode, so you can leave and come back to it.")
-                    Text("Hold the JetSpotter icon on your Home Screen to go straight to Daily or Unlimited.")
-                    Text("There are JetSpotter widgets for your Home Screen, and one for your Lock Screen. The daily ones show the time until the next challenge and whether you completed it.")
-                }
-                .font(.subheadline)
-            }
+            if sections.isEmpty { NoSearchResults() }
         }
-        .navigationTitle(SettingsPage.tutorial.rawValue)
+        .scrollDismissesKeyboard(.immediately)
+        .navigationTitle(SettingsPage.tutorial.title)
         .navigationBarTitleDisplayMode(.inline)
     }
+}
 
-    private func step(_ icon: String, _ title: String, _ details: String) -> some View {
-        row(title, details) {
-            Image(systemName: icon)
-                .font(.title3)
-                .foregroundStyle(Color.accentColor)
-        }
+private struct TutorialRow: Identifiable {
+    enum Icon {
+        case symbol(String)
+        case color(Color)
     }
 
-    private func color(_ color: Color, _ title: String, _ details: String) -> some View {
-        row(title, details) {
+    var icon: Icon?
+    var title: String?
+    let details: String
+
+    var id: String { "\(title ?? "") \(details)" }
+
+    static func step(_ symbol: String, _ title: String, _ details: String) -> TutorialRow {
+        TutorialRow(icon: .symbol(symbol), title: title, details: details)
+    }
+
+    static func color(_ color: Color, _ title: String, _ details: String) -> TutorialRow {
+        TutorialRow(icon: .color(color), title: title, details: details)
+    }
+}
+
+private struct TutorialRowView: View {
+    let row: TutorialRow
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 14) {
+            icon
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                if let title = row.title {
+                    Text(title)
+                        .font(.headline)
+                }
+                Text(row.details)
+                    .font(.subheadline)
+                    .foregroundStyle(row.title == nil ? .primary : .secondary)
+            }
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    @ViewBuilder
+    private var icon: some View {
+        switch row.icon {
+        case .symbol(let name):
+            Image(systemName: name)
+                .font(.title3)
+                .foregroundStyle(Color.accentColor)
+                .frame(width: 32)
+        case .color(let color):
             RoundedRectangle(cornerRadius: 6)
                 .fill(color)
                 .strokeBorder(Color(white: 0.5).opacity(0.5), lineWidth: 1)
                 .frame(width: 32, height: 24)
+        case nil:
+            EmptyView()
+        }
+    }
+}
+
+private struct TutorialSection: Identifiable {
+    let title: String
+    let rows: [TutorialRow]
+
+    var id: String { title }
+
+    init(_ title: String, _ rows: [TutorialRow]) {
+        self.title = title
+        self.rows = rows
+    }
+
+    /// Only the sections and rows that match. The title of a section finds everything in it.
+    static func matching(_ search: String) -> [TutorialSection] {
+        all.compactMap { section in
+            if section.title.matches(search: search) { return section }
+            let rows = section.rows.filter { "\($0.title ?? "") \($0.details)".matches(search: search) }
+            return rows.isEmpty ? nil : TutorialSection(section.title, rows)
         }
     }
 
-    private func row(_ title: String, _ details: String, @ViewBuilder icon: () -> some View) -> some View {
-        HStack(alignment: .top, spacing: 14) {
-            icon()
-                .frame(width: 32)
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title)
-                    .font(.headline)
-                Text(details)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+    private static func modes(of category: UnlimitedCategory) -> TutorialSection {
+        TutorialSection("%@ modes".translated(with: category.title), category.modes.map { mode in
+            let details = switch mode {
+            case .easy, .medium, .turbopropBeginner: "Guess the manufacturer and variant.".translated
+            case .hard, .turbopropIntermediate: "Guess the manufacturer, variant and airline.".translated
+            case .expert, .turbopropAdvanced: "Guess the manufacturer, variant, sub-variant and airline.".translated
+            case .airlines: "Guess the airline.".translated
             }
-        }
-        .accessibilityElement(children: .combine)
+            return TutorialRow(title: mode.title, details: details)
+        })
+    }
+
+    private static var all: [TutorialSection] {
+        [
+            TutorialSection("How to play".translated, [
+                .step("photo", "Look at the photo".translated, "It starts very zoomed in. Every wrong guess zooms it out a bit, and your last guess shows the whole photo.".translated),
+                .step("list.bullet", "Pick your answer".translated, "Choose from the menus, or search in them. The variants follow the manufacturer you picked, and the sub-variants follow the variant.".translated),
+                .step("checkmark.circle", "Press Guess".translated, "You have %@ guesses for each aircraft. The button shows how many are left.".translated(with: "\(GuessingGame.maxGuesses)")),
+                .step("arrow.right.circle", "Go to the next one".translated, "When the round is over, press Next Aircraft. Press the camera button to see who took the photo.".translated),
+            ]),
+            TutorialSection("What the colors mean".translated, [
+                .color(.gameGreen, "Green".translated, "This part is right.".translated),
+                .color(.black, "Black".translated, "This part is wrong.".translated),
+                .color(.gameYellow, "Yellow".translated, "Shown in the answer row when you run out of guesses. You guessed this part right earlier.".translated),
+                .color(.gameRed, "Red".translated, "Shown in the answer row when you run out of guesses. You never guessed this part right.".translated),
+            ]),
+        ]
+        + UnlimitedCategory.allCases.map(modes)
+        + [
+            TutorialSection("Minigames: %@".translated(with: "Airports".translated), [
+                .step("photo.on.rectangle", "Two ways to guess".translated, "Image Guess shows a photo of an airport, and Satellite Image shows it from above. You see the whole picture right away.".translated),
+                .step("magnifyingglass", "Pick an airport".translated, "Choose one from the menu, or search for its name or code, like JFK. You can guess as often as you want.".translated),
+                .step("location.north.line", "Follow the hints".translated, "Every wrong guess shows how far away the right airport is, and an arrow points toward it. You can switch to miles in Settings.".translated),
+                .step("star", "Earn points".translated, "The first try gives 100 points. Every wrong guess takes 5 away, but you always get at least 10.".translated),
+                .step("forward.fill", "Skip it".translated, "Press the skip button to see the answer. You get no points, and your guesses on that airport are erased.".translated),
+            ]),
+            TutorialSection("What the distance colors mean".translated, [
+                .color(Color(red: 0.10, green: 0.36, blue: 0.90), "Blue".translated, "Your guess is far away. The darker the blue, the further.".translated),
+                .color(.white, "White".translated, "Your guess is about 5,000 km (3,100 mi) away.".translated),
+                .color(Color(red: 0.86, green: 0.11, blue: 0.11), "Red".translated, "Your guess is close. The darker the red, the closer.".translated),
+                .color(.gameGreen, "Green".translated, "You found the right airport.".translated),
+            ]),
+            TutorialSection("Minigames: %@".translated(with: ImpostorMode.gameTitle), [
+                .step("airplane", "Look at the three planes".translated, "Two photos show the same type of plane, but the sub-variant can be different. The third one is the Impostor, a different type that looks similar.".translated),
+                .step("hand.tap", "Pick the Impostor".translated, "Tap its photo, or press Select on it if Allow Image Zoom is on. You only have one try. Look at the length, engines, wings, windows and tail.".translated),
+                .step("checkmark.circle", "See the answer".translated, "The Impostor glows green with a checkmark. If you picked another plane, that one glows red with an X. You also see which types the planes are.".translated),
+                .step("star", "Earn points".translated, "Finding the Impostor gives %@ points. A wrong answer gives 0, but never takes any away.".translated(with: "\(ImpostorGame.points)")),
+                .step("square.stack", "Three modes".translated, "Play with Jet Airliners, Turboprops, or Mixed, which has both.".translated),
+            ]),
+            TutorialSection("Image zoom".translated, [
+                .step("plus.magnifyingglass", "Turn it on".translated, "Turn on Allow Image Zoom under Options in Settings. It is off at first, since it may give you an advantage.".translated),
+                .step("arrow.up.left.and.arrow.down.right", "Look closer".translated, "Tap a photo or its magnifying glass to open it in full screen. Pinch or double tap to zoom, drag to look around, and press the X to close it. While a puzzle is still zoomed in, you only see that part of the photo.".translated),
+            ]),
+            TutorialSection("Languages".translated, [
+                .step("globe", "Change the language".translated, "Pick a language under Options in Settings. Device uses the language of your device, or English if JetSpotter doesn't have it. Widgets always use the language of your device.".translated),
+                .step("character.bubble", "Names".translated, "Airport names are translated, but aircraft names never are. Manufacturer and airline names stay in English unless you turn on their options in Settings. You can always search for the English names too.".translated),
+            ]),
+            TutorialSection("Your progress".translated, [
+                .step("chart.bar", "Statistics".translated, "See your JetSpotter Rating, level, solved puzzles and daily streaks in Settings under Statistics.".translated),
+                .step("arrow.up.circle", "Levels and XP".translated, "Every point of your JetSpotter Rating is also 1 XP. You start at Level 1 and need 10 XP to reach Level 2. After that, each level needs twice as much XP as the one before: 20, then 40, then 80, and so on. The bar under your rating shows your XP in this level, and it starts from 0 again when you level up.".translated),
+                .step("key", "Save Key".translated, "This code at the bottom of Statistics holds your statistics, settings and current puzzles, apart from the open Impostor Spot question. Tap it to copy it, and keep it somewhere safe. It changes as you play, so copy a new one now and then.".translated),
+                .step("arrow.counterclockwise", "Restore Data".translated, "Enter a Save Key in Settings to bring back that save, also on another device. You need an internet connection for this. It replaces your current data, and guesses on open puzzles start over.".translated),
+                .step("trash", "Erase all Data".translated, "This resets the whole app. Copy your Save Key first if you may want your progress back.".translated),
+            ]),
+            TutorialSection("Good to know".translated, [
+                "If a variant has no sub-variants, that menu is grayed out.".translated,
+                "Some aircraft have no airline. Pick None at the top of the airline menu for those.".translated,
+                "Sub-variants that look almost the same are grouped together, like the 747 -100/-200/SR.".translated,
+                "There are two Daily Challenges, a jet airliner and a turboprop. You guess the manufacturer, variant and airline. Everyone gets the same aircraft, and new ones start at midnight UTC. You need an internet connection to play them.".translated,
+                "Every win adds to your JetSpotter Rating. In the aircraft modes, harder modes and more guesses left give more points, and losing never takes any away.".translated,
+                "Your round is saved in every mode, so you can leave and come back to it.".translated,
+                "You can search in Settings, in this Tutorial and in Image Credit.".translated,
+                "Hold the JetSpotter icon on your Home Screen to go straight to Daily or Unlimited.".translated,
+                "There are JetSpotter widgets for your Home Screen, and one for your Lock Screen. The daily ones show the time until the next challenge and whether you completed it.".translated,
+            ].map { TutorialRow(details: $0) }),
+        ]
     }
 }
 

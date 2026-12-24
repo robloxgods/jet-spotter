@@ -12,6 +12,18 @@ enum GuessField: String, CaseIterable, Codable, Identifiable, Sendable {
 
     var id: Self { self }
 
+    var title: String { rawValue.translated }
+
+    /// One of the answers in the language of the app. Aircraft names are the same in every language.
+    func title(of answer: String) -> String {
+        if answer == Self.none { return answer.translated }
+        return switch self {
+        case .manufacturer: answer.manufacturerName
+        case .variant, .subvariant: answer.leftToRight
+        case .airline: answer.airlineName
+        }
+    }
+
     /// The right answer for an aircraft, or nil if its variant has no sub-variants.
     /// Look-alikes share one answer, such as "-100/-200/SR" for the 747.
     func answer(for aircraft: Aircraft) -> String? {

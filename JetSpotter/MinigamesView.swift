@@ -18,7 +18,7 @@ struct MinigamesView: View {
                     details: AppTab.minigames.details
                 ) {
                     VStack(spacing: 28) {
-                        DropDownSection(photo: "MenuAirports", title: "Airports", details: "Can you guess the airport?") {
+                        DropDownSection(photo: "MenuAirports", title: "Airports".translated, details: "Can you guess the airport?".translated) {
                             ForEach(AirportMode.allCases) { mode in
                                 card(for: .airport(mode), photo: mode.photo, title: mode.title, details: mode.details)
                             }

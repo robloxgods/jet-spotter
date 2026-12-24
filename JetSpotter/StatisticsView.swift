@@ -8,21 +8,21 @@ struct StatisticsView: View {
         let level = PlayerLevel(rating: statistics.score)
         List {
             Section {
-                row("Your JetSpotter Rating", statistics.score, \.score)
+                row("Your JetSpotter Rating".translated, statistics.score, \.score)
                     .font(.title3.bold())
                     .listRowSeparator(.hidden)
                 LevelBar(level: level, filled: filledLevelBar)
             }
 
             ForEach(UnlimitedCategory.allCases) { category in
-                Section("Puzzles done: \(category.title)") {
+                Section("Puzzles done: %@".translated(with: category.title)) {
                     ForEach(category.modes) { mode in
                         row(mode.title, statistics.solved(mode), \.solved[count: mode])
                     }
                 }
             }
 
-            Section("Puzzles done: Airports") {
+            Section("Puzzles done: %@".translated(with: "Airports".translated)) {
                 ForEach(AirportMode.allCases) { mode in
                     row(mode.title, statistics.solved(mode), \.airportsSolved[count: mode])
                 }
@@ -31,7 +31,7 @@ struct StatisticsView: View {
                         row(mode.title, statistics.guesses(in: mode), \.airportGuesses[count: mode])
                     }
                 } label: {
-                    row("Total guesses", statistics.totalAirportGuesses)
+                    row("Total guesses".translated, statistics.totalAirportGuesses)
                 }
             }
 
@@ -39,27 +39,27 @@ struct StatisticsView: View {
                 ForEach(ImpostorMode.allCases) { mode in
                     row(mode.title, statistics.done(mode), \.impostorDone[count: mode])
                 }
-                row("Total Impostor Spot challenges done", statistics.totalImpostorDone)
+                row("Total Impostor Spot challenges done".translated, statistics.totalImpostorDone)
             }
 
             Section {
-                row("Total JetSpotter puzzles", statistics.totalSolved)
+                row("Total JetSpotter puzzles".translated, statistics.totalSolved)
                     .bold()
             } footer: {
-                Text("The total includes completed daily challenges, and the Impostor Spot challenges where you found the Impostor.")
+                Text("The total includes completed daily challenges, and the Impostor Spot challenges where you found the Impostor.".translated)
             }
 
             ForEach(DailyChallenge.Kind.allCases) { kind in
                 Section(kind.title) {
-                    row("Total attempted", statistics.dailyAttempted(kind), \.daily[of: kind].attempted)
-                    row("Total completed", statistics.dailyCompleted(kind), \.daily[of: kind].completed)
-                    row("Completion streak", statistics.completionStreak(kind), \.daily[of: kind].completionStreak)
-                    row("Attempt streak", statistics.attemptStreak(kind), \.daily[of: kind].attemptStreak)
+                    row("Total attempted".translated, statistics.dailyAttempted(kind), \.daily[of: kind].attempted)
+                    row("Total completed".translated, statistics.dailyCompleted(kind), \.daily[of: kind].completed)
+                    row("Completion streak".translated, statistics.completionStreak(kind), \.daily[of: kind].completionStreak)
+                    row("Attempt streak".translated, statistics.attemptStreak(kind), \.daily[of: kind].attemptStreak)
                 }
             }
 
-            Section("User Information") {
-                LabeledContent("User ID") {
+            Section("User Information".translated) {
+                LabeledContent("User ID".translated) {
                     // Small enough that the whole ID fits next to its name on an iPhone.
                     Text(UserID.value)
                         .font(.caption.monospaced())
@@ -73,7 +73,7 @@ struct StatisticsView: View {
 
             RequestSection()
         }
-        .navigationTitle(SettingsPage.statistics.rawValue)
+        .navigationTitle(SettingsPage.statistics.title)
         .navigationBarTitleDisplayMode(.inline)
         // Fills up again every time the page opens. It waits until the list has made the bar and the
         // page has slid in, since the bar would start out full otherwise.
@@ -92,10 +92,10 @@ struct StatisticsView: View {
         let key = SaveKey.current
         return VStack(alignment: .leading, spacing: 2) {
             HStack(spacing: 4) {
-                Text("Save Key")
+                Text("Save Key".translated)
                 InfoButton(
-                    title: "Save Key",
-                    info: "Your save key saves your current data and constantly updates. We recommend keeping this safe."
+                    title: "Save Key".translated,
+                    info: "Your save key saves your current data and constantly updates. We recommend keeping this safe.".translated
                 )
             }
             // Lines of the same length. Copying gives it in one piece.

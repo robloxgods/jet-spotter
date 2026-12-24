@@ -6,7 +6,7 @@ struct HomeMessage: View {
     @State private var today = Date.now
 
     var body: some View {
-        Text(Self.message(on: today))
+        Text(Self.message(on: today).translated)
             .font(.footnote)
             .foregroundStyle(.secondary)
             .multilineTextAlignment(.center)

@@ -40,7 +40,7 @@ struct ImpostorSpotView: View {
         }
         .answerBar(for: .impostor(game))
         .background(Color(.systemBackground))
-        .navigationTitle("\(ImpostorMode.gameTitle): \(game.mode.title)")
+        .navigationTitle("%@: %@".translated(with: ImpostorMode.gameTitle, game.mode.title))
         .navigationBarTitleDisplayMode(.inline)
     }
 
@@ -101,8 +101,8 @@ struct ImpostorSpotView: View {
             Text(title)
                 .font(.headline)
             Group {
-                Text(game.isAnswered ? "Impostor: \(game.round.impostor.typeName)" : "Two of these planes are the same type.")
-                Text(game.isAnswered ? "The other two: \(game.round.other.typeName)" : "\(allowsZoom ? "Select" : "Tap") the one that isn't!")
+                Text(game.isAnswered ? "Impostor: %@".translated(with: game.round.impostor.typeName) : "Two of these planes are the same type.".translated)
+                Text(game.isAnswered ? "The other two: %@".translated(with: game.round.other.typeName) : hint)
             }
             .font(.subheadline)
             .foregroundStyle(.secondary)
@@ -114,13 +114,17 @@ struct ImpostorSpotView: View {
         .onGeometryChange(for: CGFloat.self, of: \.size.height) { textHeight = $0 }
     }
 
+    private var hint: String {
+        allowsZoom ? "Select the one that isn't!".translated : "Tap the one that isn't!".translated
+    }
+
     private var title: String {
         guard game.isAnswered else { return ImpostorMode.question }
-        return game.isCorrect ? "Correct! You found the Impostor!" : "Wrong, that wasn't the Impostor"
+        return game.isCorrect ? "Correct! You found the Impostor!".translated : "Wrong, that wasn't the Impostor".translated
     }
 
     private var nextButton: some View {
-        Button("Next Question") {
+        Button("Next Question".translated) {
             Haptics.play(.nextAircraft)
             game.nextRound()
         }
@@ -133,8 +137,8 @@ struct ImpostorSpotView: View {
 private extension Aircraft {
     /// Without the sub-variant, since the two that belong together can have different ones.
     var typeName: String {
-        // "ATR 72" already starts with its manufacturer.
-        variant.hasPrefix("\(manufacturer) ") ? variant : "\(manufacturer) \(variant)"
+        // The variant "ATR 72" already starts with its manufacturer.
+        Self.title(of: variant.hasPrefix("\(manufacturer) ") ? variant : "\(manufacturer) \(variant)", by: manufacturer)
     }
 }
 
@@ -166,12 +170,13 @@ private struct PlanePhoto: View {
     @Environment(AppNavigation.self) private var navigation: AppNavigation?
 
     private var color: Color { mark?.color ?? .clear }
+    private var title: String { "Plane %@".translated(with: "\(number)") }
 
     var body: some View {
         Button {
             if allowsZoom {
                 Haptics.play(.press)
-                navigation?.showInFullScreen(ZoomablePhoto(name: plane.photoName, label: "Plane \(number)"))
+                navigation?.showInFullScreen(ZoomablePhoto(name: plane.photoName, label: title))
             } else {
                 pick()
             }
@@ -188,7 +193,7 @@ private struct PlanePhoto: View {
         }
         .buttonStyle(PressableCardStyle())
         .allowsHitTesting(mark == nil || allowsZoom)
-        .accessibilityLabel("Plane \(number)")
+        .accessibilityLabel(title)
         .accessibilityValue(result)
         .overlay(alignment: .bottomTrailing) {
             if mark != nil {
@@ -208,7 +213,7 @@ private struct PlanePhoto: View {
 
     private var selectButton: some View {
         Button(action: pick) {
-            Text("Select")
+            Text("Select".translated)
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(.white)
                 .padding(.horizontal, 14)
@@ -218,7 +223,7 @@ private struct PlanePhoto: View {
                 .contentShape(.rect)
         }
         .buttonStyle(PressableCardStyle())
-        .accessibilityLabel("Select plane \(number)")
+        .accessibilityLabel("Select plane %@".translated(with: "\(number)"))
     }
 
     @ViewBuilder
@@ -236,9 +241,9 @@ private struct PlanePhoto: View {
 
     private var result: String {
         switch mark {
-        case .right: "The Impostor, \(plane.image.name)"
-        case .wrong: "Wrong, \(plane.image.name)"
-        case .some(.none): plane.image.name
+        case .right: "The Impostor, %@".translated(with: plane.title)
+        case .wrong: "Wrong, %@".translated(with: plane.title)
+        case .some(.none): plane.title
         case nil: ""
         }
     }

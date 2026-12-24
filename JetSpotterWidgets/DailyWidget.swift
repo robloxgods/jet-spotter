@@ -20,7 +20,7 @@ struct DailyWidget: Widget {
                 .widgetBackground()
         }
         .configurationDisplayName(challenge.title)
-        .description("The time until the next challenge, and whether you completed this one.")
+        .description("The time until the next challenge, and whether you completed this one.".translated)
         .supportedFamilies([.systemMedium])
         .contentMarginsDisabled()
     }
@@ -70,13 +70,13 @@ private struct DailyWidgetView: View {
                 WidgetPhoto(photo: entry.photo)
                     .frame(width: space.size.width * 0.48)
                 VStack(alignment: .leading, spacing: 0) {
-                    Text("Daily Challenge")
+                    Text("Daily Challenge".translated)
                         .font(.headline)
-                    Text(entry.challenge.kind == .jets ? "Jet Airliner" : "Turboprop")
+                    Text(entry.challenge.kind == .jets ? "Jet Airliner".translated : "Turboprop".translated)
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                     Spacer(minLength: 4)
-                    Text("Next one in")
+                    Text("Next one in".translated)
                         .font(.caption)
                         .foregroundStyle(.secondary)
                     Text(timerInterval: entry.date...DailyChallenge.end(of: entry.challenge.day), countsDown: true)
@@ -100,16 +100,16 @@ private struct DailyWidgetView: View {
     private var result: some View {
         switch entry.result {
         case .completed:
-            Label("Completed", systemImage: "checkmark.circle.fill")
+            Label("Completed".translated, systemImage: "checkmark.circle.fill")
                 .foregroundStyle(.green)
         case .outOfGuesses:
-            Label("Out of guesses", systemImage: "xmark.circle.fill")
+            Label("Out of guesses".translated, systemImage: "xmark.circle.fill")
                 .foregroundStyle(.red)
         case .notCompleted:
-            Label("Not completed", systemImage: "circle")
+            Label("Not completed".translated, systemImage: "circle")
                 .foregroundStyle(.secondary)
         case nil:
-            Label("Tap to play", systemImage: "play.circle.fill")
+            Label("Tap to play".translated, systemImage: "play.circle.fill")
                 .foregroundStyle(.blue)
         }
     }

@@ -3,16 +3,22 @@ import SwiftUI
 /// Everything that can be found on the Settings page.
 private enum SettingsItem: Hashable {
     case theme, textSize, appIcon
+    case language, manufacturerNames, airlineNames
     case restart, landscape, menuBarPosition, menuBarMemory, haptics, miles, imageZoom
     case page(SettingsPage)
     case restoreData, eraseData
     case reportIssue
 
-    var title: String {
+    var title: String { englishTitle.translated }
+
+    var englishTitle: String {
         switch self {
         case .theme: "Theme"
         case .textSize: "Text Size"
         case .appIcon: "App Icon"
+        case .language: "Language"
+        case .manufacturerNames: "Translate Manufacturer Names"
+        case .airlineNames: "Translate Airline Names"
         case .restart: "Restart on last page"
         case .landscape: "Unlock Landscape mode"
         case .menuBarPosition: "Menu Bar Position"
@@ -29,6 +35,7 @@ private enum SettingsItem: Hashable {
 }
 
 private struct SettingsGroup: Identifiable {
+    /// In English.
     let title: String
     let items: [SettingsItem]
 
@@ -41,7 +48,8 @@ private struct SettingsGroup: Identifiable {
             SettingsGroup(title: "Appearance", items: [.theme, .textSize, .appIcon]),
             SettingsGroup(
                 title: "Options",
-                items: [.restart] + (isPhone ? [.landscape, .menuBarPosition, .menuBarMemory, .haptics] : []) + [.miles, .imageZoom]
+                items: [.language, .manufacturerNames, .airlineNames, .restart]
+                    + (isPhone ? [.landscape, .menuBarPosition, .menuBarMemory, .haptics] : []) + [.miles, .imageZoom]
             ),
             SettingsGroup(title: "Information", items: SettingsPage.information.map(SettingsItem.page)),
             SettingsGroup(title: "Data management", items: [.restoreData, .eraseData]),
@@ -53,10 +61,14 @@ private struct SettingsGroup: Identifiable {
     }
 
     /// Only the groups and items that match. The name of a group finds everything in it.
+    /// The English names work in every language.
     static func matching(_ search: String) -> [SettingsGroup] {
         all.compactMap { group in
-            if group.title.matches(search: search) { return group }
-            let items = group.items.filter { $0.title.matches(search: search) }
+            let isFound = { (title: String) in
+                title.translated.matches(search: search) || title.matches(search: search)
+            }
+            if isFound(group.title) { return group }
+            let items = group.items.filter { isFound($0.englishTitle) }
             return items.isEmpty ? nil : SettingsGroup(title: group.title, items: items)
         }
     }
@@ -66,6 +78,9 @@ struct SettingsView: View {
     @Environment(AppNavigation.self) private var navigation
     @AppStorage(AppTheme.storageKey) private var theme: AppTheme = .system
     @AppStorage(TextSize.storageKey) private var textSize: TextSize = .normal
+    @AppStorage(AppLanguage.storageKey) private var language: AppLanguage = .device
+    @AppStorage(Localizer.manufacturersKey) private var translatesManufacturers = false
+    @AppStorage(Localizer.airlinesKey) private var translatesAirlines = false
     @AppStorage(AppNavigation.restartKey) private var restartsOnLastPage = false
     @AppStorage(Orientation.storageKey) private var unlocksLandscape = false
     @AppStorage(MenuBarPosition.storageKey) private var menuBarPosition: MenuBarPosition = .middle
@@ -84,24 +99,19 @@ struct SettingsView: View {
         NavigationStack(path: $navigation.settingsPath) {
             Form {
                 Section {
-                    SearchBox(prompt: "Search Settings", search: $search)
+                    SearchBox(prompt: "Search Settings".translated, search: $search)
                         .listRowInsets(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
                 }
                 ForEach(groups) { group in
-                    Section(group.title) {
+                    Section(group.title.translated) {
                         ForEach(group.items, id: \.self) { row(for: $0) }
                     }
                 }
-                if groups.isEmpty {
-                    Text("No results")
-                        .foregroundStyle(.secondary)
-                        .frame(maxWidth: .infinity)
-                        .listRowBackground(Color.clear)
-                }
+                if groups.isEmpty { NoSearchResults() }
             }
             .scrollDismissesKeyboard(.immediately)
             .clearOfLandscapeMenu()
-            .navigationTitle("Settings")
+            .navigationTitle(AppTab.settings.title)
             .onChange(of: unlocksLandscape) { Orientation.update() }
             .onChange(of: menuBarPosition) { Haptics.play(.selection) }
             .navigationDestination(for: AppPage.self, destination: \.view)
@@ -131,7 +141,7 @@ struct SettingsView: View {
                 Text(item.title)
                 Picker(item.title, selection: $theme) {
                     ForEach(AppTheme.allCases) { theme in
-                        Text(theme.rawValue).tag(theme)
+                        Text(theme.title).tag(theme)
                     }
                 }
                 .pickerStyle(.segmented)
@@ -154,16 +164,30 @@ struct SettingsView: View {
                 AppIconPicker()
             }
             .padding(.vertical, 4)
+        case .language:
+            LanguageOption(title: item.title, language: $language)
+        case .manufacturerNames:
+            OptionSwitch(
+                title: item.title,
+                info: "Includes translation of names of manufacturers. The English name will be displayed if the manufacturer does not have a name in the selected language.".translated,
+                isOn: $translatesManufacturers
+            )
+        case .airlineNames:
+            OptionSwitch(
+                title: item.title,
+                info: "Translates airline names to the chosen language. WARNING: This may significantly affect gameplay and is not recommended!".translated,
+                isOn: $translatesAirlines
+            )
         case .restart:
             OptionSwitch(
                 title: item.title,
-                info: "Opens the app to where you left off instead of on the home page when you re-open it after closing.",
+                info: "Opens the app to where you left off instead of on the home page when you re-open it after closing.".translated,
                 isOn: $restartsOnLastPage
             )
         case .landscape:
             OptionSwitch(
                 title: item.title,
-                info: "Allows Landscape orientation on iPhone. May cause formatting issues",
+                info: "Allows Landscape orientation on iPhone. May cause formatting issues".translated,
                 isOn: $unlocksLandscape
             )
         case .menuBarPosition:
@@ -171,7 +195,7 @@ struct SettingsView: View {
         case .menuBarMemory:
             OptionSwitch(
                 title: item.title,
-                info: "Remembers if you hid the menu bar in Landscape mode. When this is off, the menu bar comes back after you close the app.",
+                info: "Remembers if you hid the menu bar in Landscape mode. When this is off, the menu bar comes back after you close the app.".translated,
                 isOn: $remembersMenuBar,
                 isEnabled: unlocksLandscape
             )
@@ -180,13 +204,13 @@ struct SettingsView: View {
         case .miles:
             OptionSwitch(
                 title: item.title,
-                info: "Shows the distance of your guesses in the airport guessing games in miles instead of kilometers.",
+                info: "Shows the distance of your guesses in the airport guessing games in miles instead of kilometers.".translated,
                 isOn: $usesMiles
             )
         case .imageZoom:
             OptionSwitch(
                 title: item.title,
-                info: "Allows you to zoom into certain images. May provide an advantage, which is why this is off by default.",
+                info: "Allows you to zoom into certain images. May provide an advantage, which is why this is off by default.".translated,
                 isOn: $allowsImageZoom
             )
         case .page(let page):
@@ -257,11 +281,44 @@ private struct OptionSwitch: View {
     }
 }
 
+private struct LanguageOption: View {
+    let title: String
+    @Binding var language: AppLanguage
+
+    var body: some View {
+        HStack(spacing: 4) {
+            Text(title)
+                .accessibilityHidden(true)
+            if language == .device, AppLanguage.ofDevice == nil {
+                InfoButton(
+                    title: title,
+                    info: "JetSpotter is not available in your device's language, so it has defaulted to English.".translated
+                )
+            }
+            Spacer(minLength: 0)
+            Picker(title, selection: $language) {
+                ForEach(AppLanguage.allCases) { language in
+                    Text(language.title).tag(language)
+                }
+            }
+            .pickerStyle(.menu)
+            .labelsHidden()
+        }
+        .frame(minHeight: 36)
+    }
+}
+
 /// Moves the menu bar in landscape. Grayed out while landscape is locked.
 private struct MenuBarPositionOption: View {
     let title: String
     @Binding var position: MenuBarPosition
     let isEnabled: Bool
+    @Environment(\.layoutDirection) private var layoutDirection
+
+    /// Keeps Left on the left, also in languages that are read from right to left.
+    private var positions: [MenuBarPosition] {
+        layoutDirection == .rightToLeft ? MenuBarPosition.allCases.reversed() : MenuBarPosition.allCases
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
@@ -270,12 +327,12 @@ private struct MenuBarPositionOption: View {
                     .accessibilityHidden(true)
                 InfoButton(
                     title: title,
-                    info: "This setting only changes the menu bar position in Landscape mode"
+                    info: "This setting only changes the menu bar position in Landscape mode".translated
                 )
             }
             Picker(title, selection: $position) {
-                ForEach(MenuBarPosition.allCases) { position in
-                    Text(position.rawValue).tag(position)
+                ForEach(positions) { position in
+                    Text(position.title).tag(position)
                 }
             }
             .pickerStyle(.segmented)
@@ -302,7 +359,7 @@ struct InfoButton: View {
                 .contentShape(.rect)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("About \(title)")
+        .accessibilityLabel("About %@".translated(with: title))
         .popover(isPresented: $isShowingInfo) {
             Text(info)
                 .font(.subheadline)

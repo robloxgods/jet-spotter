@@ -30,10 +30,10 @@ struct LevelBar: View {
     var body: some View {
         VStack(spacing: 8) {
             HStack {
-                Text("Level \(level.number)")
+                Text("Level %@".translated(with: "\(level.number)"))
                     .font(.headline)
                 Spacer()
-                Text("\(level.xp.formatted()) / \(level.neededXP.formatted()) XP")
+                Text("\(level.xp.text) / \(level.neededXP.text) XP".leftToRight)
                     .font(.subheadline)
                     .monospacedDigit()
                     .foregroundStyle(.secondary)

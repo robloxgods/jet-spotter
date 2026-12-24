@@ -116,7 +116,7 @@ struct GuessingGameView: View {
     @ViewBuilder
     private var mainButton: some View {
         if game.outcome == .playing {
-            Button("Guess (\(game.guessesLeft) left)") {
+            Button("Guess (%@ left)".translated(with: "\(game.guessesLeft)")) {
                 if game.challenge != nil, Connection.shared.isOffline == true {
                     isShowingNoConnection = true
                 } else {
@@ -126,7 +126,7 @@ struct GuessingGameView: View {
             .buttonStyle(GameButtonStyle())
             .noConnectionPopup(isPresented: $isShowingNoConnection)
         } else if game.challenge != nil {
-            Text("The next Daily Challenge starts at midnight UTC.")
+            Text("The next Daily Challenge starts at midnight UTC.".translated)
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -134,7 +134,7 @@ struct GuessingGameView: View {
                 .padding(.vertical, 8)
         } else {
             // Not animated, so the new photo is never seen zooming in from its full view.
-            Button("Next Aircraft") {
+            Button("Next Aircraft".translated) {
                 Haptics.play(.nextAircraft)
                 game.nextRound()
                 scrollPosition.scrollTo(edge: .top)
@@ -156,10 +156,12 @@ private struct MysteryPhoto: View {
                 .resizable()
                 .aspectRatio(contentMode: .fit)
                 .scaleEffect(zoom, anchor: aircraft.zoomCenter)
+                // The spot is never mirrored.
+                .environment(\.layoutDirection, .leftToRight)
                 .clipShape(.rect(cornerRadius: 16))
-                .opensFullScreen(ZoomablePhoto(name: aircraft.photoName, label: "Aircraft to guess", visiblePart: visiblePart))
+                .opensFullScreen(ZoomablePhoto(name: aircraft.photoName, label: "Aircraft to guess".translated, visiblePart: visiblePart))
                 .frame(maxWidth: .infinity, maxHeight: 420)
-                .accessibilityLabel("Aircraft to guess")
+                .accessibilityLabel("Aircraft to guess".translated)
         }
     }
 
@@ -186,6 +188,7 @@ private extension Aircraft {
         case 140, 145, 207: UnitPoint(x: 0.5, y: 0.67)
         case 172: UnitPoint(x: 0.5, y: 0.58)
         case 206: UnitPoint(x: 0.56, y: 0.62)
+        case 323: UnitPoint(x: 0.4, y: 0.725)
         default: .center
         }
     }
@@ -199,10 +202,10 @@ private struct RoundResult: View {
 
     private var title: String {
         switch (game.outcome, game.guessesLeft) {
-        case (.won, 0): "Correct on your last guess!"
-        case (.won, 1): "Correct with 1 guess left!"
-        case (.won, let left): "Correct with \(left) guesses left!"
-        default: "Out of guesses"
+        case (.won, 0): "Correct on your last guess!".translated
+        case (.won, 1): "Correct with 1 guess left!".translated
+        case (.won, let left): "Correct with %@ guesses left!".translated(with: "\(left)")
+        default: "Out of guesses".translated
         }
     }
 
@@ -211,7 +214,7 @@ private struct RoundResult: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
                     .font(.headline)
-                Text([aircraft.image.name, aircraft.airline].filter { !$0.isEmpty }.joined(separator: ", "))
+                Text(aircraft.titleWithAirline)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
@@ -251,8 +254,10 @@ private struct GuessBox: View {
     let field: GuessField
     let box: GuessingGame.Box
 
+    private var text: String { box.text.isEmpty ? "" : field.title(of: box.text) }
+
     var body: some View {
-        Text(box.text)
+        Text(text)
             .font(.subheadline.weight(.medium))
             .multilineTextAlignment(.center)
             .lineLimit(3)
@@ -266,7 +271,7 @@ private struct GuessBox: View {
                 RoundedRectangle(cornerRadius: 8).strokeBorder(border, lineWidth: 2)
             }
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(box.color == .empty ? "Empty" : "\(field.rawValue): \(box.text), \(meaning)")
+            .accessibilityLabel(box.color == .empty ? "Empty".translated : "\(field.title): \([text, meaning].joinedName)")
     }
 
     private var background: Color {
@@ -299,10 +304,10 @@ private struct GuessBox: View {
     private var meaning: String {
         switch box.color {
         case .empty: ""
-        case .correct: "correct"
-        case .wrong: "wrong"
-        case .foundEarlier: "the answer, guessed right earlier"
-        case .neverFound: "the answer, never guessed right"
+        case .correct: "correct".translated
+        case .wrong: "wrong".translated
+        case .foundEarlier: "the answer, guessed right earlier".translated
+        case .neverFound: "the answer, never guessed right".translated
         }
     }
 }

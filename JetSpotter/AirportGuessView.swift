@@ -22,12 +22,12 @@ struct AirportGuessView: View {
         .navigationBarTitleDisplayMode(.inline)
         .popup(isPresented: $isConfirmingSkip) { close in
             PopupText(
-                title: "Are you sure",
-                details: "Skipping this question will erase all progress in this airport guess!"
+                title: "Are you sure".translated,
+                details: "Skipping this question will erase all progress in this airport guess!".translated
             )
             HStack(spacing: 10) {
-                PopupButton("Cancel", .white, action: close)
-                PopupButton("Confirm", .red) {
+                PopupButton("Cancel".translated, .white, action: close)
+                PopupButton("Confirm".translated, .red) {
                     close()
                     withAnimation(.smooth) { game.skip() }
                 }
@@ -76,9 +76,9 @@ struct AirportGuessView: View {
             .resizable()
             .aspectRatio(contentMode: .fit)
             .clipShape(.rect(cornerRadius: 16))
-            .opensFullScreen(ZoomablePhoto(name: game.airport.photoName(for: game.mode), label: "Airport to guess"))
+            .opensFullScreen(ZoomablePhoto(name: game.airport.photoName(for: game.mode), label: "Airport to guess".translated))
             .frame(maxWidth: .infinity, maxHeight: 420)
-            .accessibilityLabel("Airport to guess")
+            .accessibilityLabel("Airport to guess".translated)
             .id(game.airport.id)
     }
 
@@ -97,7 +97,7 @@ struct AirportGuessView: View {
                 game.select(airport)
             }
             HStack(spacing: 10) {
-                Button("Guess", action: guess)
+                Button("Guess".translated, action: guess)
                     .buttonStyle(GameButtonStyle())
                     .disabled(!game.canGuess)
                 Button {
@@ -108,10 +108,10 @@ struct AirportGuessView: View {
                 }
                 .buttonStyle(GameButtonStyle(color: Color(.systemGray)))
                 .frame(width: 76)
-                .accessibilityLabel("Skip")
+                .accessibilityLabel("Skip".translated)
             }
         } else {
-            Button("Next Airport") {
+            Button("Next Airport".translated) {
                 Haptics.play(.nextAircraft)
                 game.nextRound()
                 scrollPosition.scrollTo(edge: .top)
@@ -137,20 +137,23 @@ private struct AirportMenu: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text("Airport")
+            Text("Airport".translated)
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(.secondary)
             Button {
                 Haptics.play(.press)
                 isOpen = true
             } label: {
-                MenuBox(text: selection?.nameAndCode ?? "Choose an airport", symbol: "chevron.down")
+                MenuBox(text: selection?.titleAndCode ?? "Choose an airport".translated, symbol: "chevron.down")
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Airport")
-            .accessibilityValue(selection?.nameAndCode ?? "None chosen")
+            .accessibilityLabel("Airport".translated)
+            .accessibilityValue(selection?.titleAndCode ?? "None chosen".translated)
             .popover(isPresented: $isOpen) {
-                OptionList(options: options.map(\.nameAndCode), selection: selection?.nameAndCode ?? "") { name in
+                OptionList(
+                    options: options.map { MenuOption(id: $0.nameAndCode, title: $0.titleAndCode) },
+                    selection: selection?.nameAndCode ?? ""
+                ) { name in
                     if let airport = options.first(where: { $0.nameAndCode == name }) { pick(airport) }
                     isOpen = false
                 }
@@ -171,16 +174,16 @@ private struct AirportResult: View {
 
     private var title: String {
         switch (game.outcome, game.guesses.count) {
-        case (.skipped, _): "Skipped"
-        case (_, 1): "Correct! It took you 1 guess"
-        case (_, let count): "Correct! It took you \(count) guesses"
+        case (.skipped, _): "Skipped".translated
+        case (_, 1): "Correct! It took you 1 guess".translated
+        case (_, let count): "Correct! It took you %@ guesses".translated(with: "\(count)")
         }
     }
 
     private var place: String {
         // Some places have the same city and country, such as Singapore.
         let names = airport.city == airport.country ? [airport.city] : [airport.city, airport.country]
-        return "\(names.joined(separator: ", ")) (\(airport.iata))"
+        return "\(names.map(\.placeName).joinedName) (\(airport.iata))"
     }
 
     var body: some View {
@@ -189,7 +192,7 @@ private struct AirportResult: View {
                 Text(title)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
-                Text(airport.location)
+                Text(airport.location.placeName)
                     .font(.headline)
                 Text(place)
                     .font(.subheadline)
@@ -217,7 +220,7 @@ private struct AirportGuessList: View {
     var body: some View {
         if game.outcome != .skipped {
             VStack(alignment: .leading, spacing: 8) {
-                Text("Guesses: \(game.guesses.count)")
+                Text("Guesses: %@".translated(with: "\(game.guesses.count)"))
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.secondary)
                     .monospacedDigit()
@@ -242,7 +245,7 @@ private struct AirportGuessRow: View {
         let kilometers = guess.kilometers(to: answer)
         let color = isCorrect ? DistanceColor.correct : DistanceColor(kilometers: kilometers)
         HStack(spacing: 8) {
-            Text(guess.nameAndCode)
+            Text(guess.titleAndCode)
                 .font(.subheadline.weight(.medium))
                 .lineLimit(2)
                 .minimumScaleFactor(0.6)
@@ -273,8 +276,10 @@ private struct AirportGuessRow: View {
     }
 
     private func description(for kilometers: Double) -> String {
-        if isCorrect { return "\(guess.nameAndCode), correct" }
-        return "\(guess.nameAndCode), \(unit.text(forKilometers: kilometers)) away, go \(guess.direction(to: answer))"
+        if isCorrect { return [guess.titleAndCode, "correct".translated].joinedName }
+        return "%@, %@ away, go %@".translated(
+            with: guess.titleAndCode, unit.text(forKilometers: kilometers), guess.direction(to: answer).title
+        )
     }
 }
 
@@ -310,8 +315,8 @@ enum DistanceUnit {
 
     func text(forKilometers kilometers: Double) -> String {
         switch self {
-        case .kilometers: "\(kilometers.rounded().formatted(.number.precision(.fractionLength(0)))) km"
-        case .miles: "\((kilometers / 1.609344).rounded().formatted(.number.precision(.fractionLength(0)))) mi"
+        case .kilometers: "%@ km".translated(with: kilometers.roundedText)
+        case .miles: "%@ mi".translated(with: (kilometers / 1.609344).roundedText)
         }
     }
 }

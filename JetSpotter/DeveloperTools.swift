@@ -9,13 +9,13 @@ struct RequestSection: View {
     @State private var isShowingDisabled = false
 
     var body: some View {
-        Section("Other") {
+        Section("Other".translated) {
             HStack {
                 Button {
                     Haptics.play(.press)
                     isRequesting = true
                 } label: {
-                    Text("Request")
+                    Text("Request".translated)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .contentShape(.rect)
                 }
@@ -32,14 +32,14 @@ struct RequestSection: View {
                             .frame(width: 44, height: 30)
                             .contentShape(.rect)
                     }
-                    .accessibilityLabel("Turn off developer access")
+                    .accessibilityLabel("Turn off developer access".translated)
                 }
             }
             // Otherwise a tap anywhere in the row presses both.
             .buttonStyle(.borderless)
             .popup(isPresented: $isShowingDisabled) { close in
-                PopupText(title: "Success", details: "Developer access was disabled")
-                PopupButton("OK", .white, action: close)
+                PopupText(title: "Success".translated, details: "Developer access was disabled".translated)
+                PopupButton("OK".translated, .white, action: close)
             }
         }
     }
@@ -59,7 +59,9 @@ private struct RequestPopup: View {
 
     var body: some View {
         if isOffline {
-            NoConnectionMessage(action: "Using this feature") {
+            NoConnectionMessage(
+                details: "Using this feature requires an internet connection. Check your connection and try again.".translated
+            ) {
                 // Keeps a token that was already entered.
                 if token.isEmpty { close() } else { isOffline = false }
             }
@@ -72,19 +74,19 @@ private struct RequestPopup: View {
     private var steps: some View {
         switch step {
         case .enterToken:
-            PopupText(title: "Request", details: "Enter request token here")
-            PopupCodeField(prompt: "Token", code: $token, isTyping: $isTyping)
+            PopupText(title: "Request".translated, details: "Enter request token here".translated)
+            PopupCodeField(prompt: "Token".translated, code: $token, isTyping: $isTyping)
             HStack(spacing: 10) {
-                PopupButton("Cancel", .white, action: close)
-                PopupButton("Continue", .blue, action: checkToken)
+                PopupButton("Cancel".translated, .white, action: close)
+                PopupButton("Continue".translated, .blue, action: checkToken)
                     .disabled(token.isEmpty)
             }
         case .granted:
-            PopupText(title: "Success", details: "Developer access granted")
-            PopupButton("OK", .white, action: close)
+            PopupText(title: "Success".translated, details: "Developer access granted".translated)
+            PopupButton("OK".translated, .white, action: close)
         case .denied:
-            PopupText(title: "Error", details: "Nothing was found!")
-            PopupButton("OK", .white, action: close)
+            PopupText(title: "Error".translated, details: "Nothing was found!".translated)
+            PopupButton("OK".translated, .white, action: close)
         }
     }
 
@@ -108,7 +110,7 @@ struct EditButton: View {
 
     var body: some View {
         if DeveloperAccess.shared.isOn {
-            Button("Edit \(title)", systemImage: "pencil") {
+            Button("Edit %@".translated(with: title), systemImage: "pencil") {
                 Haptics.play(.press)
                 isEditing = true
             }
@@ -131,7 +133,7 @@ private struct EditPopup: View {
     private var isTooHigh: Bool { !text.isEmpty && (value ?? .max) > number.highest }
 
     var body: some View {
-        PopupText(title: title, details: "Enter a new number.")
+        PopupText(title: title, details: "Enter a new number.".translated)
         VStack(alignment: .leading, spacing: 6) {
             TextField(String(current), text: $text)
                 .font(.title3.monospacedDigit())
@@ -145,7 +147,7 @@ private struct EditPopup: View {
                 // That keyboard also has other characters.
                 .onChange(of: text) { text = text.filter { "0"..."9" ~= $0 } }
             if isTooHigh {
-                Text("The highest number is \(number.highest.formatted()).")
+                Text("The highest number is %@.".translated(with: number.highest.text))
                     .font(.footnote)
                     .foregroundStyle(.red)
                     .fixedSize(horizontal: false, vertical: true)
@@ -153,8 +155,8 @@ private struct EditPopup: View {
         }
         .onAppear { isTyping = true }
         HStack(spacing: 10) {
-            PopupButton("Cancel", .white, action: close)
-            PopupButton("Save", .blue) {
+            PopupButton("Cancel".translated, .white, action: close)
+            PopupButton("Save".translated, .blue) {
                 if let value { Statistics.shared.set(number, to: value) }
                 close()
             }
@@ -253,7 +255,7 @@ private struct AnswerBar: View {
         if access.isOn {
             let isShown = access.shownAnswer == puzzle.id
             HStack(spacing: 12) {
-                Button(isShown ? "Hide Answer" : "Show Answer", systemImage: isShown ? "eye.slash" : "eye") {
+                Button(isShown ? "Hide Answer".translated : "Show Answer".translated, systemImage: isShown ? "eye.slash" : "eye") {
                     Haptics.play(.press)
                     access.shownAnswer = isShown ? nil : puzzle.id
                 }
@@ -288,11 +290,13 @@ private extension Puzzle {
     var answer: String {
         switch self {
         case .aircraft(let game):
-            game.fields.map { $0.answer(for: game.aircraft) ?? GuessField.none }.joined(separator: ", ")
+            game.fields.map { $0.title(of: $0.answer(for: game.aircraft) ?? GuessField.none) }.joinedName
         case .airport(let game):
-            game.airport.nameAndCode
+            game.airport.titleAndCode
         case .impostor(let game):
-            "Plane \((game.round.planes.firstIndex { $0.id == game.round.impostor.id } ?? 0) + 1), the \(game.round.impostor.image.name)"
+            "Plane %@, the %@".translated(
+                with: "\((game.round.planes.firstIndex { $0.id == game.round.impostor.id } ?? 0) + 1)", game.round.impostor.title
+            )
         }
     }
 }

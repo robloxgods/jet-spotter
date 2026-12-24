@@ -7,7 +7,7 @@ struct HomeView: View {
     var body: some View {
         NavigationStack(path: $path) {
             BannerPage(
-                name: "Home",
+                name: AppTab.home.title,
                 photo: "MenuHome",
                 details: AppTab.home.details
             ) {
@@ -32,32 +32,32 @@ private struct HomeButtons: View {
         VStack(spacing: 20) {
             HomeButton(
                 photo: "Jet, Boeing 767-300ER, Boeing, 767, -300ER, Austrian Airlines",
-                title: "Daily Challenge",
-                details: "Play the daily challenge! One jet airliner, and one turboprop a day, resets at midnight UTC"
+                title: "Daily Challenge".translated,
+                details: "Play the daily challenge! One jet airliner, and one turboprop a day, resets at midnight UTC".translated
             ) { navigation.open(.daily) }
 
             DropDownSection(
                 photo: "Jet, Boeing 777-200, Boeing, 777, -200, All Nippon Airways",
-                title: "Unlimited Mode",
-                details: "Play challenges with no limit!"
+                title: "Unlimited Mode".translated,
+                details: "Play challenges with no limit!".translated
             ) {
                 HomeButton(
                     photo: "Jet, Airbus A340-300, Airbus, A340, -300, Lufthansa",
-                    title: "Jet Airliner Guess",
-                    details: "Challenge your knowledge with Jet Airliners!"
+                    title: "Jet Airliner Guess".translated,
+                    details: "Challenge your knowledge with Jet Airliners!".translated
                 ) { navigation.openUnlimited(at: .jets) }
 
                 HomeButton(
                     photo: "MenuHomeTurboprop",
-                    title: "Turboprop Guess",
-                    details: "Challenge your knowledge with Turboprops!"
+                    title: "Turboprop Guess".translated,
+                    details: "Challenge your knowledge with Turboprops!".translated
                 ) { navigation.openUnlimited(at: .turboprops) }
             }
 
             HomeButton(
                 photo: "Jet, Boeing 707-420, Boeing, 707, -420, BOAC",
-                title: "Airport Guess",
-                details: "Go beyond planes! Guess airports!"
+                title: "Airport Guess".translated,
+                details: "Go beyond planes! Guess airports!".translated
             ) { navigation.openMinigames(at: .airports) }
 
             HomeButton(
@@ -68,14 +68,14 @@ private struct HomeButtons: View {
 
             HomeButton(
                 photo: "Jet, Airbus A319, Airbus, A319, none, easyJet",
-                title: "How to Play",
-                details: "Take a quick tutorial on how to play!"
+                title: "How to Play".translated,
+                details: "Take a quick tutorial on how to play!".translated
             ) { navigation.openTutorial() }
 
             HomeButton(
                 photo: "Jet, McDonnell Douglas DC-9-30, McDonnell Douglas, DC-9, -30, Air Canada",
-                title: "Settings",
-                details: "Configure settings and appearance!"
+                title: AppTab.settings.title,
+                details: "Configure settings and appearance!".translated
             ) { navigation.open(.settings) }
         }
     }

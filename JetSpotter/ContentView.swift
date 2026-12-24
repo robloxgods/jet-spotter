@@ -34,6 +34,10 @@ extension AppPage {
     }
 }
 
+private extension EdgeInsets {
+    var mirrored: EdgeInsets { EdgeInsets(top: top, leading: trailing, bottom: bottom, trailing: leading) }
+}
+
 struct ContentView: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.verticalSizeClass) private var verticalSizeClass
@@ -42,16 +46,23 @@ struct ContentView: View {
     @Environment(\.dynamicTypeSize) private var deviceTextSize
     @Environment(\.scenePhase) private var scenePhase
     @Environment(SceneDelegate.self) private var sceneDelegate: SceneDelegate?
+    @AppStorage(AppLanguage.storageKey) private var language: AppLanguage = .device
+    @AppStorage(Localizer.manufacturersKey) private var translatesManufacturers = false
+    @AppStorage(Localizer.airlinesKey) private var translatesAirlines = false
     @AppStorage(MenuBarPosition.storageKey) private var menuBarPosition: MenuBarPosition = .middle
     @AppStorage(MenuBarHiding.storageKey) private var hidesMenuBar = false
     @State private var safeArea = EdgeInsets()
     @State private var navigation = AppNavigation()
     @State private var columnVisibility: NavigationSplitViewVisibility = .all
+    /// Changes after the window turned around for a language that is read the other way.
+    @State private var readingDirection = Localizer.shared.language.isRightToLeft
 
     // A narrow iPad window has no room for a sidebar, so it uses the bottom tabs.
     private var usesSidebar: Bool {
         UIDevice.current.userInterfaceIdiom == .pad && horizontalSizeClass == .regular
     }
+
+    private var isRightToLeft: Bool { Localizer.shared.language.isRightToLeft }
 
     private var isLandscapePhone: Bool {
         UIDevice.current.userInterfaceIdiom == .phone && verticalSizeClass == .compact
@@ -70,9 +81,12 @@ struct ContentView: View {
                 bottomTabs
             }
         }
+        // Without starting over, iOS leaves parts of the open pages mirrored.
+        .id(readingDirection)
         .environment(navigation)
         .dynamicTypeSize(textSize.applied(to: deviceTextSize))
         .environment(\.appTextSize, textSize.applied(to: deviceTextSize))
+        .environment(\.locale, Localizer.shared.locale)
         .showsFullScreenPhoto(of: navigation)
         .preferredColorScheme(theme.colorScheme)
         .onChange(of: navigation.openPage) {
@@ -86,6 +100,15 @@ struct ContentView: View {
         .onChange(of: canOpenWidgetRequest, initial: true) { openWidgetRequest() }
         .onChange(of: theme) { Haptics.play(.selection) }
         .onChange(of: textSize) { Haptics.play(.selection) }
+        .onChange(of: language) {
+            Haptics.play(.selection)
+            Localizer.shared.update()
+        }
+        .onChange(of: [translatesManufacturers, translatesAirlines]) { Localizer.shared.update() }
+        .onChange(of: isRightToLeft, initial: true) {
+            ReadingDirection.update()
+            readingDirection = isRightToLeft
+        }
     }
 
     /// Only a window that is on the screen opens it, since an iPad can have more than one.
@@ -113,10 +136,15 @@ struct ContentView: View {
         .onGeometryChange(for: EdgeInsets.self, of: \.safeAreaInsets) { safeArea = $0 }
         .overlay {
             if isLandscapePhone {
-                LandscapeMenu(position: menuBarPosition, safeArea: safeArea, isHidden: $hidesMenuBar)
+                LandscapeMenu(position: menuBarPosition, safeArea: sides, isHidden: $hidesMenuBar)
+                    // Left and right are the same in every language.
+                    .environment(\.layoutDirection, .leftToRight)
             }
         }
     }
+
+    /// The safe area with the left as the leading side, also when the language is read from right to left.
+    private var sides: EdgeInsets { isRightToLeft ? safeArea.mirrored : safeArea }
 
     /// The room for the menu bar on the left or right, and for its hide button on iPhones
     /// without an empty edge there.
@@ -125,11 +153,11 @@ struct ContentView: View {
         guard isLandscapePhone else { return space }
         let bar = menuBarPosition == .middle || hidesMenuBar ? 0 : LandscapeMenu.barWidth
         if menuBarPosition == .right {
-            space.trailing = max(LandscapeMenu.edgeWidth - safeArea.trailing, 0) + bar
+            space.trailing = max(LandscapeMenu.edgeWidth - sides.trailing, 0) + bar
         } else {
-            space.leading = max(LandscapeMenu.edgeWidth - safeArea.leading, 0) + bar
+            space.leading = max(LandscapeMenu.edgeWidth - sides.leading, 0) + bar
         }
-        return space
+        return isRightToLeft ? space.mirrored : space
     }
 
     private var sidebar: some View {

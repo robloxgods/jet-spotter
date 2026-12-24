@@ -6,28 +6,33 @@ struct LegalView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                Text("Last updated: \(document.updated)")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Last updated: %@".translated(with: document.updatedText))
+                    if Localizer.shared.language != .english {
+                        Text("This is a translation. If it differs from the English version, the English version applies.".translated)
+                    }
+                }
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
 
                 ForEach(document.sections, id: \.title) { section in
                     VStack(alignment: .leading, spacing: 6) {
-                        Text(section.title)
+                        Text(section.title.translated)
                             .font(.headline)
                             .accessibilityAddTraits(.isHeader)
-                        Text(section.text)
+                        Text(section.text.translated)
                             .foregroundStyle(.secondary)
                     }
                 }
 
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("Contact")
+                    Text("Contact".translated)
                         .font(.headline)
                         .accessibilityAddTraits(.isHeader)
-                    Text("Questions about this page? Send an email or open an issue on GitHub.")
+                    Text("Questions about this page? Send an email or open an issue on GitHub.".translated)
                         .foregroundStyle(.secondary)
                     Link(Contact.email, destination: Contact.emailLink)
-                    Link("JetSpotter on GitHub", destination: Contact.githubLink)
+                    Link("JetSpotter on GitHub".translated, destination: Contact.githubLink)
                 }
             }
             .frame(maxWidth: 680, alignment: .leading)
@@ -35,22 +40,36 @@ struct LegalView: View {
             .frame(maxWidth: .infinity)
         }
         .background(Color(.systemBackground))
-        .navigationTitle(document.page.rawValue)
+        .navigationTitle(document.page.title)
         .navigationBarTitleDisplayMode(.inline)
     }
 }
 
 struct LegalDocument {
+    /// In English.
     struct Section {
         let title: String
         let text: String
     }
 
     let page: SettingsPage
-    let updated: String
+    /// The day of the last change, in UTC.
+    let updated: DateComponents
     let sections: [Section]
 
-    static let terms = LegalDocument(page: .terms, updated: "December 24, 2026", sections: [
+    var updatedText: String {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = .gmt
+        guard let date = calendar.date(from: updated) else { return "" }
+        let style = Date.FormatStyle(
+            date: .long, time: .omitted, locale: Localizer.shared.locale, calendar: calendar, timeZone: .gmt
+        )
+        return date.formatted(style)
+    }
+
+    private static let latestUpdate = DateComponents(year: 2026, month: 12, day: 24)
+
+    static let terms = LegalDocument(page: .terms, updated: latestUpdate, sections: [
         Section(
             title: "Using JetSpotter",
             text: "JetSpotter is a plane spotting guessing game for iPhone and iPad. By using the app, you agree to these terms. If you do not agree with them, please do not use the app."
@@ -96,19 +115,23 @@ struct LegalDocument {
             text: "As far as the law allows, we are not responsible for any loss or damage that comes from using the app. Nothing in these terms takes away rights that the law gives you."
         ),
         Section(
+            title: "Languages",
+            text: "The app is available in several languages. The translations, including the names of airports, manufacturers and airlines, may have mistakes or differ from the official names. If a translation of these terms or the Privacy Policy differs from the English version, the English version applies."
+        ),
+        Section(
             title: "Changes to these terms",
             text: "These terms may be updated along with the app. The date at the top shows the latest version. If you keep using the app after an update, the new terms apply."
         ),
     ])
 
-    static let privacy = LegalDocument(page: .privacy, updated: "December 24, 2026", sections: [
+    static let privacy = LegalDocument(page: .privacy, updated: latestUpdate, sections: [
         Section(
             title: "In short",
             text: "JetSpotter does not collect any personal information. There are no accounts, no ads, no analytics and no tracking."
         ),
         Section(
             title: "What is saved on your device",
-            text: "The app saves your theme, text size and app icon, your choices under Options in Settings, a random User ID, the last page you opened, your current round in each aircraft, airport and Impostor Spot mode, including your guesses and which photos you saw recently, and your statistics and JetSpotter Rating. This stays on your device and is not sent to us. It may be part of your own device backups. You can delete all of it in Settings with Erase all Data, or by deleting the app."
+            text: "The app saves your theme, text size and app icon, your choices under Options in Settings such as your language, a random User ID, the last page you opened, your current round in each aircraft, airport and Impostor Spot mode, including your guesses and which photos you saw recently, and your statistics and JetSpotter Rating. This stays on your device and is not sent to us. It may be part of your own device backups. You can delete all of it in Settings with Erase all Data, or by deleting the app."
         ),
         Section(
             title: "Widgets",
@@ -125,6 +148,14 @@ struct LegalDocument {
         Section(
             title: "Internet use",
             text: "The Daily Challenge, Restore Data and Request in Statistics require an internet connection, so the app asks your device whether it has one. It does not send anything to check this. The Unlimited modes and the Minigames, which are the Airport modes and Impostor Spot, work without the internet, since all images are part of the app. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option."
+        ),
+        Section(
+            title: "Language",
+            text: "The app looks at the language of your device so that it can use the same one. You can choose another one in Settings. All translations are part of the app, so nothing is sent anywhere to translate it. The widgets always use the language of your device."
+        ),
+        Section(
+            title: "Searching",
+            text: "What you type into a search box is only used on your device. It is not saved or sent to us."
         ),
         Section(
             title: "Location and device information",

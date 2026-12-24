@@ -9,12 +9,12 @@ struct AppInfoView: View {
 
     var body: some View {
         List {
-            Section("Application Information") {
-                row("Application Version", version)
-                row("Device Information", DeviceInfo.summary)
+            Section("Application Information".translated) {
+                row("Application Version".translated, version)
+                row("Device Information".translated, DeviceInfo.summary)
             }
 
-            Section("Developer Updates") {
+            Section("Developer Updates".translated) {
                 Button {
                     Haptics.play(.press)
                     openURL(Contact.repositoryLink)
@@ -33,7 +33,7 @@ struct AppInfoView: View {
                 .accessibilityAddTraits(.isLink)
             }
         }
-        .navigationTitle(SettingsPage.appInfo.rawValue)
+        .navigationTitle(SettingsPage.appInfo.title)
         .navigationBarTitleDisplayMode(.inline)
     }
 

@@ -19,7 +19,7 @@ extension View {
         contentShape(.rect)
             .overlay { CopyMenuArea(text: text) }
             .accessibilityElement(children: .combine)
-            .accessibilityAction(named: "Copy") { UIPasteboard.general.string = text }
+            .accessibilityAction(named: "Copy".translated) { UIPasteboard.general.string = text }
     }
 }
 
@@ -54,7 +54,7 @@ private final class CopyMenuView: UIView, UIEditMenuInteractionDelegate {
         suggestedActions: [UIMenuElement]
     ) -> UIMenu? {
         UIMenu(children: [
-            UIAction(title: "Copy") { [text] _ in
+            UIAction(title: "Copy".translated) { [text] _ in
                 UIPasteboard.general.string = text
                 Haptics.play(.press)
             },

@@ -10,7 +10,7 @@ struct DailyView: View {
         @Bindable var navigation = navigation
         NavigationStack(path: $navigation.dailyPath) {
             BannerPage(
-                name: "Daily",
+                name: AppTab.daily.title,
                 photo: "MenuDaily",
                 details: AppTab.daily.details
             ) {
@@ -89,10 +89,10 @@ private struct ChallengeButton: View {
         case .playing:
             EmptyView()
         case .won:
-            Label("Completed", systemImage: "checkmark.circle.fill")
+            Label("Completed".translated, systemImage: "checkmark.circle.fill")
                 .foregroundStyle(.green)
         case .lost:
-            Label("Out of guesses", systemImage: "xmark.circle.fill")
+            Label("Out of guesses".translated, systemImage: "xmark.circle.fill")
                 .foregroundStyle(.red)
         }
     }
@@ -109,7 +109,7 @@ private struct Countdown: View {
             let seconds = max(0, Int(DailyChallenge.end(of: current).timeIntervalSince(context.date).rounded(.up)))
             VStack(spacing: 10) {
                 VStack(spacing: 2) {
-                    Text("Time until next Daily Challenge")
+                    Text("Time until next Daily Challenge".translated)
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.secondary)
                     Text(String(format: "%02d:%02d:%02d", seconds / 3600, seconds / 60 % 60, seconds % 60))
@@ -118,7 +118,7 @@ private struct Countdown: View {
                 }
                 .accessibilityElement(children: .combine)
 
-                Label("Refreshes at midnight UTC", systemImage: "info.circle")
+                Label("Refreshes at midnight UTC".translated, systemImage: "info.circle")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .padding(.horizontal, 12)
