@@ -72,6 +72,10 @@ struct LegalDocument {
             text: "Airline, manufacturer and airport names, logos and liveries belong to their owners. They are only used to identify the aircraft and airports. JetSpotter is not connected to, sponsored by or approved by any airline, manufacturer or airport."
         ),
         Section(
+            title: "JetSpotter Rating",
+            text: "Your JetSpotter Rating, statistics and streaks are only for fun. They have no value and cannot be exchanged for anything."
+        ),
+        Section(
             title: "Messages on the Home page",
             text: "The short messages at the bottom of the Home page are jokes. Please do not take them as facts, promises or advice."
         ),
@@ -104,15 +108,19 @@ struct LegalDocument {
         ),
         Section(
             title: "What is saved on your device",
-            text: "The app saves your theme, text size and app icon, your choices under Options in Settings, a random User ID, the last page you opened, your current round in each aircraft and airport mode, including your guesses, and your statistics and score. This stays on your device and is not sent to us. It may be part of your own device backups. You can delete all of it in Settings with Erase all Data, or by deleting the app."
+            text: "The app saves your theme, text size and app icon, your choices under Options in Settings, a random User ID, the last page you opened, your current round in each aircraft and airport mode, including your guesses, and your statistics and JetSpotter Rating. This stays on your device and is not sent to us. It may be part of your own device backups. You can delete all of it in Settings with Erase all Data, or by deleting the app."
         ),
         Section(
             title: "Save Key",
             text: "The Save Key in Statistics contains your statistics, your settings, the last page you opened and what you are currently guessing in each mode. It does not contain your User ID or your name. The app makes and reads it on your device, and it is not sent to us. Anyone you give it to can restore your data on their own device, so only share it if you want that."
         ),
         Section(
+            title: "Copying",
+            text: "When you copy your Save Key, User ID or our email address, it goes to your device's clipboard. If you use the same Apple Account on several devices, Apple may share the clipboard between them. The app only reads the clipboard when you choose to paste."
+        ),
+        Section(
             title: "Internet use",
-            text: "The Daily Challenge requires an internet connection. The Unlimited and Airport modes work without the internet, since all images are part of the app. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option."
+            text: "The Daily Challenge requires an internet connection, so the app asks your device whether it has one. The Unlimited and Airport modes work without the internet, since all images are part of the app. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option."
         ),
         Section(
             title: "Location and device information",

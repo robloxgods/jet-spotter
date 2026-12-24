@@ -22,11 +22,13 @@ final class Connection {
 }
 
 extension View {
-    func noConnectionAlert(isPresented: Binding<Bool>) -> some View {
-        alert("No Internet Connection", isPresented: isPresented) {
-            Button("OK", role: .cancel) {}
-        } message: {
-            Text("Playing the daily challenge requires an internet connection. Check your connection and try again.")
+    func noConnectionPopup(isPresented: Binding<Bool>) -> some View {
+        popup(isPresented: isPresented) { close in
+            PopupText(
+                title: "No Connection",
+                details: "Playing the daily challenge requires an internet connection. Check your connection and try again."
+            )
+            PopupButton("OK", .white, action: close)
         }
         .onChange(of: isPresented.wrappedValue) { _, isShown in
             if isShown { Haptics.play(.noConnection) }

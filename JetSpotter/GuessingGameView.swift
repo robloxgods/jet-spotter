@@ -123,7 +123,7 @@ struct GuessingGameView: View {
                 }
             }
             .buttonStyle(GameButtonStyle())
-            .noConnectionAlert(isPresented: $isShowingNoConnection)
+            .noConnectionPopup(isPresented: $isShowingNoConnection)
         } else if game.challenge != nil {
             Text("The next Daily Challenge starts at midnight UTC.")
                 .font(.subheadline)

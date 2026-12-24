@@ -26,7 +26,7 @@ struct DailyView: View {
             }
             .navigationDestination(for: AppPage.self, destination: \.view)
         }
-        .noConnectionAlert(isPresented: $isShowingNoConnection)
+        .noConnectionPopup(isPresented: $isShowingNoConnection)
         .onChange(of: Connection.shared.isOffline, initial: true) { checkReopenedPage() }
     }
 

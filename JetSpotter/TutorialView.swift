@@ -31,15 +31,40 @@ struct TutorialView: View {
                 }
             }
 
-            Section("Good to know") {
-                Text("If a variant has no sub-variants, that menu is grayed out.")
-                Text("Some aircraft have no airline. Pick \"None\" at the top of the airline menu for those.")
-                Text("Sub-variants that look almost the same are grouped together, like the 747 -100/-200/SR.")
-                Text("There are two Daily Challenges, a jet airliner and a turboprop. You guess the manufacturer, variant and airline. Everyone gets the same aircraft, and new ones start at midnight UTC.")
-                Text("Every win adds to your score. Harder modes and more guesses left give more points, and losing never takes any away.")
-                Text("Your round is saved in every mode, so you can leave and come back to it.")
+            Section("Airport modes") {
+                step("photo.on.rectangle", "Two ways to guess", "Image Guess shows a photo of an airport, and Satellite Image shows it from above. You see the whole picture right away.")
+                step("magnifyingglass", "Pick an airport", "Choose one from the menu, or search for its name or code, like JFK. You can guess as often as you want.")
+                step("location.north.line", "Follow the hints", "Every wrong guess shows how far away the right airport is, and an arrow points toward it. You can switch to miles in Settings.")
+                step("star", "Earn points", "The first try gives 100 points. Every wrong guess takes 5 away, but you always get at least 10.")
+                step("forward.fill", "Skip it", "Press the skip button to see the answer. You get no points, and your guesses on that airport are erased.")
             }
-            .font(.subheadline)
+
+            Section("What the distance colors mean") {
+                color(Color(red: 0.10, green: 0.36, blue: 0.90), "Blue", "Your guess is far away. The darker the blue, the further.")
+                color(.white, "White", "Your guess is about 5,000 km (3,100 mi) away.")
+                color(Color(red: 0.86, green: 0.11, blue: 0.11), "Red", "Your guess is close. The darker the red, the closer.")
+                color(.gameGreen, "Green", "You found the right airport.")
+            }
+
+            Section("Your progress") {
+                step("chart.bar", "Statistics", "See your JetSpotter Rating, solved puzzles and daily streaks in Settings under Statistics.")
+                step("key", "Save Key", "This code at the bottom of Statistics holds your statistics, settings and current puzzles. Tap it to copy it, and keep it somewhere safe. It changes as you play, so copy a new one now and then.")
+                step("arrow.counterclockwise", "Restore Data", "Enter a Save Key in Settings to bring back that save, also on another device. It replaces your current data, and guesses on open puzzles start over.")
+                step("trash", "Erase all Data", "This resets the whole app. Copy your Save Key first if you may want your progress back.")
+            }
+
+            Section("Good to know") {
+                Group {
+                    Text("If a variant has no sub-variants, that menu is grayed out.")
+                    Text("Some aircraft have no airline. Pick \"None\" at the top of the airline menu for those.")
+                    Text("Sub-variants that look almost the same are grouped together, like the 747 -100/-200/SR.")
+                    Text("There are two Daily Challenges, a jet airliner and a turboprop. You guess the manufacturer, variant and airline. Everyone gets the same aircraft, and new ones start at midnight UTC. You need an internet connection to play them.")
+                    Text("Every win adds to your JetSpotter Rating. In the aircraft modes, harder modes and more guesses left give more points, and losing never takes any away.")
+                    Text("Your round is saved in every mode, so you can leave and come back to it.")
+                    Text("Hold the JetSpotter icon on your Home Screen to go straight to Daily or Unlimited.")
+                }
+                .font(.subheadline)
+            }
         }
         .navigationTitle(SettingsPage.tutorial.rawValue)
         .navigationBarTitleDisplayMode(.inline)

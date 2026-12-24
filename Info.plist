@@ -2,6 +2,29 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>UIApplicationShortcutItems</key>
+	<array>
+		<dict>
+			<key>UIApplicationShortcutItemType</key>
+			<string>Daily</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>Daily</string>
+			<key>UIApplicationShortcutItemSubtitle</key>
+			<string>Check out today's daily challenge!</string>
+			<key>UIApplicationShortcutItemIconSymbolName</key>
+			<string>stopwatch</string>
+		</dict>
+		<dict>
+			<key>UIApplicationShortcutItemType</key>
+			<string>Unlimited</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>Unlimited</string>
+			<key>UIApplicationShortcutItemSubtitle</key>
+			<string>Browse through any amount of aircraft puzzles!</string>
+			<key>UIApplicationShortcutItemIconSymbolName</key>
+			<string>airplane</string>
+		</dict>
+	</array>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIImageName</key>

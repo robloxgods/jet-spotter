@@ -59,16 +59,18 @@ private struct PopupCard<Content: View>: View {
 
 struct PopupText: View {
     let title: String
-    let details: String
+    var details: String?
 
     var body: some View {
         VStack(spacing: 8) {
             Text(title)
                 .font(.title3.bold())
                 .accessibilityAddTraits(.isHeader)
-            Text(details)
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
+            if let details {
+                Text(details)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
         }
         .multilineTextAlignment(.center)
         .fixedSize(horizontal: false, vertical: true)

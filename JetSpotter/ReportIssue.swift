@@ -7,67 +7,36 @@ enum Contact {
     static let githubLink = URL(string: "https://github.com/robloxgods/jet-spotter/issues/new")!
 }
 
-/// The menu that opens from "Report Issue".
-struct ReportIssueMenu: View {
-    @Environment(\.dismiss) private var dismiss
+/// Asks how to report an issue.
+struct ReportIssuePopup: View {
+    let close: () -> Void
     @Environment(\.openURL) private var openURL
-    @State private var height: CGFloat = 280
     @State private var hasNoEmailApp = false
 
     var body: some View {
-        VStack(spacing: 10) {
-            Text("Report Issue")
-                .font(.headline)
-                .padding(.bottom, 6)
-                .accessibilityAddTraits(.isHeader)
-
-            option("Report via GitHub", color: .red) {
-                openURL(Contact.githubLink)
-                dismiss()
-            }
-            option("Report via Email", color: .red) {
-                openURL(Contact.emailLink) { opened in
-                    if opened { dismiss() } else { hasNoEmailApp = true }
+        if hasNoEmailApp {
+            PopupText(title: "No email app found", details: "You can send your report to \(Contact.email).")
+            HStack(spacing: 10) {
+                PopupButton("OK", .white, action: close)
+                PopupButton("Copy Address", .blue) {
+                    UIPasteboard.general.string = Contact.email
+                    close()
                 }
             }
-            option("Cancel", color: .primary) { dismiss() }
-        }
-        .padding(.horizontal, 16)
-        .padding(.top, 24)
-        .padding(.bottom, 16)
-        .frame(idealWidth: 380)
-        .fixedSize(horizontal: false, vertical: true)
-        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 }
-        .presentationDetents([.height(height)])
-        .presentationSizing(.fitted)
-        .alert("No email app found", isPresented: $hasNoEmailApp) {
-            Button("Copy Address") {
-                Haptics.play(.press)
-                UIPasteboard.general.string = Contact.email
+        } else {
+            PopupText(title: "Report Issue")
+            VStack(spacing: 10) {
+                PopupButton("Report via GitHub", .red) {
+                    openURL(Contact.githubLink)
+                    close()
+                }
+                PopupButton("Report via Email", .red) {
+                    openURL(Contact.emailLink) { opened in
+                        if opened { close() } else { hasNoEmailApp = true }
+                    }
+                }
+                PopupButton("Cancel", .white, action: close)
             }
-            Button("OK", role: .cancel) {}
-        } message: {
-            Text("You can send your report to \(Contact.email).")
         }
     }
-
-    private func option(_ title: String, color: Color, action: @escaping () -> Void) -> some View {
-        Button {
-            Haptics.play(.press)
-            action()
-        } label: {
-            Text(title)
-                .font(.body.weight(.semibold))
-                .foregroundStyle(color)
-                .frame(maxWidth: .infinity)
-                .frame(minHeight: 50)
-                .background(Color(.tertiarySystemFill), in: .rect(cornerRadius: 14))
-                .contentShape(.rect(cornerRadius: 14))
-        }
-        .buttonStyle(.plain)
-    }
-}
-
-#Preview {
-    ReportIssueMenu()
 }

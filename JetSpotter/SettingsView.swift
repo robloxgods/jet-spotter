@@ -103,9 +103,8 @@ struct SettingsView: View {
             .onChange(of: unlocksLandscape) { Orientation.update() }
             .onChange(of: menuBarPosition) { Haptics.play(.selection) }
             .navigationDestination(for: AppPage.self, destination: \.view)
-            .sheet(isPresented: $isReporting) {
-                ReportIssueMenu()
-                    .keepsAppTextSize()
+            .popup(isPresented: $isReporting) { close in
+                ReportIssuePopup(close: close)
             }
             .popup(isPresented: $isRestoring) { close in
                 RestorePopup(close: close) { leave(for: $0.place) }

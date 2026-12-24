@@ -57,6 +57,7 @@ struct ContentView: View {
     @AppStorage(AppTheme.storageKey) private var theme: AppTheme = .system
     @AppStorage(TextSize.storageKey) private var textSize: TextSize = .normal
     @Environment(\.dynamicTypeSize) private var deviceTextSize
+    @Environment(SceneDelegate.self) private var sceneDelegate: SceneDelegate?
     @AppStorage(MenuBarPosition.storageKey) private var menuBarPosition: MenuBarPosition = .middle
     @AppStorage(MenuBarHiding.storageKey) private var hidesMenuBar = false
     @State private var safeArea = EdgeInsets()
@@ -90,6 +91,9 @@ struct ContentView: View {
         .environment(\.appTextSize, textSize.applied(to: deviceTextSize))
         .preferredColorScheme(theme.colorScheme)
         .onChange(of: navigation.openPage) { Haptics.play(.press) }
+        .onChange(of: sceneDelegate?.requestedTab, initial: true) {
+            if let tab = sceneDelegate?.takeRequest() { navigation.open(tab) }
+        }
         .onChange(of: theme) { Haptics.play(.selection) }
         .onChange(of: textSize) { Haptics.play(.selection) }
     }
