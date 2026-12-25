@@ -4,7 +4,8 @@ struct SoundboardView: View {
     @AppStorage(Soundboard.muteKey) private var mutesOnSilent = false
     @Environment(\.scenePhase) private var scenePhase
 
-    private static let spacing: CGFloat = 12
+    /// Between the buttons, and next to them.
+    private static let spacing: CGFloat = 22
 
     var body: some View {
         GeometryReader { space in
@@ -20,7 +21,8 @@ struct SoundboardView: View {
                         ForEach(SoundboardSound.allCases) { SoundButton(sound: $0, side: side) }
                     }
                 }
-                .padding(16)
+                .padding(.horizontal, Self.spacing)
+                .padding(.vertical, 16)
                 .frame(maxWidth: .infinity)
             }
             .scrollBounceBehavior(.basedOnSize)
@@ -53,8 +55,8 @@ struct SoundboardView: View {
 
     /// As wide as possible, but not huge on an iPad.
     private func side(of columns: Int, in space: CGSize) -> CGFloat {
-        let room = space.width - 32 - Self.spacing * CGFloat(columns - 1)
-        return min(max(room / CGFloat(columns), 44), 150)
+        let room = space.width - Self.spacing * CGFloat(columns + 1)
+        return min(max(room / CGFloat(columns), 44), 140)
     }
 }
 

@@ -34,7 +34,7 @@ nonisolated enum SoundboardSound: String, CaseIterable, Identifiable {
     var file: URL? { Bundle.main.url(forResource: rawValue, withExtension: "m4a") }
 }
 
-/// Plays the sounds. Every press gets its own player, so sounds never stop each other.
+/// Plays the sounds, one at a time. Every press stops the sound before it, and pressing the same button starts it again.
 /// It works in the background, since waking up the speaker can take a moment and would freeze the page.
 actor Soundboard {
     static let muteKey = "mutesSoundboardOnSilent"
@@ -45,12 +45,10 @@ actor Soundboard {
 
     /// Read only once, so a sound starts right when its button is pressed.
     private var files: [SoundboardSound: Data] = [:]
-    /// They would stop if nothing held on to them.
-    private var players: [AVAudioPlayer] = []
+    /// The latest sound. It would stop if nothing held on to it.
+    private(set) var player: AVAudioPlayer?
     /// Plays without a sound while the page is open, so the speaker stays awake between presses.
     private var silentPlayer: AVAudioPlayer?
-
-    var playingCount: Int { players.count(where: \.isPlaying) }
 
     private init() {}
 
@@ -74,19 +72,19 @@ actor Soundboard {
         silentPlayer?.play()
     }
 
-    /// For when the page closes. Sounds that are still playing finish.
+    /// For when the page closes. A sound that is still playing finishes.
     func rest() {
         silentPlayer?.pause()
     }
 
     func play(_ sound: SoundboardSound) {
-        players.removeAll { !$0.isPlaying }
-        guard let file = files[sound], let player = try? AVAudioPlayer(data: file) else { return }
+        player?.stop()
+        player = files[sound].flatMap { try? AVAudioPlayer(data: $0) }
+        guard let player else { return }
         if !player.play() {
             // Something like a phone call ended the session.
             try? AVAudioSession.sharedInstance().setActive(true)
             player.play()
         }
-        players.append(player)
     }
 }

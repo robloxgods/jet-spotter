@@ -453,8 +453,8 @@
 "A right answer gives %@ points in Casual and %@ in Thorough. A wrong answer gives 0, but never takes any away." = "تمنح الإجابة الصحيحة %@ نقطة في خفيف و%@ في معمّق. تمنح الإجابة الخاطئة 0، لكنها لا تخصم شيئًا أبدًا.";
 "Play a sound" = "شغّل صوتًا";
 "Each of the %@ buttons plays a sound from the cockpit, such as warnings and autopilot sounds. This one is only for fun, so it gives no points." = "يشغّل كل زر من الأزرار الـ %@ صوتًا من قمرة القيادة، مثل التحذيرات وأصوات الطيار الآلي. هذا للمتعة فقط، لذا لا يمنح أي نقاط.";
-"Mix them" = "امزجها";
-"Press as many buttons as you like, or the same one again. The sounds play over each other and never stop the ones before." = "اضغط على أي عدد من الأزرار، أو على الزر نفسه مرة أخرى. تُشغَّل الأصوات فوق بعضها ولا توقف الأصوات السابقة أبدًا.";
+"One at a time" = "صوت واحد في كل مرة";
+"Press another button to stop the sound and play a new one, or the same button to start it again from the beginning." = "اضغط على زر آخر لإيقاف الصوت وتشغيل صوت جديد، أو على الزر نفسه لتشغيله من البداية مجددًا.";
 "Silent Mode" = "الوضع الصامت";
 "The Soundboard also plays when your device is in Silent Mode. To change that, turn on Mute soundboard on Silent under Options in Settings." = "تعمل لوحة الأصوات أيضًا عندما يكون جهازك في الوضع الصامت. لتغيير ذلك، شغّل كتم لوحة الأصوات في الوضع الصامت ضمن الخيارات في الإعدادات.";
 "Image zoom" = "تكبير الصور";

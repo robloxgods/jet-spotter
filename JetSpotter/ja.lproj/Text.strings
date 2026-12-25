@@ -453,8 +453,8 @@
 "A right answer gives %@ points in Casual and %@ in Thorough. A wrong answer gives 0, but never takes any away." = "正解すると、カジュアルで%@ポイント、じっくりで%@ポイント。間違えると0ポイントですが、減ることはありません。";
 "Play a sound" = "音を鳴らす";
 "Each of the %@ buttons plays a sound from the cockpit, such as warnings and autopilot sounds. This one is only for fun, so it gives no points." = "%@個のボタンは、それぞれ警報や自動操縦の音など、コックピットの音を再生します。楽しむためだけのものなので、ポイントはもらえません。";
-"Mix them" = "音を重ねる";
-"Press as many buttons as you like, or the same one again. The sounds play over each other and never stop the ones before." = "好きなだけボタンを押したり、同じボタンをもう一度押したりできます。音は重なって再生され、前の音が止まることはありません。";
+"One at a time" = "一度にひとつ";
+"Press another button to stop the sound and play a new one, or the same button to start it again from the beginning." = "別のボタンを押すと今の音が止まって新しい音が再生され、同じボタンを押すと最初からもう一度再生されます。";
 "Silent Mode" = "消音モード";
 "The Soundboard also plays when your device is in Silent Mode. To change that, turn on Mute soundboard on Silent under Options in Settings." = "サウンドボードは、デバイスが消音モードのときも鳴ります。変更するには、設定のオプションで消音モードでサウンドボードを消音をオンにしてください。";
 "Image zoom" = "画像の拡大";

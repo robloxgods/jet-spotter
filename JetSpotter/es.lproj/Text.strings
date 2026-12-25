@@ -453,8 +453,8 @@
 "A right answer gives %@ points in Casual and %@ in Thorough. A wrong answer gives 0, but never takes any away." = "Una respuesta correcta da %@ puntos en Casual y %@ en A fondo. Una respuesta incorrecta da 0, pero nunca quita ninguno.";
 "Play a sound" = "Reproduce un sonido";
 "Each of the %@ buttons plays a sound from the cockpit, such as warnings and autopilot sounds. This one is only for fun, so it gives no points." = "Cada uno de los %@ botones reproduce un sonido de la cabina, como las alarmas y los sonidos del piloto automático. Es solo por diversión, así que no da puntos.";
-"Mix them" = "Mézclalos";
-"Press as many buttons as you like, or the same one again. The sounds play over each other and never stop the ones before." = "Pulsa todos los botones que quieras, o el mismo otra vez. Los sonidos se superponen y nunca detienen los anteriores.";
+"One at a time" = "Uno a la vez";
+"Press another button to stop the sound and play a new one, or the same button to start it again from the beginning." = "Pulsa otro botón para detener el sonido y reproducir uno nuevo, o el mismo botón para empezarlo de nuevo desde el principio.";
 "Silent Mode" = "Modo Silencio";
 "The Soundboard also plays when your device is in Silent Mode. To change that, turn on Mute soundboard on Silent under Options in Settings." = "El panel de sonidos también suena cuando tu dispositivo está en modo Silencio. Para cambiarlo, activa Silenciar panel en modo Silencio en Opciones dentro de Ajustes.";
 "Image zoom" = "Zoom de imágenes";

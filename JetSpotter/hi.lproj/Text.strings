@@ -453,8 +453,8 @@
 "A right answer gives %@ points in Casual and %@ in Thorough. A wrong answer gives 0, but never takes any away." = "सही जवाब पर कैज़ुअल में %@ और गहन में %@ अंक मिलते हैं। गलत जवाब पर 0 मिलता है, लेकिन अंक कभी नहीं घटते।";
 "Play a sound" = "कोई ध्वनि बजाएँ";
 "Each of the %@ buttons plays a sound from the cockpit, such as warnings and autopilot sounds. This one is only for fun, so it gives no points." = "%@ बटनों में से हर एक कॉकपिट की एक ध्वनि बजाता है, जैसे चेतावनियाँ और ऑटोपायलट की ध्वनियाँ। यह सिर्फ़ मनोरंजन के लिए है, इसलिए इससे अंक नहीं मिलते।";
-"Mix them" = "उन्हें मिलाएँ";
-"Press as many buttons as you like, or the same one again. The sounds play over each other and never stop the ones before." = "जितने चाहें उतने बटन दबाएँ, या वही बटन दोबारा दबाएँ। ध्वनियाँ एक-दूसरे के ऊपर बजती हैं और पहले वाली को कभी नहीं रोकतीं।";
+"One at a time" = "एक बार में एक";
+"Press another button to stop the sound and play a new one, or the same button to start it again from the beginning." = "ध्वनि रोककर नई ध्वनि बजाने के लिए दूसरा बटन दबाएँ, या उसे शुरू से फिर बजाने के लिए वही बटन दबाएँ।";
 "Silent Mode" = "साइलेंट मोड";
 "The Soundboard also plays when your device is in Silent Mode. To change that, turn on Mute soundboard on Silent under Options in Settings." = "साउंडबोर्ड तब भी बजता है जब आपका डिवाइस साइलेंट मोड में हो। इसे बदलने के लिए सेटिंग्स में विकल्प के अंतर्गत साइलेंट मोड में साउंडबोर्ड म्यूट करें चालू करें।";
 "Image zoom" = "तस्वीर ज़ूम";
