@@ -110,6 +110,7 @@ struct SettingsView: View {
                     }
                 }
                 if groups.isEmpty { NoSearchResults() }
+                if search.isEmpty { MadeBy() }
             }
             .scrollDismissesKeyboard(.immediately)
             .clearOfLandscapeMenu()
@@ -246,6 +247,24 @@ struct SettingsView: View {
             } label: {
                 SettingsLabel(title: item.title, icon: "flag.fill", color: .red)
             }
+        }
+    }
+}
+
+/// Who made the app, at the very bottom. Looks like the message at the bottom of Home.
+private struct MadeBy: View {
+    var body: some View {
+        let text = "JetSpotter made by %@".translated(with: "TheRealZakhar".leftToRight)
+        Section {
+            HStack(spacing: 0) {
+                Text(text)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                InfoButton(title: text, info: "Also known as %@ on GitHub".translated(with: "robloxgods".leftToRight))
+            }
+            .font(.footnote)
+            .frame(maxWidth: .infinity)
+            .listRowBackground(Color.clear)
         }
     }
 }

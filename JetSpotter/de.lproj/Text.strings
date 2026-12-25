@@ -328,6 +328,8 @@
 "Shows the distance of your guesses in the airport guessing games in miles instead of kilometers." = "Zeigt die Entfernung deiner Versuche in den Flughafenspielen in Meilen statt in Kilometern.";
 "Allows you to zoom into certain images. May provide an advantage, which is why this is off by default." = "Erlaubt dir, in bestimmte Bilder hineinzuzoomen. Das kann ein Vorteil sein, deshalb ist es standardmäßig aus.";
 "Keeps the Soundboard quiet while your device is in Silent Mode. When this is off, its sounds always play." = "Hält das Soundboard still, solange dein Gerät im Stummmodus ist. Wenn dies aus ist, werden seine Geräusche immer abgespielt.";
+"JetSpotter made by %@" = "JetSpotter, erstellt von %@";
+"Also known as %@ on GitHub" = "Auf GitHub auch bekannt als %@";
 "JetSpotter is not available in your device's language, so it has defaulted to English." = "JetSpotter ist in der Sprache deines Geräts nicht verfügbar, daher wird standardmäßig Englisch verwendet.";
 "This setting only changes the menu bar position in Landscape mode" = "Diese Einstellung ändert nur die Position der Menüleiste im Querformat";
 "About %@" = "Über: %@";

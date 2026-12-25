@@ -328,6 +328,8 @@
 "Shows the distance of your guesses in the airport guessing games in miles instead of kilometers." = "يعرض مسافة تخميناتك في ألعاب تخمين المطارات بالأميال بدلًا من الكيلومترات.";
 "Allows you to zoom into certain images. May provide an advantage, which is why this is off by default." = "يسمح لك بتكبير بعض الصور. قد يمنحك أفضلية، ولهذا فهو متوقف افتراضيًا.";
 "Keeps the Soundboard quiet while your device is in Silent Mode. When this is off, its sounds always play." = "يُبقي لوحة الأصوات صامتة أثناء وجود جهازك في الوضع الصامت. عند إيقاف هذا الخيار، تُشغَّل أصواتها دائمًا.";
+"JetSpotter made by %@" = "JetSpotter من إنشاء %@";
+"Also known as %@ on GitHub" = "يُعرف أيضًا باسم %@ على GitHub";
 "JetSpotter is not available in your device's language, so it has defaulted to English." = "لا يتوفر JetSpotter بلغة جهازك، لذا تم استخدام الإنجليزية افتراضيًا.";
 "This setting only changes the menu bar position in Landscape mode" = "يغير هذا الإعداد موضع شريط القوائم في الوضع الأفقي فقط";
 "About %@" = "حول: %@";

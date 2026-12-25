@@ -328,6 +328,8 @@
 "Shows the distance of your guesses in the airport guessing games in miles instead of kilometers." = "在猜机场游戏中以英里而不是公里显示距离。";
 "Allows you to zoom into certain images. May provide an advantage, which is why this is off by default." = "允许你放大某些图片。这可能带来优势，因此默认关闭。";
 "Keeps the Soundboard quiet while your device is in Silent Mode. When this is off, its sounds always play." = "设备处于静音模式时，音效板保持安静。关闭此选项时，音效始终会播放。";
+"JetSpotter made by %@" = "JetSpotter 由 %@ 制作";
+"Also known as %@ on GitHub" = "在 GitHub 上的名字是 %@";
 "JetSpotter is not available in your device's language, so it has defaulted to English." = "JetSpotter 不支持你设备的语言，因此默认使用英文。";
 "This setting only changes the menu bar position in Landscape mode" = "此设置只会改变横屏模式下菜单栏的位置";
 "About %@" = "关于：%@";

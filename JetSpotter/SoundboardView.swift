@@ -56,11 +56,11 @@ struct SoundboardView: View {
     /// As wide as possible, but not huge on an iPad.
     private func side(of columns: Int, in space: CGSize) -> CGFloat {
         let room = space.width - Self.spacing * CGFloat(columns + 1)
-        return min(max(room / CGFloat(columns), 44), 130)
+        return min(max(room / CGFloat(columns), 44), 170)
     }
 }
 
-/// A plane with the number of the sound on it, and the name of the sound underneath.
+/// A Concorde with the number of the sound on it, and the name of the sound underneath.
 private struct SoundButton: View {
     let sound: SoundboardSound
     let side: CGFloat
@@ -102,14 +102,18 @@ private struct SoundButton: View {
                 Text(verbatim: "\(sound.number)")
                     .font(.system(size: side * 0.22, weight: .bold))
                     .fixedSize()
-                    // Where the wings meet, which is the widest part of the plane.
-                    .position(x: side * 0.385, y: side * 0.36)
+                    // The middle of the body, which is below the middle of the photo.
+                    .position(x: side * 0.5, y: height * 0.64)
             }
             // The plane points the same way in every language.
             .environment(\.layoutDirection, .leftToRight)
-            .frame(width: side, height: side)
-            .contentShape(.rect)
+            .frame(width: side, height: height)
+            // The plane is flat, so a bit above and below it counts too.
+            .contentShape(Rectangle().inset(by: -6))
     }
+
+    /// The photo is 950 x 376.
+    private var height: CGFloat { side * 376 / 950 }
 
     /// The largest one that keeps the name on one line. Narrow letters are better than tiny ones.
     private var nameFont: UIFont {
@@ -121,12 +125,14 @@ private struct SoundButton: View {
     }
 }
 
+/// Gets darker and a bit smaller for as long as it is held down.
 private struct SoundButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .opacity(configuration.isPressed ? 0.7 : 1)
+            .brightness(configuration.isPressed ? -0.15 : 0)
             .scaleEffect(configuration.isPressed ? 0.94 : 1)
-            .animation(.snappy(duration: 0.15), value: configuration.isPressed)
+            // Down at once and up slowly, so a quick tap can be seen too.
+            .animation(configuration.isPressed ? nil : .easeOut(duration: 0.25), value: configuration.isPressed)
     }
 }
 

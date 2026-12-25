@@ -328,6 +328,8 @@
 "Shows the distance of your guesses in the airport guessing games in miles instead of kilometers." = "空港当てゲームでの距離を、キロメートルではなくマイルで表示します。";
 "Allows you to zoom into certain images. May provide an advantage, which is why this is off by default." = "一部の画像を拡大できるようにします。有利になることがあるため、初期設定ではオフです。";
 "Keeps the Soundboard quiet while your device is in Silent Mode. When this is off, its sounds always play." = "デバイスが消音モードの間、サウンドボードの音を鳴らしません。オフの場合、音は常に再生されます。";
+"JetSpotter made by %@" = "JetSpotter 制作：%@";
+"Also known as %@ on GitHub" = "GitHubでは%@として知られています";
 "JetSpotter is not available in your device's language, so it has defaulted to English." = "JetSpotterはお使いのデバイスの言語に対応していないため、英語で表示しています。";
 "This setting only changes the menu bar position in Landscape mode" = "この設定で変わるのは、横向きモードでのメニューバーの位置だけです";
 "About %@" = "%@について";
