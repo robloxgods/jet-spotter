@@ -67,7 +67,7 @@ struct LegalDocument {
         return date.formatted(style)
     }
 
-    private static let latestUpdate = DateComponents(year: 2026, month: 12, day: 24)
+    private static let latestUpdate = DateComponents(year: 2026, month: 12, day: 25)
 
     static let terms = LegalDocument(page: .terms, updated: latestUpdate, sections: [
         Section(
@@ -89,6 +89,10 @@ struct LegalDocument {
         Section(
             title: "Names and logos",
             text: "Airline, manufacturer and airport names, logos and liveries belong to their owners. They are only used to identify the aircraft and airports. JetSpotter is not connected to, sponsored by or approved by any airline, manufacturer or airport."
+        ),
+        Section(
+            title: "Soundboard sounds",
+            text: "The Soundboard plays cockpit sounds, such as warnings and autopilot sounds, and is only for fun. The sounds belong to their owners, and may differ from those of a real aircraft. JetSpotter is not connected to Airbus, Boeing or McDonnell Douglas. Do not use the Soundboard for flying or training, and do not play it where someone could mistake it for a real warning."
         ),
         Section(
             title: "JetSpotter Rating",
@@ -147,7 +151,7 @@ struct LegalDocument {
         ),
         Section(
             title: "Internet use",
-            text: "The Daily Challenge, Restore Data and Request in Statistics require an internet connection, so the app asks your device whether it has one. It does not send anything to check this. The Unlimited modes and the Minigames, which are the Airport modes, Impostor Spot and Quizzes, work without the internet, since all images are part of the app. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option. When you share a result, your device passes its text to the app you choose."
+            text: "The Daily Challenge, Restore Data and Request in Statistics require an internet connection, so the app asks your device whether it has one. It does not send anything to check this. The Unlimited modes and the Minigames, which are the Airport modes, Impostor Spot, Quizzes and the Soundboard, work without the internet, since all images and sounds are part of the app. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option. When you share a result, your device passes its text to the app you choose."
         ),
         Section(
             title: "Language",
@@ -156,6 +160,10 @@ struct LegalDocument {
         Section(
             title: "Searching",
             text: "What you type into a search box is only used on your device. It is not saved or sent to us."
+        ),
+        Section(
+            title: "Sounds",
+            text: "The Soundboard only plays sounds. The app never uses your microphone, and does not save or send us which sounds you play. If you turn on Mute soundboard on Silent, your device mutes the sounds in Silent Mode by itself. The app cannot see whether Silent Mode is on."
         ),
         Section(
             title: "Location and device information",

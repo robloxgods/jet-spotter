@@ -15,6 +15,7 @@ struct SaveData: Equatable {
         var playsHaptics = false
         var usesMiles = false
         var allowsImageZoom = false
+        var mutesSoundboardOnSilent = false
         var language = AppLanguage.device
         var translatesManufacturers = false
         var translatesAirlines = false
@@ -57,6 +58,7 @@ extension SaveData {
             playsHaptics: defaults.bool(forKey: Haptics.storageKey),
             usesMiles: defaults.bool(forKey: DistanceUnit.milesKey),
             allowsImageZoom: defaults.bool(forKey: ImageZoom.storageKey),
+            mutesSoundboardOnSilent: defaults.bool(forKey: Soundboard.muteKey),
             language: choice(AppLanguage.storageKey, or: .device),
             translatesManufacturers: defaults.bool(forKey: Localizer.manufacturersKey),
             translatesAirlines: defaults.bool(forKey: Localizer.airlinesKey)
@@ -83,6 +85,7 @@ extension SaveData {
         defaults.set(settings.playsHaptics, forKey: Haptics.storageKey)
         defaults.set(settings.usesMiles, forKey: DistanceUnit.milesKey)
         defaults.set(settings.allowsImageZoom, forKey: ImageZoom.storageKey)
+        defaults.set(settings.mutesSoundboardOnSilent, forKey: Soundboard.muteKey)
         defaults.set(settings.language.rawValue, forKey: AppLanguage.storageKey)
         defaults.set(settings.translatesManufacturers, forKey: Localizer.manufacturersKey)
         defaults.set(settings.translatesAirlines, forKey: Localizer.airlinesKey)
@@ -132,7 +135,7 @@ extension AppPlace {
         case .home: .home
         case .daily, .dailyJets, .dailyTurboprops: .daily
         case .minigames, .airportImage, .airportSatellite, .impostorJets, .impostorTurboprops, .impostorMixed,
-             .quizCasual, .quizThorough: .minigames
+             .quizCasual, .quizThorough, .soundboard: .minigames
         default: .unlimited
         }
     }
@@ -150,11 +153,10 @@ extension AppPlace {
         case .impostorMixed: .impostor(.mixed)
         case .quizCasual: .quiz(.casual)
         case .quizThorough: .quiz(.thorough)
+        case .soundboard: .soundboard
         default: UnlimitedMode(rawValue: rawValue).map(AppPage.unlimited)
         }
     }
-
-    var quiz: QuizMode? { if case .quiz(let mode)? = page { mode } else { nil } }
 
     private func hasSamePage(as other: AppPage?) -> Bool {
         // The day doesn't matter, since only today's challenge can be opened.

@@ -12,6 +12,7 @@ enum AppPlace: String, CaseIterable {
     // New ones go at the end, because Save Keys use the order.
     case impostorJets, impostorTurboprops, impostorMixed
     case quizCasual, quizThorough
+    case soundboard
 
     /// What a widget opens when it is tapped. iOS gives it straight to the app.
     var link: URL { URL(string: "jetspotter://\(rawValue)")! }

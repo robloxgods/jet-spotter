@@ -23,7 +23,7 @@ struct HomeView: View {
     }
 }
 
-/// Apart from the turboprop and the Concorde, the photos are random picks from the aircraft photos
+/// Apart from the turboprop, the Concorde and the 747SP, the photos are random picks from the aircraft photos
 /// that no banner or other button uses.
 private struct HomeButtons: View {
     @Environment(AppNavigation.self) private var navigation
@@ -71,6 +71,12 @@ private struct HomeButtons: View {
                 title: QuizMode.gameTitle,
                 details: QuizMode.details
             ) { navigation.openMinigames(at: .quizzes) }
+
+            HomeButton(
+                photo: "Jet, Boeing 747SP, Boeing, 747, SP, Pan Am",
+                title: Soundboard.title,
+                details: Soundboard.details
+            ) { navigation.openMinigames(at: .soundboard) }
 
             HomeButton(
                 photo: "Jet, Airbus A319, Airbus, A319, none, easyJet",

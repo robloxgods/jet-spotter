@@ -1,8 +1,8 @@
 import SwiftUI
 
-/// The games on the Minigames page.
+/// The parts of the Minigames page.
 enum Minigame {
-    case airports, impostorSpot, quizzes
+    case airports, impostorSpot, quizzes, soundboard
 }
 
 struct MinigamesView: View {
@@ -46,6 +46,13 @@ struct MinigamesView: View {
                             }
                         }
                         .id(Minigame.quizzes)
+                        card(
+                            for: .soundboard,
+                            photo: "Jet, Boeing 707-120, Boeing, 707, -120, Qantas",
+                            title: Soundboard.title,
+                            details: Soundboard.details
+                        )
+                        .id(Minigame.soundboard)
                     }
                     .frame(maxWidth: 640)
                     .padding(.horizontal, 16)
@@ -57,7 +64,7 @@ struct MinigamesView: View {
         }
     }
 
-    /// Scrolls to the game a Home button asked for.
+    /// Scrolls to the part a Home button asked for.
     private func showTarget(with scroll: ScrollViewProxy) async {
         guard let target = navigation.minigamesTarget else { return }
         // The page may have only just opened, so its layout has to settle first.
@@ -66,7 +73,7 @@ struct MinigamesView: View {
         withAnimation {
             switch target {
             case .airports: scroll.scrollTo(BannerPageTop(), anchor: .top)
-            case .impostorSpot, .quizzes: scroll.scrollTo(target, anchor: .top)
+            case .impostorSpot, .quizzes, .soundboard: scroll.scrollTo(target, anchor: .top)
             }
         }
         navigation.minigamesTarget = nil

@@ -156,6 +156,11 @@ private struct TutorialSection: Identifiable {
                 .step("questionmark.circle", "Answer the question".translated, "Casual questions have 4 choices. Thorough ones have 5 and are much harder. You only have one try, and the right answer glows green.".translated),
                 .step("star", "Earn points".translated, "A right answer gives %@ points in Casual and %@ in Thorough. A wrong answer gives 0, but never takes any away.".translated(with: "\(QuizMode.casual.points)", "\(QuizMode.thorough.points)")),
             ]),
+            TutorialSection("Minigames: %@".translated(with: Soundboard.title), [
+                .step("speaker.wave.2", "Play a sound".translated, "Each of the %@ buttons plays a sound from the cockpit, such as warnings and autopilot sounds. This one is only for fun, so it gives no points.".translated(with: "\(SoundboardSound.allCases.count)")),
+                .step("square.stack", "Mix them".translated, "Press as many buttons as you like, or the same one again. The sounds play over each other and never stop the ones before.".translated),
+                .step("bell.slash", "Silent Mode".translated, "The Soundboard also plays when your device is in Silent Mode. To change that, turn on Mute soundboard on Silent under Options in Settings.".translated),
+            ]),
             TutorialSection("Image zoom".translated, [
                 .step("plus.magnifyingglass", "Turn it on".translated, "Turn on Allow Image Zoom under Options in Settings. It is off at first, since it may give you an advantage.".translated),
                 .step("arrow.up.left.and.arrow.down.right", "Look closer".translated, "Tap a photo or its magnifying glass to open it in full screen. Pinch or double tap to zoom, drag to look around, and press the X to close it. While a puzzle is still zoomed in, you only see that part of the photo.".translated),

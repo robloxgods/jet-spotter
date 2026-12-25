@@ -113,8 +113,8 @@ final class SaveKeyChanges {
 private struct SaveKeyLayout {
     /// Version 1 added "Allow Image Zoom", and version 2 the language options. Version 3 has
     /// 256 characters, with room for much higher numbers. Version 4 added the Quizzes. The numbers
-    /// had to get a bit shorter for that.
-    private static let newestVersion = 4
+    /// had to get a bit shorter for that. Version 5 added the Soundboard and its option.
+    private static let newestVersion = 5
     static let changes = 64
     /// The longest numbers there is always room for, in binary. That is a bit more than what
     /// developer access allows, so playing on from there still counts.
@@ -144,6 +144,17 @@ private struct SaveKeyLayout {
     var coder: NumberCoder
     var change = 0
 
+    /// The places that keys of this version know.
+    private static func places(in version: Int) -> [AppPlace] {
+        AppPlace.allCases.filter {
+            switch $0.page {
+            case .quiz: version >= 4
+            case .soundboard: version >= 5
+            default: true
+            }
+        }
+    }
+
     /// The version is always the first number.
     static func isOlder(_ coder: NumberCoder) -> Bool {
         var coder = coder, version = newestVersion
@@ -162,7 +173,7 @@ private struct SaveKeyLayout {
         data.day = day + 20_000
 
         run(&data.settings, version: version)
-        coder.choose(&data.place, from: version >= 4 ? AppPlace.allCases : AppPlace.allCases.filter { $0.quiz == nil })
+        coder.choose(&data.place, from: Self.places(in: version))
         run(&data.statistics, version: version)
         if version >= 3 { coder.choose(&data.hasFoundMaxPhoto, from: [false, true]) }
 
@@ -204,6 +215,7 @@ private struct SaveKeyLayout {
             coder.choose(&settings.translatesManufacturers, from: [false, true])
             coder.choose(&settings.translatesAirlines, from: [false, true])
         }
+        if version >= 5 { coder.choose(&settings.mutesSoundboardOnSilent, from: [false, true]) }
     }
 
     private mutating func run(_ statistics: inout Statistics.Summary, version: Int) {
