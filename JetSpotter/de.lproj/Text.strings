@@ -358,7 +358,7 @@
 "Share Result" = "Ergebnis teilen";
 "Soundboard" = "Soundboard";
 "Your toolbox for plane sound effects" = "Dein Werkzeugkasten für Flugzeuggeräusche";
-"Whoop Whoop Pull Up" = "Whoop Whoop Hochziehen";
+"Whoop Whoop Pull Up" = "Whoop, hochziehen";
 "Stall Alarm" = "Stall-Alarm";
 "Bank Angle" = "Zu viel Querlage";
 "Cabin Altitude" = "Kabinenhöhe";
@@ -379,7 +379,7 @@
 "Airbus Autopilot" = "Airbus Autopilot";
 "Boeing Autopilot" = "Boeing Autopilot";
 "Too Low Terrain" = "Zu tief, Gelände";
-"Terrain Terrain Pull Up" = "Gelände, Gelände, hochziehen";
+"Terrain Terrain Pull Up" = "Gelände, hochziehen";
 "Boeing Master Warn" = "Boeing Hauptalarm";
 "MD Autopilot" = "MD Autopilot";
 "The Soundboard is muted while your device is in Silent Mode." = "Das Soundboard ist stumm, solange dein Gerät im Stummmodus ist.";

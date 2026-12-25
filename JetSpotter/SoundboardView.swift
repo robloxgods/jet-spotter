@@ -18,7 +18,7 @@ struct SoundboardView: View {
                         columns: Array(repeating: GridItem(.fixed(side), spacing: Self.spacing), count: columns),
                         spacing: Self.spacing
                     ) {
-                        ForEach(SoundboardSound.allCases) { SoundButton(sound: $0, side: side) }
+                        ForEach(SoundboardSound.allCases) { SoundButton(sound: $0, side: side, nameWidth: side + Self.spacing - 6) }
                     }
                 }
                 .padding(.horizontal, Self.spacing)
@@ -56,66 +56,68 @@ struct SoundboardView: View {
     /// As wide as possible, but not huge on an iPad.
     private func side(of columns: Int, in space: CGSize) -> CGFloat {
         let room = space.width - Self.spacing * CGFloat(columns + 1)
-        return min(max(room / CGFloat(columns), 44), 140)
+        return min(max(room / CGFloat(columns), 44), 130)
     }
 }
 
+/// A plane with the number of the sound on it, and the name of the sound underneath.
 private struct SoundButton: View {
     let sound: SoundboardSound
     let side: CGFloat
-    private static let margin: CGFloat = 8
-    @ScaledMetric(relativeTo: .headline) private var textSize: CGFloat = 17
+    /// The name can be a bit wider than the plane.
+    let nameWidth: CGFloat
+    @ScaledMetric(relativeTo: .footnote) private var nameSize: CGFloat = 13
+
+    /// Not much larger than the long names, so the short ones don't look out of place.
+    private var largestNameSize: CGFloat { min(nameSize, 16) }
 
     var body: some View {
-        Button {
-            Haptics.play(.press)
-            Task { await Soundboard.shared.play(sound) }
-        } label: {
-            Text(shownTitle)
-                .font(.system(size: fittingSize, weight: .semibold))
-                .multilineTextAlignment(.center)
-                // Black in the light theme, and white in the dark one.
-                .foregroundStyle(Color.primary)
-                .padding(Self.margin)
-                .frame(width: side, height: side)
-                .background(Color.accentColor, in: .rect(cornerRadius: side * 0.2))
-                .contentShape(.rect(cornerRadius: side * 0.2))
+        VStack(spacing: 6) {
+            Button {
+                Haptics.play(.press)
+                Task { await Soundboard.shared.play(sound) }
+            } label: {
+                plane
+            }
+            .buttonStyle(SoundButtonStyle())
+            .accessibilityLabel(sound.title)
+
+            Text(sound.title)
+                .font(Font(nameFont))
+                .lineLimit(1)
+                .fixedSize()
+                // The same height for every name, so the planes line up.
+                .frame(width: side, height: largestNameSize * 1.25)
+                .accessibilityHidden(true)
         }
-        .buttonStyle(SoundButtonStyle())
-        .accessibilityLabel(sound.title)
+        // Black in the light theme, and white in the dark one.
+        .foregroundStyle(Color.primary)
     }
 
-    /// Chinese and Japanese could go to the next line in the middle of a word, so the spaces become new lines there.
-    private var shownTitle: String {
-        let title = sound.title
-        let canBreakAnywhere = title.unicodeScalars.contains { (0x3040...0x9FFF).contains($0.value) }
-        let font = UIFont.systemFont(ofSize: textSize, weight: .semibold)
-        guard canBreakAnywhere, width(of: title, font: font) > side - Self.margin * 2 else { return title }
-        return title.replacingOccurrences(of: " ", with: "\n")
+    private var plane: some View {
+        Image(.soundboardPlane)
+            .resizable()
+            .foregroundStyle(Color.accentColor)
+            .overlay {
+                Text(verbatim: "\(sound.number)")
+                    .font(.system(size: side * 0.22, weight: .bold))
+                    .fixedSize()
+                    // Where the wings meet, which is the widest part of the plane.
+                    .position(x: side * 0.385, y: side * 0.36)
+            }
+            // The plane points the same way in every language.
+            .environment(\.layoutDirection, .leftToRight)
+            .frame(width: side, height: side)
+            .contentShape(.rect)
     }
 
-    private func width(of text: String, font: UIFont) -> CGFloat {
-        (text as NSString).size(withAttributes: [.font: font]).width
-    }
-
-    /// Small enough that no word is split over two lines. A bit smaller is fine if the name then fits in two lines.
-    private var fittingSize: CGFloat {
-        let sizes = stride(from: textSize, through: 8, by: -0.5)
-        return sizes.first { $0 >= textSize * 0.75 && fits($0, lines: 2) } ?? sizes.first { fits($0) } ?? 8
-    }
-
-    private func fits(_ size: CGFloat, lines: CGFloat = .infinity) -> Bool {
-        let font = UIFont.systemFont(ofSize: size, weight: .semibold)
-        let title = shownTitle
-        let room = side - Self.margin * 2
-        let height = (title as NSString).boundingRect(
-            with: CGSize(width: room, height: .infinity),
-            options: .usesLineFragmentOrigin,
-            attributes: [.font: font],
-            context: nil
-        ).height
-        return height <= min(room, font.lineHeight * (lines + 0.5))
-            && title.split(whereSeparator: \.isWhitespace).allSatisfy { width(of: String($0), font: font) <= room }
+    /// The largest one that keeps the name on one line. Narrow letters are better than tiny ones.
+    private var nameFont: UIFont {
+        let sizes = Array(stride(from: largestNameSize, through: 7, by: -0.5))
+        let fonts = sizes.filter { $0 >= 11 }.map { UIFont.systemFont(ofSize: $0, weight: .medium) }
+            + sizes.map { UIFont.systemFont(ofSize: $0, weight: .medium, width: .condensed) }
+        let name = sound.title as NSString
+        return fonts.first { name.size(withAttributes: [.font: $0]).width <= nameWidth } ?? fonts[fonts.count - 1]
     }
 }
 

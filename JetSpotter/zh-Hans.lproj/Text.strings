@@ -371,11 +371,11 @@
 "Sink Rate" = "下降率";
 "Windshear" = "风切变";
 "MD Master Warn" = "MD 主警告";
-"Fire Left Engine" = "左发动机 火警";
-"Fire Right Engine" = "右发动机 火警";
-"Engine 1 Fire" = "1号发动机 火警";
-"Engine 2 Fire" = "2号发动机 火警";
-"Engine 3 Fire" = "3号发动机 火警";
+"Fire Left Engine" = "左发动机火警";
+"Fire Right Engine" = "右发动机火警";
+"Engine 1 Fire" = "1号发动机火警";
+"Engine 2 Fire" = "2号发动机火警";
+"Engine 3 Fire" = "3号发动机火警";
 "Airbus Autopilot" = "Airbus 自动驾驶";
 "Boeing Autopilot" = "Boeing 自动驾驶";
 "Too Low Terrain" = "高度过低 地形";

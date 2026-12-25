@@ -31,6 +31,9 @@ nonisolated enum SoundboardSound: String, CaseIterable, Identifiable {
 
     @MainActor var title: String { rawValue.translated }
 
+    /// The number on its button, starting at 1.
+    var number: Int { Self.allCases.firstIndex(of: self)! + 1 }
+
     var file: URL? { Bundle.main.url(forResource: rawValue, withExtension: "m4a") }
 }
 
