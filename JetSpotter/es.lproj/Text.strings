@@ -276,7 +276,7 @@
 "Searching" = "Búsquedas";
 "What you type into a search box is only used on your device. It is not saved or sent to us." = "Lo que escribes en un cuadro de búsqueda solo se usa en tu dispositivo. No se guarda ni se nos envía.";
 "Sounds" = "Sonidos";
-"The Soundboard only plays sounds. The app never uses your microphone, and does not save or send us which sounds you play. If you turn on Mute soundboard on Silent, your device mutes the sounds in Silent Mode by itself. The app cannot see whether Silent Mode is on." = "El panel de sonidos solo reproduce sonidos. La app nunca usa tu micrófono, y no guarda ni nos envía qué sonidos reproduces. Si activas Silenciar panel en modo Silencio, tu dispositivo silencia los sonidos por sí mismo en modo Silencio. La app no puede ver si el modo Silencio está activado.";
+"The Soundboard only plays sounds. The app never uses your microphone, and does not save or send us which sounds you play. The aircraft you choose for Whoop Whoop Pull Up is only saved on your device, and is not in your Save Key. If you turn on Mute soundboard on Silent, your device mutes the sounds in Silent Mode by itself. The app cannot see whether Silent Mode is on." = "El panel de sonidos solo reproduce sonidos. La app nunca usa tu micrófono, y no guarda ni nos envía qué sonidos reproduces. El avión que eliges para Whoop Whoop Suba solo se guarda en tu dispositivo y no está en tu Clave de guardado. Si activas Silenciar panel en modo Silencio, tu dispositivo silencia los sonidos por sí mismo en modo Silencio. La app no puede ver si el modo Silencio está activado.";
 "Location and device information" = "Información de ubicación y dispositivo";
 "The app never asks for or uses your location. The distances in the Airport modes are between the airport you guessed and the correct one. The App Info page shows your device model and iOS version, which are not sent to us." = "La app nunca pide ni usa tu ubicación. Las distancias en los modos de aeropuertos son entre el aeropuerto que elegiste y el correcto. La página Información de la app muestra el modelo de tu dispositivo y la versión de iOS, que no se nos envían.";
 "If you report an issue" = "Si informas de un problema";
@@ -457,6 +457,8 @@
 "Each of the %@ buttons plays a sound from the cockpit, such as warnings and autopilot sounds. This one is only for fun, so it gives no points." = "Cada uno de los %@ botones reproduce un sonido de la cabina, como las alarmas y los sonidos del piloto automático. Es solo por diversión, así que no da puntos.";
 "One at a time" = "Uno a la vez";
 "Press another button to stop the sound and play a new one, or the same button to start it again from the beginning." = "Pulsa otro botón para detener el sonido y reproducir uno nuevo, o el mismo botón para empezarlo de nuevo desde el principio.";
+"Choose the aircraft" = "Elige el avión";
+"Tap the name %@ under its button to choose which aircraft that sound comes from." = "Toca el nombre %@ debajo de su botón para elegir de qué avión viene ese sonido.";
 "Silent Mode" = "Modo Silencio";
 "The Soundboard also plays when your device is in Silent Mode. To change that, turn on Mute soundboard on Silent under Options in Settings." = "El panel de sonidos también suena cuando tu dispositivo está en modo Silencio. Para cambiarlo, activa Silenciar panel en modo Silencio en Opciones dentro de Ajustes.";
 "Image zoom" = "Zoom de imágenes";

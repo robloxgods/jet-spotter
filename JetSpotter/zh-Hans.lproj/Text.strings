@@ -276,7 +276,7 @@
 "Searching" = "搜索";
 "What you type into a search box is only used on your device. It is not saved or sent to us." = "你在搜索框中输入的内容只在你的设备上使用，不会保存或发送给我们。";
 "Sounds" = "声音";
-"The Soundboard only plays sounds. The app never uses your microphone, and does not save or send us which sounds you play. If you turn on Mute soundboard on Silent, your device mutes the sounds in Silent Mode by itself. The app cannot see whether Silent Mode is on." = "音效板只播放声音。App 绝不会使用你的麦克风，也不会保存或向我们发送你播放了哪些声音。如果你打开静音模式下关闭音效板，设备会在静音模式下自行将声音静音。App 无法得知静音模式是否已打开。";
+"The Soundboard only plays sounds. The app never uses your microphone, and does not save or send us which sounds you play. The aircraft you choose for Whoop Whoop Pull Up is only saved on your device, and is not in your Save Key. If you turn on Mute soundboard on Silent, your device mutes the sounds in Silent Mode by itself. The app cannot see whether Silent Mode is on." = "音效板只播放声音。App 绝不会使用你的麦克风，也不会保存或向我们发送你播放了哪些声音。你为“呜呜 拉起”选择的飞机只保存在你的设备上，不包含在存档密钥中。如果你打开静音模式下关闭音效板，设备会在静音模式下自行将声音静音。App 无法得知静音模式是否已打开。";
 "Location and device information" = "位置和设备信息";
 "The app never asks for or uses your location. The distances in the Airport modes are between the airport you guessed and the correct one. The App Info page shows your device model and iOS version, which are not sent to us." = "App 从不请求或使用你的位置。机场模式中的距离是你猜的机场与正确机场之间的距离。App 信息页面会显示你的设备型号和 iOS 版本，它们不会发送给我们。";
 "If you report an issue" = "如果你报告问题";
@@ -457,6 +457,8 @@
 "Each of the %@ buttons plays a sound from the cockpit, such as warnings and autopilot sounds. This one is only for fun, so it gives no points." = "%@ 个按钮各播放一种驾驶舱声音，例如警告声和自动驾驶提示音。这只是为了好玩，所以没有分数。";
 "One at a time" = "一次一个";
 "Press another button to stop the sound and play a new one, or the same button to start it again from the beginning." = "按另一个按钮会停止当前声音并播放新的声音，按同一个按钮则会从头重新播放。";
+"Choose the aircraft" = "选择飞机";
+"Tap the name %@ under its button to choose which aircraft that sound comes from." = "点按按钮下方的名称“%@”，选择该声音来自哪种飞机。";
 "Silent Mode" = "静音模式";
 "The Soundboard also plays when your device is in Silent Mode. To change that, turn on Mute soundboard on Silent under Options in Settings." = "设备处于静音模式时，音效板也会发声。如需更改，请在设置的选项中打开静音模式下关闭音效板。";
 "Image zoom" = "图片放大";

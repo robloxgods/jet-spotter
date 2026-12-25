@@ -82,16 +82,26 @@ private struct SoundButton: View {
             .buttonStyle(SoundButtonStyle())
             .accessibilityLabel(sound.title)
 
-            Text(sound.title)
-                .font(Font(nameFont))
-                .lineLimit(1)
-                .fixedSize()
-                // The same height for every name, so the planes line up.
-                .frame(width: side, height: largestNameSize * 1.25)
-                .accessibilityHidden(true)
+            Group {
+                if sound == .pullUp {
+                    // The names next to it are short, so there is room for the arrowhead.
+                    PullUpMenu(name: name(within: nameWidth))
+                } else {
+                    name(within: nameWidth).accessibilityHidden(true)
+                }
+            }
+            // The same height for every name, so the planes line up.
+            .frame(width: side, height: largestNameSize * 1.25)
         }
         // Black in the light theme, and white in the dark one.
         .foregroundStyle(Color.primary)
+    }
+
+    private func name(within width: CGFloat) -> some View {
+        Text(sound.title)
+            .font(Font(nameFont(within: width)))
+            .lineLimit(1)
+            .fixedSize()
     }
 
     private var plane: some View {
@@ -116,13 +126,56 @@ private struct SoundButton: View {
     private var height: CGFloat { side * 376 / 950 }
 
     /// The largest one that keeps the name on one line. Narrow letters are better than tiny ones.
-    private var nameFont: UIFont {
+    private func nameFont(within width: CGFloat) -> UIFont {
         let sizes = Array(stride(from: largestNameSize, through: 7, by: -0.5))
         let fonts = sizes.filter { $0 >= 11 }.map { UIFont.systemFont(ofSize: $0, weight: .medium) }
             + sizes.map { UIFont.systemFont(ofSize: $0, weight: .medium, width: .condensed) }
         let name = sound.title as NSString
-        return fonts.first { name.size(withAttributes: [.font: $0]).width <= nameWidth } ?? fonts[fonts.count - 1]
+        return fonts.first { name.size(withAttributes: [.font: $0]).width <= width } ?? fonts[fonts.count - 1]
     }
+}
+
+/// The name of Whoop Whoop Pull Up with an arrowhead, which opens a menu with the aircraft its sound can come from.
+private struct PullUpMenu<Name: View>: View {
+    let name: Name
+    @AppStorage(PullUpAircraft.storageKey) private var aircraft = PullUpAircraft.standard
+
+    var body: some View {
+        Menu {
+            ForEach(PullUpAircraft.allCases) { option in
+                // Picking the same one again plays it again.
+                Toggle(option.rawValue, isOn: Binding { aircraft == option } set: { _ in choose(option) })
+            }
+        } label: {
+            HStack(spacing: PullUpMenuSize.gap) {
+                name
+                Image(systemName: "chevron.forward")
+                    .font(.system(size: PullUpMenuSize.arrow, weight: .bold))
+                    .foregroundStyle(.secondary)
+                    .frame(width: PullUpMenuSize.arrow)
+            }
+            // The name is flat, so a bit below it counts too.
+            .padding(.bottom, PullUpMenuSize.reach)
+            .contentShape(Rectangle())
+        }
+        .menuOrder(.fixed)
+        .fixedSize()
+        .padding(.bottom, -PullUpMenuSize.reach)
+        .accessibilityLabel(SoundboardSound.pullUp.title)
+        .accessibilityValue(aircraft.rawValue)
+    }
+
+    private func choose(_ option: PullUpAircraft) {
+        aircraft = option
+        Task { await Soundboard.shared.play(.pullUp) }
+    }
+}
+
+private enum PullUpMenuSize {
+    static let arrow: CGFloat = 8
+    static let gap: CGFloat = 3
+    /// How far below the name a tap still counts.
+    static let reach: CGFloat = 14
 }
 
 /// Gets darker and a bit smaller for as long as it is held down.

@@ -276,7 +276,7 @@
 "Searching" = "البحث";
 "What you type into a search box is only used on your device. It is not saved or sent to us." = "ما تكتبه في مربع البحث يُستخدم على جهازك فقط. لا يُحفظ ولا يُرسل إلينا.";
 "Sounds" = "الأصوات";
-"The Soundboard only plays sounds. The app never uses your microphone, and does not save or send us which sounds you play. If you turn on Mute soundboard on Silent, your device mutes the sounds in Silent Mode by itself. The app cannot see whether Silent Mode is on." = "لوحة الأصوات تشغّل الأصوات فقط. لا يستخدم التطبيق الميكروفون أبدًا، ولا يحفظ الأصوات التي تشغّلها ولا يرسلها إلينا. إذا شغّلت كتم لوحة الأصوات في الوضع الصامت، يكتم جهازك الأصوات بنفسه في الوضع الصامت. لا يمكن للتطبيق معرفة ما إذا كان الوضع الصامت مفعّلًا.";
+"The Soundboard only plays sounds. The app never uses your microphone, and does not save or send us which sounds you play. The aircraft you choose for Whoop Whoop Pull Up is only saved on your device, and is not in your Save Key. If you turn on Mute soundboard on Silent, your device mutes the sounds in Silent Mode by itself. The app cannot see whether Silent Mode is on." = "لوحة الأصوات تشغّل الأصوات فقط. لا يستخدم التطبيق الميكروفون أبدًا، ولا يحفظ الأصوات التي تشغّلها ولا يرسلها إلينا. تُحفظ الطائرة التي تختارها لصوت «ووب ووب ارتفع» على جهازك فقط، ولا يتضمنها مفتاح الحفظ. إذا شغّلت كتم لوحة الأصوات في الوضع الصامت، يكتم جهازك الأصوات بنفسه في الوضع الصامت. لا يمكن للتطبيق معرفة ما إذا كان الوضع الصامت مفعّلًا.";
 "Location and device information" = "معلومات الموقع والجهاز";
 "The app never asks for or uses your location. The distances in the Airport modes are between the airport you guessed and the correct one. The App Info page shows your device model and iOS version, which are not sent to us." = "لا يطلب التطبيق موقعك ولا يستخدمه أبدًا. المسافات في أوضاع المطارات هي بين المطار الذي خمّنته والمطار الصحيح. تعرض صفحة معلومات عن التطبيق طراز جهازك وإصدار iOS، ولا يُرسلان إلينا.";
 "If you report an issue" = "إذا أبلغت عن مشكلة";
@@ -457,6 +457,8 @@
 "Each of the %@ buttons plays a sound from the cockpit, such as warnings and autopilot sounds. This one is only for fun, so it gives no points." = "يشغّل كل زر من الأزرار الـ %@ صوتًا من قمرة القيادة، مثل التحذيرات وأصوات الطيار الآلي. هذا للمتعة فقط، لذا لا يمنح أي نقاط.";
 "One at a time" = "صوت واحد في كل مرة";
 "Press another button to stop the sound and play a new one, or the same button to start it again from the beginning." = "اضغط على زر آخر لإيقاف الصوت وتشغيل صوت جديد، أو على الزر نفسه لتشغيله من البداية مجددًا.";
+"Choose the aircraft" = "اختر الطائرة";
+"Tap the name %@ under its button to choose which aircraft that sound comes from." = "اضغط على الاسم «%@» أسفل زره لاختيار الطائرة التي يأتي منها هذا الصوت.";
 "Silent Mode" = "الوضع الصامت";
 "The Soundboard also plays when your device is in Silent Mode. To change that, turn on Mute soundboard on Silent under Options in Settings." = "تعمل لوحة الأصوات أيضًا عندما يكون جهازك في الوضع الصامت. لتغيير ذلك، شغّل كتم لوحة الأصوات في الوضع الصامت ضمن الخيارات في الإعدادات.";
 "Image zoom" = "تكبير الصور";

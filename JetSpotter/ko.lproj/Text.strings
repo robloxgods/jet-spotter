@@ -276,7 +276,7 @@
 "Searching" = "검색";
 "What you type into a search box is only used on your device. It is not saved or sent to us." = "검색창에 입력한 내용은 기기에서만 사용됩니다. 저장되거나 저희에게 전송되지 않습니다.";
 "Sounds" = "소리";
-"The Soundboard only plays sounds. The app never uses your microphone, and does not save or send us which sounds you play. If you turn on Mute soundboard on Silent, your device mutes the sounds in Silent Mode by itself. The app cannot see whether Silent Mode is on." = "사운드보드는 소리를 재생하기만 합니다. 앱은 마이크를 절대 사용하지 않으며, 어떤 소리를 재생했는지 저장하거나 저희에게 보내지 않습니다. 무음 모드에서 사운드보드 끄기를 켜면 무음 모드에서 기기가 스스로 소리를 끕니다. 앱은 무음 모드가 켜져 있는지 알 수 없습니다.";
+"The Soundboard only plays sounds. The app never uses your microphone, and does not save or send us which sounds you play. The aircraft you choose for Whoop Whoop Pull Up is only saved on your device, and is not in your Save Key. If you turn on Mute soundboard on Silent, your device mutes the sounds in Silent Mode by itself. The app cannot see whether Silent Mode is on." = "사운드보드는 소리를 재생하기만 합니다. 앱은 마이크를 절대 사용하지 않으며, 어떤 소리를 재생했는지 저장하거나 저희에게 보내지 않습니다. ‘우프 우프 풀업’에서 선택한 항공기는 기기에만 저장되며 저장 키에는 포함되지 않습니다. 무음 모드에서 사운드보드 끄기를 켜면 무음 모드에서 기기가 스스로 소리를 끕니다. 앱은 무음 모드가 켜져 있는지 알 수 없습니다.";
 "Location and device information" = "위치 및 기기 정보";
 "The app never asks for or uses your location. The distances in the Airport modes are between the airport you guessed and the correct one. The App Info page shows your device model and iOS version, which are not sent to us." = "앱은 위치를 요청하거나 사용하지 않습니다. 공항 모드의 거리는 추측한 공항과 정답 공항 사이의 거리입니다. 앱 정보 페이지에는 기기 모델과 iOS 버전이 표시되며, 저희에게 전송되지 않습니다.";
 "If you report an issue" = "문제를 신고하는 경우";
@@ -457,6 +457,8 @@
 "Each of the %@ buttons plays a sound from the cockpit, such as warnings and autopilot sounds. This one is only for fun, so it gives no points." = "%@개의 버튼은 각각 경보나 자동 조종 소리 같은 조종실 소리를 재생합니다. 재미로만 즐기는 것이라 점수는 없습니다.";
 "One at a time" = "한 번에 하나씩";
 "Press another button to stop the sound and play a new one, or the same button to start it again from the beginning." = "다른 버튼을 누르면 소리가 멈추고 새 소리가 재생되며, 같은 버튼을 누르면 처음부터 다시 재생됩니다.";
+"Choose the aircraft" = "항공기 선택";
+"Tap the name %@ under its button to choose which aircraft that sound comes from." = "버튼 아래의 이름 ‘%@’을(를) 탭하여 그 소리가 어떤 항공기의 것인지 선택하세요.";
 "Silent Mode" = "무음 모드";
 "The Soundboard also plays when your device is in Silent Mode. To change that, turn on Mute soundboard on Silent under Options in Settings." = "사운드보드는 기기가 무음 모드일 때도 재생됩니다. 이를 바꾸려면 설정의 옵션에서 무음 모드에서 사운드보드 끄기를 켜세요.";
 "Image zoom" = "이미지 확대";

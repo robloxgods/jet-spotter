@@ -159,6 +159,7 @@ private struct TutorialSection: Identifiable {
             TutorialSection("Minigames: %@".translated(with: Soundboard.title), [
                 .step("speaker.wave.2", "Play a sound".translated, "Each of the %@ buttons plays a sound from the cockpit, such as warnings and autopilot sounds. This one is only for fun, so it gives no points.".translated(with: "\(SoundboardSound.allCases.count)")),
                 .step("arrow.counterclockwise", "One at a time".translated, "Press another button to stop the sound and play a new one, or the same button to start it again from the beginning.".translated),
+                .step("airplane", "Choose the aircraft".translated, "Tap the name %@ under its button to choose which aircraft that sound comes from.".translated(with: SoundboardSound.pullUp.title)),
                 .step("bell.slash", "Silent Mode".translated, "The Soundboard also plays when your device is in Silent Mode. To change that, turn on Mute soundboard on Silent under Options in Settings.".translated),
             ]),
             TutorialSection("Image zoom".translated, [

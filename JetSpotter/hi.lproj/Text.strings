@@ -276,7 +276,7 @@
 "Searching" = "खोज";
 "What you type into a search box is only used on your device. It is not saved or sent to us." = "आप खोज बॉक्स में जो लिखते हैं, वह केवल आपके डिवाइस पर इस्तेमाल होता है। उसे सहेजा या हमें भेजा नहीं जाता।";
 "Sounds" = "ध्वनियाँ";
-"The Soundboard only plays sounds. The app never uses your microphone, and does not save or send us which sounds you play. If you turn on Mute soundboard on Silent, your device mutes the sounds in Silent Mode by itself. The app cannot see whether Silent Mode is on." = "साउंडबोर्ड सिर्फ़ ध्वनियाँ बजाता है। ऐप कभी आपके माइक्रोफ़ोन का उपयोग नहीं करता, और आप कौन सी ध्वनियाँ बजाते हैं, इसे न सहेजता है और न हमें भेजता है। अगर आप साइलेंट मोड में साउंडबोर्ड म्यूट करें चालू करते हैं, तो साइलेंट मोड में आपका डिवाइस ख़ुद ध्वनियाँ म्यूट करता है। ऐप यह नहीं देख सकता कि साइलेंट मोड चालू है या नहीं।";
+"The Soundboard only plays sounds. The app never uses your microphone, and does not save or send us which sounds you play. The aircraft you choose for Whoop Whoop Pull Up is only saved on your device, and is not in your Save Key. If you turn on Mute soundboard on Silent, your device mutes the sounds in Silent Mode by itself. The app cannot see whether Silent Mode is on." = "साउंडबोर्ड सिर्फ़ ध्वनियाँ बजाता है। ऐप कभी आपके माइक्रोफ़ोन का उपयोग नहीं करता, और आप कौन सी ध्वनियाँ बजाते हैं, इसे न सहेजता है और न हमें भेजता है। वूप वूप ऊपर उठाएँ के लिए चुना गया विमान सिर्फ़ आपके डिवाइस पर सहेजा जाता है, और आपकी सेव कुंजी में नहीं होता। अगर आप साइलेंट मोड में साउंडबोर्ड म्यूट करें चालू करते हैं, तो साइलेंट मोड में आपका डिवाइस ख़ुद ध्वनियाँ म्यूट करता है। ऐप यह नहीं देख सकता कि साइलेंट मोड चालू है या नहीं।";
 "Location and device information" = "स्थान और डिवाइस की जानकारी";
 "The app never asks for or uses your location. The distances in the Airport modes are between the airport you guessed and the correct one. The App Info page shows your device model and iOS version, which are not sent to us." = "ऐप कभी आपका स्थान नहीं माँगता और न ही उसका उपयोग करता है। हवाई अड्डा मोड में दूरियाँ आपके अनुमान वाले और सही हवाई अड्डे के बीच की होती हैं। ऐप की जानकारी पेज आपके डिवाइस का मॉडल और iOS संस्करण दिखाता है, जो हमें नहीं भेजे जाते।";
 "If you report an issue" = "अगर आप समस्या की रिपोर्ट करते हैं";
@@ -457,6 +457,8 @@
 "Each of the %@ buttons plays a sound from the cockpit, such as warnings and autopilot sounds. This one is only for fun, so it gives no points." = "%@ बटनों में से हर एक कॉकपिट की एक ध्वनि बजाता है, जैसे चेतावनियाँ और ऑटोपायलट की ध्वनियाँ। यह सिर्फ़ मनोरंजन के लिए है, इसलिए इससे अंक नहीं मिलते।";
 "One at a time" = "एक बार में एक";
 "Press another button to stop the sound and play a new one, or the same button to start it again from the beginning." = "ध्वनि रोककर नई ध्वनि बजाने के लिए दूसरा बटन दबाएँ, या उसे शुरू से फिर बजाने के लिए वही बटन दबाएँ।";
+"Choose the aircraft" = "विमान चुनें";
+"Tap the name %@ under its button to choose which aircraft that sound comes from." = "वह ध्वनि किस विमान की हो, यह चुनने के लिए बटन के नीचे %@ नाम पर टैप करें।";
 "Silent Mode" = "साइलेंट मोड";
 "The Soundboard also plays when your device is in Silent Mode. To change that, turn on Mute soundboard on Silent under Options in Settings." = "साउंडबोर्ड तब भी बजता है जब आपका डिवाइस साइलेंट मोड में हो। इसे बदलने के लिए सेटिंग्स में विकल्प के अंतर्गत साइलेंट मोड में साउंडबोर्ड म्यूट करें चालू करें।";
 "Image zoom" = "तस्वीर ज़ूम";
