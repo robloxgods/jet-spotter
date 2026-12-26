@@ -71,6 +71,8 @@ nonisolated enum PullUpAircraft: String, CaseIterable, Identifiable {
 actor Soundboard {
     /// On until the player turns it off.
     static let muteKey = "mutesSoundboardOnSilent"
+    /// Missing until the player closes the disclaimer, also for players of versions that didn't have it.
+    static let disclaimerKey = "hasSeenSoundboardDisclaimer"
     static let shared = Soundboard()
 
     @MainActor static var title: String { "Soundboard".translated }

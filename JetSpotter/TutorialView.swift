@@ -161,6 +161,7 @@ private struct TutorialSection: Identifiable {
                 .step("arrow.counterclockwise", "One at a time".translated, "Press another button to stop the sound and play a new one, or the same button to start it again from the beginning.".translated),
                 .step("airplane", "Choose the aircraft".translated, "Tap the name %@ under its button to choose which aircraft that sound comes from.".translated(with: SoundboardSound.pullUp.title)),
                 .step("bell.slash", "Silent Mode".translated, "The Soundboard is muted while your device is in Silent Mode. To change that, turn off Mute soundboard on Silent under Options in Settings.".translated),
+                .step("exclamationmark.triangle", "Disclaimer".translated, "Please do not play these sounds out loud at an airport or aboard any aircraft.".translated),
             ]),
             TutorialSection("Image zoom".translated, [
                 .step("plus.magnifyingglass", "Turn it on".translated, "Turn on Allow Image Zoom under Options in Settings. It is off at first, since it may give you an advantage.".translated),

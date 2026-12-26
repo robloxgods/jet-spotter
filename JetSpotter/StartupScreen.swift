@@ -1,5 +1,10 @@
 import SwiftUI
 
+extension EnvironmentValues {
+    /// False while the logo still covers the app.
+    @Entry var hasStarted = true
+}
+
 /// Shows the logo for a moment when the app is opened from scratch, and the app after that.
 /// Coming back from the background doesn't show it again.
 struct StartupView: View {

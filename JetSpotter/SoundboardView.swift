@@ -4,6 +4,10 @@ struct SoundboardView: View {
     @AppStorage(Soundboard.muteKey) private var mutesOnSilent = true
     @Environment(\.scenePhase) private var scenePhase
     @State private var isShowingDisclaimer = false
+    @AppStorage(Soundboard.disclaimerKey) private var hasSeenDisclaimer = false
+    // "Restart on last page" can open this page behind the logo and the welcome popup.
+    @Environment(\.hasStarted) private var hasStarted
+    @AppStorage(Welcome.acceptedKey) private var hasAcceptedTerms = false
 
     /// Between the buttons, and next to them.
     private static let spacing: CGFloat = 22
@@ -45,13 +49,25 @@ struct SoundboardView: View {
                 title: "Disclaimer".translated,
                 details: "Please do not play these sounds out loud at an airport or aboard any aircraft.".translated
             )
-            PopupButton("OK".translated, .white, action: close)
+            PopupButton("OK".translated, .white) {
+                hasSeenDisclaimer = true
+                close()
+            }
         }
         .onChange(of: mutesOnSilent) { prepare() }
         // The system may have stopped the sound while the app was in the background.
         .onChange(of: scenePhase) { if scenePhase == .active { prepare() } }
-        .onAppear { prepare() }
+        .onAppear {
+            prepare()
+            showDisclaimerOnce()
+        }
+        .onChange(of: hasStarted && hasAcceptedTerms) { showDisclaimerOnce() }
         .onDisappear { Task { await Soundboard.shared.rest() } }
+    }
+
+    /// The first time someone opens this page. The info button shows it again.
+    private func showDisclaimerOnce() {
+        if hasStarted, hasAcceptedTerms, !hasSeenDisclaimer { isShowingDisclaimer = true }
     }
 
     private func prepare() {

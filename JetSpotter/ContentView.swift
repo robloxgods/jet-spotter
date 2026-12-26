@@ -92,6 +92,7 @@ struct ContentView: View {
         // Before the text size, since the photo's credit follows it.
         .showsFullScreenPhoto(of: navigation)
         .showsWelcome(when: hasStarted)
+        .environment(\.hasStarted, hasStarted)
         .dynamicTypeSize(textSize.applied(to: deviceTextSize))
         .environment(\.appTextSize, textSize.applied(to: deviceTextSize))
         .environment(\.locale, Localizer.shared.locale)
