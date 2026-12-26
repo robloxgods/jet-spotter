@@ -48,6 +48,11 @@ struct QuizQuestion: Decodable, Identifiable, Sendable {
     let question: String
     /// The first one is right. They are mixed when the question comes up.
     let options: [String]
+    /// The name of a photo from the guessing games that fits the question, but doesn't help with it.
+    let photo: String?
+
+    /// Xcode stores accented letters in decomposed form, so the name has to match that.
+    var photoName: String? { photo?.decomposedStringWithCanonicalMapping }
 
     var text: String { Localizer.shared.translate(question, in: .quiz) }
 

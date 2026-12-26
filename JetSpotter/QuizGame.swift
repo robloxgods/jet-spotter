@@ -11,7 +11,12 @@ final class QuizGame {
         let order: [Int]
         let picked: Int?
         let upcoming: [Int]
+        /// The highest id there was, to notice questions from an update. Missing in older saves.
+        let newest: Int?
     }
+
+    /// The highest id before new questions were noticed.
+    private static let firstNewest = 100
 
     private static var sessions: [QuizMode: QuizGame] = [:]
 
@@ -101,7 +106,13 @@ final class QuizGame {
     private static func saveKey(_ mode: QuizMode) -> String { "round.quiz.\(mode.rawValue)" }
 
     private func save() {
-        let saved = SavedQuestion(question: question.id, order: order, picked: picked, upcoming: upcoming.map(\.id))
+        let saved = SavedQuestion(
+            question: question.id,
+            order: order,
+            picked: picked,
+            upcoming: upcoming.map(\.id),
+            newest: list.map(\.id).max()
+        )
         defaults.set(try? JSONEncoder().encode(saved), forKey: Self.saveKey(mode))
     }
 
@@ -117,6 +128,13 @@ final class QuizGame {
         order = saved.order
         picked = saved.picked
         upcoming = saved.upcoming.compactMap { byID[$0] }
+        // Questions from an update are mixed in, instead of waiting until all others were asked.
+        let new = list.filter { $0.id > saved.newest ?? Self.firstNewest && $0.id != current.id }
+        if !new.isEmpty {
+            let waiting = Set(upcoming.map(\.id))
+            upcoming = (upcoming + new.filter { !waiting.contains($0.id) }).shuffled()
+            save()
+        }
         return true
     }
 }

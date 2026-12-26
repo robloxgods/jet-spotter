@@ -36,7 +36,7 @@ Play as many rounds as you like, with 327 photos of jet airliners and 75 of turb
 
 - **Airport Guess:** Name the airport from a photo or a satellite image. Every wrong guess shows how far away the right airport is, with an arrow pointing toward it. There are 82 airports in 36 countries.
 - **Impostor Spot:** Two of the three planes are the same type. Tap the one that isn't!
-- **Quizzes:** Multiple choice questions about planes, airlines and airports. There are 50 Casual and 50 Thorough ones.
+- **Quizzes:** Multiple choice questions about planes, airlines and airports. There are 500 Casual and 500 Thorough ones.
 - **Soundboard:** 24 buttons with cockpit sounds, from "Whoop Whoop Pull Up" to the autopilot.
 
 ## Other features

@@ -114,8 +114,8 @@ private struct SaveKeyLayout {
     /// Version 1 added "Allow Image Zoom", and version 2 the language options. Version 3 has
     /// 256 characters, with room for much higher numbers. Version 4 added the Quizzes. The numbers
     /// had to get a bit shorter for that. Version 5 added the Soundboard and its option.
-    /// Version 6 added the options for notifications.
-    private static let newestVersion = 6
+    /// Version 6 added the options for notifications. Version 7 has room for many more questions.
+    private static let newestVersion = 7
     static let changes = 64
     /// The longest numbers there is always room for, in binary. That is a bit more than what
     /// developer access allows, so playing on from there still counts.
@@ -128,13 +128,15 @@ private struct SaveKeyLayout {
     private static let airports = Airport.all.map(\.id).sorted()
     private static let quizzes = Dictionary(uniqueKeysWithValues: QuizMode.allCases.map { ($0, $0.questions.map(\.id).sorted()) })
 
+    /// In each quiz. Up to version 6 they grew together with the other lists.
+    private static let quizRoom = 1_024
+
     private static let maxGrowth = 7
     /// How many times the lists needed more room since this was made.
     private static let growth = (0..<maxGrowth).first {
         jets.count <= room(for: 352, after: $0)
             && turboprops.count <= room(for: 96, after: $0)
             && airports.count <= room(for: 96, after: $0)
-            && quizzes.values.allSatisfy { [growth = $0] in $0.count <= room(for: 96, after: growth) }
     } ?? maxGrowth
 
     /// A quarter more every time.
@@ -193,7 +195,8 @@ private struct SaveKeyLayout {
         }
         if version >= 4 {
             for mode in QuizMode.allCases {
-                round(&data.quizzes[mode], from: Self.quizzes[mode] ?? [], room: Self.room(for: 96, after: growth))
+                let room = version >= 7 ? Self.quizRoom : Self.room(for: 96, after: growth)
+                round(&data.quizzes[mode], from: Self.quizzes[mode] ?? [], room: room)
             }
         }
         return true
