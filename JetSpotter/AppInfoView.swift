@@ -15,22 +15,35 @@ struct AppInfoView: View {
             }
 
             Section("Developer Updates".translated) {
-                link("GitHub Page".translated, "chevron.left.forwardslash.chevron.right", to: Contact.repositoryLink)
-                link("X Profile".translated, "at", to: Contact.xLink)
-                link("Discord Server".translated, "bubble.left.and.bubble.right", to: Contact.discordLink)
+                link("GitHub Page".translated, to: Contact.repositoryLink) {
+                    Image(systemName: "chevron.left.forwardslash.chevron.right")
+                }
+                link("X Profile".translated, to: Contact.xLink) {
+                    // SF Symbols has no X logo, but this character looks like it.
+                    Text(verbatim: "𝕏")
+                        .font(.title.bold())
+                        .accessibilityHidden(true)
+                }
+                link("Discord Server".translated, to: Contact.discordLink) {
+                    Image(systemName: "bubble.left.and.bubble.right")
+                }
             }
         }
         .navigationTitle(SettingsPage.appInfo.title)
         .navigationBarTitleDisplayMode(.inline)
     }
 
-    private func link(_ title: String, _ icon: String, to destination: URL) -> some View {
+    private func link(
+        _ title: String,
+        to destination: URL,
+        @ViewBuilder icon: () -> some View
+    ) -> some View {
         Button {
             Haptics.play(.press)
             openURL(destination)
         } label: {
             HStack {
-                Label(title, systemImage: icon)
+                Label { Text(title) } icon: { icon() }
                 Spacer()
                 Image(systemName: "arrow.up.right")
                     .font(.footnote.weight(.semibold))
