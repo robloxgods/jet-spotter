@@ -87,10 +87,6 @@ struct LegalDocument {
             text: "The photos and satellite images, some of which were taken from planes, belong to the people and organizations that made them and are used under their own licenses, or are in the public domain. Each author, license and source is listed in Settings under Image Credit, along with any changes we made. If you want to use an image yourself, follow its license. These terms do not limit any rights that license gives you."
         ),
         Section(
-            title: "Tips",
-            text: "You can leave a tip in Settings under Buy me a coffee. Tips are completely optional and do not unlock anything, and the app is free to use without them. Apple handles the payment, and shows the price before you pay. Each tip is paid once and does not repeat by itself. Refunds are handled by Apple under its own terms. If you are a child, ask a parent or guardian first."
-        ),
-        Section(
             title: "Names and logos",
             text: "Airline, manufacturer and airport names, logos and liveries belong to their owners. They are only used to identify the aircraft and airports. JetSpotter is not connected to, sponsored by or approved by any airline, manufacturer or airport."
         ),
@@ -116,7 +112,7 @@ struct LegalDocument {
         ),
         Section(
             title: "Internet connection",
-            text: "No data is collected. The Daily Challenges only require an internet connection for validation purposes, and do not send your guesses, results or anything else you played. Leaving a tip also requires one, because Apple handles the payment. Everything else in the app works without one."
+            text: "No data is collected. The Daily Challenges only require an internet connection for validation purposes, and do not send your guesses, results or anything else you played. Everything else in the app works without one."
         ),
         Section(
             title: "Save Keys and your data",
@@ -163,11 +159,7 @@ struct LegalDocument {
         ),
         Section(
             title: "Internet use",
-            text: "The Daily Challenges only require an internet connection for validation purposes. The app only asks your device whether it has one, and does not send your guesses, results or anything else you played. The Unlimited modes, the Minigames and Restore Data work without the internet, since all images and sounds are part of the app. Buy me a coffee connects to the App Store to show the prices and handle the payment. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option. When you share a result, your device passes its text to the app you choose."
-        ),
-        Section(
-            title: "Tips",
-            text: "If you leave a tip under Buy me a coffee, Apple handles the payment. We never see your name, your Apple Account or your payment details. Apple gives us sales reports, such as how many tips were bought in each country, which do not tell us who you are. The app does not save that you left a tip, and it is not in your Save Key. Apple's own privacy policy applies to the payment."
+            text: "The Daily Challenges only require an internet connection for validation purposes. The app only asks your device whether it has one, and does not send your guesses, results or anything else you played. The Unlimited modes, the Minigames and Restore Data work without the internet, since all images and sounds are part of the app. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option. When you share a result, your device passes its text to the app you choose."
         ),
         Section(
             title: "Language",
@@ -199,7 +191,7 @@ struct LegalDocument {
         ),
         Section(
             title: "Children",
-            text: "The app does not collect data from anyone, including children. Children should ask a parent or guardian before leaving a tip or sending a report."
+            text: "The app does not collect data from anyone, including children. Children should ask a parent or guardian before sending a report."
         ),
         Section(
             title: "Changes to this policy",

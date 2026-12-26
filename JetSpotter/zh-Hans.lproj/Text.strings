@@ -243,7 +243,7 @@
 "No guarantees" = "不作保证";
 "The app is provided as it is. We cannot promise that it will always work, be free of mistakes or stay available. Features may change or be removed." = "本 App 按现状提供。我们无法保证它始终可用、没有错误或一直提供。功能可能会更改或移除。";
 "Internet connection" = "互联网连接";
-"No data is collected. The Daily Challenges only require an internet connection for validation purposes, and do not send your guesses, results or anything else you played. Leaving a tip also requires one, because Apple handles the payment. Everything else in the app works without one." = "不收集任何数据。每日挑战仅出于验证目的需要互联网连接，不会发送你的猜测、结果或任何其他游玩内容。支付小费也需要连接，因为付款由 Apple 处理。App 的其他所有功能无需网络即可使用。";
+"No data is collected. The Daily Challenges only require an internet connection for validation purposes, and do not send your guesses, results or anything else you played. Everything else in the app works without one." = "不收集任何数据。每日挑战仅出于验证目的需要互联网连接，不会发送你的猜测、结果或任何其他游玩内容。App 的其他所有功能无需网络即可使用。";
 "Save Keys and your data" = "存档密钥和你的数据";
 "Your progress is only on your device. A Save Key is a copy of it from one moment, and you are responsible for keeping it safe. We cannot recover lost data or lost keys. Restoring a key or erasing all data replaces what is on your device and cannot be undone. A key may not work in an older version of the app." = "你的进度只保存在你的设备上。存档密钥是某一时刻进度的副本，你有责任妥善保管。我们无法找回丢失的数据或密钥。恢复密钥或清除所有数据会替换设备上的内容，且无法撤销。密钥在旧版本的 App 中可能无法使用。";
 "Responsibility" = "责任";
@@ -264,7 +264,7 @@
 "Copying" = "拷贝";
 "When you copy your Save Key, User ID or our email address, it goes to your device's clipboard. If you use the same Apple Account on several devices, Apple may share the clipboard between them. The app only reads the clipboard when you choose to paste." = "当你拷贝存档密钥、用户 ID 或我们的电子邮件地址时，内容会进入设备的剪贴板。如果你在多台设备上使用同一个 Apple 账户，Apple 可能会在它们之间共享剪贴板。只有在你选择粘贴时，App 才会读取剪贴板。";
 "Internet use" = "网络使用";
-"The Daily Challenges only require an internet connection for validation purposes. The app only asks your device whether it has one, and does not send your guesses, results or anything else you played. The Unlimited modes, the Minigames and Restore Data work without the internet, since all images and sounds are part of the app. Buy me a coffee connects to the App Store to show the prices and handle the payment. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option. When you share a result, your device passes its text to the app you choose." = "每日挑战仅出于验证目的需要互联网连接。App 只会询问你的设备是否已连接，不会发送你的猜测、结果或任何其他游玩内容。无限模式、小游戏和恢复数据无需网络即可使用，因为所有图片和声音都是 App 的一部分。“请我喝杯咖啡”会连接 App Store 以显示价格并处理付款。App 不会向我们发送任何信息，只有当你点按链接或报告选项时，才会打开网站或你的邮件 App。当你分享结果时，你的设备会将其文本传给你选择的 App。";
+"The Daily Challenges only require an internet connection for validation purposes. The app only asks your device whether it has one, and does not send your guesses, results or anything else you played. The Unlimited modes, the Minigames and Restore Data work without the internet, since all images and sounds are part of the app. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option. When you share a result, your device passes its text to the app you choose." = "每日挑战仅出于验证目的需要互联网连接。App 只会询问你的设备是否已连接，不会发送你的猜测、结果或任何其他游玩内容。无限模式、小游戏和恢复数据无需网络即可使用，因为所有图片和声音都是 App 的一部分。App 不会向我们发送任何信息，只有当你点按链接或报告选项时，才会打开网站或你的邮件 App。当你分享结果时，你的设备会将其文本传给你选择的 App。";
 "Language" = "语言";
 "The app looks at the language of your device so that it can use the same one. You can choose another one in Settings. All translations are part of the app, so nothing is sent anywhere to translate it. The widgets always use the language of your device." = "App 会查看你设备的语言，以便使用相同的语言。你可以在设置中选择其他语言。所有译文都是 App 的一部分，因此不会为了翻译而向任何地方发送内容。小组件始终使用你设备的语言。";
 "Searching" = "搜索";
@@ -280,7 +280,7 @@
 "Apple" = "Apple";
 "If you chose to share app analytics with developers in your device's settings, Apple may give us crash reports and usage numbers for the app. They do not tell us who you are." = "如果你在设备设置中选择与开发者共享 App 分析，Apple 可能会向我们提供 App 的崩溃报告和使用数据。这些数据不会告诉我们你是谁。";
 "Children" = "儿童";
-"The app does not collect data from anyone, including children. Children should ask a parent or guardian before leaving a tip or sending a report." = "本 App 不会收集任何人的数据，包括儿童。儿童在支付小费或发送报告前应先征得父母或监护人同意。";
+"The app does not collect data from anyone, including children. Children should ask a parent or guardian before sending a report." = "本 App 不会收集任何人的数据，包括儿童。儿童在发送报告前应先征得父母或监护人同意。";
 "Changes to this policy" = "本政策的更改";
 "This policy may be updated along with the app. The date at the top shows the latest version." = "本政策可能随 App 一起更新。顶部的日期表示最新版本。";
 "Menu Bar" = "菜单栏";
@@ -527,18 +527,6 @@
 "Public domain" = "公有领域";
 "Check out today's daily challenge!" = "来看看今天的每日挑战！";
 "Browse through any amount of aircraft puzzles!" = "尽情浏览各种飞机谜题！";
-"Support us" = "支持我们";
-"Buy me a coffee" = "请我喝杯咖啡";
-"Small" = "小";
-"Large" = "大";
-"Thank You" = "谢谢";
-"Tips" = "小费";
-"These are completely optional tips and don’t unlock anything. The app will always remain fully free to use" = "这些小费完全自愿，不会解锁任何内容。本 App 将始终完全免费使用";
-"We strongly appreciate your support! Providing support helps us to release new updates and features." = "我们非常感谢你的支持！你的支持有助于我们发布新的更新和功能。";
-"Something went wrong and the transaction was not completed." = "出了点问题，交易未完成。";
-"Leaving a tip requires an internet connection. Check your connection and try again." = "支付小费需要互联网连接。请检查网络后重试。";
-"You can leave a tip in Settings under Buy me a coffee. Tips are completely optional and do not unlock anything, and the app is free to use without them. Apple handles the payment, and shows the price before you pay. Each tip is paid once and does not repeat by itself. Refunds are handled by Apple under its own terms. If you are a child, ask a parent or guardian first." = "你可以在设置中的“请我喝杯咖啡”支付小费。小费完全自愿，不会解锁任何内容，不支付也可以免费使用本 App。付款由 Apple 处理，付款前会显示价格。每笔小费只支付一次，不会自动重复扣款。退款由 Apple 按其自己的条款处理。如果你是儿童，请先征得父母或监护人同意。";
-"If you leave a tip under Buy me a coffee, Apple handles the payment. We never see your name, your Apple Account or your payment details. Apple gives us sales reports, such as how many tips were bought in each country, which do not tell us who you are. The app does not save that you left a tip, and it is not in your Save Key. Apple's own privacy policy applies to the payment." = "如果你在“请我喝杯咖啡”支付小费，付款由 Apple 处理。我们绝不会看到你的姓名、Apple 账户或付款信息。Apple 会向我们提供销售报告，例如每个国家或地区购买了多少笔小费，这些报告不会透露你的身份。App 不会保存你支付过小费的记录，存档密钥中也不包含它。付款适用 Apple 自己的隐私政策。";
 "Disclaimer" = "免责声明";
 "Please do not play these sounds out loud at an airport or aboard any aircraft." = "请勿在机场或任何飞机上外放这些声音。";
 "View image credits for all our images" = "查看我们所有图片的来源";

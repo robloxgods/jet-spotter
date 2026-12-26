@@ -243,7 +243,7 @@
 "No guarantees" = "保証なし";
 "The app is provided as it is. We cannot promise that it will always work, be free of mistakes or stay available. Features may change or be removed." = "Appは現状のまま提供されます。常に動作すること、間違いがないこと、提供が続くことは約束できません。機能は変更または削除される場合があります。";
 "Internet connection" = "インターネット接続";
-"No data is collected. The Daily Challenges only require an internet connection for validation purposes, and do not send your guesses, results or anything else you played. Leaving a tip also requires one, because Apple handles the payment. Everything else in the app works without one." = "データは一切収集されません。デイリーチャレンジは検証の目的でのみインターネット接続を必要とし、回答や結果など、プレイした内容を送信することはありません。チップを贈る場合も、Appleが支払いを処理するため接続が必要です。Appのその他の機能はすべて接続なしで動作します。";
+"No data is collected. The Daily Challenges only require an internet connection for validation purposes, and do not send your guesses, results or anything else you played. Everything else in the app works without one." = "データは一切収集されません。デイリーチャレンジは検証の目的でのみインターネット接続を必要とし、回答や結果など、プレイした内容を送信することはありません。Appのその他の機能はすべて接続なしで動作します。";
 "Save Keys and your data" = "セーブキーとデータ";
 "Your progress is only on your device. A Save Key is a copy of it from one moment, and you are responsible for keeping it safe. We cannot recover lost data or lost keys. Restoring a key or erasing all data replaces what is on your device and cannot be undone. A key may not work in an older version of the app." = "進行状況はあなたのデバイスにのみ保存されます。セーブキーはある時点の進行状況のコピーで、安全に保管する責任はあなたにあります。失われたデータやキーを復旧することはできません。キーを復元したり、すべてのデータを消去したりすると、デバイス上の内容が置き換えられ、元に戻せません。古いバージョンのAppではキーが使えない場合があります。";
 "Responsibility" = "責任";
@@ -264,7 +264,7 @@
 "Copying" = "コピー";
 "When you copy your Save Key, User ID or our email address, it goes to your device's clipboard. If you use the same Apple Account on several devices, Apple may share the clipboard between them. The app only reads the clipboard when you choose to paste." = "セーブキー、ユーザーID、私たちのメールアドレスをコピーすると、デバイスのクリップボードに入ります。複数のデバイスで同じApple Accountを使っている場合、Appleがクリップボードを共有することがあります。Appがクリップボードを読み取るのは、あなたがペーストを選んだときだけです。";
 "Internet use" = "インターネットの使用";
-"The Daily Challenges only require an internet connection for validation purposes. The app only asks your device whether it has one, and does not send your guesses, results or anything else you played. The Unlimited modes, the Minigames and Restore Data work without the internet, since all images and sounds are part of the app. Buy me a coffee connects to the App Store to show the prices and handle the payment. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option. When you share a result, your device passes its text to the app you choose." = "デイリーチャレンジは検証の目的でのみインターネット接続を必要とします。Appは接続があるかどうかをデバイスに確認するだけで、回答や結果など、プレイした内容を送信することはありません。無制限モード、ミニゲーム、データを復元は、すべての画像と音がAppに含まれているため、インターネットなしで動作します。「コーヒーをおごる」は、価格の表示と支払いの処理のためにApp Storeに接続します。Appは私たちに情報を送信せず、リンクや報告のオプションをタップしたときだけWebサイトやメールAppを開きます。結果を共有すると、デバイスがそのテキストを選択したAppに渡します。";
+"The Daily Challenges only require an internet connection for validation purposes. The app only asks your device whether it has one, and does not send your guesses, results or anything else you played. The Unlimited modes, the Minigames and Restore Data work without the internet, since all images and sounds are part of the app. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option. When you share a result, your device passes its text to the app you choose." = "デイリーチャレンジは検証の目的でのみインターネット接続を必要とします。Appは接続があるかどうかをデバイスに確認するだけで、回答や結果など、プレイした内容を送信することはありません。無制限モード、ミニゲーム、データを復元は、すべての画像と音がAppに含まれているため、インターネットなしで動作します。Appは私たちに情報を送信せず、リンクや報告のオプションをタップしたときだけWebサイトやメールAppを開きます。結果を共有すると、デバイスがそのテキストを選択したAppに渡します。";
 "Language" = "言語";
 "The app looks at the language of your device so that it can use the same one. You can choose another one in Settings. All translations are part of the app, so nothing is sent anywhere to translate it. The widgets always use the language of your device." = "Appは、同じ言語を使えるようにデバイスの言語を確認します。設定で別の言語を選べます。翻訳はすべてAppに含まれているため、翻訳のために何かが送信されることはありません。ウィジェットは常にデバイスの言語を使います。";
 "Searching" = "検索";
@@ -280,7 +280,7 @@
 "Apple" = "Apple";
 "If you chose to share app analytics with developers in your device's settings, Apple may give us crash reports and usage numbers for the app. They do not tell us who you are." = "デバイスの設定でAppの解析をデベロッパと共有することを選んでいる場合、AppleがAppのクラッシュレポートや使用状況の数値を私たちに提供することがあります。それらからあなたが誰かはわかりません。";
 "Children" = "お子様";
-"The app does not collect data from anyone, including children. Children should ask a parent or guardian before leaving a tip or sending a report." = "Appは、お子様を含め、誰のデータも収集しません。お子様は、チップを贈る前や報告を送る前に保護者に確認してください。";
+"The app does not collect data from anyone, including children. Children should ask a parent or guardian before sending a report." = "Appは、お子様を含め、誰のデータも収集しません。お子様は、報告を送る前に保護者に確認してください。";
 "Changes to this policy" = "ポリシーの変更";
 "This policy may be updated along with the app. The date at the top shows the latest version." = "このポリシーはAppとともに更新されることがあります。上部の日付が最新版を示します。";
 "Menu Bar" = "メニューバー";
@@ -527,18 +527,6 @@
 "Public domain" = "パブリックドメイン";
 "Check out today's daily challenge!" = "今日のデイリーチャレンジをチェック！";
 "Browse through any amount of aircraft puzzles!" = "飛行機パズルを好きなだけ楽しもう！";
-"Support us" = "サポートする";
-"Buy me a coffee" = "コーヒーをおごる";
-"Small" = "小";
-"Large" = "大";
-"Thank You" = "ありがとうございます";
-"Tips" = "チップ";
-"These are completely optional tips and don’t unlock anything. The app will always remain fully free to use" = "チップは完全に任意で、何かがアンロックされることはありません。Appはこれからもずっと完全無料で使えます";
-"We strongly appreciate your support! Providing support helps us to release new updates and features." = "ご支援に心から感謝します！皆さまのご支援は、新しいアップデートや機能の公開に役立ちます。";
-"Something went wrong and the transaction was not completed." = "問題が発生し、取引は完了しませんでした。";
-"Leaving a tip requires an internet connection. Check your connection and try again." = "チップを贈るにはインターネット接続が必要です。接続を確認してもう一度お試しください。";
-"You can leave a tip in Settings under Buy me a coffee. Tips are completely optional and do not unlock anything, and the app is free to use without them. Apple handles the payment, and shows the price before you pay. Each tip is paid once and does not repeat by itself. Refunds are handled by Apple under its own terms. If you are a child, ask a parent or guardian first." = "設定の「コーヒーをおごる」からチップを贈れます。チップは完全に任意で、何かがアンロックされることはなく、チップなしでもAppは無料で使えます。支払いはAppleが処理し、支払う前に価格が表示されます。チップの支払いは1回ごとで、自動的に繰り返されることはありません。返金はAppleの規約に従ってAppleが対応します。お子様は、先に保護者に確認してください。";
-"If you leave a tip under Buy me a coffee, Apple handles the payment. We never see your name, your Apple Account or your payment details. Apple gives us sales reports, such as how many tips were bought in each country, which do not tell us who you are. The app does not save that you left a tip, and it is not in your Save Key. Apple's own privacy policy applies to the payment." = "「コーヒーをおごる」でチップを贈ると、Appleが支払いを処理します。私たちがあなたの名前、Apple Account、支払い情報を見ることはありません。Appleからは、国ごとのチップの購入数などの売上レポートが提供されますが、あなたが誰かはわかりません。Appはチップを贈ったことを保存せず、セーブキーにも含まれません。支払いにはApple独自のプライバシーポリシーが適用されます。";
 "Disclaimer" = "注意事項";
 "Please do not play these sounds out loud at an airport or aboard any aircraft." = "空港や航空機の中で、これらの音を周囲に聞こえるように再生しないでください。";
 "View image credits for all our images" = "すべての画像のクレジットを見る";
