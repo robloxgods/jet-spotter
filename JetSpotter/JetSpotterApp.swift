@@ -18,6 +18,7 @@ struct JetSpotterApp: App {
     var body: some Scene {
         WindowGroup {
             StartupView(hasStarted: $hasStarted)
+                .task { await TipJar.shared.watchForLateTips() }
         }
     }
 }

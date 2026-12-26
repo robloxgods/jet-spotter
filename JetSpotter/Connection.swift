@@ -22,13 +22,13 @@ final class Connection {
 }
 
 extension View {
-    func noConnectionPopup(isPresented: Binding<Bool>) -> some View {
+    func noConnectionPopup(
+        isPresented: Binding<Bool>,
+        details: String = "Playing the daily challenge requires an internet connection. Check your connection and try again.".translated
+    ) -> some View {
         popup(isPresented: isPresented) { close in
-            PopupText(
-                title: "No Connection".translated,
-                details: "Playing the daily challenge requires an internet connection. Check your connection and try again.".translated
-            )
-            .onAppear { Haptics.play(.noConnection) }
+            PopupText(title: "No Connection".translated, details: details)
+                .onAppear { Haptics.play(.noConnection) }
             PopupButton("OK".translated, .white, action: close)
         }
     }

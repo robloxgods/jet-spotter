@@ -61,6 +61,7 @@ private struct SettingsGroup: Identifiable {
             SettingsGroup(title: "Notifications", items: [.notifications, .newChallenges, .challengeWarnings]),
             SettingsGroup(title: "Information", items: SettingsPage.information.map(SettingsItem.page)),
             SettingsGroup(title: "Data management", items: [.restoreData, .eraseData]),
+            SettingsGroup(title: "Support us", items: SettingsPage.support.map(SettingsItem.page)),
             SettingsGroup(
                 title: "Help and Legal",
                 items: SettingsPage.helpAndLegal.map(SettingsItem.page) + [.reportIssue]
