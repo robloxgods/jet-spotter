@@ -53,6 +53,7 @@
 				AppTab.swift,
 				DailyChallenge.swift,
 				DailyProgress.swift,
+				PrivacyInfo.xcprivacy,
 			);
 			target = A10000000000000000000026 /* JetSpotterWidgets */;
 		};
