@@ -59,6 +59,10 @@
 "Daily Challenge - Turboprop" = "التحدي اليومي - طائرة مروحية توربينية";
 "Play today's daily challenge for Jet Airliners" = "العب تحدي اليوم للطائرات النفاثة";
 "Play today's daily challenge for Turboprops" = "العب تحدي اليوم للطائرات المروحية التوربينية";
+"✈️ A new Daily challenge has arrived!" = "✈️ وصل تحدٍّ يومي جديد!";
+"⚠️ Make sure to complete your Daily challenges before they depart in 1 hour!" = "⚠️ احرص على إكمال تحدياتك اليومية قبل أن تقلع خلال ساعة واحدة!";
+"⚠️ Make sure to complete your Jet Airliner Daily challenge before it expires in 1 hour!" = "⚠️ احرص على إكمال التحدي اليومي لطائرة الركاب النفاثة قبل أن ينتهي خلال ساعة واحدة!";
+"⚠️ Make sure to complete your Turboprop Daily challenge before it expires in 1 hour!" = "⚠️ احرص على إكمال التحدي اليومي للطائرة المروحية التوربينية قبل أن ينتهي خلال ساعة واحدة!";
 "Completed" = "مكتمل";
 "Out of guesses" = "نفدت التخمينات";
 "Time until next Daily Challenge" = "الوقت المتبقي للتحدي اليومي التالي";
@@ -263,9 +267,11 @@
 "In short" = "باختصار";
 "JetSpotter does not collect any personal information. There are no accounts, no ads, no analytics and no tracking." = "لا يجمع JetSpotter أي معلومات شخصية. لا توجد حسابات ولا إعلانات ولا تحليلات ولا تتبع.";
 "What is saved on your device" = "ما يُحفظ على جهازك";
-"The app saves your theme, text size and app icon, your choices under Options in Settings such as your language, a random User ID, the last page you opened, your current round in each aircraft, airport, Impostor Spot and quiz mode, including your guesses and which photos you saw recently, and your statistics and JetSpotter Rating. This stays on your device and is not sent to us. It may be part of your own device backups. You can delete all of it in Settings with Erase all Data, or by deleting the app." = "يحفظ التطبيق السمة وحجم النص وأيقونة التطبيق، واختياراتك ضمن الخيارات في الإعدادات مثل لغتك، ومعرّف مستخدم عشوائيًا، وآخر صفحة فتحتها، وجولتك الحالية في كل وضع من أوضاع الطائرات والمطارات واكتشف الدخيل والاختبارات، بما في ذلك تخميناتك والصور التي رأيتها مؤخرًا، وإحصاءاتك وتقييم JetSpotter. يبقى كل هذا على جهازك ولا يُرسل إلينا. قد يكون جزءًا من النسخ الاحتياطية لجهازك. يمكنك حذفه كله في الإعدادات باستخدام مسح جميع البيانات، أو بحذف التطبيق.";
+"The app saves your theme, text size and app icon, your choices under Options and Notifications in Settings such as your language, a random User ID, the last page you opened, your current round in each aircraft, airport, Impostor Spot and quiz mode, including your guesses and which photos you saw recently, and your statistics and JetSpotter Rating. This stays on your device and is not sent to us. It may be part of your own device backups. You can delete all of it in Settings with Erase all Data, or by deleting the app." = "يحفظ التطبيق السمة وحجم النص وأيقونة التطبيق، واختياراتك ضمن الخيارات والإشعارات في الإعدادات مثل لغتك، ومعرّف مستخدم عشوائيًا، وآخر صفحة فتحتها، وجولتك الحالية في كل وضع من أوضاع الطائرات والمطارات واكتشف الدخيل والاختبارات، بما في ذلك تخميناتك والصور التي رأيتها مؤخرًا، وإحصاءاتك وتقييم JetSpotter. يبقى كل هذا على جهازك ولا يُرسل إلينا. قد يكون جزءًا من النسخ الاحتياطية لجهازك. يمكنك حذفه كله في الإعدادات باستخدام مسح جميع البيانات، أو بحذف التطبيق.";
 "Widgets" = "الأدوات";
 "The app saves on your device whether you finished today's Daily Challenges, so its widgets can show it. This is not sent to us. It is kept in your device's keychain, which may keep it after you delete the app. Anyone who can see your Home Screen can see your widgets." = "يحفظ التطبيق على جهازك ما إذا كنت قد أنهيت تحديات اليوم، لتتمكن أدواته من عرض ذلك. لا يُرسل هذا إلينا. يُحفظ في سلسلة المفاتيح على جهازك، وقد تبقى المعلومة بعد حذف التطبيق. يمكن لأي شخص يرى شاشتك الرئيسية أن يرى أدواتك.";
+"Notifications" = "الإشعارات";
+"If you allow notifications, your device shows them by itself when new Daily Challenges start, and 1 hour before they end if you have not finished them. The app plans them on your device, so they do not come from the internet and nothing is sent to us. Anyone who can see your Lock Screen may see them. You can turn them off at any time under Notifications in Settings, or in your device's settings." = "إذا سمحت بالإشعارات، يعرضها جهازك بنفسه عند بدء تحديات يومية جديدة، وقبل انتهائها بساعة واحدة إذا لم تكن قد أنهيتها. يجدولها التطبيق على جهازك، لذا فهي لا تأتي من الإنترنت ولا يُرسل إلينا أي شيء. قد يراها أي شخص يمكنه رؤية شاشة القفل. يمكنك إيقافها في أي وقت ضمن الإشعارات في الإعدادات، أو من إعدادات جهازك.";
 "The Save Key in Statistics contains your statistics, your settings, the last page you opened and what you are currently guessing in each aircraft, airport and quiz mode. It does not contain your User ID or your name. The app makes and reads it on your device, and it is not sent to us. Anyone you give it to can restore your data on their own device, so only share it if you want that." = "يحتوي مفتاح الحفظ في الإحصاءات على إحصاءاتك وإعداداتك وآخر صفحة فتحتها وما تخمّنه حاليًا في كل وضع من أوضاع الطائرات والمطارات والاختبارات. لا يحتوي على معرّف المستخدم أو اسمك. ينشئه التطبيق ويقرؤه على جهازك، ولا يُرسل إلينا. يمكن لأي شخص تعطيه إياه أن يستعيد بياناتك على جهازه، لذا لا تشاركه إلا إذا أردت ذلك.";
 "Copying" = "النسخ";
 "When you copy your Save Key, User ID or our email address, it goes to your device's clipboard. If you use the same Apple Account on several devices, Apple may share the clipboard between them. The app only reads the clipboard when you choose to paste." = "عندما تنسخ مفتاح الحفظ أو معرّف المستخدم أو عنوان بريدنا الإلكتروني، ينتقل النص إلى حافظة جهازك. إذا كنت تستخدم حساب Apple نفسه على عدة أجهزة، فقد تشارك Apple الحافظة بينها. لا يقرأ التطبيق الحافظة إلا عندما تختار اللصق.";
@@ -328,6 +334,8 @@
 "Shows the distance of your guesses in the airport guessing games in miles instead of kilometers." = "يعرض مسافة تخميناتك في ألعاب تخمين المطارات بالأميال بدلًا من الكيلومترات.";
 "Allows you to zoom into certain images. May provide an advantage, which is why this is off by default." = "يسمح لك بتكبير بعض الصور. قد يمنحك أفضلية، ولهذا فهو متوقف افتراضيًا.";
 "Keeps the Soundboard quiet while your device is in Silent Mode. When this is off, its sounds always play." = "يُبقي لوحة الأصوات صامتة أثناء وجود جهازك في الوضع الصامت. عند إيقاف هذا الخيار، تُشغَّل أصواتها دائمًا.";
+"Notifications for JetSpotter are turned off in your device's settings." = "إشعارات JetSpotter متوقفة في إعدادات جهازك.";
+"Open Device Settings" = "فتح إعدادات الجهاز";
 "JetSpotter made by %@" = "JetSpotter من إنشاء %@";
 "Also known as %@ on GitHub" = "يُعرف أيضًا باسم %@ على GitHub";
 "JetSpotter is not available in your device's language, so it has defaulted to English." = "لا يتوفر JetSpotter بلغة جهازك، لذا تم استخدام الإنجليزية افتراضيًا.";
@@ -346,6 +354,9 @@
 "Distance in Miles" = "المسافة بالأميال";
 "Allow Image Zoom" = "السماح بتكبير الصور";
 "Mute soundboard on Silent" = "كتم لوحة الأصوات في الوضع الصامت";
+"Enable Notifications" = "تفعيل الإشعارات";
+"New Daily Challenges" = "التحديات اليومية الجديدة";
+"Daily Challenge Warnings" = "تنبيهات التحدي اليومي";
 "Erase all Data" = "مسح جميع البيانات";
 "Appearance" = "المظهر";
 "Options" = "الخيارات";
@@ -482,6 +493,7 @@
 "Some aircraft have no airline. Pick None at the top of the airline menu for those." = "بعض الطائرات ليست لها شركة طيران. اختر لها «لا شيء» في أعلى قائمة شركات الطيران.";
 "Sub-variants that look almost the same are grouped together, like the 747 -100/-200/SR." = "تُجمع الطرازات الفرعية شبه المتطابقة معًا، مثل 747 بطرازاتها ⁦-100/-200/SR⁩.";
 "There are two Daily Challenges, a jet airliner and a turboprop. You guess the manufacturer, variant and airline. Everyone gets the same aircraft, and new ones start at midnight UTC. You need an internet connection to play them." = "هناك تحديان يوميان، طائرة ركاب نفاثة وطائرة مروحية توربينية. تخمّن الشركة المصنّعة والطراز وشركة الطيران. يحصل الجميع على الطائرات نفسها، وتبدأ الجديدة عند منتصف الليل بتوقيت UTC. تحتاج إلى اتصال بالإنترنت للعبها.";
+"If you allow notifications, you hear about new Daily Challenges, and get a warning 1 hour before they end if you haven't finished them. You can turn each of these off under Notifications in Settings." = "إذا سمحت بالإشعارات، تصلك أخبار التحديات اليومية الجديدة، وتنبيه قبل انتهائها بساعة واحدة إذا لم تكن قد أنهيتها. يمكنك إيقاف كل منها ضمن الإشعارات في الإعدادات.";
 "Every win adds to your JetSpotter Rating. In the aircraft modes, harder modes and more guesses left give more points, and losing never takes any away." = "يزيد كل فوز تقييم JetSpotter. في أوضاع الطائرات، تمنح الأوضاع الأصعب والتخمينات المتبقية الأكثر نقاطًا أكثر، ولا تخصم الخسارة شيئًا أبدًا.";
 "Your round is saved in every mode, so you can leave and come back to it." = "تُحفظ جولتك في كل وضع، لذا يمكنك المغادرة والعودة إليها.";
 "You can search in Settings, in this Tutorial and in Image Credit." = "يمكنك البحث في الإعدادات وفي هذا الدليل وفي حقوق الصور.";

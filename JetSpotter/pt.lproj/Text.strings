@@ -59,6 +59,10 @@
 "Daily Challenge - Turboprop" = "Desafio diário - Turboélice";
 "Play today's daily challenge for Jet Airliners" = "Jogue o desafio diário de hoje de aviões a jato";
 "Play today's daily challenge for Turboprops" = "Jogue o desafio diário de hoje de turboélices";
+"✈️ A new Daily challenge has arrived!" = "✈️ Um novo desafio diário chegou!";
+"⚠️ Make sure to complete your Daily challenges before they depart in 1 hour!" = "⚠️ Não deixe de concluir seus desafios diários antes que eles decolem em 1 hora!";
+"⚠️ Make sure to complete your Jet Airliner Daily challenge before it expires in 1 hour!" = "⚠️ Não deixe de concluir seu desafio diário de avião a jato antes que ele expire em 1 hora!";
+"⚠️ Make sure to complete your Turboprop Daily challenge before it expires in 1 hour!" = "⚠️ Não deixe de concluir seu desafio diário de turboélice antes que ele expire em 1 hora!";
 "Completed" = "Concluído";
 "Out of guesses" = "Sem tentativas";
 "Time until next Daily Challenge" = "Tempo até o próximo desafio diário";
@@ -263,9 +267,11 @@
 "In short" = "Resumindo";
 "JetSpotter does not collect any personal information. There are no accounts, no ads, no analytics and no tracking." = "O JetSpotter não coleta nenhuma informação pessoal. Não há contas, anúncios, análises nem rastreamento.";
 "What is saved on your device" = "O que é salvo no seu dispositivo";
-"The app saves your theme, text size and app icon, your choices under Options in Settings such as your language, a random User ID, the last page you opened, your current round in each aircraft, airport, Impostor Spot and quiz mode, including your guesses and which photos you saw recently, and your statistics and JetSpotter Rating. This stays on your device and is not sent to us. It may be part of your own device backups. You can delete all of it in Settings with Erase all Data, or by deleting the app." = "O app salva seu tema, tamanho do texto e ícone do app, suas escolhas em Opções nos Ajustes, como seu idioma, um ID de usuário aleatório, a última página que você abriu, sua rodada atual em cada modo de aviões, aeroportos, Ache o impostor e Quizzes, incluindo suas tentativas e as fotos vistas recentemente, e suas estatísticas e sua pontuação JetSpotter. Isso fica no seu dispositivo e não é enviado para nós. Pode fazer parte dos backups do seu dispositivo. Você pode excluir tudo em Ajustes com Apagar todos os dados, ou excluindo o app.";
+"The app saves your theme, text size and app icon, your choices under Options and Notifications in Settings such as your language, a random User ID, the last page you opened, your current round in each aircraft, airport, Impostor Spot and quiz mode, including your guesses and which photos you saw recently, and your statistics and JetSpotter Rating. This stays on your device and is not sent to us. It may be part of your own device backups. You can delete all of it in Settings with Erase all Data, or by deleting the app." = "O app salva seu tema, tamanho do texto e ícone do app, suas escolhas em Opções e Notificações nos Ajustes, como seu idioma, um ID de usuário aleatório, a última página que você abriu, sua rodada atual em cada modo de aviões, aeroportos, Ache o impostor e Quizzes, incluindo suas tentativas e as fotos vistas recentemente, e suas estatísticas e sua pontuação JetSpotter. Isso fica no seu dispositivo e não é enviado para nós. Pode fazer parte dos backups do seu dispositivo. Você pode excluir tudo em Ajustes com Apagar todos os dados, ou excluindo o app.";
 "Widgets" = "Widgets";
 "The app saves on your device whether you finished today's Daily Challenges, so its widgets can show it. This is not sent to us. It is kept in your device's keychain, which may keep it after you delete the app. Anyone who can see your Home Screen can see your widgets." = "O app salva no seu dispositivo se você terminou os desafios diários de hoje, para que os widgets possam mostrar isso. Isso não é enviado para nós. Fica nas chaves do seu dispositivo, que podem manter a informação depois que você exclui o app. Qualquer pessoa que veja sua tela de Início pode ver seus widgets.";
+"Notifications" = "Notificações";
+"If you allow notifications, your device shows them by itself when new Daily Challenges start, and 1 hour before they end if you have not finished them. The app plans them on your device, so they do not come from the internet and nothing is sent to us. Anyone who can see your Lock Screen may see them. You can turn them off at any time under Notifications in Settings, or in your device's settings." = "Se você permitir notificações, seu dispositivo as mostra por conta própria quando novos desafios diários começam, e 1 hora antes de terminarem se você não os tiver concluído. O app as programa no seu dispositivo, então elas não vêm da internet e nada é enviado para nós. Qualquer pessoa que veja sua tela bloqueada pode vê-las. Você pode desativá-las a qualquer momento em Notificações nos Ajustes, ou nos ajustes do seu dispositivo.";
 "The Save Key in Statistics contains your statistics, your settings, the last page you opened and what you are currently guessing in each aircraft, airport and quiz mode. It does not contain your User ID or your name. The app makes and reads it on your device, and it is not sent to us. Anyone you give it to can restore your data on their own device, so only share it if you want that." = "A chave de salvamento em Estatísticas contém suas estatísticas, seus ajustes, a última página que você abriu e o que você está adivinhando em cada modo de aviões, aeroportos e Quizzes. Ela não contém seu ID de usuário nem seu nome. O app a cria e a lê no seu dispositivo, e ela não é enviada para nós. Qualquer pessoa a quem você a der pode restaurar seus dados no próprio dispositivo, então só compartilhe se quiser isso.";
 "Copying" = "Copiar";
 "When you copy your Save Key, User ID or our email address, it goes to your device's clipboard. If you use the same Apple Account on several devices, Apple may share the clipboard between them. The app only reads the clipboard when you choose to paste." = "Quando você copia sua chave de salvamento, seu ID de usuário ou nosso endereço de e-mail, o texto vai para a área de transferência do seu dispositivo. Se você usa a mesma Conta Apple em vários dispositivos, a Apple pode compartilhar a área de transferência entre eles. O app só lê a área de transferência quando você escolhe colar.";
@@ -328,6 +334,8 @@
 "Shows the distance of your guesses in the airport guessing games in miles instead of kilometers." = "Mostra a distância das suas tentativas nos jogos de aeroportos em milhas em vez de quilômetros.";
 "Allows you to zoom into certain images. May provide an advantage, which is why this is off by default." = "Permite ampliar certas imagens. Pode dar vantagem, por isso vem desativado por padrão.";
 "Keeps the Soundboard quiet while your device is in Silent Mode. When this is off, its sounds always play." = "Mantém o painel de sons quieto enquanto seu dispositivo está no modo Silencioso. Quando está desativado, os sons sempre tocam.";
+"Notifications for JetSpotter are turned off in your device's settings." = "As notificações do JetSpotter estão desativadas nos ajustes do seu dispositivo.";
+"Open Device Settings" = "Abrir ajustes do dispositivo";
 "JetSpotter made by %@" = "JetSpotter feito por %@";
 "Also known as %@ on GitHub" = "Também é %@ no GitHub";
 "JetSpotter is not available in your device's language, so it has defaulted to English." = "O JetSpotter não está disponível no idioma do seu dispositivo, então o inglês é usado por padrão.";
@@ -346,6 +354,9 @@
 "Distance in Miles" = "Distância em milhas";
 "Allow Image Zoom" = "Permitir zoom de imagens";
 "Mute soundboard on Silent" = "Silenciar painel no modo Silencioso";
+"Enable Notifications" = "Ativar notificações";
+"New Daily Challenges" = "Novos desafios diários";
+"Daily Challenge Warnings" = "Avisos de desafio diário";
 "Erase all Data" = "Apagar todos os dados";
 "Appearance" = "Aparência";
 "Options" = "Opções";
@@ -482,6 +493,7 @@
 "Some aircraft have no airline. Pick None at the top of the airline menu for those." = "Alguns aviões não têm companhia aérea. Para eles, escolha Nenhuma no topo do menu de companhias.";
 "Sub-variants that look almost the same are grouped together, like the 747 -100/-200/SR." = "Subvariantes quase iguais ficam agrupadas, como o 747 -100/-200/SR.";
 "There are two Daily Challenges, a jet airliner and a turboprop. You guess the manufacturer, variant and airline. Everyone gets the same aircraft, and new ones start at midnight UTC. You need an internet connection to play them." = "Há dois desafios diários, um avião a jato e um turboélice. Você adivinha o fabricante, a variante e a companhia aérea. Todos recebem os mesmos aviões, e os novos começam à meia-noite UTC. É preciso ter conexão com a internet para jogar.";
+"If you allow notifications, you hear about new Daily Challenges, and get a warning 1 hour before they end if you haven't finished them. You can turn each of these off under Notifications in Settings." = "Se você permitir notificações, fica sabendo dos novos desafios diários e recebe um aviso 1 hora antes de terminarem se não os tiver concluído. Você pode desativar cada uma em Notificações nos Ajustes.";
 "Every win adds to your JetSpotter Rating. In the aircraft modes, harder modes and more guesses left give more points, and losing never takes any away." = "Cada vitória aumenta sua pontuação JetSpotter. Nos modos de aviões, modos mais difíceis e mais tentativas restantes dão mais pontos, e perder nunca tira nenhum.";
 "Your round is saved in every mode, so you can leave and come back to it." = "Sua rodada é salva em todos os modos, então você pode sair e voltar a ela.";
 "You can search in Settings, in this Tutorial and in Image Credit." = "Você pode buscar em Ajustes, neste tutorial e em Créditos das imagens.";

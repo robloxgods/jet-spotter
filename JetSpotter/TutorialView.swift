@@ -182,6 +182,7 @@ private struct TutorialSection: Identifiable {
                 "Some aircraft have no airline. Pick None at the top of the airline menu for those.".translated,
                 "Sub-variants that look almost the same are grouped together, like the 747 -100/-200/SR.".translated,
                 "There are two Daily Challenges, a jet airliner and a turboprop. You guess the manufacturer, variant and airline. Everyone gets the same aircraft, and new ones start at midnight UTC. You need an internet connection to play them.".translated,
+                "If you allow notifications, you hear about new Daily Challenges, and get a warning 1 hour before they end if you haven't finished them. You can turn each of these off under Notifications in Settings.".translated,
                 "Every win adds to your JetSpotter Rating. In the aircraft modes, harder modes and more guesses left give more points, and losing never takes any away.".translated,
                 "Your round is saved in every mode, so you can leave and come back to it.".translated,
                 "You can search in Settings, in this Tutorial and in Image Credit.".translated,

@@ -59,6 +59,10 @@
 "Daily Challenge - Turboprop" = "每日挑战 - 涡桨飞机";
 "Play today's daily challenge for Jet Airliners" = "玩今天的喷气客机每日挑战";
 "Play today's daily challenge for Turboprops" = "玩今天的涡桨飞机每日挑战";
+"✈️ A new Daily challenge has arrived!" = "✈️ 新的每日挑战已到达！";
+"⚠️ Make sure to complete your Daily challenges before they depart in 1 hour!" = "⚠️ 每日挑战将在 1 小时后起飞，请务必在那之前完成！";
+"⚠️ Make sure to complete your Jet Airliner Daily challenge before it expires in 1 hour!" = "⚠️ 喷气客机每日挑战将在 1 小时后过期，请务必在那之前完成！";
+"⚠️ Make sure to complete your Turboprop Daily challenge before it expires in 1 hour!" = "⚠️ 涡桨飞机每日挑战将在 1 小时后过期，请务必在那之前完成！";
 "Completed" = "已完成";
 "Out of guesses" = "猜测次数已用完";
 "Time until next Daily Challenge" = "距离下一个每日挑战";
@@ -263,9 +267,11 @@
 "In short" = "简而言之";
 "JetSpotter does not collect any personal information. There are no accounts, no ads, no analytics and no tracking." = "JetSpotter 不收集任何个人信息。没有账户、没有广告、没有分析，也没有跟踪。";
 "What is saved on your device" = "保存在你设备上的内容";
-"The app saves your theme, text size and app icon, your choices under Options in Settings such as your language, a random User ID, the last page you opened, your current round in each aircraft, airport, Impostor Spot and quiz mode, including your guesses and which photos you saw recently, and your statistics and JetSpotter Rating. This stays on your device and is not sent to us. It may be part of your own device backups. You can delete all of it in Settings with Erase all Data, or by deleting the app." = "本 App 会保存你的主题、文字大小和 App 图标，你在设置的选项中所做的选择（例如语言），一个随机的用户 ID，你最后打开的页面，你在每个飞机、机场、找出冒牌货和问答模式中的当前回合（包括你的猜测和最近看过的照片），以及你的统计数据和 JetSpotter 评分。这些都留在你的设备上，不会发送给我们，但可能包含在你自己的设备备份中。你可以在设置中使用清除所有数据来全部删除，或直接删除 App。";
+"The app saves your theme, text size and app icon, your choices under Options and Notifications in Settings such as your language, a random User ID, the last page you opened, your current round in each aircraft, airport, Impostor Spot and quiz mode, including your guesses and which photos you saw recently, and your statistics and JetSpotter Rating. This stays on your device and is not sent to us. It may be part of your own device backups. You can delete all of it in Settings with Erase all Data, or by deleting the app." = "本 App 会保存你的主题、文字大小和 App 图标，你在设置的选项和通知中所做的选择（例如语言），一个随机的用户 ID，你最后打开的页面，你在每个飞机、机场、找出冒牌货和问答模式中的当前回合（包括你的猜测和最近看过的照片），以及你的统计数据和 JetSpotter 评分。这些都留在你的设备上，不会发送给我们，但可能包含在你自己的设备备份中。你可以在设置中使用清除所有数据来全部删除，或直接删除 App。";
 "Widgets" = "小组件";
 "The app saves on your device whether you finished today's Daily Challenges, so its widgets can show it. This is not sent to us. It is kept in your device's keychain, which may keep it after you delete the app. Anyone who can see your Home Screen can see your widgets." = "本 App 会在你的设备上保存你是否完成了今天的每日挑战，以便小组件显示。这不会发送给我们。它保存在设备的钥匙串中，删除 App 后仍可能保留。能看到你主屏幕的人都能看到你的小组件。";
+"Notifications" = "通知";
+"If you allow notifications, your device shows them by itself when new Daily Challenges start, and 1 hour before they end if you have not finished them. The app plans them on your device, so they do not come from the internet and nothing is sent to us. Anyone who can see your Lock Screen may see them. You can turn them off at any time under Notifications in Settings, or in your device's settings." = "如果你允许通知，你的设备会在新的每日挑战开始时自行显示通知；如果你尚未完成，还会在结束前 1 小时显示。App 在你的设备上安排这些通知，因此它们不来自互联网，也不会向我们发送任何内容。能看到你锁定屏幕的人都可能看到它们。你可以随时在设置的通知中，或在设备的设置中将其关闭。";
 "The Save Key in Statistics contains your statistics, your settings, the last page you opened and what you are currently guessing in each aircraft, airport and quiz mode. It does not contain your User ID or your name. The app makes and reads it on your device, and it is not sent to us. Anyone you give it to can restore your data on their own device, so only share it if you want that." = "统计中的存档密钥包含你的统计数据、设置、最后打开的页面，以及你在每个飞机、机场和问答模式中正在猜的内容。它不包含你的用户 ID 或姓名。App 在你的设备上生成和读取它，不会发送给我们。拿到它的人可以在自己的设备上恢复你的数据，所以只有在你愿意时才分享。";
 "Copying" = "拷贝";
 "When you copy your Save Key, User ID or our email address, it goes to your device's clipboard. If you use the same Apple Account on several devices, Apple may share the clipboard between them. The app only reads the clipboard when you choose to paste." = "当你拷贝存档密钥、用户 ID 或我们的电子邮件地址时，内容会进入设备的剪贴板。如果你在多台设备上使用同一个 Apple 账户，Apple 可能会在它们之间共享剪贴板。只有在你选择粘贴时，App 才会读取剪贴板。";
@@ -328,6 +334,8 @@
 "Shows the distance of your guesses in the airport guessing games in miles instead of kilometers." = "在猜机场游戏中以英里而不是公里显示距离。";
 "Allows you to zoom into certain images. May provide an advantage, which is why this is off by default." = "允许你放大某些图片。这可能带来优势，因此默认关闭。";
 "Keeps the Soundboard quiet while your device is in Silent Mode. When this is off, its sounds always play." = "设备处于静音模式时，音效板保持安静。关闭此选项时，音效始终会播放。";
+"Notifications for JetSpotter are turned off in your device's settings." = "JetSpotter 的通知已在你的设备设置中关闭。";
+"Open Device Settings" = "打开设备设置";
 "JetSpotter made by %@" = "JetSpotter 由 %@ 制作";
 "Also known as %@ on GitHub" = "在 GitHub 上的名字是 %@";
 "JetSpotter is not available in your device's language, so it has defaulted to English." = "JetSpotter 不支持你设备的语言，因此默认使用英文。";
@@ -346,6 +354,9 @@
 "Distance in Miles" = "以英里显示距离";
 "Allow Image Zoom" = "允许放大图片";
 "Mute soundboard on Silent" = "静音模式下关闭音效板";
+"Enable Notifications" = "启用通知";
+"New Daily Challenges" = "新的每日挑战";
+"Daily Challenge Warnings" = "每日挑战提醒";
 "Erase all Data" = "清除所有数据";
 "Appearance" = "外观";
 "Options" = "选项";
@@ -482,6 +493,7 @@
 "Some aircraft have no airline. Pick None at the top of the airline menu for those." = "有些飞机没有航空公司。遇到这种情况，请选择航空公司菜单顶部的“无”。";
 "Sub-variants that look almost the same are grouped together, like the 747 -100/-200/SR." = "外形几乎相同的子型号会归为一组，例如 747 -100/-200/SR。";
 "There are two Daily Challenges, a jet airliner and a turboprop. You guess the manufacturer, variant and airline. Everyone gets the same aircraft, and new ones start at midnight UTC. You need an internet connection to play them." = "每日挑战有两个：一架喷气客机和一架涡桨飞机。你要猜制造商、型号和航空公司。每个人的飞机都相同，新的挑战在 UTC 午夜开始。游玩需要互联网连接。";
+"If you allow notifications, you hear about new Daily Challenges, and get a warning 1 hour before they end if you haven't finished them. You can turn each of these off under Notifications in Settings." = "如果你允许通知，你会收到新每日挑战的消息；如果尚未完成，还会在结束前 1 小时收到提醒。你可以在设置的通知中分别关闭它们。";
 "Every win adds to your JetSpotter Rating. In the aircraft modes, harder modes and more guesses left give more points, and losing never takes any away." = "每次获胜都会增加你的 JetSpotter 评分。在飞机模式中，模式越难、剩余次数越多，得分越高，输了也不会扣分。";
 "Your round is saved in every mode, so you can leave and come back to it." = "每种模式都会保存你的回合，所以你可以离开后再回来继续。";
 "You can search in Settings, in this Tutorial and in Image Credit." = "你可以在设置、本教程和图片来源中搜索。";

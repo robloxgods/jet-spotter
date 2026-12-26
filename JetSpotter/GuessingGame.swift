@@ -85,21 +85,33 @@ final class GuessingGame {
         return round.aircraft
     }
 
-    /// Tells the daily widgets how today's challenges went.
-    static func updateWidgets(defaults: UserDefaults = .standard) {
-        func result(of kind: DailyChallenge.Kind) -> DailyProgress.Result {
-            let key = "\(dailyKeyPrefix(kind))\(DailyChallenge.today)"
-            let round = defaults.data(forKey: key).flatMap { try? JSONDecoder().decode(SavedRound.self, from: $0) }
-            return switch round?.outcome {
-            case .playing, nil: .notCompleted
-            case .won: .completed
-            case .lost: .outOfGuesses
-            }
+    /// How today's challenge went.
+    private static func dailyResult(of kind: DailyChallenge.Kind, in defaults: UserDefaults) -> DailyProgress.Result {
+        let key = "\(dailyKeyPrefix(kind))\(DailyChallenge.today)"
+        let round = defaults.data(forKey: key).flatMap { try? JSONDecoder().decode(SavedRound.self, from: $0) }
+        return switch round?.outcome {
+        case .playing, nil: .notCompleted
+        case .won: .completed
+        case .lost: .outOfGuesses
         }
+    }
+
+    /// Today's challenges that aren't over yet. A lost one is over too.
+    static func unfinishedChallenges(defaults: UserDefaults = .standard, statistics: Statistics = .shared) -> [DailyChallenge.Kind] {
+        DailyChallenge.Kind.allCases.filter { kind in
+            // Restore Data brings back the statistics, but not the round.
+            let saved = statistics.summary(on: DailyChallenge.today).daily[kind]?.today
+            return dailyResult(of: kind, in: defaults) == .notCompleted && saved != .completed && saved != .lost
+        }
+    }
+
+    /// Tells the daily widgets and notifications how today's challenges went.
+    static func shareDailyProgress(defaults: UserDefaults = .standard) {
+        DailyNotifications.update()
         let progress = DailyProgress(
             day: DailyChallenge.today,
-            jets: result(of: .jets),
-            turboprops: result(of: .turboprops)
+            jets: dailyResult(of: .jets, in: defaults),
+            turboprops: dailyResult(of: .turboprops, in: defaults)
         )
         guard progress != DailyProgress.shared else { return }
         progress.share()
@@ -201,7 +213,7 @@ final class GuessingGame {
             case .won: statistics.recordWin(of: challenge, guessesLeft: guessesLeft)
             case .lost: statistics.recordLoss(of: challenge)
             }
-            if outcome != .playing { Self.updateWidgets() }
+            if outcome != .playing { Self.shareDailyProgress() }
         } else if outcome == .won {
             statistics.recordWin(in: mode, guessesLeft: guessesLeft)
         }

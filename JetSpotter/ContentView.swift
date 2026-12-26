@@ -106,7 +106,9 @@ struct ContentView: View {
         .onChange(of: language) {
             Haptics.play(.selection)
             Localizer.shared.update()
+            DailyNotifications.update()
         }
+        .onChange(of: scenePhase) { if scenePhase == .active { DailyNotifications.update() } }
         .onChange(of: [translatesManufacturers, translatesAirlines]) { Localizer.shared.update() }
         .onChange(of: isRightToLeft, initial: true) {
             ReadingDirection.update()

@@ -45,7 +45,7 @@ struct OpenPlaceIntent: AppIntent {
     }
 }
 
-/// The page that a button in a widget asked for.
+/// The page that a button in a widget, or a notification, asked for.
 @MainActor @Observable
 final class WidgetRequest {
     static let shared = WidgetRequest()

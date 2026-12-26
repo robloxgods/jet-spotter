@@ -44,6 +44,7 @@ Play as many rounds as you like, with 327 photos of jet airliners and 75 of turb
 - A JetSpotter Rating, statistics and daily streaks
 - A Save Key to bring your progress back later or move it to another device
 - Home Screen and Lock Screen widgets
+- Notifications for new Daily Challenges, and a warning before they end
 - Light and dark themes, five text sizes and three app icons
 - Search in the menus while you guess
 - Layouts for iPhone and iPad, in portrait and landscape

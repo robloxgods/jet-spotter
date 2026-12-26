@@ -114,7 +114,8 @@ private struct SaveKeyLayout {
     /// Version 1 added "Allow Image Zoom", and version 2 the language options. Version 3 has
     /// 256 characters, with room for much higher numbers. Version 4 added the Quizzes. The numbers
     /// had to get a bit shorter for that. Version 5 added the Soundboard and its option.
-    private static let newestVersion = 5
+    /// Version 6 added the options for notifications.
+    private static let newestVersion = 6
     static let changes = 64
     /// The longest numbers there is always room for, in binary. That is a bit more than what
     /// developer access allows, so playing on from there still counts.
@@ -216,6 +217,11 @@ private struct SaveKeyLayout {
             coder.choose(&settings.translatesAirlines, from: [false, true])
         }
         if version >= 5 { coder.choose(&settings.mutesSoundboardOnSilent, from: [false, true]) }
+        if version >= 6 {
+            coder.choose(&settings.enablesNotifications, from: [false, true])
+            coder.choose(&settings.notifiesAboutNewChallenges, from: [false, true])
+            coder.choose(&settings.warnsBeforeChallengesEnd, from: [false, true])
+        }
     }
 
     private mutating func run(_ statistics: inout Statistics.Summary, version: Int) {

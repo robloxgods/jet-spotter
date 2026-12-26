@@ -1,4 +1,5 @@
 import UIKit
+import UserNotifications
 
 /// iPhones stay in portrait unless "Unlock Landscape mode" is on. iPads can always rotate.
 enum Orientation {
@@ -37,6 +38,15 @@ enum ReadingDirection {
 }
 
 final class AppDelegate: NSObject, UIApplicationDelegate {
+    func application(
+        _ application: UIApplication,
+        didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
+    ) -> Bool {
+        // This early, so a tap on a notification that opened the app counts too.
+        UNUserNotificationCenter.current().delegate = self
+        return true
+    }
+
     func application(
         _ application: UIApplication,
         configurationForConnecting connectingSceneSession: UISceneSession,

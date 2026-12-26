@@ -59,6 +59,10 @@
 "Daily Challenge - Turboprop" = "데일리 챌린지 - 터보프롭";
 "Play today's daily challenge for Jet Airliners" = "오늘의 제트 여객기 데일리 챌린지를 플레이하세요";
 "Play today's daily challenge for Turboprops" = "오늘의 터보프롭 데일리 챌린지를 플레이하세요";
+"✈️ A new Daily challenge has arrived!" = "✈️ 새로운 데일리 챌린지가 도착했습니다!";
+"⚠️ Make sure to complete your Daily challenges before they depart in 1 hour!" = "⚠️ 데일리 챌린지가 1시간 후에 출발합니다. 그 전에 꼭 완료하세요!";
+"⚠️ Make sure to complete your Jet Airliner Daily challenge before it expires in 1 hour!" = "⚠️ 제트 여객기 데일리 챌린지가 1시간 후에 만료됩니다. 그 전에 꼭 완료하세요!";
+"⚠️ Make sure to complete your Turboprop Daily challenge before it expires in 1 hour!" = "⚠️ 터보프롭 데일리 챌린지가 1시간 후에 만료됩니다. 그 전에 꼭 완료하세요!";
 "Completed" = "완료";
 "Out of guesses" = "기회를 모두 사용함";
 "Time until next Daily Challenge" = "다음 데일리 챌린지까지";
@@ -263,9 +267,11 @@
 "In short" = "요약";
 "JetSpotter does not collect any personal information. There are no accounts, no ads, no analytics and no tracking." = "JetSpotter는 어떤 개인정보도 수집하지 않습니다. 계정, 광고, 분석, 추적이 없습니다.";
 "What is saved on your device" = "기기에 저장되는 내용";
-"The app saves your theme, text size and app icon, your choices under Options in Settings such as your language, a random User ID, the last page you opened, your current round in each aircraft, airport, Impostor Spot and quiz mode, including your guesses and which photos you saw recently, and your statistics and JetSpotter Rating. This stays on your device and is not sent to us. It may be part of your own device backups. You can delete all of it in Settings with Erase all Data, or by deleting the app." = "앱은 테마, 텍스트 크기, 앱 아이콘, 언어 등 설정의 옵션에서 선택한 내용, 무작위 사용자 ID, 마지막으로 연 페이지, 각 항공기, 공항, 임포스터 찾기, 퀴즈 모드의 현재 라운드(추측과 최근에 본 사진 포함), 통계와 JetSpotter 레이팅을 저장합니다. 이 내용은 기기에 남아 있으며 저희에게 전송되지 않습니다. 사용자의 기기 백업에 포함될 수 있습니다. 설정의 모든 데이터 지우기를 사용하거나 앱을 삭제하면 모두 삭제할 수 있습니다.";
+"The app saves your theme, text size and app icon, your choices under Options and Notifications in Settings such as your language, a random User ID, the last page you opened, your current round in each aircraft, airport, Impostor Spot and quiz mode, including your guesses and which photos you saw recently, and your statistics and JetSpotter Rating. This stays on your device and is not sent to us. It may be part of your own device backups. You can delete all of it in Settings with Erase all Data, or by deleting the app." = "앱은 테마, 텍스트 크기, 앱 아이콘, 언어 등 설정의 옵션과 알림에서 선택한 내용, 무작위 사용자 ID, 마지막으로 연 페이지, 각 항공기, 공항, 임포스터 찾기, 퀴즈 모드의 현재 라운드(추측과 최근에 본 사진 포함), 통계와 JetSpotter 레이팅을 저장합니다. 이 내용은 기기에 남아 있으며 저희에게 전송되지 않습니다. 사용자의 기기 백업에 포함될 수 있습니다. 설정의 모든 데이터 지우기를 사용하거나 앱을 삭제하면 모두 삭제할 수 있습니다.";
 "Widgets" = "위젯";
 "The app saves on your device whether you finished today's Daily Challenges, so its widgets can show it. This is not sent to us. It is kept in your device's keychain, which may keep it after you delete the app. Anyone who can see your Home Screen can see your widgets." = "앱은 위젯에 표시할 수 있도록 오늘의 데일리 챌린지를 마쳤는지를 기기에 저장합니다. 이 내용은 저희에게 전송되지 않습니다. 기기의 키체인에 보관되며 앱을 삭제한 후에도 남아 있을 수 있습니다. 홈 화면을 볼 수 있는 사람은 위젯도 볼 수 있습니다.";
+"Notifications" = "알림";
+"If you allow notifications, your device shows them by itself when new Daily Challenges start, and 1 hour before they end if you have not finished them. The app plans them on your device, so they do not come from the internet and nothing is sent to us. Anyone who can see your Lock Screen may see them. You can turn them off at any time under Notifications in Settings, or in your device's settings." = "알림을 허용하면 새로운 데일리 챌린지가 시작될 때, 그리고 아직 끝내지 않은 경우 종료 1시간 전에 기기가 스스로 알림을 표시합니다. 앱은 기기에서 알림을 예약하므로 알림은 인터넷에서 오지 않으며 저희에게 아무것도 전송되지 않습니다. 잠금 화면을 볼 수 있는 사람은 알림을 볼 수 있습니다. 설정의 알림이나 기기 설정에서 언제든지 끌 수 있습니다.";
 "The Save Key in Statistics contains your statistics, your settings, the last page you opened and what you are currently guessing in each aircraft, airport and quiz mode. It does not contain your User ID or your name. The app makes and reads it on your device, and it is not sent to us. Anyone you give it to can restore your data on their own device, so only share it if you want that." = "통계의 저장 키에는 통계, 설정, 마지막으로 연 페이지, 각 항공기, 공항, 퀴즈 모드에서 현재 맞히고 있는 내용이 들어 있습니다. 사용자 ID나 이름은 들어 있지 않습니다. 앱이 기기에서 만들고 읽으며 저희에게 전송되지 않습니다. 키를 받은 사람은 자신의 기기에서 데이터를 복원할 수 있으므로, 원하는 경우에만 공유하세요.";
 "Copying" = "복사";
 "When you copy your Save Key, User ID or our email address, it goes to your device's clipboard. If you use the same Apple Account on several devices, Apple may share the clipboard between them. The app only reads the clipboard when you choose to paste." = "저장 키, 사용자 ID 또는 저희 이메일 주소를 복사하면 기기의 클립보드에 저장됩니다. 여러 기기에서 같은 Apple 계정을 사용하면 Apple이 기기 간에 클립보드를 공유할 수 있습니다. 앱은 사용자가 붙여넣기를 선택할 때만 클립보드를 읽습니다.";
@@ -328,6 +334,8 @@
 "Shows the distance of your guesses in the airport guessing games in miles instead of kilometers." = "공항 맞히기 게임에서 거리를 킬로미터 대신 마일로 표시합니다.";
 "Allows you to zoom into certain images. May provide an advantage, which is why this is off by default." = "일부 이미지를 확대할 수 있습니다. 유리해질 수 있어 기본적으로 꺼져 있습니다.";
 "Keeps the Soundboard quiet while your device is in Silent Mode. When this is off, its sounds always play." = "기기가 무음 모드인 동안 사운드보드 소리를 내지 않습니다. 이 옵션이 꺼져 있으면 소리가 항상 재생됩니다.";
+"Notifications for JetSpotter are turned off in your device's settings." = "기기 설정에서 JetSpotter 알림이 꺼져 있습니다.";
+"Open Device Settings" = "기기 설정 열기";
 "JetSpotter made by %@" = "JetSpotter 제작: %@";
 "Also known as %@ on GitHub" = "GitHub에서는 %@(으)로 알려져 있습니다";
 "JetSpotter is not available in your device's language, so it has defaulted to English." = "JetSpotter는 기기의 언어를 지원하지 않아 기본값인 영어로 표시됩니다.";
@@ -346,6 +354,9 @@
 "Distance in Miles" = "마일로 거리 표시";
 "Allow Image Zoom" = "이미지 확대 허용";
 "Mute soundboard on Silent" = "무음 모드에서 사운드보드 끄기";
+"Enable Notifications" = "알림 사용";
+"New Daily Challenges" = "새로운 데일리 챌린지";
+"Daily Challenge Warnings" = "데일리 챌린지 마감 알림";
 "Erase all Data" = "모든 데이터 지우기";
 "Appearance" = "화면 스타일";
 "Options" = "옵션";
@@ -482,6 +493,7 @@
 "Some aircraft have no airline. Pick None at the top of the airline menu for those." = "일부 비행기는 항공사가 없습니다. 이런 경우 항공사 메뉴 맨 위의 ‘없음’을 고르세요.";
 "Sub-variants that look almost the same are grouped together, like the 747 -100/-200/SR." = "거의 똑같아 보이는 세부 기종은 747 -100/-200/SR처럼 함께 묶여 있습니다.";
 "There are two Daily Challenges, a jet airliner and a turboprop. You guess the manufacturer, variant and airline. Everyone gets the same aircraft, and new ones start at midnight UTC. You need an internet connection to play them." = "데일리 챌린지는 제트 여객기와 터보프롭, 두 가지입니다. 제조사, 기종, 항공사를 맞힙니다. 모두에게 같은 비행기가 나오며 새 챌린지는 UTC 자정에 시작합니다. 플레이하려면 인터넷 연결이 필요합니다.";
+"If you allow notifications, you hear about new Daily Challenges, and get a warning 1 hour before they end if you haven't finished them. You can turn each of these off under Notifications in Settings." = "알림을 허용하면 새로운 데일리 챌린지 소식을 받고, 아직 끝내지 않은 경우 종료 1시간 전에 알림을 받습니다. 설정의 알림에서 각각 끌 수 있습니다.";
 "Every win adds to your JetSpotter Rating. In the aircraft modes, harder modes and more guesses left give more points, and losing never takes any away." = "이길 때마다 JetSpotter 레이팅이 올라갑니다. 항공기 모드에서는 어려운 모드일수록, 남은 기회가 많을수록 점수가 높고, 져도 깎이지 않습니다.";
 "Your round is saved in every mode, so you can leave and come back to it." = "모든 모드에서 라운드가 저장되므로 나갔다가 다시 돌아올 수 있습니다.";
 "You can search in Settings, in this Tutorial and in Image Credit." = "설정, 이 튜토리얼, 이미지 출처에서 검색할 수 있습니다.";

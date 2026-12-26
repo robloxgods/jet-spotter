@@ -5,11 +5,14 @@ private enum SettingsItem: Hashable {
     case theme, textSize, appIcon
     case language, manufacturerNames, airlineNames
     case restart, landscape, menuBarPosition, menuBarMemory, haptics, miles, imageZoom, soundboardMute
+    case notifications, newChallenges, challengeWarnings
     case page(SettingsPage)
     case restoreData, eraseData
     case reportIssue
 
     var title: String { englishTitle.translated }
+
+    var isNotification: Bool { [.notifications, .newChallenges, .challengeWarnings].contains(self) }
 
     var englishTitle: String {
         switch self {
@@ -27,6 +30,9 @@ private enum SettingsItem: Hashable {
         case .miles: "Distance in Miles"
         case .imageZoom: "Allow Image Zoom"
         case .soundboardMute: "Mute soundboard on Silent"
+        case .notifications: "Enable Notifications"
+        case .newChallenges: "New Daily Challenges"
+        case .challengeWarnings: "Daily Challenge Warnings"
         case .page(let page): page.rawValue
         case .restoreData: "Restore Data"
         case .eraseData: "Erase all Data"
@@ -52,6 +58,7 @@ private struct SettingsGroup: Identifiable {
                 items: [.language, .manufacturerNames, .airlineNames, .restart]
                     + (isPhone ? [.landscape, .menuBarPosition, .menuBarMemory, .haptics] : []) + [.miles, .imageZoom, .soundboardMute]
             ),
+            SettingsGroup(title: "Notifications", items: [.notifications, .newChallenges, .challengeWarnings]),
             SettingsGroup(title: "Information", items: SettingsPage.information.map(SettingsItem.page)),
             SettingsGroup(title: "Data management", items: [.restoreData, .eraseData]),
             SettingsGroup(
@@ -90,6 +97,11 @@ struct SettingsView: View {
     @AppStorage(DistanceUnit.milesKey) private var usesMiles = false
     @AppStorage(ImageZoom.storageKey) private var allowsImageZoom = false
     @AppStorage(Soundboard.muteKey) private var mutesSoundboardOnSilent = false
+    @AppStorage(DailyNotifications.enabledKey) private var enablesNotifications = true
+    @AppStorage(DailyNotifications.newChallengesKey) private var notifiesAboutNewChallenges = true
+    @AppStorage(DailyNotifications.warningsKey) private var warnsBeforeChallengesEnd = true
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var areNotificationsBlocked = false
     @State private var search = ""
     @State private var isReporting = false
     @State private var isRestoring = false
@@ -105,8 +117,12 @@ struct SettingsView: View {
                         .listRowInsets(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
                 }
                 ForEach(groups) { group in
-                    Section(group.title.translated) {
+                    Section {
                         ForEach(group.items, id: \.self) { row(for: $0) }
+                    } header: {
+                        Text(group.title.translated)
+                    } footer: {
+                        if areNotificationsBlocked, group.items.contains(where: \.isNotification) { BlockedNotifications() }
                     }
                 }
                 if groups.isEmpty { NoSearchResults() }
@@ -117,6 +133,10 @@ struct SettingsView: View {
             .navigationTitle(AppTab.settings.title)
             .onChange(of: unlocksLandscape) { Orientation.update() }
             .onChange(of: menuBarPosition) { Haptics.play(.selection) }
+            .onChange(of: enablesNotifications) { DailyNotifications.askForPermission() }
+            .onChange(of: [enablesNotifications, notifiesAboutNewChallenges, warnsBeforeChallengesEnd]) { DailyNotifications.update() }
+            // Also after coming back from the device's settings.
+            .task(id: scenePhase) { areNotificationsBlocked = await DailyNotifications.areBlocked() }
             .navigationDestination(for: AppPage.self, destination: \.view)
             .popup(isPresented: $isReporting) { close in
                 ReportIssuePopup(close: close)
@@ -222,6 +242,12 @@ struct SettingsView: View {
                 info: "Keeps the Soundboard quiet while your device is in Silent Mode. When this is off, its sounds always play.".translated,
                 isOn: $mutesSoundboardOnSilent
             )
+        case .notifications:
+            OptionSwitch(title: item.title, isOn: $enablesNotifications)
+        case .newChallenges:
+            OptionSwitch(title: item.title, isOn: $notifiesAboutNewChallenges, isEnabled: enablesNotifications)
+        case .challengeWarnings:
+            OptionSwitch(title: item.title, isOn: $warnsBeforeChallengesEnd, isEnabled: enablesNotifications)
         case .page(let page):
             NavigationLink(value: AppPage.settings(page)) {
                 SettingsLabel(title: item.title, icon: page.icon, color: .primary)
@@ -247,6 +273,22 @@ struct SettingsView: View {
             } label: {
                 SettingsLabel(title: item.title, icon: "flag.fill", color: .red)
             }
+        }
+    }
+}
+
+/// Under the notification switches, which can't do anything while the device blocks notifications.
+private struct BlockedNotifications: View {
+    @Environment(\.openURL) private var openURL
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Notifications for JetSpotter are turned off in your device's settings.".translated)
+            Button("Open Device Settings".translated) {
+                Haptics.play(.press)
+                if let link = URL(string: UIApplication.openNotificationSettingsURLString) { openURL(link) }
+            }
+            .font(.footnote)
         }
     }
 }

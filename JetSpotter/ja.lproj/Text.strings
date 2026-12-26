@@ -59,6 +59,10 @@
 "Daily Challenge - Turboprop" = "デイリーチャレンジ - ターボプロップ機";
 "Play today's daily challenge for Jet Airliners" = "今日のジェット旅客機のデイリーチャレンジをプレイ";
 "Play today's daily challenge for Turboprops" = "今日のターボプロップ機のデイリーチャレンジをプレイ";
+"✈️ A new Daily challenge has arrived!" = "✈️ 新しいデイリーチャレンジが到着しました！";
+"⚠️ Make sure to complete your Daily challenges before they depart in 1 hour!" = "⚠️ デイリーチャレンジは1時間後に出発します。忘れずに完了しましょう！";
+"⚠️ Make sure to complete your Jet Airliner Daily challenge before it expires in 1 hour!" = "⚠️ ジェット旅客機のデイリーチャレンジは1時間後に終了します。忘れずに完了しましょう！";
+"⚠️ Make sure to complete your Turboprop Daily challenge before it expires in 1 hour!" = "⚠️ ターボプロップ機のデイリーチャレンジは1時間後に終了します。忘れずに完了しましょう！";
 "Completed" = "完了";
 "Out of guesses" = "回答回数がなくなりました";
 "Time until next Daily Challenge" = "次のデイリーチャレンジまで";
@@ -263,9 +267,11 @@
 "In short" = "要約";
 "JetSpotter does not collect any personal information. There are no accounts, no ads, no analytics and no tracking." = "JetSpotterは個人情報を一切収集しません。アカウント、広告、分析、トラッキングはありません。";
 "What is saved on your device" = "デバイスに保存されるもの";
-"The app saves your theme, text size and app icon, your choices under Options in Settings such as your language, a random User ID, the last page you opened, your current round in each aircraft, airport, Impostor Spot and quiz mode, including your guesses and which photos you saw recently, and your statistics and JetSpotter Rating. This stays on your device and is not sent to us. It may be part of your own device backups. You can delete all of it in Settings with Erase all Data, or by deleting the app." = "Appは、テーマ、文字サイズ、Appアイコン、設定のオプションでの選択（言語など）、ランダムなユーザーID、最後に開いたページ、各航空機モード、空港モード、偽物を探せモード、クイズの現在のラウンド（回答内容や最近見た写真を含む）、統計とJetSpotterレーティングを保存します。これらはデバイスに残り、私たちには送信されません。デバイスのバックアップに含まれることがあります。設定のすべてのデータを消去、またはAppの削除で、すべて削除できます。";
+"The app saves your theme, text size and app icon, your choices under Options and Notifications in Settings such as your language, a random User ID, the last page you opened, your current round in each aircraft, airport, Impostor Spot and quiz mode, including your guesses and which photos you saw recently, and your statistics and JetSpotter Rating. This stays on your device and is not sent to us. It may be part of your own device backups. You can delete all of it in Settings with Erase all Data, or by deleting the app." = "Appは、テーマ、文字サイズ、Appアイコン、設定のオプションと通知での選択（言語など）、ランダムなユーザーID、最後に開いたページ、各航空機モード、空港モード、偽物を探せモード、クイズの現在のラウンド（回答内容や最近見た写真を含む）、統計とJetSpotterレーティングを保存します。これらはデバイスに残り、私たちには送信されません。デバイスのバックアップに含まれることがあります。設定のすべてのデータを消去、またはAppの削除で、すべて削除できます。";
 "Widgets" = "ウィジェット";
 "The app saves on your device whether you finished today's Daily Challenges, so its widgets can show it. This is not sent to us. It is kept in your device's keychain, which may keep it after you delete the app. Anyone who can see your Home Screen can see your widgets." = "ウィジェットで表示できるように、今日のデイリーチャレンジを終えたかどうかをデバイスに保存します。これは私たちには送信されません。デバイスのキーチェーンに保存され、Appを削除した後も残ることがあります。ホーム画面を見られる人は、ウィジェットも見ることができます。";
+"Notifications" = "通知";
+"If you allow notifications, your device shows them by itself when new Daily Challenges start, and 1 hour before they end if you have not finished them. The app plans them on your device, so they do not come from the internet and nothing is sent to us. Anyone who can see your Lock Screen may see them. You can turn them off at any time under Notifications in Settings, or in your device's settings." = "通知を許可すると、新しいデイリーチャレンジが始まったときと、まだ終えていない場合は終了の1時間前に、デバイス自体が通知を表示します。Appはデバイス上で通知を予定するため、通知はインターネットから届くものではなく、私たちに何かが送信されることもありません。ロック画面を見られる人には通知が見えることがあります。設定の通知、またはデバイスの設定で、いつでもオフにできます。";
 "The Save Key in Statistics contains your statistics, your settings, the last page you opened and what you are currently guessing in each aircraft, airport and quiz mode. It does not contain your User ID or your name. The app makes and reads it on your device, and it is not sent to us. Anyone you give it to can restore your data on their own device, so only share it if you want that." = "統計にあるセーブキーには、統計、設定、最後に開いたページ、各航空機モード、空港モード、クイズで当てている内容が含まれます。ユーザーIDや名前は含まれません。Appがデバイス上で作成し読み取るもので、私たちには送信されません。キーを受け取った人は自分のデバイスであなたのデータを復元できるので、それでよい場合にのみ共有してください。";
 "Copying" = "コピー";
 "When you copy your Save Key, User ID or our email address, it goes to your device's clipboard. If you use the same Apple Account on several devices, Apple may share the clipboard between them. The app only reads the clipboard when you choose to paste." = "セーブキー、ユーザーID、私たちのメールアドレスをコピーすると、デバイスのクリップボードに入ります。複数のデバイスで同じApple Accountを使っている場合、Appleがクリップボードを共有することがあります。Appがクリップボードを読み取るのは、あなたがペーストを選んだときだけです。";
@@ -328,6 +334,8 @@
 "Shows the distance of your guesses in the airport guessing games in miles instead of kilometers." = "空港当てゲームでの距離を、キロメートルではなくマイルで表示します。";
 "Allows you to zoom into certain images. May provide an advantage, which is why this is off by default." = "一部の画像を拡大できるようにします。有利になることがあるため、初期設定ではオフです。";
 "Keeps the Soundboard quiet while your device is in Silent Mode. When this is off, its sounds always play." = "デバイスが消音モードの間、サウンドボードの音を鳴らしません。オフの場合、音は常に再生されます。";
+"Notifications for JetSpotter are turned off in your device's settings." = "JetSpotterの通知は、デバイスの設定でオフになっています。";
+"Open Device Settings" = "デバイスの設定を開く";
 "JetSpotter made by %@" = "JetSpotter 制作：%@";
 "Also known as %@ on GitHub" = "GitHubでは%@として知られています";
 "JetSpotter is not available in your device's language, so it has defaulted to English." = "JetSpotterはお使いのデバイスの言語に対応していないため、英語で表示しています。";
@@ -346,6 +354,9 @@
 "Distance in Miles" = "距離をマイルで表示";
 "Allow Image Zoom" = "画像の拡大を許可";
 "Mute soundboard on Silent" = "消音モードでサウンドボードを消音";
+"Enable Notifications" = "通知を有効にする";
+"New Daily Challenges" = "新しいデイリーチャレンジ";
+"Daily Challenge Warnings" = "デイリーチャレンジの終了前通知";
 "Erase all Data" = "すべてのデータを消去";
 "Appearance" = "外観";
 "Options" = "オプション";
@@ -482,6 +493,7 @@
 "Some aircraft have no airline. Pick None at the top of the airline menu for those." = "航空会社のない飛行機もあります。その場合は、航空会社メニューの一番上の「なし」を選んでください。";
 "Sub-variants that look almost the same are grouped together, like the 747 -100/-200/SR." = "見た目がほぼ同じ派生型は、747の-100/-200/SRのようにまとめられています。";
 "There are two Daily Challenges, a jet airliner and a turboprop. You guess the manufacturer, variant and airline. Everyone gets the same aircraft, and new ones start at midnight UTC. You need an internet connection to play them." = "デイリーチャレンジは、ジェット旅客機とターボプロップ機の2つです。メーカー、型式、航空会社を当てます。全員が同じ飛行機で、新しいものはUTCの午前0時に始まります。プレイするにはインターネット接続が必要です。";
+"If you allow notifications, you hear about new Daily Challenges, and get a warning 1 hour before they end if you haven't finished them. You can turn each of these off under Notifications in Settings." = "通知を許可すると、新しいデイリーチャレンジのお知らせが届き、まだ終えていない場合は終了の1時間前にも通知が届きます。設定の通知で、それぞれオフにできます。";
 "Every win adds to your JetSpotter Rating. In the aircraft modes, harder modes and more guesses left give more points, and losing never takes any away." = "勝つたびにJetSpotterレーティングが増えます。航空機モードでは、難しいモードほど、また残り回数が多いほどポイントが高く、負けても減りません。";
 "Your round is saved in every mode, so you can leave and come back to it." = "ラウンドはすべてのモードで保存されるので、離れてもまた続けられます。";
 "You can search in Settings, in this Tutorial and in Image Credit." = "設定、このチュートリアル、画像クレジットで検索できます。";

@@ -19,6 +19,9 @@ struct SaveData: Equatable {
         var language = AppLanguage.device
         var translatesManufacturers = false
         var translatesAirlines = false
+        var enablesNotifications = true
+        var notifiesAboutNewChallenges = true
+        var warnsBeforeChallengesEnd = true
     }
 
     /// The day it was saved, see DailyChallenge.day. Streaks count back from here.
@@ -61,7 +64,10 @@ extension SaveData {
             mutesSoundboardOnSilent: defaults.bool(forKey: Soundboard.muteKey),
             language: choice(AppLanguage.storageKey, or: .device),
             translatesManufacturers: defaults.bool(forKey: Localizer.manufacturersKey),
-            translatesAirlines: defaults.bool(forKey: Localizer.airlinesKey)
+            translatesAirlines: defaults.bool(forKey: Localizer.airlinesKey),
+            enablesNotifications: DailyNotifications.isOn(DailyNotifications.enabledKey, in: defaults),
+            notifiesAboutNewChallenges: DailyNotifications.isOn(DailyNotifications.newChallengesKey, in: defaults),
+            warnsBeforeChallengesEnd: DailyNotifications.isOn(DailyNotifications.warningsKey, in: defaults)
         )
         data.statistics = Statistics.shared.summary(on: data.day)
         data.place = choice(AppNavigation.placeKey, or: .home)
@@ -89,6 +95,9 @@ extension SaveData {
         defaults.set(settings.language.rawValue, forKey: AppLanguage.storageKey)
         defaults.set(settings.translatesManufacturers, forKey: Localizer.manufacturersKey)
         defaults.set(settings.translatesAirlines, forKey: Localizer.airlinesKey)
+        defaults.set(settings.enablesNotifications, forKey: DailyNotifications.enabledKey)
+        defaults.set(settings.notifiesAboutNewChallenges, forKey: DailyNotifications.newChallengesKey)
+        defaults.set(settings.warnsBeforeChallengesEnd, forKey: DailyNotifications.warningsKey)
         defaults.set(hasFoundMaxPhoto, forKey: MaxPhoto.foundKey)
         Statistics.shared.replace(with: statistics, from: day)
         for (mode, id) in aircraft { GuessingGame.session(for: mode).start(with: id) }
@@ -96,7 +105,7 @@ extension SaveData {
         for (mode, id) in quizzes { QuizGame.session(for: mode).start(with: id) }
         AppIconChoice.shared.change(to: settings.icon)
         Orientation.update()
-        GuessingGame.updateWidgets()
+        GuessingGame.shareDailyProgress()
     }
 
     /// Makes the app like it was just installed.
@@ -105,7 +114,7 @@ extension SaveData {
         Statistics.shared.replace(with: Statistics.Summary(), from: DailyChallenge.today)
         AppIconChoice.shared.change(to: .concorde)
         Orientation.update()
-        GuessingGame.updateWidgets()
+        GuessingGame.shareDailyProgress()
     }
 
     private static func removeAll(from defaults: UserDefaults, except kept: Set<String>) {

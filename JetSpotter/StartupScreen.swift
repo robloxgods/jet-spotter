@@ -29,6 +29,7 @@ struct StartupView: View {
                 isFading = true
             } completion: {
                 hasStarted = true
+                DailyNotifications.askForPermission()
             }
         }
     }
