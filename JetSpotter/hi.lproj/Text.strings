@@ -64,8 +64,8 @@
 "Play today's daily challenge for Turboprops" = "टर्बोप्रॉप की आज की दैनिक चुनौती खेलें";
 "✈️ A new Daily challenge has arrived!" = "✈️ एक नई दैनिक चुनौती आ गई है!";
 "⚠️ Make sure to complete your Daily challenges before they depart in 1 hour!" = "⚠️ अपनी दैनिक चुनौतियाँ 1 घंटे में उनके प्रस्थान से पहले ज़रूर पूरी करें!";
-"⚠️ Make sure to complete your Jet Airliner Daily challenge before it expires in 1 hour!" = "⚠️ अपनी जेट विमान दैनिक चुनौती 1 घंटे में समाप्त होने से पहले ज़रूर पूरी करें!";
-"⚠️ Make sure to complete your Turboprop Daily challenge before it expires in 1 hour!" = "⚠️ अपनी टर्बोप्रॉप दैनिक चुनौती 1 घंटे में समाप्त होने से पहले ज़रूर पूरी करें!";
+"⚠️ Make sure to complete your Jet Airliner Daily challenge before it departs in 1 hour!" = "⚠️ अपनी जेट विमान दैनिक चुनौती 1 घंटे में उसके प्रस्थान से पहले ज़रूर पूरी करें!";
+"⚠️ Make sure to complete your Turboprop Daily challenge before it departs in 1 hour!" = "⚠️ अपनी टर्बोप्रॉप दैनिक चुनौती 1 घंटे में उसके प्रस्थान से पहले ज़रूर पूरी करें!";
 "Completed" = "पूरा हुआ";
 "Out of guesses" = "अनुमान ख़त्म";
 "Time until next Daily Challenge" = "अगली दैनिक चुनौती में समय";
@@ -521,9 +521,9 @@
 "Increased difficulty, also Identify the airline" = "ज़्यादा कठिनाई, एयरलाइन भी पहचानें";
 "Can you also identify the sub-variant?" = "क्या आप उप-मॉडल भी पहचान सकते हैं?";
 "Copy" = "कॉपी करें";
+"Accept" = "स्वीकार करें";
 "Welcome to JetSpotter" = "JetSpotter में आपका स्वागत है";
 "By Using JetSpotter you agree with the Terms of Service and Privacy Policy" = "JetSpotter का उपयोग करके आप सेवा की शर्तें और गोपनीयता नीति से सहमत होते हैं";
-"Accept" = "स्वीकार करें";
 "Guess an airport from a picture or from above." = "तस्वीर से या ऊपर से देखकर हवाई अड्डा पहचानें।";
 "All Pages" = "सभी पेज";
 "Go straight to Home, Daily, Unlimited or Minigames." = "सीधे होम, दैनिक, असीमित या मिनीगेम पर जाएँ।";

@@ -64,8 +64,8 @@
 "Play today's daily challenge for Turboprops" = "العب تحدي اليوم للطائرات المروحية التوربينية";
 "✈️ A new Daily challenge has arrived!" = "✈️ وصل تحدٍّ يومي جديد!";
 "⚠️ Make sure to complete your Daily challenges before they depart in 1 hour!" = "⚠️ احرص على إكمال تحدياتك اليومية قبل أن تقلع خلال ساعة واحدة!";
-"⚠️ Make sure to complete your Jet Airliner Daily challenge before it expires in 1 hour!" = "⚠️ احرص على إكمال التحدي اليومي لطائرة الركاب النفاثة قبل أن ينتهي خلال ساعة واحدة!";
-"⚠️ Make sure to complete your Turboprop Daily challenge before it expires in 1 hour!" = "⚠️ احرص على إكمال التحدي اليومي للطائرة المروحية التوربينية قبل أن ينتهي خلال ساعة واحدة!";
+"⚠️ Make sure to complete your Jet Airliner Daily challenge before it departs in 1 hour!" = "⚠️ احرص على إكمال التحدي اليومي لطائرة الركاب النفاثة قبل أن يقلع خلال ساعة واحدة!";
+"⚠️ Make sure to complete your Turboprop Daily challenge before it departs in 1 hour!" = "⚠️ احرص على إكمال التحدي اليومي للطائرة المروحية التوربينية قبل أن يقلع خلال ساعة واحدة!";
 "Completed" = "مكتمل";
 "Out of guesses" = "نفدت التخمينات";
 "Time until next Daily Challenge" = "الوقت المتبقي للتحدي اليومي التالي";
@@ -521,9 +521,9 @@
 "Increased difficulty, also Identify the airline" = "صعوبة أكبر، حدد شركة الطيران أيضًا";
 "Can you also identify the sub-variant?" = "هل يمكنك تحديد الطراز الفرعي أيضًا؟";
 "Copy" = "نسخ";
+"Accept" = "قبول";
 "Welcome to JetSpotter" = "مرحبًا بك في JetSpotter";
 "By Using JetSpotter you agree with the Terms of Service and Privacy Policy" = "باستخدامك JetSpotter فإنك توافق على شروط الخدمة وسياسة الخصوصية";
-"Accept" = "قبول";
 "Guess an airport from a picture or from above." = "خمّن مطارًا من صورة أو من الأعلى.";
 "All Pages" = "جميع الصفحات";
 "Go straight to Home, Daily, Unlimited or Minigames." = "انتقل مباشرة إلى الرئيسية أو اليومي أو بلا حدود أو ألعاب مصغرة.";

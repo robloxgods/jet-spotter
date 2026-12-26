@@ -64,8 +64,8 @@
 "Play today's daily challenge for Turboprops" = "Jouez au défi du jour des turbopropulseurs";
 "✈️ A new Daily challenge has arrived!" = "✈️ Un nouveau défi du jour est arrivé !";
 "⚠️ Make sure to complete your Daily challenges before they depart in 1 hour!" = "⚠️ Pensez à terminer vos défis du jour avant leur départ dans 1 heure !";
-"⚠️ Make sure to complete your Jet Airliner Daily challenge before it expires in 1 hour!" = "⚠️ Pensez à terminer votre défi du jour Avion de ligne à réaction avant qu’il n’expire dans 1 heure !";
-"⚠️ Make sure to complete your Turboprop Daily challenge before it expires in 1 hour!" = "⚠️ Pensez à terminer votre défi du jour Turbopropulseur avant qu’il n’expire dans 1 heure !";
+"⚠️ Make sure to complete your Jet Airliner Daily challenge before it departs in 1 hour!" = "⚠️ Pensez à terminer votre défi du jour Avion de ligne à réaction avant son départ dans 1 heure !";
+"⚠️ Make sure to complete your Turboprop Daily challenge before it departs in 1 hour!" = "⚠️ Pensez à terminer votre défi du jour Turbopropulseur avant son départ dans 1 heure !";
 "Completed" = "Terminé";
 "Out of guesses" = "Plus d’essais";
 "Time until next Daily Challenge" = "Temps avant le prochain défi du jour";
@@ -521,9 +521,9 @@
 "Increased difficulty, also Identify the airline" = "Difficulté accrue, identifiez aussi la compagnie aérienne";
 "Can you also identify the sub-variant?" = "Saurez-vous aussi identifier la sous-variante ?";
 "Copy" = "Copier";
+"Accept" = "Accepter";
 "Welcome to JetSpotter" = "Bienvenue dans JetSpotter";
 "By Using JetSpotter you agree with the Terms of Service and Privacy Policy" = "En utilisant JetSpotter, vous acceptez les Conditions d’utilisation et la Politique de confidentialité";
-"Accept" = "Accepter";
 "Guess an airport from a picture or from above." = "Devinez un aéroport à partir d’une photo ou vu du ciel.";
 "All Pages" = "Toutes les pages";
 "Go straight to Home, Daily, Unlimited or Minigames." = "Accédez directement à Accueil, Quotidien, Illimité ou Mini-jeux.";

@@ -64,8 +64,8 @@
 "Play today's daily challenge for Turboprops" = "오늘의 터보프롭 데일리 챌린지를 플레이하세요";
 "✈️ A new Daily challenge has arrived!" = "✈️ 새로운 데일리 챌린지가 도착했습니다!";
 "⚠️ Make sure to complete your Daily challenges before they depart in 1 hour!" = "⚠️ 데일리 챌린지가 1시간 후에 출발합니다. 그 전에 꼭 완료하세요!";
-"⚠️ Make sure to complete your Jet Airliner Daily challenge before it expires in 1 hour!" = "⚠️ 제트 여객기 데일리 챌린지가 1시간 후에 만료됩니다. 그 전에 꼭 완료하세요!";
-"⚠️ Make sure to complete your Turboprop Daily challenge before it expires in 1 hour!" = "⚠️ 터보프롭 데일리 챌린지가 1시간 후에 만료됩니다. 그 전에 꼭 완료하세요!";
+"⚠️ Make sure to complete your Jet Airliner Daily challenge before it departs in 1 hour!" = "⚠️ 제트 여객기 데일리 챌린지가 1시간 후에 출발합니다. 그 전에 꼭 완료하세요!";
+"⚠️ Make sure to complete your Turboprop Daily challenge before it departs in 1 hour!" = "⚠️ 터보프롭 데일리 챌린지가 1시간 후에 출발합니다. 그 전에 꼭 완료하세요!";
 "Completed" = "완료";
 "Out of guesses" = "기회를 모두 사용함";
 "Time until next Daily Challenge" = "다음 데일리 챌린지까지";
@@ -521,9 +521,9 @@
 "Increased difficulty, also Identify the airline" = "더 높은 난이도, 항공사도 맞혀 보세요";
 "Can you also identify the sub-variant?" = "세부 기종까지 알아볼 수 있나요?";
 "Copy" = "복사";
+"Accept" = "동의";
 "Welcome to JetSpotter" = "JetSpotter에 오신 것을 환영합니다";
 "By Using JetSpotter you agree with the Terms of Service and Privacy Policy" = "JetSpotter를 사용하면 서비스 약관과 개인정보 처리방침에 동의하는 것입니다";
-"Accept" = "동의";
 "Guess an airport from a picture or from above." = "사진이나 위에서 본 모습으로 공항을 맞혀 보세요.";
 "All Pages" = "모든 페이지";
 "Go straight to Home, Daily, Unlimited or Minigames." = "홈, 데일리, 무제한, 미니게임으로 바로 이동합니다.";

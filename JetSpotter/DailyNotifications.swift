@@ -101,8 +101,8 @@ enum DailyNotifications {
     private static func warning(for unfinished: [DailyChallenge.Kind]) -> String? {
         switch (unfinished.contains(.jets), unfinished.contains(.turboprops)) {
         case (true, true): "⚠️ Make sure to complete your Daily challenges before they depart in 1 hour!".translated
-        case (true, false): "⚠️ Make sure to complete your Jet Airliner Daily challenge before it expires in 1 hour!".translated
-        case (false, true): "⚠️ Make sure to complete your Turboprop Daily challenge before it expires in 1 hour!".translated
+        case (true, false): "⚠️ Make sure to complete your Jet Airliner Daily challenge before it departs in 1 hour!".translated
+        case (false, true): "⚠️ Make sure to complete your Turboprop Daily challenge before it departs in 1 hour!".translated
         case (false, false): nil
         }
     }

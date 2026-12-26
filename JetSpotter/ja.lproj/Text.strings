@@ -64,8 +64,8 @@
 "Play today's daily challenge for Turboprops" = "今日のターボプロップ機のデイリーチャレンジをプレイ";
 "✈️ A new Daily challenge has arrived!" = "✈️ 新しいデイリーチャレンジが到着しました！";
 "⚠️ Make sure to complete your Daily challenges before they depart in 1 hour!" = "⚠️ デイリーチャレンジは1時間後に出発します。忘れずに完了しましょう！";
-"⚠️ Make sure to complete your Jet Airliner Daily challenge before it expires in 1 hour!" = "⚠️ ジェット旅客機のデイリーチャレンジは1時間後に終了します。忘れずに完了しましょう！";
-"⚠️ Make sure to complete your Turboprop Daily challenge before it expires in 1 hour!" = "⚠️ ターボプロップ機のデイリーチャレンジは1時間後に終了します。忘れずに完了しましょう！";
+"⚠️ Make sure to complete your Jet Airliner Daily challenge before it departs in 1 hour!" = "⚠️ ジェット旅客機のデイリーチャレンジは1時間後に出発します。忘れずに完了しましょう！";
+"⚠️ Make sure to complete your Turboprop Daily challenge before it departs in 1 hour!" = "⚠️ ターボプロップ機のデイリーチャレンジは1時間後に出発します。忘れずに完了しましょう！";
 "Completed" = "完了";
 "Out of guesses" = "回答回数がなくなりました";
 "Time until next Daily Challenge" = "次のデイリーチャレンジまで";
@@ -521,9 +521,9 @@
 "Increased difficulty, also Identify the airline" = "難易度アップ、航空会社も当てよう";
 "Can you also identify the sub-variant?" = "派生型も見分けられる？";
 "Copy" = "コピー";
+"Accept" = "同意する";
 "Welcome to JetSpotter" = "JetSpotterへようこそ";
 "By Using JetSpotter you agree with the Terms of Service and Privacy Policy" = "JetSpotterを使用すると、利用規約とプライバシーポリシーに同意したことになります";
-"Accept" = "同意する";
 "Guess an airport from a picture or from above." = "写真や上空からの眺めで空港を当てよう。";
 "All Pages" = "すべてのページ";
 "Go straight to Home, Daily, Unlimited or Minigames." = "ホーム、デイリー、無制限、ミニゲームへ直接移動します。";

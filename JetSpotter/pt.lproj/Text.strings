@@ -64,8 +64,8 @@
 "Play today's daily challenge for Turboprops" = "Jogue o desafio diário de hoje de turboélices";
 "✈️ A new Daily challenge has arrived!" = "✈️ Um novo desafio diário chegou!";
 "⚠️ Make sure to complete your Daily challenges before they depart in 1 hour!" = "⚠️ Não deixe de concluir seus desafios diários antes que eles decolem em 1 hora!";
-"⚠️ Make sure to complete your Jet Airliner Daily challenge before it expires in 1 hour!" = "⚠️ Não deixe de concluir seu desafio diário de avião a jato antes que ele expire em 1 hora!";
-"⚠️ Make sure to complete your Turboprop Daily challenge before it expires in 1 hour!" = "⚠️ Não deixe de concluir seu desafio diário de turboélice antes que ele expire em 1 hora!";
+"⚠️ Make sure to complete your Jet Airliner Daily challenge before it departs in 1 hour!" = "⚠️ Não deixe de concluir seu desafio diário de avião a jato antes que ele decole em 1 hora!";
+"⚠️ Make sure to complete your Turboprop Daily challenge before it departs in 1 hour!" = "⚠️ Não deixe de concluir seu desafio diário de turboélice antes que ele decole em 1 hora!";
 "Completed" = "Concluído";
 "Out of guesses" = "Sem tentativas";
 "Time until next Daily Challenge" = "Tempo até o próximo desafio diário";
@@ -521,9 +521,9 @@
 "Increased difficulty, also Identify the airline" = "Dificuldade maior, identifique também a companhia aérea";
 "Can you also identify the sub-variant?" = "Você também consegue identificar a subvariante?";
 "Copy" = "Copiar";
+"Accept" = "Aceitar";
 "Welcome to JetSpotter" = "Boas-vindas ao JetSpotter";
 "By Using JetSpotter you agree with the Terms of Service and Privacy Policy" = "Ao usar o JetSpotter, você concorda com os Termos de serviço e a Política de privacidade";
-"Accept" = "Aceitar";
 "Guess an airport from a picture or from above." = "Adivinhe um aeroporto por uma foto ou visto de cima.";
 "All Pages" = "Todas as páginas";
 "Go straight to Home, Daily, Unlimited or Minigames." = "Vá direto para Início, Diário, Ilimitado ou Minijogos.";

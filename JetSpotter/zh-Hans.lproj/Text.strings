@@ -64,8 +64,8 @@
 "Play today's daily challenge for Turboprops" = "玩今天的涡桨飞机每日挑战";
 "✈️ A new Daily challenge has arrived!" = "✈️ 新的每日挑战已到达！";
 "⚠️ Make sure to complete your Daily challenges before they depart in 1 hour!" = "⚠️ 每日挑战将在 1 小时后起飞，请务必在那之前完成！";
-"⚠️ Make sure to complete your Jet Airliner Daily challenge before it expires in 1 hour!" = "⚠️ 喷气客机每日挑战将在 1 小时后过期，请务必在那之前完成！";
-"⚠️ Make sure to complete your Turboprop Daily challenge before it expires in 1 hour!" = "⚠️ 涡桨飞机每日挑战将在 1 小时后过期，请务必在那之前完成！";
+"⚠️ Make sure to complete your Jet Airliner Daily challenge before it departs in 1 hour!" = "⚠️ 喷气客机每日挑战将在 1 小时后起飞，请务必在那之前完成！";
+"⚠️ Make sure to complete your Turboprop Daily challenge before it departs in 1 hour!" = "⚠️ 涡桨飞机每日挑战将在 1 小时后起飞，请务必在那之前完成！";
 "Completed" = "已完成";
 "Out of guesses" = "猜测次数已用完";
 "Time until next Daily Challenge" = "距离下一个每日挑战";
@@ -521,9 +521,9 @@
 "Increased difficulty, also Identify the airline" = "难度提升，还要认出航空公司";
 "Can you also identify the sub-variant?" = "你能连子型号也认出来吗？";
 "Copy" = "拷贝";
+"Accept" = "接受";
 "Welcome to JetSpotter" = "欢迎使用 JetSpotter";
 "By Using JetSpotter you agree with the Terms of Service and Privacy Policy" = "使用 JetSpotter 即表示你同意服务条款和隐私政策";
-"Accept" = "接受";
 "Guess an airport from a picture or from above." = "看照片或从上方俯瞰猜机场。";
 "All Pages" = "所有页面";
 "Go straight to Home, Daily, Unlimited or Minigames." = "直接前往主页、每日、无限或小游戏。";

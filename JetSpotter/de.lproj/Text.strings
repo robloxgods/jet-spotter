@@ -64,8 +64,8 @@
 "Play today's daily challenge for Turboprops" = "Spiele die heutige tägliche Herausforderung für Turboprops";
 "✈️ A new Daily challenge has arrived!" = "✈️ Eine neue tägliche Herausforderung ist angekommen!";
 "⚠️ Make sure to complete your Daily challenges before they depart in 1 hour!" = "⚠️ Schließ deine täglichen Herausforderungen ab, bevor sie in 1 Stunde abfliegen!";
-"⚠️ Make sure to complete your Jet Airliner Daily challenge before it expires in 1 hour!" = "⚠️ Schließ deine tägliche Herausforderung „Düsenverkehrsflugzeug“ ab, bevor sie in 1 Stunde abläuft!";
-"⚠️ Make sure to complete your Turboprop Daily challenge before it expires in 1 hour!" = "⚠️ Schließ deine tägliche Herausforderung „Turboprop“ ab, bevor sie in 1 Stunde abläuft!";
+"⚠️ Make sure to complete your Jet Airliner Daily challenge before it departs in 1 hour!" = "⚠️ Schließ deine tägliche Herausforderung „Düsenverkehrsflugzeug“ ab, bevor sie in 1 Stunde abfliegt!";
+"⚠️ Make sure to complete your Turboprop Daily challenge before it departs in 1 hour!" = "⚠️ Schließ deine tägliche Herausforderung „Turboprop“ ab, bevor sie in 1 Stunde abfliegt!";
 "Completed" = "Geschafft";
 "Out of guesses" = "Keine Versuche mehr";
 "Time until next Daily Challenge" = "Zeit bis zur nächsten täglichen Herausforderung";
@@ -521,9 +521,9 @@
 "Increased difficulty, also Identify the airline" = "Schwieriger, erkenne auch die Fluggesellschaft";
 "Can you also identify the sub-variant?" = "Erkennst du auch die Untervariante?";
 "Copy" = "Kopieren";
+"Accept" = "Akzeptieren";
 "Welcome to JetSpotter" = "Willkommen bei JetSpotter";
 "By Using JetSpotter you agree with the Terms of Service and Privacy Policy" = "Mit der Nutzung von JetSpotter stimmst du den Nutzungsbedingungen und der Datenschutzerklärung zu";
-"Accept" = "Akzeptieren";
 "Guess an airport from a picture or from above." = "Errate einen Flughafen anhand eines Fotos oder von oben.";
 "All Pages" = "Alle Seiten";
 "Go straight to Home, Daily, Unlimited or Minigames." = "Direkt zu Start, Täglich, Unbegrenzt oder Minispiele.";
