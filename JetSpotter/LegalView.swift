@@ -96,7 +96,7 @@ struct LegalDocument {
         ),
         Section(
             title: "Soundboard sounds",
-            text: "The Soundboard plays cockpit sounds, such as warnings and autopilot sounds, and is only for fun. The sounds belong to their owners, and may differ from those of a real aircraft. JetSpotter is not connected to Airbus, Boeing or McDonnell Douglas. Do not use the Soundboard for flying or training, and do not play it where someone could mistake it for a real warning."
+            text: "The Soundboard plays cockpit sounds, such as warnings and autopilot sounds, and is only for fun. The sounds belong to their owners, and may differ from those of a real aircraft. JetSpotter is not connected to Airbus, Boeing or McDonnell Douglas. Do not use the Soundboard for flying or training, and do not play it where someone could mistake it for a real warning. Please do not play the sounds out loud at an airport or aboard any aircraft."
         ),
         Section(
             title: "JetSpotter Rating",
@@ -179,7 +179,7 @@ struct LegalDocument {
         ),
         Section(
             title: "Sounds",
-            text: "The Soundboard only plays sounds. The app never uses your microphone, and does not save or send us which sounds you play. The aircraft you choose for Whoop Whoop Pull Up is only saved on your device, and is not in your Save Key. If you turn on Mute soundboard on Silent, your device mutes the sounds in Silent Mode by itself. The app cannot see whether Silent Mode is on."
+            text: "The Soundboard only plays sounds. The app never uses your microphone, and does not save or send us which sounds you play. The aircraft you choose for Whoop Whoop Pull Up is only saved on your device, and is not in your Save Key. Mute soundboard on Silent is on unless you turn it off. While it is on, your device mutes the sounds in Silent Mode by itself. The app cannot see whether Silent Mode is on."
         ),
         Section(
             title: "Location and device information",

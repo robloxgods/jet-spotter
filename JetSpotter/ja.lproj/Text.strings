@@ -250,7 +250,7 @@
 "Names and logos" = "名称とロゴ";
 "Airline, manufacturer and airport names, logos and liveries belong to their owners. They are only used to identify the aircraft and airports. JetSpotter is not connected to, sponsored by or approved by any airline, manufacturer or airport." = "航空会社、メーカー、空港の名称、ロゴ、塗装は、それぞれの所有者に帰属します。航空機と空港を識別するためだけに使用しています。JetSpotterは、いかなる航空会社、メーカー、空港とも関係がなく、後援や承認も受けていません。";
 "Soundboard sounds" = "サウンドボードの音";
-"The Soundboard plays cockpit sounds, such as warnings and autopilot sounds, and is only for fun. The sounds belong to their owners, and may differ from those of a real aircraft. JetSpotter is not connected to Airbus, Boeing or McDonnell Douglas. Do not use the Soundboard for flying or training, and do not play it where someone could mistake it for a real warning." = "サウンドボードは、警報や自動操縦の音などコックピットの音を再生するもので、楽しむためだけのものです。音はそれぞれの所有者に帰属し、実際の航空機の音とは異なる場合があります。JetSpotterはAirbus、Boeing、McDonnell Douglasとは関係ありません。サウンドボードを飛行や訓練に使用したり、本物の警報と間違われる可能性のある場所で再生したりしないでください。";
+"The Soundboard plays cockpit sounds, such as warnings and autopilot sounds, and is only for fun. The sounds belong to their owners, and may differ from those of a real aircraft. JetSpotter is not connected to Airbus, Boeing or McDonnell Douglas. Do not use the Soundboard for flying or training, and do not play it where someone could mistake it for a real warning. Please do not play the sounds out loud at an airport or aboard any aircraft." = "サウンドボードは、警報や自動操縦の音などコックピットの音を再生するもので、楽しむためだけのものです。音はそれぞれの所有者に帰属し、実際の航空機の音とは異なる場合があります。JetSpotterはAirbus、Boeing、McDonnell Douglasとは関係ありません。サウンドボードを飛行や訓練に使用したり、本物の警報と間違われる可能性のある場所で再生したりしないでください。空港や航空機の中で、音を周囲に聞こえるように再生しないでください。";
 "Your JetSpotter Rating, including the points from Minigames such as Impostor Spot, your statistics and your streaks are only for fun. They have no value and cannot be exchanged for anything." = "JetSpotterレーティング（偽物を探せなどのミニゲームのポイントを含む）、統計、連続記録は、楽しむためだけのものです。価値はなく、何かと交換することもできません。";
 "Messages on the Home page" = "ホームページのメッセージ";
 "The short messages at the bottom of the Home page are jokes. Please do not take them as facts, promises or advice." = "ホームページの下にある短いメッセージは冗談です。事実、約束、助言として受け取らないでください。";
@@ -286,7 +286,7 @@
 "Searching" = "検索";
 "What you type into a search box is only used on your device. It is not saved or sent to us." = "検索欄に入力した内容は、デバイス上でのみ使われます。保存されたり、私たちに送信されたりすることはありません。";
 "Sounds" = "音";
-"The Soundboard only plays sounds. The app never uses your microphone, and does not save or send us which sounds you play. The aircraft you choose for Whoop Whoop Pull Up is only saved on your device, and is not in your Save Key. If you turn on Mute soundboard on Silent, your device mutes the sounds in Silent Mode by itself. The app cannot see whether Silent Mode is on." = "サウンドボードは音を再生するだけです。Appがマイクを使用することはなく、どの音を再生したかを保存したり、私たちに送信したりすることもありません。「フープフープ プルアップ」で選んだ航空機はデバイスにのみ保存され、セーブキーには含まれません。消音モードでサウンドボードを消音をオンにすると、消音モードではデバイス自体が音を消します。消音モードがオンかどうかをAppが知ることはできません。";
+"The Soundboard only plays sounds. The app never uses your microphone, and does not save or send us which sounds you play. The aircraft you choose for Whoop Whoop Pull Up is only saved on your device, and is not in your Save Key. Mute soundboard on Silent is on unless you turn it off. While it is on, your device mutes the sounds in Silent Mode by itself. The app cannot see whether Silent Mode is on." = "サウンドボードは音を再生するだけです。Appがマイクを使用することはなく、どの音を再生したかを保存したり、私たちに送信したりすることもありません。「フープフープ プルアップ」で選んだ航空機はデバイスにのみ保存され、セーブキーには含まれません。「消音モードでサウンドボードを消音」は、オフにしない限りオンです。オンの間、消音モードではデバイス自体が音を消します。消音モードがオンかどうかをAppが知ることはできません。";
 "Location and device information" = "位置情報とデバイス情報";
 "The app never asks for or uses your location. The distances in the Airport modes are between the airport you guessed and the correct one. The App Info page shows your device model and iOS version, which are not sent to us." = "Appが位置情報を求めたり使用したりすることはありません。空港モードの距離は、あなたが選んだ空港と正解の空港の間の距離です。App情報ページにはデバイスの機種とiOSのバージョンが表示されますが、私たちには送信されません。";
 "If you report an issue" = "問題を報告する場合";
@@ -476,7 +476,7 @@
 "Choose the aircraft" = "航空機を選ぶ";
 "Tap the name %@ under its button to choose which aircraft that sound comes from." = "ボタンの下の「%@」という名前をタップすると、その音の航空機を選べます。";
 "Silent Mode" = "消音モード";
-"The Soundboard also plays when your device is in Silent Mode. To change that, turn on Mute soundboard on Silent under Options in Settings." = "サウンドボードは、デバイスが消音モードのときも鳴ります。変更するには、設定のオプションで消音モードでサウンドボードを消音をオンにしてください。";
+"The Soundboard is muted while your device is in Silent Mode. To change that, turn off Mute soundboard on Silent under Options in Settings." = "デバイスが消音モードの間、サウンドボードの音は鳴りません。変更するには、設定のオプションで「消音モードでサウンドボードを消音」をオフにしてください。";
 "Image zoom" = "画像の拡大";
 "Turn it on" = "オンにする";
 "Turn on Allow Image Zoom under Options in Settings. It is off at first, since it may give you an advantage." = "設定のオプションで画像の拡大を許可をオンにします。有利になることがあるため、最初はオフです。";
@@ -555,3 +555,6 @@
 "Leaving a tip requires an internet connection. Check your connection and try again." = "チップを贈るにはインターネット接続が必要です。接続を確認してもう一度お試しください。";
 "You can leave a tip in Settings under Buy me a coffee. Tips are completely optional and do not unlock anything, and the app is free to use without them. Apple handles the payment, and shows the price before you pay. Each tip is paid once and does not repeat by itself. Refunds are handled by Apple under its own terms. If you are a child, ask a parent or guardian first." = "設定の「コーヒーをおごる」からチップを贈れます。チップは完全に任意で、何かがアンロックされることはなく、チップなしでもAppは無料で使えます。支払いはAppleが処理し、支払う前に価格が表示されます。チップの支払いは1回ごとで、自動的に繰り返されることはありません。返金はAppleの規約に従ってAppleが対応します。お子様は、先に保護者に確認してください。";
 "If you leave a tip under Buy me a coffee, Apple handles the payment. We never see your name, your Apple Account or your payment details. Apple gives us sales reports, such as how many tips were bought in each country, which do not tell us who you are. The app does not save that you left a tip, and it is not in your Save Key. Apple's own privacy policy applies to the payment." = "「コーヒーをおごる」でチップを贈ると、Appleが支払いを処理します。私たちがあなたの名前、Apple Account、支払い情報を見ることはありません。Appleからは、国ごとのチップの購入数などの売上レポートが提供されますが、あなたが誰かはわかりません。Appはチップを贈ったことを保存せず、セーブキーにも含まれません。支払いにはApple独自のプライバシーポリシーが適用されます。";
+"Disclaimer" = "注意事項";
+"Please do not play these sounds out loud at an airport or aboard any aircraft." = "空港や航空機の中で、これらの音を周囲に聞こえるように再生しないでください。";
+"View image credits for all our images" = "すべての画像のクレジットを見る";

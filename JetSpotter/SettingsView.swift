@@ -97,7 +97,7 @@ struct SettingsView: View {
     @AppStorage(Haptics.storageKey) private var playsHaptics = false
     @AppStorage(DistanceUnit.milesKey) private var usesMiles = false
     @AppStorage(ImageZoom.storageKey) private var allowsImageZoom = false
-    @AppStorage(Soundboard.muteKey) private var mutesSoundboardOnSilent = false
+    @AppStorage(Soundboard.muteKey) private var mutesSoundboardOnSilent = true
     @AppStorage(DailyNotifications.enabledKey) private var enablesNotifications = true
     @AppStorage(DailyNotifications.newChallengesKey) private var notifiesAboutNewChallenges = true
     @AppStorage(DailyNotifications.warningsKey) private var warnsBeforeChallengesEnd = true

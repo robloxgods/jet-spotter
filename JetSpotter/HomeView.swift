@@ -89,6 +89,12 @@ private struct HomeButtons: View {
                 title: AppTab.settings.title,
                 details: "Configure settings and appearance!".translated
             ) { navigation.open(.settings) }
+
+            HomeButton(
+                photo: "Turboprop, Vickers Viscount 800, Vickers, Viscount, -800, British Midland",
+                title: SettingsPage.imageCredit.title,
+                details: "View image credits for all our images".translated
+            ) { navigation.openImageCredit() }
         }
     }
 }

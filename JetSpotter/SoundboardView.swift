@@ -1,8 +1,9 @@
 import SwiftUI
 
 struct SoundboardView: View {
-    @AppStorage(Soundboard.muteKey) private var mutesOnSilent = false
+    @AppStorage(Soundboard.muteKey) private var mutesOnSilent = true
     @Environment(\.scenePhase) private var scenePhase
+    @State private var isShowingDisclaimer = false
 
     /// Between the buttons, and next to them.
     private static let spacing: CGFloat = 22
@@ -30,6 +31,22 @@ struct SoundboardView: View {
         .background(Color(.systemBackground))
         .navigationTitle(Soundboard.title)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button("Disclaimer".translated, systemImage: "info.circle") {
+                    Haptics.play(.press)
+                    isShowingDisclaimer = true
+                }
+                .tint(.primary)
+            }
+        }
+        .popup(isPresented: $isShowingDisclaimer) { close in
+            PopupText(
+                title: "Disclaimer".translated,
+                details: "Please do not play these sounds out loud at an airport or aboard any aircraft.".translated
+            )
+            PopupButton("OK".translated, .white, action: close)
+        }
         .onChange(of: mutesOnSilent) { prepare() }
         // The system may have stopped the sound while the app was in the background.
         .onChange(of: scenePhase) { if scenePhase == .active { prepare() } }

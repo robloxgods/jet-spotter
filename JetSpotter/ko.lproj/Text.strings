@@ -250,7 +250,7 @@
 "Names and logos" = "이름 및 로고";
 "Airline, manufacturer and airport names, logos and liveries belong to their owners. They are only used to identify the aircraft and airports. JetSpotter is not connected to, sponsored by or approved by any airline, manufacturer or airport." = "항공사, 제조사, 공항의 이름, 로고, 도색은 각 소유자의 것입니다. 항공기와 공항을 식별하는 데에만 사용됩니다. JetSpotter는 어떤 항공사, 제조사, 공항과도 관련이 없으며 후원이나 승인을 받지 않았습니다.";
 "Soundboard sounds" = "사운드보드 소리";
-"The Soundboard plays cockpit sounds, such as warnings and autopilot sounds, and is only for fun. The sounds belong to their owners, and may differ from those of a real aircraft. JetSpotter is not connected to Airbus, Boeing or McDonnell Douglas. Do not use the Soundboard for flying or training, and do not play it where someone could mistake it for a real warning." = "사운드보드는 경보와 자동 조종 소리 같은 조종실 소리를 재생하며, 재미를 위한 것입니다. 소리는 해당 소유자의 것이며 실제 항공기의 소리와 다를 수 있습니다. JetSpotter는 Airbus, Boeing, McDonnell Douglas와 관련이 없습니다. 사운드보드를 비행이나 훈련에 사용하지 말고, 실제 경보로 오해할 수 있는 곳에서 재생하지 마세요.";
+"The Soundboard plays cockpit sounds, such as warnings and autopilot sounds, and is only for fun. The sounds belong to their owners, and may differ from those of a real aircraft. JetSpotter is not connected to Airbus, Boeing or McDonnell Douglas. Do not use the Soundboard for flying or training, and do not play it where someone could mistake it for a real warning. Please do not play the sounds out loud at an airport or aboard any aircraft." = "사운드보드는 경보와 자동 조종 소리 같은 조종실 소리를 재생하며, 재미를 위한 것입니다. 소리는 해당 소유자의 것이며 실제 항공기의 소리와 다를 수 있습니다. JetSpotter는 Airbus, Boeing, McDonnell Douglas와 관련이 없습니다. 사운드보드를 비행이나 훈련에 사용하지 말고, 실제 경보로 오해할 수 있는 곳에서 재생하지 마세요. 공항이나 항공기 안에서 소리를 크게 재생하지 마세요.";
 "Your JetSpotter Rating, including the points from Minigames such as Impostor Spot, your statistics and your streaks are only for fun. They have no value and cannot be exchanged for anything." = "JetSpotter 레이팅(임포스터 찾기 같은 미니게임의 점수 포함), 통계, 연속 기록은 재미를 위한 것일 뿐입니다. 아무런 가치가 없으며 무엇으로도 교환할 수 없습니다.";
 "Messages on the Home page" = "홈 페이지의 메시지";
 "The short messages at the bottom of the Home page are jokes. Please do not take them as facts, promises or advice." = "홈 페이지 하단의 짧은 메시지는 농담입니다. 사실, 약속 또는 조언으로 받아들이지 마세요.";
@@ -286,7 +286,7 @@
 "Searching" = "검색";
 "What you type into a search box is only used on your device. It is not saved or sent to us." = "검색창에 입력한 내용은 기기에서만 사용됩니다. 저장되거나 저희에게 전송되지 않습니다.";
 "Sounds" = "소리";
-"The Soundboard only plays sounds. The app never uses your microphone, and does not save or send us which sounds you play. The aircraft you choose for Whoop Whoop Pull Up is only saved on your device, and is not in your Save Key. If you turn on Mute soundboard on Silent, your device mutes the sounds in Silent Mode by itself. The app cannot see whether Silent Mode is on." = "사운드보드는 소리를 재생하기만 합니다. 앱은 마이크를 절대 사용하지 않으며, 어떤 소리를 재생했는지 저장하거나 저희에게 보내지 않습니다. ‘우프 우프 풀업’에서 선택한 항공기는 기기에만 저장되며 저장 키에는 포함되지 않습니다. 무음 모드에서 사운드보드 끄기를 켜면 무음 모드에서 기기가 스스로 소리를 끕니다. 앱은 무음 모드가 켜져 있는지 알 수 없습니다.";
+"The Soundboard only plays sounds. The app never uses your microphone, and does not save or send us which sounds you play. The aircraft you choose for Whoop Whoop Pull Up is only saved on your device, and is not in your Save Key. Mute soundboard on Silent is on unless you turn it off. While it is on, your device mutes the sounds in Silent Mode by itself. The app cannot see whether Silent Mode is on." = "사운드보드는 소리를 재생하기만 합니다. 앱은 마이크를 절대 사용하지 않으며, 어떤 소리를 재생했는지 저장하거나 저희에게 보내지 않습니다. ‘우프 우프 풀업’에서 선택한 항공기는 기기에만 저장되며 저장 키에는 포함되지 않습니다. ‘무음 모드에서 사운드보드 끄기’는 직접 끄지 않는 한 켜져 있습니다. 켜져 있는 동안에는 무음 모드에서 기기가 스스로 소리를 끕니다. 앱은 무음 모드가 켜져 있는지 알 수 없습니다.";
 "Location and device information" = "위치 및 기기 정보";
 "The app never asks for or uses your location. The distances in the Airport modes are between the airport you guessed and the correct one. The App Info page shows your device model and iOS version, which are not sent to us." = "앱은 위치를 요청하거나 사용하지 않습니다. 공항 모드의 거리는 추측한 공항과 정답 공항 사이의 거리입니다. 앱 정보 페이지에는 기기 모델과 iOS 버전이 표시되며, 저희에게 전송되지 않습니다.";
 "If you report an issue" = "문제를 신고하는 경우";
@@ -476,7 +476,7 @@
 "Choose the aircraft" = "항공기 선택";
 "Tap the name %@ under its button to choose which aircraft that sound comes from." = "버튼 아래의 이름 ‘%@’을(를) 탭하여 그 소리가 어떤 항공기의 것인지 선택하세요.";
 "Silent Mode" = "무음 모드";
-"The Soundboard also plays when your device is in Silent Mode. To change that, turn on Mute soundboard on Silent under Options in Settings." = "사운드보드는 기기가 무음 모드일 때도 재생됩니다. 이를 바꾸려면 설정의 옵션에서 무음 모드에서 사운드보드 끄기를 켜세요.";
+"The Soundboard is muted while your device is in Silent Mode. To change that, turn off Mute soundboard on Silent under Options in Settings." = "기기가 무음 모드인 동안 사운드보드 소리가 나지 않습니다. 이를 바꾸려면 설정의 옵션에서 ‘무음 모드에서 사운드보드 끄기’를 끄세요.";
 "Image zoom" = "이미지 확대";
 "Turn it on" = "켜기";
 "Turn on Allow Image Zoom under Options in Settings. It is off at first, since it may give you an advantage." = "설정의 옵션에서 이미지 확대 허용을 켜세요. 유리해질 수 있어 처음에는 꺼져 있습니다.";
@@ -555,3 +555,6 @@
 "Leaving a tip requires an internet connection. Check your connection and try again." = "팁을 보내려면 인터넷 연결이 필요합니다. 연결을 확인하고 다시 시도해 주세요.";
 "You can leave a tip in Settings under Buy me a coffee. Tips are completely optional and do not unlock anything, and the app is free to use without them. Apple handles the payment, and shows the price before you pay. Each tip is paid once and does not repeat by itself. Refunds are handled by Apple under its own terms. If you are a child, ask a parent or guardian first." = "설정의 커피 한 잔 사주기에서 팁을 보낼 수 있습니다. 팁은 전적으로 선택 사항이며 아무것도 잠금 해제하지 않고, 팁 없이도 앱을 무료로 사용할 수 있습니다. 결제는 Apple이 처리하며 결제 전에 가격을 보여 줍니다. 각 팁은 한 번만 결제되며 자동으로 반복되지 않습니다. 환불은 Apple이 자체 약관에 따라 처리합니다. 어린이는 먼저 부모나 보호자에게 물어보세요.";
 "If you leave a tip under Buy me a coffee, Apple handles the payment. We never see your name, your Apple Account or your payment details. Apple gives us sales reports, such as how many tips were bought in each country, which do not tell us who you are. The app does not save that you left a tip, and it is not in your Save Key. Apple's own privacy policy applies to the payment." = "커피 한 잔 사주기에서 팁을 보내면 Apple이 결제를 처리합니다. 저희는 사용자의 이름, Apple 계정, 결제 정보를 절대 볼 수 없습니다. Apple은 국가별 팁 구매 수와 같은 판매 보고서를 제공하지만, 사용자가 누구인지는 알려 주지 않습니다. 앱은 팁을 보낸 사실을 저장하지 않으며 저장 키에도 포함되지 않습니다. 결제에는 Apple의 자체 개인정보 처리방침이 적용됩니다.";
+"Disclaimer" = "주의 사항";
+"Please do not play these sounds out loud at an airport or aboard any aircraft." = "공항이나 항공기 안에서 이 소리를 크게 재생하지 마세요.";
+"View image credits for all our images" = "모든 이미지의 출처 보기";

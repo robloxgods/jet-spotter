@@ -250,7 +250,7 @@
 "Names and logos" = "名称和标志";
 "Airline, manufacturer and airport names, logos and liveries belong to their owners. They are only used to identify the aircraft and airports. JetSpotter is not connected to, sponsored by or approved by any airline, manufacturer or airport." = "航空公司、制造商和机场的名称、标志和涂装归其所有者所有，仅用于识别飞机和机场。JetSpotter 与任何航空公司、制造商或机场均无关联，也未获得其赞助或认可。";
 "Soundboard sounds" = "音效板的声音";
-"The Soundboard plays cockpit sounds, such as warnings and autopilot sounds, and is only for fun. The sounds belong to their owners, and may differ from those of a real aircraft. JetSpotter is not connected to Airbus, Boeing or McDonnell Douglas. Do not use the Soundboard for flying or training, and do not play it where someone could mistake it for a real warning." = "音效板播放警告声和自动驾驶提示音等驾驶舱声音，仅供娱乐。这些声音归其所有者所有，可能与真实飞机的声音不同。JetSpotter 与 Airbus、Boeing 或 McDonnell Douglas 没有关联。请勿将音效板用于飞行或训练，也不要在可能被人误认为真实警告的地方播放。";
+"The Soundboard plays cockpit sounds, such as warnings and autopilot sounds, and is only for fun. The sounds belong to their owners, and may differ from those of a real aircraft. JetSpotter is not connected to Airbus, Boeing or McDonnell Douglas. Do not use the Soundboard for flying or training, and do not play it where someone could mistake it for a real warning. Please do not play the sounds out loud at an airport or aboard any aircraft." = "音效板播放警告声和自动驾驶提示音等驾驶舱声音，仅供娱乐。这些声音归其所有者所有，可能与真实飞机的声音不同。JetSpotter 与 Airbus、Boeing 或 McDonnell Douglas 没有关联。请勿将音效板用于飞行或训练，也不要在可能被人误认为真实警告的地方播放。请勿在机场或任何飞机上外放这些声音。";
 "Your JetSpotter Rating, including the points from Minigames such as Impostor Spot, your statistics and your streaks are only for fun. They have no value and cannot be exchanged for anything." = "你的 JetSpotter 评分（包括找出冒牌货等小游戏的积分）、统计数据和连续记录仅供娱乐。它们没有任何价值，也不能兑换任何东西。";
 "Messages on the Home page" = "主页上的消息";
 "The short messages at the bottom of the Home page are jokes. Please do not take them as facts, promises or advice." = "主页底部的短消息都是玩笑。请不要把它们当成事实、承诺或建议。";
@@ -286,7 +286,7 @@
 "Searching" = "搜索";
 "What you type into a search box is only used on your device. It is not saved or sent to us." = "你在搜索框中输入的内容只在你的设备上使用，不会保存或发送给我们。";
 "Sounds" = "声音";
-"The Soundboard only plays sounds. The app never uses your microphone, and does not save or send us which sounds you play. The aircraft you choose for Whoop Whoop Pull Up is only saved on your device, and is not in your Save Key. If you turn on Mute soundboard on Silent, your device mutes the sounds in Silent Mode by itself. The app cannot see whether Silent Mode is on." = "音效板只播放声音。App 绝不会使用你的麦克风，也不会保存或向我们发送你播放了哪些声音。你为“呜呜 拉起”选择的飞机只保存在你的设备上，不包含在存档密钥中。如果你打开静音模式下关闭音效板，设备会在静音模式下自行将声音静音。App 无法得知静音模式是否已打开。";
+"The Soundboard only plays sounds. The app never uses your microphone, and does not save or send us which sounds you play. The aircraft you choose for Whoop Whoop Pull Up is only saved on your device, and is not in your Save Key. Mute soundboard on Silent is on unless you turn it off. While it is on, your device mutes the sounds in Silent Mode by itself. The app cannot see whether Silent Mode is on." = "音效板只播放声音。App 绝不会使用你的麦克风，也不会保存或向我们发送你播放了哪些声音。你为“呜呜 拉起”选择的飞机只保存在你的设备上，不包含在存档密钥中。静音模式下关闭音效板默认打开，你可以将其关闭。打开时，设备会在静音模式下自行将声音静音。App 无法得知静音模式是否已打开。";
 "Location and device information" = "位置和设备信息";
 "The app never asks for or uses your location. The distances in the Airport modes are between the airport you guessed and the correct one. The App Info page shows your device model and iOS version, which are not sent to us." = "App 从不请求或使用你的位置。机场模式中的距离是你猜的机场与正确机场之间的距离。App 信息页面会显示你的设备型号和 iOS 版本，它们不会发送给我们。";
 "If you report an issue" = "如果你报告问题";
@@ -476,7 +476,7 @@
 "Choose the aircraft" = "选择飞机";
 "Tap the name %@ under its button to choose which aircraft that sound comes from." = "点按按钮下方的名称“%@”，选择该声音来自哪种飞机。";
 "Silent Mode" = "静音模式";
-"The Soundboard also plays when your device is in Silent Mode. To change that, turn on Mute soundboard on Silent under Options in Settings." = "设备处于静音模式时，音效板也会发声。如需更改，请在设置的选项中打开静音模式下关闭音效板。";
+"The Soundboard is muted while your device is in Silent Mode. To change that, turn off Mute soundboard on Silent under Options in Settings." = "设备处于静音模式时，音效板不会发声。如需更改，请在设置的选项中关闭“静音模式下关闭音效板”。";
 "Image zoom" = "图片放大";
 "Turn it on" = "开启";
 "Turn on Allow Image Zoom under Options in Settings. It is off at first, since it may give you an advantage." = "在设置的选项中开启允许放大图片。它一开始是关闭的，因为可能会给你带来优势。";
@@ -555,3 +555,6 @@
 "Leaving a tip requires an internet connection. Check your connection and try again." = "支付小费需要互联网连接。请检查网络后重试。";
 "You can leave a tip in Settings under Buy me a coffee. Tips are completely optional and do not unlock anything, and the app is free to use without them. Apple handles the payment, and shows the price before you pay. Each tip is paid once and does not repeat by itself. Refunds are handled by Apple under its own terms. If you are a child, ask a parent or guardian first." = "你可以在设置中的“请我喝杯咖啡”支付小费。小费完全自愿，不会解锁任何内容，不支付也可以免费使用本 App。付款由 Apple 处理，付款前会显示价格。每笔小费只支付一次，不会自动重复扣款。退款由 Apple 按其自己的条款处理。如果你是儿童，请先征得父母或监护人同意。";
 "If you leave a tip under Buy me a coffee, Apple handles the payment. We never see your name, your Apple Account or your payment details. Apple gives us sales reports, such as how many tips were bought in each country, which do not tell us who you are. The app does not save that you left a tip, and it is not in your Save Key. Apple's own privacy policy applies to the payment." = "如果你在“请我喝杯咖啡”支付小费，付款由 Apple 处理。我们绝不会看到你的姓名、Apple 账户或付款信息。Apple 会向我们提供销售报告，例如每个国家或地区购买了多少笔小费，这些报告不会透露你的身份。App 不会保存你支付过小费的记录，存档密钥中也不包含它。付款适用 Apple 自己的隐私政策。";
+"Disclaimer" = "免责声明";
+"Please do not play these sounds out loud at an airport or aboard any aircraft." = "请勿在机场或任何飞机上外放这些声音。";
+"View image credits for all our images" = "查看我们所有图片的来源";

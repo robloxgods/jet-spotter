@@ -15,7 +15,7 @@ struct SaveData: Equatable {
         var playsHaptics = false
         var usesMiles = false
         var allowsImageZoom = false
-        var mutesSoundboardOnSilent = false
+        var mutesSoundboardOnSilent = true
         var language = AppLanguage.device
         var translatesManufacturers = false
         var translatesAirlines = false
@@ -61,7 +61,7 @@ extension SaveData {
             playsHaptics: defaults.bool(forKey: Haptics.storageKey),
             usesMiles: defaults.bool(forKey: DistanceUnit.milesKey),
             allowsImageZoom: defaults.bool(forKey: ImageZoom.storageKey),
-            mutesSoundboardOnSilent: defaults.bool(forKey: Soundboard.muteKey),
+            mutesSoundboardOnSilent: defaults.object(forKey: Soundboard.muteKey) as? Bool ?? true,
             language: choice(AppLanguage.storageKey, or: .device),
             translatesManufacturers: defaults.bool(forKey: Localizer.manufacturersKey),
             translatesAirlines: defaults.bool(forKey: Localizer.airlinesKey),

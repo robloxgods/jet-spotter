@@ -69,6 +69,7 @@ nonisolated enum PullUpAircraft: String, CaseIterable, Identifiable {
 /// Plays the sounds, one at a time. Every press stops the sound before it, and pressing the same button starts it again.
 /// It works in the background, since waking up the speaker can take a moment and would freeze the page.
 actor Soundboard {
+    /// On until the player turns it off.
     static let muteKey = "mutesSoundboardOnSilent"
     static let shared = Soundboard()
 

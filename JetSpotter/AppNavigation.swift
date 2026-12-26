@@ -128,6 +128,11 @@ final class AppNavigation {
         tab = .settings
     }
 
+    func openImageCredit() {
+        settingsPath = [.settings(.imageCredit)]
+        tab = .settings
+    }
+
     private func save() {
         let page = SavedPage(
             tab: tab,
