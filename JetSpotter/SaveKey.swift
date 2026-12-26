@@ -1,3 +1,4 @@
+import CommonCrypto
 import CryptoKit
 import Foundation
 import Observation
@@ -5,19 +6,16 @@ import Observation
 /// Turns the save data into 256 letters and numbers, and back.
 ///
 /// The data itself is in the key, so nothing has to be stored anywhere else. It is packed as
-/// tightly as possible and then encrypted. Part of the key is a seal that is worked out from
-/// the data, so made-up or mistyped keys are noticed.
+/// tightly as possible and then encrypted with AES, which is part of iOS. Part of the key is a
+/// seal that is worked out from the data, so made-up or mistyped keys are noticed.
 enum SaveKey {
     static let length = 256
-    /// The keys of older versions of the app, which can still be restored.
-    private static let olderLength = 128
 
-    private static let secret = "JetSpotter/SaveKey/2/c7Qm2VxR9tLw4ZsK8nHdY3bF"
-    private static let alphabet = Array("JSq7Lm0XvTa9KdRw3FzYb6HnGc1PuEs8WkVi4ZoCt5MyBhQ2UjAxNgfIOeDplr")
-    // Together 1,520 bits, which is what fits into 256 characters. For 128 characters it is 760.
+    private static let secret = "JetSpotter/SaveKey/3/u4Wn8KqD2sYx7RfB5mTzP9gC"
+    private static let alphabet = Array("0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz")
+    // Together 1,520 bits, which is what fits into 256 characters.
     private static let sealSize = 8
     private static let dataSize = 182
-    private static let olderDataSize = 87
 
     /// The key for right now.
     static var current: String {
@@ -53,28 +51,44 @@ enum SaveKey {
 
     // MARK: Encryption
 
-    private static func hash(_ purpose: String, _ bytes: [UInt8]) -> [UInt8] {
-        let key = SymmetricKey(data: SHA256.hash(data: Data((secret + purpose).utf8)))
-        return Array(HMAC<SHA256>.authenticationCode(for: bytes, using: key))
+    private static func secretKey(for purpose: String) -> SHA256.Digest {
+        SHA256.hash(data: Data((secret + purpose).utf8))
     }
 
-    /// The seal is also what the encryption starts from, so any change to the data changes the whole key.
+    private static func makeSeal(for bytes: [UInt8]) -> [UInt8] {
+        let key = SymmetricKey(data: secretKey(for: "seal"))
+        return Array(HMAC<SHA256>.authenticationCode(for: bytes, using: key).prefix(sealSize))
+    }
+
+    /// AES-256 in counter mode, which also decrypts. The result is as long as the data.
+    ///
+    /// It starts counting from the seal, so any change to the data changes the whole key.
     private static func encrypt(_ bytes: [UInt8], seal: [UInt8]) -> [UInt8] {
-        // Every hash is 32 bytes long.
-        let pad = (0...UInt8(bytes.count / 32)).flatMap { hash("pad", seal + [$0]) }
-        return zip(bytes, pad).map { $0 ^ $1 }
+        let key = Array(secretKey(for: "encryption"))
+        let start = seal + Array(repeating: 0, count: kCCBlockSizeAES128 - seal.count)
+        var cryptor: CCCryptorRef?
+        var result = [UInt8](repeating: 0, count: bytes.count)
+        var count = 0
+        guard CCCryptorCreateWithMode(
+            CCOperation(kCCEncrypt), CCMode(kCCModeCTR), CCAlgorithm(kCCAlgorithmAES), CCPadding(ccNoPadding),
+            start, key, key.count, nil, 0, 0, CCModeOptions(kCCModeOptionCTR_BE), &cryptor
+        ) == kCCSuccess else { fatalError("AES is not available") }
+        defer { CCCryptorRelease(cryptor) }
+        guard CCCryptorUpdate(cryptor, bytes, bytes.count, &result, result.count, &count) == kCCSuccess, count == bytes.count
+        else { fatalError("The Save Key could not be encrypted") }
+        return result
     }
 
     private static func seal(_ bytes: [UInt8]) -> String {
-        let seal = Array(hash("seal", bytes).prefix(sealSize))
+        let seal = makeSeal(for: bytes)
         var number = BigNumber(bytes: seal + encrypt(bytes, seal: seal))
         let digits = (0..<length).map { _ in number.divide(by: alphabet.count) }
         return String(digits.reversed().map { alphabet[$0] })
     }
 
     private static func open(_ key: String) -> [UInt8]? {
-        guard key.count == length || key.count == olderLength else { return nil }
-        var number = BigNumber(size: sealSize + (key.count == length ? dataSize : olderDataSize))
+        guard key.count == length else { return nil }
+        var number = BigNumber(size: sealSize + dataSize)
         for character in key {
             guard let digit = alphabet.firstIndex(of: character),
                   number.multiply(by: alphabet.count, adding: digit)
@@ -82,7 +96,7 @@ enum SaveKey {
         }
         let seal = Array(number.bytes.prefix(sealSize))
         let bytes = encrypt(Array(number.bytes.dropFirst(sealSize)), seal: seal)
-        return Array(hash("seal", bytes).prefix(sealSize)) == seal ? bytes : nil
+        return makeSeal(for: bytes) == seal ? bytes : nil
     }
 }
 
@@ -111,15 +125,12 @@ final class SaveKeyChanges {
 /// Changing anything here makes older keys unreadable, unless they get their own steps by version.
 /// New modes, places and choices also count as a change.
 private struct SaveKeyLayout {
-    /// Version 1 added "Allow Image Zoom", and version 2 the language options. Version 3 has
-    /// 256 characters, with room for much higher numbers. Version 4 added the Quizzes. The numbers
-    /// had to get a bit shorter for that. Version 5 added the Soundboard and its option.
-    /// Version 6 added the options for notifications. Version 7 has room for many more questions.
-    private static let newestVersion = 7
+    /// Version 8 is the first one with the encryption of iOS. Keys from before that can't be read.
+    private static let oldestVersion = 8
+    private static let newestVersion = 8
     static let changes = 64
     /// The longest numbers there is always room for, in binary.
     private static let countDigits = 54
-    private static let countDigitsInVersion3 = 60
     private static let dailyDigits = 17
 
     private static let jets = Aircraft.jets.map(\.id).sorted()
@@ -127,7 +138,7 @@ private struct SaveKeyLayout {
     private static let airports = Airport.all.map(\.id).sorted()
     private static let quizzes = Dictionary(uniqueKeysWithValues: QuizMode.allCases.map { ($0, $0.questions.map(\.id).sorted()) })
 
-    /// In each quiz. Up to version 6 they grew together with the other lists.
+    /// In each quiz.
     private static let quizRoom = 1_024
 
     private static let maxGrowth = 7
@@ -146,17 +157,6 @@ private struct SaveKeyLayout {
     var coder: NumberCoder
     var change = 0
 
-    /// The places that keys of this version know.
-    private static func places(in version: Int) -> [AppPlace] {
-        AppPlace.allCases.filter {
-            switch $0.page {
-            case .quiz: version >= 4
-            case .soundboard: version >= 5
-            default: true
-            }
-        }
-    }
-
     /// The version is always the first number.
     static func isOlder(_ coder: NumberCoder) -> Bool {
         var coder = coder, version = newestVersion
@@ -168,16 +168,16 @@ private struct SaveKeyLayout {
     mutating func run(_ data: inout SaveData) -> Bool {
         var version = Self.newestVersion
         coder.code(&version, below: 16)
-        guard version <= Self.newestVersion else { return false }
+        guard (Self.oldestVersion...Self.newestVersion).contains(version) else { return false }
         coder.code(&change, below: Self.changes)
         var day = data.day - 20_000
         coder.code(&day, below: 8_192)
         data.day = day + 20_000
 
-        run(&data.settings, version: version)
-        coder.choose(&data.place, from: Self.places(in: version))
-        run(&data.statistics, version: version)
-        if version >= 3 { coder.choose(&data.hasFoundMaxPhoto, from: [false, true]) }
+        run(&data.settings)
+        coder.choose(&data.place, from: AppPlace.allCases)
+        run(&data.statistics)
+        coder.choose(&data.hasFoundMaxPhoto, from: [false, true])
 
         // Lists that grow with an update get more room. The key says how much, so older keys still work.
         var growth = Self.growth
@@ -192,16 +192,13 @@ private struct SaveKeyLayout {
         for mode in AirportMode.allCases {
             round(&data.airports[mode], from: Self.airports, room: Self.room(for: 96, after: growth))
         }
-        if version >= 4 {
-            for mode in QuizMode.allCases {
-                let room = version >= 7 ? Self.quizRoom : Self.room(for: 96, after: growth)
-                round(&data.quizzes[mode], from: Self.quizzes[mode] ?? [], room: room)
-            }
+        for mode in QuizMode.allCases {
+            round(&data.quizzes[mode], from: Self.quizzes[mode] ?? [], room: Self.quizRoom)
         }
         return true
     }
 
-    private mutating func run(_ settings: inout SaveData.Settings, version: Int) {
+    private mutating func run(_ settings: inout SaveData.Settings) {
         coder.choose(&settings.theme, from: AppTheme.allCases)
         coder.choose(&settings.textSize, from: TextSize.allCases)
         coder.choose(&settings.icon, from: AppIcon.allCases)
@@ -212,46 +209,30 @@ private struct SaveKeyLayout {
         coder.choose(&settings.hidesMenuBar, from: [false, true])
         coder.choose(&settings.playsHaptics, from: [false, true])
         coder.choose(&settings.usesMiles, from: [false, true])
-        if version >= 1 { coder.choose(&settings.allowsImageZoom, from: [false, true]) }
-        if version >= 2 {
-            coder.choose(&settings.language, from: AppLanguage.allCases)
-            coder.choose(&settings.translatesManufacturers, from: [false, true])
-            coder.choose(&settings.translatesAirlines, from: [false, true])
-        }
-        if version >= 5 { coder.choose(&settings.mutesSoundboardOnSilent, from: [false, true]) }
-        if version >= 6 {
-            coder.choose(&settings.enablesNotifications, from: [false, true])
-            coder.choose(&settings.notifiesAboutNewChallenges, from: [false, true])
-            coder.choose(&settings.warnsBeforeChallengesEnd, from: [false, true])
-        }
+        coder.choose(&settings.allowsImageZoom, from: [false, true])
+        coder.choose(&settings.language, from: AppLanguage.allCases)
+        coder.choose(&settings.translatesManufacturers, from: [false, true])
+        coder.choose(&settings.translatesAirlines, from: [false, true])
+        coder.choose(&settings.mutesSoundboardOnSilent, from: [false, true])
+        coder.choose(&settings.enablesNotifications, from: [false, true])
+        coder.choose(&settings.notifiesAboutNewChallenges, from: [false, true])
+        coder.choose(&settings.warnsBeforeChallengesEnd, from: [false, true])
     }
 
-    private mutating func run(_ statistics: inout Statistics.Summary, version: Int) {
+    private mutating func run(_ statistics: inout Statistics.Summary) {
         let counts = SaveData.unlimitedModes.map { \Statistics.Summary.solved[count: $0] }
             + AirportMode.allCases.map { \.airportsSolved[count: $0] }
             + AirportMode.allCases.map { \.airportGuesses[count: $0] }
             + ImpostorMode.allCases.map { \.impostorDone[count: $0] }
             + ImpostorMode.allCases.map { \.impostorSolved[count: $0] }
-        if version >= 4 {
-            let quizzes = QuizMode.allCases.map { \Statistics.Summary.quizAnswered[count: $0] }
-            for number in [\.score] + counts + quizzes {
-                coder.code(&statistics[keyPath: number], digits: Self.countDigits)
-            }
-        } else if version == 3 {
-            for number in [\.score] + counts {
-                coder.code(&statistics[keyPath: number], digits: Self.countDigitsInVersion3)
-            }
-        } else {
-            coder.code(&statistics.score, digits: 40)
-            // They all have as much room as the largest one needed.
-            var digits = 0
-            coder.code(&digits, below: 27)
-            for count in counts { coder.code(&statistics[keyPath: count], digits: digits) }
+            + QuizMode.allCases.map { \.quizAnswered[count: $0] }
+        for number in [\.score] + counts {
+            coder.code(&statistics[keyPath: number], digits: Self.countDigits)
         }
 
         for kind in DailyChallenge.Kind.allCases {
             var daily = statistics.daily[of: kind]
-            coder.code(&daily.attempted, digits: version >= 3 ? Self.dailyDigits : 14)
+            coder.code(&daily.attempted, digits: Self.dailyDigits)
             // The others can't be higher than what they are part of.
             coder.code(&daily.completed, below: daily.attempted + 1)
             coder.code(&daily.attemptStreak, below: daily.attempted + 1)
