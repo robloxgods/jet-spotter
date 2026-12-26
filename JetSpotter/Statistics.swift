@@ -275,3 +275,19 @@ extension Statistics {
         return Set(recent + older)
     }
 }
+
+// A key path can't have a default value, so these fill in what is missing.
+
+extension Dictionary where Value == Int {
+    subscript(count key: Key) -> Int {
+        get { self[key] ?? 0 }
+        set { self[key] = newValue }
+    }
+}
+
+extension [DailyChallenge.Kind: Statistics.DailySummary] {
+    subscript(of kind: DailyChallenge.Kind) -> Statistics.DailySummary {
+        get { self[kind] ?? .init() }
+        set { self[kind] = newValue }
+    }
+}

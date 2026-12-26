@@ -8,7 +8,7 @@ struct StatisticsView: View {
         let level = PlayerLevel(rating: statistics.score)
         List {
             Section {
-                row("Your JetSpotter Rating".translated, statistics.score, \.score)
+                row("Your JetSpotter Rating".translated, statistics.score)
                     .font(.title3.bold())
                     .listRowSeparator(.hidden)
                 LevelBar(level: level, filled: filledLevelBar)
@@ -17,18 +17,18 @@ struct StatisticsView: View {
             ForEach(UnlimitedCategory.allCases) { category in
                 Section("Puzzles done: %@".translated(with: category.title)) {
                     ForEach(category.modes) { mode in
-                        row(mode.title, statistics.solved(mode), \.solved[count: mode])
+                        row(mode.title, statistics.solved(mode))
                     }
                 }
             }
 
             Section("Puzzles done: %@".translated(with: "Airports".translated)) {
                 ForEach(AirportMode.allCases) { mode in
-                    row(mode.title, statistics.solved(mode), \.airportsSolved[count: mode])
+                    row(mode.title, statistics.solved(mode))
                 }
                 DisclosureGroup {
                     ForEach(AirportMode.allCases) { mode in
-                        row(mode.title, statistics.guesses(in: mode), \.airportGuesses[count: mode])
+                        row(mode.title, statistics.guesses(in: mode))
                     }
                 } label: {
                     row("Total guesses".translated, statistics.totalAirportGuesses)
@@ -37,7 +37,7 @@ struct StatisticsView: View {
 
             Section(ImpostorMode.gameTitle) {
                 ForEach(ImpostorMode.allCases) { mode in
-                    row(mode.title, statistics.done(mode), \.impostorDone[count: mode])
+                    row(mode.title, statistics.done(mode))
                 }
                 row("Total Impostor Spot challenges done".translated, statistics.totalImpostorDone)
             }
@@ -45,7 +45,7 @@ struct StatisticsView: View {
             Section(QuizMode.gameTitle) {
                 DisclosureGroup {
                     ForEach(QuizMode.allCases) { mode in
-                        row(mode.title, statistics.answered(mode), \.quizAnswered[count: mode])
+                        row(mode.title, statistics.answered(mode))
                     }
                 } label: {
                     row("Total questions answered".translated, statistics.totalAnswered)
@@ -61,10 +61,10 @@ struct StatisticsView: View {
 
             ForEach(DailyChallenge.Kind.allCases) { kind in
                 Section(kind.title) {
-                    row("Total attempted".translated, statistics.dailyAttempted(kind), \.daily[of: kind].attempted)
-                    row("Total completed".translated, statistics.dailyCompleted(kind), \.daily[of: kind].completed)
-                    row("Completion streak".translated, statistics.completionStreak(kind), \.daily[of: kind].completionStreak)
-                    row("Attempt streak".translated, statistics.attemptStreak(kind), \.daily[of: kind].attemptStreak)
+                    row("Total attempted".translated, statistics.dailyAttempted(kind))
+                    row("Total completed".translated, statistics.dailyCompleted(kind))
+                    row("Completion streak".translated, statistics.completionStreak(kind))
+                    row("Attempt streak".translated, statistics.attemptStreak(kind))
                 }
             }
 
@@ -80,8 +80,6 @@ struct StatisticsView: View {
 
                 saveKey
             }
-
-            RequestSection()
         }
         .navigationTitle(SettingsPage.statistics.title)
         .navigationBarTitleDisplayMode(.inline)
@@ -122,18 +120,14 @@ struct StatisticsView: View {
         }
     }
 
-    /// Totals of other numbers don't have a number of their own.
-    private func row(_ title: String, _ value: Int, _ number: StatisticsNumber? = nil) -> some View {
+    private func row(_ title: String, _ value: Int) -> some View {
         LabeledContent(title) {
-            HStack(spacing: 10) {
-                Text(value, format: .number)
-                    .monospacedDigit()
-                    .foregroundStyle(.primary)
-                    // Very long numbers get smaller instead of being cut off.
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.4)
-                if let number { EditButton(title: title, number: number) }
-            }
+            Text(value, format: .number)
+                .monospacedDigit()
+                .foregroundStyle(.primary)
+                // Very long numbers get smaller instead of being cut off.
+                .lineLimit(1)
+                .minimumScaleFactor(0.4)
         }
     }
 }

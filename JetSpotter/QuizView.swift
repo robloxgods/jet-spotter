@@ -23,7 +23,6 @@ struct QuizView: View {
             questionAndAnswers
                 .frame(maxWidth: .infinity)
         }
-        .answerBar(for: .quiz(game))
         .background(Color(.systemBackground))
         .navigationTitle("%@: %@".translated(with: QuizMode.gameTitle, game.mode.title))
         .navigationBarTitleDisplayMode(.inline)

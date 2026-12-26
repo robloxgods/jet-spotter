@@ -117,8 +117,7 @@ private struct SaveKeyLayout {
     /// Version 6 added the options for notifications. Version 7 has room for many more questions.
     private static let newestVersion = 7
     static let changes = 64
-    /// The longest numbers there is always room for, in binary. That is a bit more than what
-    /// developer access allows, so playing on from there still counts.
+    /// The longest numbers there is always room for, in binary.
     private static let countDigits = 54
     private static let countDigitsInVersion3 = 60
     private static let dailyDigits = 17
