@@ -38,6 +38,9 @@
 "Application Version" = "ऐप्लिकेशन का संस्करण";
 "Device Information" = "डिवाइस की जानकारी";
 "Developer Updates" = "डेवलपर अपडेट";
+"GitHub Page" = "GitHub पेज";
+"X Profile" = "X प्रोफ़ाइल";
+"Discord Server" = "Discord सर्वर";
 "Device" = "डिवाइस";
 ", " = ", ";
 "Welcome to JetSpotter, the plane spotting guessing game!" = "विमान पहचानने वाले गेम JetSpotter में आपका स्वागत है!";
@@ -53,8 +56,8 @@
 "System" = "सिस्टम";
 "Light" = "हल्का";
 "Dark" = "गहरा";
-"Playing the daily challenge requires an internet connection. Check your connection and try again." = "दैनिक चुनौती खेलने के लिए इंटरनेट कनेक्शन ज़रूरी है। अपना कनेक्शन जाँचें और फिर से कोशिश करें।";
 "No Connection" = "कनेक्शन नहीं है";
+"Playing the daily challenge requires an internet connection. Check your connection and try again." = "दैनिक चुनौती खेलने के लिए इंटरनेट कनेक्शन ज़रूरी है। अपना कनेक्शन जाँचें और फिर से कोशिश करें।";
 "Daily Challenge - Jet Airliner" = "दैनिक चुनौती - जेट विमान";
 "Daily Challenge - Turboprop" = "दैनिक चुनौती - टर्बोप्रॉप";
 "Play today's daily challenge for Jet Airliners" = "जेट विमानों की आज की दैनिक चुनौती खेलें";
@@ -67,7 +70,6 @@
 "Out of guesses" = "अनुमान ख़त्म";
 "Time until next Daily Challenge" = "अगली दैनिक चुनौती में समय";
 "Refreshes at midnight UTC" = "UTC की आधी रात को नई चुनौती";
-"Restoring data requires an internet connection. Check your connection and try again." = "डेटा बहाल करने के लिए इंटरनेट कनेक्शन ज़रूरी है। अपना कनेक्शन जाँचें और फिर से कोशिश करें।";
 "Restore Data" = "डेटा बहाल करें";
 "Enter your previous Save Key." = "अपनी पिछली सेव कुंजी दर्ज करें।";
 "Continue" = "जारी रखें";
@@ -84,11 +86,11 @@
 "All data has been erased and the app has been reverted to its default setting" = "सारा डेटा मिटा दिया गया है और ऐप अपनी डिफ़ॉल्ट सेटिंग पर लौट आया है";
 "Are you sure?" = "क्या आप वाकई ऐसा करना चाहते हैं?";
 "This will erase all data and reset the app to its default state. This action cannot be undone" = "इससे सारा डेटा मिट जाएगा और ऐप अपनी डिफ़ॉल्ट स्थिति में लौट जाएगा। इसे वापस नहीं लाया जा सकता";
-"Other" = "अन्य";
 "Request" = "अनुरोध";
 "Turn off developer access" = "डेवलपर एक्सेस बंद करें";
 "Developer access was disabled" = "डेवलपर एक्सेस बंद कर दिया गया";
-"Using this feature requires an internet connection. Check your connection and try again." = "इस सुविधा के लिए इंटरनेट कनेक्शन ज़रूरी है। अपना कनेक्शन जाँचें और फिर से कोशिश करें।";
+"Other" = "अन्य";
+"This option is for development purposes only and does not do anything for normal gameplay" = "यह विकल्प सिर्फ़ डेवलपमेंट के लिए है और सामान्य खेल में कुछ नहीं करता";
 "Enter request token here" = "अनुरोध टोकन यहाँ दर्ज करें";
 "Token" = "टोकन";
 "Developer access granted" = "डेवलपर एक्सेस दे दिया गया";
@@ -253,9 +255,11 @@
 "Messages on the Home page" = "होम पेज के संदेश";
 "The short messages at the bottom of the Home page are jokes. Please do not take them as facts, promises or advice." = "होम पेज के नीचे के छोटे संदेश मज़ाक हैं। कृपया उन्हें तथ्य, वादा या सलाह न समझें।";
 "Links to other websites" = "दूसरी वेबसाइटों के लिंक";
-"The app links to websites such as Wikimedia Commons, Creative Commons, GitHub and the mapping agencies that the satellite images come from. We do not control them, and their own terms apply when you visit them." = "ऐप में Wikimedia Commons, Creative Commons, GitHub और उन मानचित्रण एजेंसियों जैसी वेबसाइटों के लिंक हैं जिनसे सैटेलाइट तस्वीरें आती हैं। हमारा उन पर नियंत्रण नहीं है, और उन पर जाने पर उनकी अपनी शर्तें लागू होती हैं।";
+"The app links to websites such as Wikimedia Commons, Creative Commons, GitHub, X, Discord and the mapping agencies that the satellite images come from. We do not control them, and their own terms apply when you visit them." = "ऐप में Wikimedia Commons, Creative Commons, GitHub, X, Discord और उन मानचित्रण एजेंसियों जैसी वेबसाइटों के लिंक हैं जिनसे सैटेलाइट तस्वीरें आती हैं। हमारा उन पर नियंत्रण नहीं है, और उन पर जाने पर उनकी अपनी शर्तें लागू होती हैं।";
 "No guarantees" = "कोई गारंटी नहीं";
 "The app is provided as it is. We cannot promise that it will always work, be free of mistakes or stay available. Features may change or be removed." = "ऐप जैसा है वैसा ही दिया जाता है। हम वादा नहीं कर सकते कि यह हमेशा चलेगा, इसमें कोई ग़लती नहीं होगी या यह उपलब्ध रहेगा। सुविधाएँ बदल या हट सकती हैं।";
+"Internet connection" = "इंटरनेट कनेक्शन";
+"No data is collected. The Daily Challenges only require an internet connection for validation purposes, and do not send your guesses, results or anything else you played. Everything else in the app works without one." = "कोई डेटा इकट्ठा नहीं किया जाता। दैनिक चुनौतियों को सिर्फ़ सत्यापन के लिए इंटरनेट कनेक्शन चाहिए, और वे आपके अनुमान, परिणाम या आपका खेला हुआ कुछ भी नहीं भेजतीं। ऐप में बाकी सब कुछ बिना कनेक्शन के चलता है।";
 "Save Keys and your data" = "सेव कुंजियाँ और आपका डेटा";
 "Your progress is only on your device. A Save Key is a copy of it from one moment, and you are responsible for keeping it safe. We cannot recover lost data or lost keys. Restoring a key or erasing all data replaces what is on your device and cannot be undone. A key may not work in an older version of the app." = "आपकी प्रगति केवल आपके डिवाइस पर है। सेव कुंजी किसी एक समय की उसकी प्रति है, और उसे सुरक्षित रखना आपकी ज़िम्मेदारी है। हम खोया हुआ डेटा या खोई हुई कुंजियाँ वापस नहीं ला सकते। कुंजी बहाल करने या सारा डेटा मिटाने से आपके डिवाइस का मौजूदा डेटा बदल जाता है और इसे वापस नहीं लाया जा सकता। हो सकता है कि कुंजी ऐप के पुराने संस्करण में काम न करे।";
 "Responsibility" = "ज़िम्मेदारी";
@@ -265,9 +269,9 @@
 "Changes to these terms" = "इन शर्तों में बदलाव";
 "These terms may be updated along with the app. The date at the top shows the latest version. If you keep using the app after an update, the new terms apply." = "ये शर्तें ऐप के साथ अपडेट हो सकती हैं। ऊपर दी गई तारीख़ नवीनतम संस्करण दिखाती है। अगर आप अपडेट के बाद भी ऐप का उपयोग करते हैं, तो नई शर्तें लागू होंगी।";
 "In short" = "संक्षेप में";
-"JetSpotter does not collect any personal information. There are no accounts, no ads, no analytics and no tracking." = "JetSpotter कोई निजी जानकारी इकट्ठा नहीं करता। कोई खाता, विज्ञापन, विश्लेषण या ट्रैकिंग नहीं है।";
+"No data is collected. There are no accounts, no ads, no analytics and no tracking. The Daily Challenges only require an internet connection for validation purposes, and do not send what you played." = "कोई डेटा इकट्ठा नहीं किया जाता। कोई खाता, विज्ञापन, विश्लेषण या ट्रैकिंग नहीं है। दैनिक चुनौतियों को सिर्फ़ सत्यापन के लिए इंटरनेट कनेक्शन चाहिए, और वे आपका खेला हुआ कुछ नहीं भेजतीं।";
 "What is saved on your device" = "आपके डिवाइस पर क्या सहेजा जाता है";
-"The app saves your theme, text size and app icon, your choices under Options and Notifications in Settings such as your language, a random User ID, the last page you opened, your current round in each aircraft, airport, Impostor Spot and quiz mode, including your guesses and which photos you saw recently, and your statistics and JetSpotter Rating. This stays on your device and is not sent to us. It may be part of your own device backups. You can delete all of it in Settings with Erase all Data, or by deleting the app." = "ऐप आपकी थीम, टेक्स्ट का आकार और ऐप आइकन, सेटिंग्स में विकल्प और सूचनाएँ के अंतर्गत आपकी पसंद जैसे आपकी भाषा, एक रैंडम यूज़र ID, आपका खोला हुआ आख़िरी पेज, हर विमान, हवाई अड्डा, बहरूपिया पहचानें और क्विज़ मोड में आपका मौजूदा राउंड, जिसमें आपके अनुमान और हाल में देखी तस्वीरें शामिल हैं, और आपके आँकड़े तथा JetSpotter रेटिंग सहेजता है। यह सब आपके डिवाइस पर रहता है और हमें नहीं भेजा जाता। यह आपके अपने डिवाइस बैकअप का हिस्सा हो सकता है। आप सेटिंग्स में सारा डेटा मिटाएँ से, या ऐप हटाकर, सब कुछ मिटा सकते हैं।";
+"The app saves your theme, text size and app icon, your choices under Options and Notifications in Settings such as your language, a random User ID, the last page you opened, your current round in each aircraft, airport, Impostor Spot and quiz mode, including your guesses and which photos you saw recently, your statistics and JetSpotter Rating, and that you accepted the Terms of Service and this Privacy Policy. This stays on your device and is not sent to us. It may be part of your own device backups. You can delete all of it in Settings with Erase all Data, or by deleting the app." = "ऐप आपकी थीम, टेक्स्ट का आकार और ऐप आइकन, सेटिंग्स में विकल्प और सूचनाएँ के अंतर्गत आपकी पसंद जैसे आपकी भाषा, एक रैंडम यूज़र ID, आपका खोला हुआ आख़िरी पेज, हर विमान, हवाई अड्डा, बहरूपिया पहचानें और क्विज़ मोड में आपका मौजूदा राउंड, जिसमें आपके अनुमान और हाल में देखी तस्वीरें शामिल हैं, आपके आँकड़े तथा JetSpotter रेटिंग, और यह कि आपने सेवा की शर्तें और यह गोपनीयता नीति स्वीकार की है, सहेजता है। यह सब आपके डिवाइस पर रहता है और हमें नहीं भेजा जाता। यह आपके अपने डिवाइस बैकअप का हिस्सा हो सकता है। आप सेटिंग्स में सारा डेटा मिटाएँ से, या ऐप हटाकर, सब कुछ मिटा सकते हैं।";
 "Widgets" = "विजेट";
 "The app saves on your device whether you finished today's Daily Challenges, so its widgets can show it. This is not sent to us. It is kept in your device's keychain, which may keep it after you delete the app. Anyone who can see your Home Screen can see your widgets." = "ऐप आपके डिवाइस पर सहेजता है कि आपने आज की दैनिक चुनौतियाँ पूरी कीं या नहीं, ताकि उसके विजेट इसे दिखा सकें। यह हमें नहीं भेजा जाता। यह आपके डिवाइस की कीचेन में रखा जाता है, जो ऐप हटाने के बाद भी इसे रख सकती है। जो भी आपकी होम स्क्रीन देख सकता है, वह आपके विजेट देख सकता है।";
 "Notifications" = "सूचनाएँ";
@@ -276,7 +280,7 @@
 "Copying" = "कॉपी करना";
 "When you copy your Save Key, User ID or our email address, it goes to your device's clipboard. If you use the same Apple Account on several devices, Apple may share the clipboard between them. The app only reads the clipboard when you choose to paste." = "जब आप अपनी सेव कुंजी, यूज़र ID या हमारा ईमेल पता कॉपी करते हैं, तो वह आपके डिवाइस के क्लिपबोर्ड में जाता है। अगर आप कई डिवाइस पर एक ही Apple खाता इस्तेमाल करते हैं, तो Apple उनके बीच क्लिपबोर्ड साझा कर सकता है। ऐप क्लिपबोर्ड तभी पढ़ता है जब आप पेस्ट करना चुनते हैं।";
 "Internet use" = "इंटरनेट का उपयोग";
-"The Daily Challenge, Restore Data and Request in Statistics require an internet connection, so the app asks your device whether it has one. It does not send anything to check this. The Unlimited modes and the Minigames, which are the Airport modes, Impostor Spot, Quizzes and the Soundboard, work without the internet, since all images and sounds are part of the app. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option. When you share a result, your device passes its text to the app you choose." = "दैनिक चुनौती, डेटा बहाल करें और आँकड़े में अनुरोध के लिए इंटरनेट कनेक्शन ज़रूरी है, इसलिए ऐप आपके डिवाइस से पूछता है कि कनेक्शन है या नहीं। इसे जाँचने के लिए वह कुछ नहीं भेजता। असीमित मोड और मिनीगेम, यानी हवाई अड्डा मोड, बहरूपिया पहचानें, क्विज़ और साउंडबोर्ड, बिना इंटरनेट के चलते हैं क्योंकि सभी तस्वीरें और ध्वनियाँ ऐप का हिस्सा हैं। ऐप हमें कोई जानकारी नहीं भेजता, और किसी वेबसाइट या आपके ईमेल ऐप पर तभी जाता है जब आप किसी लिंक या रिपोर्ट के विकल्प पर टैप करते हैं। जब आप कोई परिणाम साझा करते हैं, तो आपका डिवाइस उसका टेक्स्ट आपके चुने हुए ऐप को देता है।";
+"The Daily Challenges only require an internet connection for validation purposes. The app only asks your device whether it has one, and does not send your guesses, results or anything else you played. The Unlimited modes, the Minigames and Restore Data work without the internet, since all images and sounds are part of the app. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option. When you share a result, your device passes its text to the app you choose." = "दैनिक चुनौतियों को सिर्फ़ सत्यापन के लिए इंटरनेट कनेक्शन चाहिए। ऐप आपके डिवाइस से सिर्फ़ यह पूछता है कि कनेक्शन है या नहीं, और आपके अनुमान, परिणाम या आपका खेला हुआ कुछ भी नहीं भेजता। असीमित मोड, मिनीगेम और डेटा बहाल करें बिना इंटरनेट के चलते हैं क्योंकि सभी तस्वीरें और ध्वनियाँ ऐप का हिस्सा हैं। ऐप हमें कोई जानकारी नहीं भेजता, और किसी वेबसाइट या आपके ईमेल ऐप पर तभी जाता है जब आप किसी लिंक या रिपोर्ट के विकल्प पर टैप करते हैं। जब आप कोई परिणाम साझा करते हैं, तो आपका डिवाइस उसका टेक्स्ट आपके चुने हुए ऐप को देता है।";
 "Language" = "भाषा";
 "The app looks at the language of your device so that it can use the same one. You can choose another one in Settings. All translations are part of the app, so nothing is sent anywhere to translate it. The widgets always use the language of your device." = "ऐप आपके डिवाइस की भाषा देखता है ताकि वही भाषा इस्तेमाल कर सके। आप सेटिंग्स में दूसरी भाषा चुन सकते हैं। सभी अनुवाद ऐप का हिस्सा हैं, इसलिए अनुवाद के लिए कहीं कुछ नहीं भेजा जाता। विजेट हमेशा आपके डिवाइस की भाषा इस्तेमाल करते हैं।";
 "Searching" = "खोज";
@@ -288,11 +292,11 @@
 "If you report an issue" = "अगर आप समस्या की रिपोर्ट करते हैं";
 "If you report by email, we receive your email address and whatever you write. We only use them to answer you and fix the issue. If you report on GitHub, your report and your GitHub username are public. Please do not include private information in your report." = "अगर आप ईमेल से रिपोर्ट करते हैं, तो हमें आपका ईमेल पता और आपका लिखा हुआ मिलता है। हम इनका उपयोग केवल आपको जवाब देने और समस्या ठीक करने के लिए करते हैं। अगर आप GitHub पर रिपोर्ट करते हैं, तो आपकी रिपोर्ट और आपका GitHub यूज़रनेम सार्वजनिक होते हैं। कृपया अपनी रिपोर्ट में निजी जानकारी शामिल न करें।";
 "Other websites" = "अन्य वेबसाइटें";
-"Links open websites such as Wikimedia Commons, Creative Commons, GitHub and the mapping agencies that the satellite images come from. They have their own privacy policies, and may collect information when you visit them." = "लिंक Wikimedia Commons, Creative Commons, GitHub और उन मानचित्रण एजेंसियों जैसी वेबसाइटें खोलते हैं जिनसे सैटेलाइट तस्वीरें आती हैं। उनकी अपनी गोपनीयता नीतियाँ हैं, और आपके वहाँ जाने पर वे जानकारी इकट्ठा कर सकती हैं।";
+"Links open websites such as Wikimedia Commons, Creative Commons, GitHub, X, Discord and the mapping agencies that the satellite images come from. They have their own privacy policies, and may collect information when you visit them." = "लिंक Wikimedia Commons, Creative Commons, GitHub, X, Discord और उन मानचित्रण एजेंसियों जैसी वेबसाइटें खोलते हैं जिनसे सैटेलाइट तस्वीरें आती हैं। उनकी अपनी गोपनीयता नीतियाँ हैं, और आपके वहाँ जाने पर वे जानकारी इकट्ठा कर सकती हैं।";
 "Apple" = "Apple";
 "If you chose to share app analytics with developers in your device's settings, Apple may give us crash reports and usage numbers for the app. They do not tell us who you are." = "अगर आपने अपने डिवाइस की सेटिंग्स में डेवलपरों के साथ ऐप विश्लेषण साझा करना चुना है, तो Apple हमें ऐप की क्रैश रिपोर्ट और उपयोग के आँकड़े दे सकता है। वे हमें यह नहीं बताते कि आप कौन हैं।";
 "Children" = "बच्चे";
-"The app does not knowingly collect information from anyone, including children. Children should ask a parent or guardian before sending a report." = "ऐप जानबूझकर किसी की जानकारी इकट्ठा नहीं करता, बच्चों की भी नहीं। बच्चों को रिपोर्ट भेजने से पहले माता-पिता या अभिभावक से पूछना चाहिए।";
+"The app does not collect data from anyone, including children. Children should ask a parent or guardian before sending a report." = "ऐप किसी का डेटा इकट्ठा नहीं करता, बच्चों की भी नहीं। बच्चों को रिपोर्ट भेजने से पहले माता-पिता या अभिभावक से पूछना चाहिए।";
 "Changes to this policy" = "इस नीति में बदलाव";
 "This policy may be updated along with the app. The date at the top shows the latest version." = "यह नीति ऐप के साथ अपडेट हो सकती है। ऊपर दी गई तारीख़ नवीनतम संस्करण दिखाती है।";
 "Menu Bar" = "मेन्यू बार";
@@ -410,6 +414,7 @@
 "User Information" = "यूज़र की जानकारी";
 "User ID" = "यूज़र ID";
 "Your save key saves your current data and constantly updates. We recommend keeping this safe." = "आपकी सेव कुंजी आपका मौजूदा डेटा सहेजती है और लगातार अपडेट होती है। हम इसे सुरक्षित रखने की सलाह देते हैं।";
+"This key holds all your data and can be used to backup your data offline" = "इस कुंजी में आपका सारा डेटा है और इससे आप अपने डेटा का ऑफ़लाइन बैकअप ले सकते हैं";
 "Search Tutorial" = "ट्यूटोरियल में खोजें";
 "%@ modes" = "%@ के मोड";
 "Guess the manufacturer and variant." = "निर्माता और मॉडल पहचानें।";
@@ -486,7 +491,7 @@
 "Levels and XP" = "लेवल और XP";
 "Every point of your JetSpotter Rating is also 1 XP. You start at Level 1 and need 10 XP to reach Level 2. After that, each level needs twice as much XP as the one before: 20, then 40, then 80, and so on. The highest is Level 25. The bar under your rating shows your XP in this level, and it starts from 0 again when you level up." = "आपकी JetSpotter रेटिंग का हर अंक 1 XP भी है। आप लेवल 1 से शुरू करते हैं और लेवल 2 तक पहुँचने के लिए 10 XP चाहिए। उसके बाद हर लेवल के लिए पिछले से दोगुने XP चाहिए: 20, फिर 40, फिर 80, और इसी तरह आगे। सबसे ऊँचा लेवल 25 है। रेटिंग के नीचे की पट्टी इस लेवल में आपके XP दिखाती है, और लेवल बढ़ने पर फिर 0 से शुरू होती है।";
 "This code at the bottom of Statistics holds your statistics, settings and current puzzles, apart from the open Impostor Spot question. Tap it to copy it, and keep it somewhere safe. It changes as you play, so copy a new one now and then." = "आँकड़े के सबसे नीचे के इस कोड में आपके आँकड़े, सेटिंग्स और मौजूदा पहेलियाँ होती हैं, बहरूपिया पहचानें के खुले सवाल को छोड़कर। कॉपी करने के लिए इस पर टैप करें, और इसे सुरक्षित रखें। खेलते समय यह बदलता रहता है, इसलिए समय-समय पर नया कॉपी करें।";
-"Enter a Save Key in Settings to bring back that save, also on another device. You need an internet connection for this. It replaces your current data, and guesses on open puzzles start over." = "उस सेव को वापस लाने के लिए सेटिंग्स में सेव कुंजी दर्ज करें, दूसरे डिवाइस पर भी। इसके लिए इंटरनेट कनेक्शन चाहिए। यह आपके मौजूदा डेटा की जगह ले लेता है, और खुली पहेलियों के अनुमान फिर से शुरू होते हैं।";
+"Enter a Save Key in Settings to bring back that save, also on another device. It replaces your current data, and guesses on open puzzles start over." = "उस सेव को वापस लाने के लिए सेटिंग्स में सेव कुंजी दर्ज करें, दूसरे डिवाइस पर भी। यह आपके मौजूदा डेटा की जगह ले लेता है, और खुली पहेलियों के अनुमान फिर से शुरू होते हैं।";
 "This resets the whole app. Copy your Save Key first if you may want your progress back." = "इससे पूरा ऐप रीसेट हो जाता है। अगर आपको अपनी प्रगति वापस चाहिए हो सकती है, तो पहले अपनी सेव कुंजी कॉपी करें।";
 "Good to know" = "जानने लायक बातें";
 "If a variant has no sub-variants, that menu is grayed out." = "अगर किसी मॉडल के उप-मॉडल नहीं हैं, तो वह मेन्यू धुंधला होता है।";
@@ -516,6 +521,9 @@
 "Increased difficulty, also Identify the airline" = "ज़्यादा कठिनाई, एयरलाइन भी पहचानें";
 "Can you also identify the sub-variant?" = "क्या आप उप-मॉडल भी पहचान सकते हैं?";
 "Copy" = "कॉपी करें";
+"Welcome to JetSpotter" = "JetSpotter में आपका स्वागत है";
+"By Using JetSpotter you agree with the Terms of Service and Privacy Policy" = "JetSpotter का उपयोग करके आप सेवा की शर्तें और गोपनीयता नीति से सहमत होते हैं";
+"Accept" = "स्वीकार करें";
 "Guess an airport from a picture or from above." = "तस्वीर से या ऊपर से देखकर हवाई अड्डा पहचानें।";
 "All Pages" = "सभी पेज";
 "Go straight to Home, Daily, Unlimited or Minigames." = "सीधे होम, दैनिक, असीमित या मिनीगेम पर जाएँ।";

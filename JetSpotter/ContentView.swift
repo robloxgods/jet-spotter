@@ -41,6 +41,8 @@ private extension EdgeInsets {
 }
 
 struct ContentView: View {
+    /// False while the logo still covers the app.
+    var hasStarted = true
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.verticalSizeClass) private var verticalSizeClass
     @AppStorage(AppTheme.storageKey) private var theme: AppTheme = .system
@@ -88,6 +90,7 @@ struct ContentView: View {
         .environment(navigation)
         // Before the text size, since the photo's credit follows it.
         .showsFullScreenPhoto(of: navigation)
+        .showsWelcome(when: hasStarted)
         .dynamicTypeSize(textSize.applied(to: deviceTextSize))
         .environment(\.appTextSize, textSize.applied(to: deviceTextSize))
         .environment(\.locale, Localizer.shared.locale)

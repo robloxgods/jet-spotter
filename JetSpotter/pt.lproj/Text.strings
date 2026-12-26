@@ -38,6 +38,9 @@
 "Application Version" = "Versão do aplicativo";
 "Device Information" = "Informações do dispositivo";
 "Developer Updates" = "Novidades do desenvolvedor";
+"GitHub Page" = "Página do GitHub";
+"X Profile" = "Perfil no X";
+"Discord Server" = "Servidor do Discord";
 "Device" = "Dispositivo";
 ", " = ", ";
 "Welcome to JetSpotter, the plane spotting guessing game!" = "Boas-vindas ao JetSpotter, o jogo de adivinhar aviões!";
@@ -53,8 +56,8 @@
 "System" = "Sistema";
 "Light" = "Claro";
 "Dark" = "Escuro";
-"Playing the daily challenge requires an internet connection. Check your connection and try again." = "Para jogar o desafio diário é preciso ter conexão com a internet. Verifique sua conexão e tente novamente.";
 "No Connection" = "Sem conexão";
+"Playing the daily challenge requires an internet connection. Check your connection and try again." = "Para jogar o desafio diário é preciso ter conexão com a internet. Verifique sua conexão e tente novamente.";
 "Daily Challenge - Jet Airliner" = "Desafio diário - Avião a jato";
 "Daily Challenge - Turboprop" = "Desafio diário - Turboélice";
 "Play today's daily challenge for Jet Airliners" = "Jogue o desafio diário de hoje de aviões a jato";
@@ -67,7 +70,6 @@
 "Out of guesses" = "Sem tentativas";
 "Time until next Daily Challenge" = "Tempo até o próximo desafio diário";
 "Refreshes at midnight UTC" = "Renova à meia-noite UTC";
-"Restoring data requires an internet connection. Check your connection and try again." = "Para restaurar os dados é preciso ter conexão com a internet. Verifique sua conexão e tente novamente.";
 "Restore Data" = "Restaurar dados";
 "Enter your previous Save Key." = "Digite sua chave de salvamento anterior.";
 "Continue" = "Continuar";
@@ -84,11 +86,11 @@
 "All data has been erased and the app has been reverted to its default setting" = "Todos os dados foram apagados e o app voltou à configuração padrão";
 "Are you sure?" = "Tem certeza?";
 "This will erase all data and reset the app to its default state. This action cannot be undone" = "Isso vai apagar todos os dados e redefinir o app para o estado padrão. Esta ação não pode ser desfeita";
-"Other" = "Outros";
 "Request" = "Solicitação";
 "Turn off developer access" = "Desativar acesso de desenvolvedor";
 "Developer access was disabled" = "O acesso de desenvolvedor foi desativado";
-"Using this feature requires an internet connection. Check your connection and try again." = "Para usar este recurso é preciso ter conexão com a internet. Verifique sua conexão e tente novamente.";
+"Other" = "Outros";
+"This option is for development purposes only and does not do anything for normal gameplay" = "Esta opção serve apenas para desenvolvimento e não faz nada no jogo normal";
 "Enter request token here" = "Digite o token de solicitação aqui";
 "Token" = "Token";
 "Developer access granted" = "Acesso de desenvolvedor concedido";
@@ -253,9 +255,11 @@
 "Messages on the Home page" = "Mensagens na página inicial";
 "The short messages at the bottom of the Home page are jokes. Please do not take them as facts, promises or advice." = "As mensagens curtas no fim da página inicial são piadas. Não as considere fatos, promessas ou conselhos.";
 "Links to other websites" = "Links para outros sites";
-"The app links to websites such as Wikimedia Commons, Creative Commons, GitHub and the mapping agencies that the satellite images come from. We do not control them, and their own terms apply when you visit them." = "O app tem links para sites como Wikimedia Commons, Creative Commons, GitHub e as agências de mapeamento de onde vêm as imagens de satélite. Não controlamos esses sites, e os termos deles se aplicam quando você os visita.";
+"The app links to websites such as Wikimedia Commons, Creative Commons, GitHub, X, Discord and the mapping agencies that the satellite images come from. We do not control them, and their own terms apply when you visit them." = "O app tem links para sites como Wikimedia Commons, Creative Commons, GitHub, X, Discord e as agências de mapeamento de onde vêm as imagens de satélite. Não controlamos esses sites, e os termos deles se aplicam quando você os visita.";
 "No guarantees" = "Sem garantias";
 "The app is provided as it is. We cannot promise that it will always work, be free of mistakes or stay available. Features may change or be removed." = "O app é fornecido como está. Não podemos prometer que ele sempre vai funcionar, não ter erros ou continuar disponível. Recursos podem mudar ou ser removidos.";
+"Internet connection" = "Conexão com a internet";
+"No data is collected. The Daily Challenges only require an internet connection for validation purposes, and do not send your guesses, results or anything else you played. Everything else in the app works without one." = "Nenhum dado é coletado. Os desafios diários só precisam de conexão com a internet para fins de validação, e não enviam suas tentativas, seus resultados nem nada do que você jogou. Todo o resto do app funciona sem conexão.";
 "Save Keys and your data" = "Chaves de salvamento e seus dados";
 "Your progress is only on your device. A Save Key is a copy of it from one moment, and you are responsible for keeping it safe. We cannot recover lost data or lost keys. Restoring a key or erasing all data replaces what is on your device and cannot be undone. A key may not work in an older version of the app." = "Seu progresso está apenas no seu dispositivo. Uma chave de salvamento é uma cópia dele em um momento, e você é responsável por guardá-la em segurança. Não podemos recuperar dados ou chaves perdidos. Restaurar uma chave ou apagar todos os dados substitui o que está no seu dispositivo e não pode ser desfeito. Uma chave pode não funcionar em uma versão mais antiga do app.";
 "Responsibility" = "Responsabilidade";
@@ -265,9 +269,9 @@
 "Changes to these terms" = "Mudanças nestes termos";
 "These terms may be updated along with the app. The date at the top shows the latest version. If you keep using the app after an update, the new terms apply." = "Estes termos podem ser atualizados junto com o app. A data no topo mostra a versão mais recente. Se você continuar usando o app depois de uma atualização, os novos termos se aplicam.";
 "In short" = "Resumindo";
-"JetSpotter does not collect any personal information. There are no accounts, no ads, no analytics and no tracking." = "O JetSpotter não coleta nenhuma informação pessoal. Não há contas, anúncios, análises nem rastreamento.";
+"No data is collected. There are no accounts, no ads, no analytics and no tracking. The Daily Challenges only require an internet connection for validation purposes, and do not send what you played." = "Nenhum dado é coletado. Não há contas, anúncios, análises nem rastreamento. Os desafios diários só precisam de conexão com a internet para fins de validação, e não enviam o que você jogou.";
 "What is saved on your device" = "O que é salvo no seu dispositivo";
-"The app saves your theme, text size and app icon, your choices under Options and Notifications in Settings such as your language, a random User ID, the last page you opened, your current round in each aircraft, airport, Impostor Spot and quiz mode, including your guesses and which photos you saw recently, and your statistics and JetSpotter Rating. This stays on your device and is not sent to us. It may be part of your own device backups. You can delete all of it in Settings with Erase all Data, or by deleting the app." = "O app salva seu tema, tamanho do texto e ícone do app, suas escolhas em Opções e Notificações nos Ajustes, como seu idioma, um ID de usuário aleatório, a última página que você abriu, sua rodada atual em cada modo de aviões, aeroportos, Ache o impostor e Quizzes, incluindo suas tentativas e as fotos vistas recentemente, e suas estatísticas e sua pontuação JetSpotter. Isso fica no seu dispositivo e não é enviado para nós. Pode fazer parte dos backups do seu dispositivo. Você pode excluir tudo em Ajustes com Apagar todos os dados, ou excluindo o app.";
+"The app saves your theme, text size and app icon, your choices under Options and Notifications in Settings such as your language, a random User ID, the last page you opened, your current round in each aircraft, airport, Impostor Spot and quiz mode, including your guesses and which photos you saw recently, your statistics and JetSpotter Rating, and that you accepted the Terms of Service and this Privacy Policy. This stays on your device and is not sent to us. It may be part of your own device backups. You can delete all of it in Settings with Erase all Data, or by deleting the app." = "O app salva seu tema, tamanho do texto e ícone do app, suas escolhas em Opções e Notificações nos Ajustes, como seu idioma, um ID de usuário aleatório, a última página que você abriu, sua rodada atual em cada modo de aviões, aeroportos, Ache o impostor e Quizzes, incluindo suas tentativas e as fotos vistas recentemente, suas estatísticas e sua pontuação JetSpotter, e que você aceitou os Termos de serviço e esta Política de privacidade. Isso fica no seu dispositivo e não é enviado para nós. Pode fazer parte dos backups do seu dispositivo. Você pode excluir tudo em Ajustes com Apagar todos os dados, ou excluindo o app.";
 "Widgets" = "Widgets";
 "The app saves on your device whether you finished today's Daily Challenges, so its widgets can show it. This is not sent to us. It is kept in your device's keychain, which may keep it after you delete the app. Anyone who can see your Home Screen can see your widgets." = "O app salva no seu dispositivo se você terminou os desafios diários de hoje, para que os widgets possam mostrar isso. Isso não é enviado para nós. Fica nas chaves do seu dispositivo, que podem manter a informação depois que você exclui o app. Qualquer pessoa que veja sua tela de Início pode ver seus widgets.";
 "Notifications" = "Notificações";
@@ -276,7 +280,7 @@
 "Copying" = "Copiar";
 "When you copy your Save Key, User ID or our email address, it goes to your device's clipboard. If you use the same Apple Account on several devices, Apple may share the clipboard between them. The app only reads the clipboard when you choose to paste." = "Quando você copia sua chave de salvamento, seu ID de usuário ou nosso endereço de e-mail, o texto vai para a área de transferência do seu dispositivo. Se você usa a mesma Conta Apple em vários dispositivos, a Apple pode compartilhar a área de transferência entre eles. O app só lê a área de transferência quando você escolhe colar.";
 "Internet use" = "Uso da internet";
-"The Daily Challenge, Restore Data and Request in Statistics require an internet connection, so the app asks your device whether it has one. It does not send anything to check this. The Unlimited modes and the Minigames, which are the Airport modes, Impostor Spot, Quizzes and the Soundboard, work without the internet, since all images and sounds are part of the app. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option. When you share a result, your device passes its text to the app you choose." = "O desafio diário, Restaurar dados e Solicitação em Estatísticas precisam de conexão com a internet, então o app pergunta ao seu dispositivo se há uma. Ele não envia nada para verificar isso. Os modos ilimitados e os minijogos, que são os modos de aeroportos, Ache o impostor, Quizzes e o painel de sons, funcionam sem internet, já que todas as imagens e todos os sons fazem parte do app. O app não nos envia nenhuma informação, e só abre um site ou seu app de e-mail quando você toca em um link ou em uma opção de relato. Quando você compartilha um resultado, seu dispositivo passa o texto para o app que você escolher.";
+"The Daily Challenges only require an internet connection for validation purposes. The app only asks your device whether it has one, and does not send your guesses, results or anything else you played. The Unlimited modes, the Minigames and Restore Data work without the internet, since all images and sounds are part of the app. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option. When you share a result, your device passes its text to the app you choose." = "Os desafios diários só precisam de conexão com a internet para fins de validação. O app só pergunta ao seu dispositivo se há uma, e não envia suas tentativas, seus resultados nem nada do que você jogou. Os modos ilimitados, os minijogos e Restaurar dados funcionam sem internet, já que todas as imagens e todos os sons fazem parte do app. O app não nos envia nenhuma informação, e só abre um site ou seu app de e-mail quando você toca em um link ou em uma opção de relato. Quando você compartilha um resultado, seu dispositivo passa o texto para o app que você escolher.";
 "Language" = "Idioma";
 "The app looks at the language of your device so that it can use the same one. You can choose another one in Settings. All translations are part of the app, so nothing is sent anywhere to translate it. The widgets always use the language of your device." = "O app verifica o idioma do seu dispositivo para poder usar o mesmo. Você pode escolher outro em Ajustes. Todas as traduções fazem parte do app, então nada é enviado a lugar algum para traduzir. Os widgets sempre usam o idioma do seu dispositivo.";
 "Searching" = "Busca";
@@ -288,11 +292,11 @@
 "If you report an issue" = "Se você relatar um problema";
 "If you report by email, we receive your email address and whatever you write. We only use them to answer you and fix the issue. If you report on GitHub, your report and your GitHub username are public. Please do not include private information in your report." = "Se você relatar por e-mail, recebemos seu endereço de e-mail e o que você escrever. Só usamos isso para responder e corrigir o problema. Se relatar no GitHub, seu relato e seu nome de usuário do GitHub são públicos. Não inclua informações privadas no seu relato.";
 "Other websites" = "Outros sites";
-"Links open websites such as Wikimedia Commons, Creative Commons, GitHub and the mapping agencies that the satellite images come from. They have their own privacy policies, and may collect information when you visit them." = "Os links abrem sites como Wikimedia Commons, Creative Commons, GitHub e as agências de mapeamento de onde vêm as imagens de satélite. Eles têm suas próprias políticas de privacidade e podem coletar informações quando você os visita.";
+"Links open websites such as Wikimedia Commons, Creative Commons, GitHub, X, Discord and the mapping agencies that the satellite images come from. They have their own privacy policies, and may collect information when you visit them." = "Os links abrem sites como Wikimedia Commons, Creative Commons, GitHub, X, Discord e as agências de mapeamento de onde vêm as imagens de satélite. Eles têm suas próprias políticas de privacidade e podem coletar informações quando você os visita.";
 "Apple" = "Apple";
 "If you chose to share app analytics with developers in your device's settings, Apple may give us crash reports and usage numbers for the app. They do not tell us who you are." = "Se você escolheu compartilhar análises de apps com desenvolvedores nos ajustes do seu dispositivo, a Apple pode nos fornecer relatórios de falhas e números de uso do app. Eles não nos dizem quem você é.";
 "Children" = "Crianças";
-"The app does not knowingly collect information from anyone, including children. Children should ask a parent or guardian before sending a report." = "O app não coleta conscientemente informações de ninguém, incluindo crianças. Crianças devem pedir a um dos pais ou responsável antes de enviar um relato.";
+"The app does not collect data from anyone, including children. Children should ask a parent or guardian before sending a report." = "O app não coleta dados de ninguém, incluindo crianças. Crianças devem pedir a um dos pais ou responsável antes de enviar um relato.";
 "Changes to this policy" = "Mudanças nesta política";
 "This policy may be updated along with the app. The date at the top shows the latest version." = "Esta política pode ser atualizada junto com o app. A data no topo mostra a versão mais recente.";
 "Menu Bar" = "Barra de menus";
@@ -410,6 +414,7 @@
 "User Information" = "Informações do usuário";
 "User ID" = "ID de usuário";
 "Your save key saves your current data and constantly updates. We recommend keeping this safe." = "Sua chave de salvamento contém seus dados atuais e é atualizada constantemente. Recomendamos guardá-la em segurança.";
+"This key holds all your data and can be used to backup your data offline" = "Esta chave contém todos os seus dados e pode ser usada para fazer backup deles offline";
 "Search Tutorial" = "Buscar no tutorial";
 "%@ modes" = "Modos: %@";
 "Guess the manufacturer and variant." = "Adivinhe o fabricante e a variante.";
@@ -486,7 +491,7 @@
 "Levels and XP" = "Níveis e XP";
 "Every point of your JetSpotter Rating is also 1 XP. You start at Level 1 and need 10 XP to reach Level 2. After that, each level needs twice as much XP as the one before: 20, then 40, then 80, and so on. The highest is Level 25. The bar under your rating shows your XP in this level, and it starts from 0 again when you level up." = "Cada ponto da sua pontuação JetSpotter também é 1 XP. Você começa no nível 1 e precisa de 10 XP para chegar ao nível 2. Depois disso, cada nível precisa do dobro de XP do anterior: 20, depois 40, depois 80 e assim por diante. O nível mais alto é o 25. A barra abaixo da sua pontuação mostra seu XP neste nível, e recomeça do 0 quando você sobe de nível.";
 "This code at the bottom of Statistics holds your statistics, settings and current puzzles, apart from the open Impostor Spot question. Tap it to copy it, and keep it somewhere safe. It changes as you play, so copy a new one now and then." = "Este código no fim de Estatísticas guarda suas estatísticas, ajustes e enigmas atuais, exceto a pergunta aberta de Ache o impostor. Toque nele para copiar e guarde-o em um lugar seguro. Ele muda conforme você joga, então copie um novo de vez em quando.";
-"Enter a Save Key in Settings to bring back that save, also on another device. You need an internet connection for this. It replaces your current data, and guesses on open puzzles start over." = "Digite uma chave de salvamento em Ajustes para recuperar aquele jogo salvo, também em outro dispositivo. É preciso ter conexão com a internet. Ela substitui seus dados atuais, e as tentativas nos enigmas abertos recomeçam.";
+"Enter a Save Key in Settings to bring back that save, also on another device. It replaces your current data, and guesses on open puzzles start over." = "Digite uma chave de salvamento em Ajustes para recuperar aquele jogo salvo, também em outro dispositivo. Ela substitui seus dados atuais, e as tentativas nos enigmas abertos recomeçam.";
 "This resets the whole app. Copy your Save Key first if you may want your progress back." = "Isso redefine o app inteiro. Copie sua chave de salvamento antes se quiser recuperar seu progresso.";
 "Good to know" = "Bom saber";
 "If a variant has no sub-variants, that menu is grayed out." = "Se uma variante não tem subvariantes, esse menu fica em cinza.";
@@ -516,6 +521,9 @@
 "Increased difficulty, also Identify the airline" = "Dificuldade maior, identifique também a companhia aérea";
 "Can you also identify the sub-variant?" = "Você também consegue identificar a subvariante?";
 "Copy" = "Copiar";
+"Welcome to JetSpotter" = "Boas-vindas ao JetSpotter";
+"By Using JetSpotter you agree with the Terms of Service and Privacy Policy" = "Ao usar o JetSpotter, você concorda com os Termos de serviço e a Política de privacidade";
+"Accept" = "Aceitar";
 "Guess an airport from a picture or from above." = "Adivinhe um aeroporto por uma foto ou visto de cima.";
 "All Pages" = "Todas as páginas";
 "Go straight to Home, Daily, Unlimited or Minigames." = "Vá direto para Início, Diário, Ilimitado ou Minijogos.";

@@ -38,6 +38,9 @@
 "Application Version" = "アプリケーションのバージョン";
 "Device Information" = "デバイス情報";
 "Developer Updates" = "開発者からのお知らせ";
+"GitHub Page" = "GitHubページ";
+"X Profile" = "Xプロフィール";
+"Discord Server" = "Discordサーバー";
 "Device" = "デバイス";
 ", " = "、";
 "Welcome to JetSpotter, the plane spotting guessing game!" = "飛行機当てゲーム、JetSpotterへようこそ！";
@@ -53,8 +56,8 @@
 "System" = "システム";
 "Light" = "ライト";
 "Dark" = "ダーク";
-"Playing the daily challenge requires an internet connection. Check your connection and try again." = "デイリーチャレンジをプレイするにはインターネット接続が必要です。接続を確認してもう一度お試しください。";
 "No Connection" = "接続なし";
+"Playing the daily challenge requires an internet connection. Check your connection and try again." = "デイリーチャレンジをプレイするにはインターネット接続が必要です。接続を確認してもう一度お試しください。";
 "Daily Challenge - Jet Airliner" = "デイリーチャレンジ - ジェット旅客機";
 "Daily Challenge - Turboprop" = "デイリーチャレンジ - ターボプロップ機";
 "Play today's daily challenge for Jet Airliners" = "今日のジェット旅客機のデイリーチャレンジをプレイ";
@@ -67,7 +70,6 @@
 "Out of guesses" = "回答回数がなくなりました";
 "Time until next Daily Challenge" = "次のデイリーチャレンジまで";
 "Refreshes at midnight UTC" = "UTCの午前0時に更新";
-"Restoring data requires an internet connection. Check your connection and try again." = "データを復元するにはインターネット接続が必要です。接続を確認してもう一度お試しください。";
 "Restore Data" = "データを復元";
 "Enter your previous Save Key." = "以前のセーブキーを入力してください。";
 "Continue" = "続ける";
@@ -84,11 +86,11 @@
 "All data has been erased and the app has been reverted to its default setting" = "すべてのデータが消去され、Appは初期設定に戻りました";
 "Are you sure?" = "よろしいですか？";
 "This will erase all data and reset the app to its default state. This action cannot be undone" = "すべてのデータが消去され、Appが初期状態に戻ります。この操作は取り消せません";
-"Other" = "その他";
 "Request" = "リクエスト";
 "Turn off developer access" = "開発者アクセスをオフにする";
 "Developer access was disabled" = "開発者アクセスが無効になりました";
-"Using this feature requires an internet connection. Check your connection and try again." = "この機能を使うにはインターネット接続が必要です。接続を確認してもう一度お試しください。";
+"Other" = "その他";
+"This option is for development purposes only and does not do anything for normal gameplay" = "このオプションは開発専用で、通常のゲームプレイには何の影響もありません";
 "Enter request token here" = "リクエストトークンを入力";
 "Token" = "トークン";
 "Developer access granted" = "開発者アクセスが許可されました";
@@ -253,9 +255,11 @@
 "Messages on the Home page" = "ホームページのメッセージ";
 "The short messages at the bottom of the Home page are jokes. Please do not take them as facts, promises or advice." = "ホームページの下にある短いメッセージは冗談です。事実、約束、助言として受け取らないでください。";
 "Links to other websites" = "他のWebサイトへのリンク";
-"The app links to websites such as Wikimedia Commons, Creative Commons, GitHub and the mapping agencies that the satellite images come from. We do not control them, and their own terms apply when you visit them." = "Appには、Wikimedia Commons、Creative Commons、GitHub、衛星画像の提供元である地図作成機関などのWebサイトへのリンクがあります。私たちはこれらを管理しておらず、アクセスする際は各サイトの規約が適用されます。";
+"The app links to websites such as Wikimedia Commons, Creative Commons, GitHub, X, Discord and the mapping agencies that the satellite images come from. We do not control them, and their own terms apply when you visit them." = "Appには、Wikimedia Commons、Creative Commons、GitHub、X、Discord、衛星画像の提供元である地図作成機関などのWebサイトへのリンクがあります。私たちはこれらを管理しておらず、アクセスする際は各サイトの規約が適用されます。";
 "No guarantees" = "保証なし";
 "The app is provided as it is. We cannot promise that it will always work, be free of mistakes or stay available. Features may change or be removed." = "Appは現状のまま提供されます。常に動作すること、間違いがないこと、提供が続くことは約束できません。機能は変更または削除される場合があります。";
+"Internet connection" = "インターネット接続";
+"No data is collected. The Daily Challenges only require an internet connection for validation purposes, and do not send your guesses, results or anything else you played. Everything else in the app works without one." = "データは一切収集されません。デイリーチャレンジは検証の目的でのみインターネット接続を必要とし、回答や結果など、プレイした内容を送信することはありません。Appのその他の機能はすべて接続なしで動作します。";
 "Save Keys and your data" = "セーブキーとデータ";
 "Your progress is only on your device. A Save Key is a copy of it from one moment, and you are responsible for keeping it safe. We cannot recover lost data or lost keys. Restoring a key or erasing all data replaces what is on your device and cannot be undone. A key may not work in an older version of the app." = "進行状況はあなたのデバイスにのみ保存されます。セーブキーはある時点の進行状況のコピーで、安全に保管する責任はあなたにあります。失われたデータやキーを復旧することはできません。キーを復元したり、すべてのデータを消去したりすると、デバイス上の内容が置き換えられ、元に戻せません。古いバージョンのAppではキーが使えない場合があります。";
 "Responsibility" = "責任";
@@ -265,9 +269,9 @@
 "Changes to these terms" = "規約の変更";
 "These terms may be updated along with the app. The date at the top shows the latest version. If you keep using the app after an update, the new terms apply." = "この規約はAppとともに更新されることがあります。上部の日付が最新版を示します。更新後もAppを使い続ける場合は、新しい規約が適用されます。";
 "In short" = "要約";
-"JetSpotter does not collect any personal information. There are no accounts, no ads, no analytics and no tracking." = "JetSpotterは個人情報を一切収集しません。アカウント、広告、分析、トラッキングはありません。";
+"No data is collected. There are no accounts, no ads, no analytics and no tracking. The Daily Challenges only require an internet connection for validation purposes, and do not send what you played." = "データは一切収集されません。アカウント、広告、分析、トラッキングはありません。デイリーチャレンジは検証の目的でのみインターネット接続を必要とし、プレイした内容を送信することはありません。";
 "What is saved on your device" = "デバイスに保存されるもの";
-"The app saves your theme, text size and app icon, your choices under Options and Notifications in Settings such as your language, a random User ID, the last page you opened, your current round in each aircraft, airport, Impostor Spot and quiz mode, including your guesses and which photos you saw recently, and your statistics and JetSpotter Rating. This stays on your device and is not sent to us. It may be part of your own device backups. You can delete all of it in Settings with Erase all Data, or by deleting the app." = "Appは、テーマ、文字サイズ、Appアイコン、設定のオプションと通知での選択（言語など）、ランダムなユーザーID、最後に開いたページ、各航空機モード、空港モード、偽物を探せモード、クイズの現在のラウンド（回答内容や最近見た写真を含む）、統計とJetSpotterレーティングを保存します。これらはデバイスに残り、私たちには送信されません。デバイスのバックアップに含まれることがあります。設定のすべてのデータを消去、またはAppの削除で、すべて削除できます。";
+"The app saves your theme, text size and app icon, your choices under Options and Notifications in Settings such as your language, a random User ID, the last page you opened, your current round in each aircraft, airport, Impostor Spot and quiz mode, including your guesses and which photos you saw recently, your statistics and JetSpotter Rating, and that you accepted the Terms of Service and this Privacy Policy. This stays on your device and is not sent to us. It may be part of your own device backups. You can delete all of it in Settings with Erase all Data, or by deleting the app." = "Appは、テーマ、文字サイズ、Appアイコン、設定のオプションと通知での選択（言語など）、ランダムなユーザーID、最後に開いたページ、各航空機モード、空港モード、偽物を探せモード、クイズの現在のラウンド（回答内容や最近見た写真を含む）、統計とJetSpotterレーティング、利用規約とこのプライバシーポリシーに同意したことを保存します。これらはデバイスに残り、私たちには送信されません。デバイスのバックアップに含まれることがあります。設定のすべてのデータを消去、またはAppの削除で、すべて削除できます。";
 "Widgets" = "ウィジェット";
 "The app saves on your device whether you finished today's Daily Challenges, so its widgets can show it. This is not sent to us. It is kept in your device's keychain, which may keep it after you delete the app. Anyone who can see your Home Screen can see your widgets." = "ウィジェットで表示できるように、今日のデイリーチャレンジを終えたかどうかをデバイスに保存します。これは私たちには送信されません。デバイスのキーチェーンに保存され、Appを削除した後も残ることがあります。ホーム画面を見られる人は、ウィジェットも見ることができます。";
 "Notifications" = "通知";
@@ -276,7 +280,7 @@
 "Copying" = "コピー";
 "When you copy your Save Key, User ID or our email address, it goes to your device's clipboard. If you use the same Apple Account on several devices, Apple may share the clipboard between them. The app only reads the clipboard when you choose to paste." = "セーブキー、ユーザーID、私たちのメールアドレスをコピーすると、デバイスのクリップボードに入ります。複数のデバイスで同じApple Accountを使っている場合、Appleがクリップボードを共有することがあります。Appがクリップボードを読み取るのは、あなたがペーストを選んだときだけです。";
 "Internet use" = "インターネットの使用";
-"The Daily Challenge, Restore Data and Request in Statistics require an internet connection, so the app asks your device whether it has one. It does not send anything to check this. The Unlimited modes and the Minigames, which are the Airport modes, Impostor Spot, Quizzes and the Soundboard, work without the internet, since all images and sounds are part of the app. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option. When you share a result, your device passes its text to the app you choose." = "デイリーチャレンジ、データを復元、統計のリクエストにはインターネット接続が必要なため、Appは接続があるかどうかをデバイスに確認します。その確認のために何かを送信することはありません。無制限モードとミニゲーム（空港モード、偽物を探せ、クイズ、サウンドボード）は、すべての画像と音がAppに含まれているため、インターネットなしで動作します。Appは私たちに情報を送信せず、リンクや報告のオプションをタップしたときだけWebサイトやメールAppを開きます。結果を共有すると、デバイスがそのテキストを選択したAppに渡します。";
+"The Daily Challenges only require an internet connection for validation purposes. The app only asks your device whether it has one, and does not send your guesses, results or anything else you played. The Unlimited modes, the Minigames and Restore Data work without the internet, since all images and sounds are part of the app. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option. When you share a result, your device passes its text to the app you choose." = "デイリーチャレンジは検証の目的でのみインターネット接続を必要とします。Appは接続があるかどうかをデバイスに確認するだけで、回答や結果など、プレイした内容を送信することはありません。無制限モード、ミニゲーム、データを復元は、すべての画像と音がAppに含まれているため、インターネットなしで動作します。Appは私たちに情報を送信せず、リンクや報告のオプションをタップしたときだけWebサイトやメールAppを開きます。結果を共有すると、デバイスがそのテキストを選択したAppに渡します。";
 "Language" = "言語";
 "The app looks at the language of your device so that it can use the same one. You can choose another one in Settings. All translations are part of the app, so nothing is sent anywhere to translate it. The widgets always use the language of your device." = "Appは、同じ言語を使えるようにデバイスの言語を確認します。設定で別の言語を選べます。翻訳はすべてAppに含まれているため、翻訳のために何かが送信されることはありません。ウィジェットは常にデバイスの言語を使います。";
 "Searching" = "検索";
@@ -288,11 +292,11 @@
 "If you report an issue" = "問題を報告する場合";
 "If you report by email, we receive your email address and whatever you write. We only use them to answer you and fix the issue. If you report on GitHub, your report and your GitHub username are public. Please do not include private information in your report." = "メールで報告すると、あなたのメールアドレスと書いた内容が私たちに届きます。返信と問題の修正にのみ使用します。GitHubで報告すると、報告内容とGitHubのユーザー名が公開されます。報告に個人的な情報を含めないでください。";
 "Other websites" = "その他のWebサイト";
-"Links open websites such as Wikimedia Commons, Creative Commons, GitHub and the mapping agencies that the satellite images come from. They have their own privacy policies, and may collect information when you visit them." = "リンクは、Wikimedia Commons、Creative Commons、GitHub、衛星画像の提供元である地図作成機関などのWebサイトを開きます。各サイトには独自のプライバシーポリシーがあり、アクセス時に情報を収集することがあります。";
+"Links open websites such as Wikimedia Commons, Creative Commons, GitHub, X, Discord and the mapping agencies that the satellite images come from. They have their own privacy policies, and may collect information when you visit them." = "リンクは、Wikimedia Commons、Creative Commons、GitHub、X、Discord、衛星画像の提供元である地図作成機関などのWebサイトを開きます。各サイトには独自のプライバシーポリシーがあり、アクセス時に情報を収集することがあります。";
 "Apple" = "Apple";
 "If you chose to share app analytics with developers in your device's settings, Apple may give us crash reports and usage numbers for the app. They do not tell us who you are." = "デバイスの設定でAppの解析をデベロッパと共有することを選んでいる場合、AppleがAppのクラッシュレポートや使用状況の数値を私たちに提供することがあります。それらからあなたが誰かはわかりません。";
 "Children" = "お子様";
-"The app does not knowingly collect information from anyone, including children. Children should ask a parent or guardian before sending a report." = "Appは、お子様を含め、誰の情報も意図的に収集しません。お子様は、報告を送る前に保護者に確認してください。";
+"The app does not collect data from anyone, including children. Children should ask a parent or guardian before sending a report." = "Appは、お子様を含め、誰のデータも収集しません。お子様は、報告を送る前に保護者に確認してください。";
 "Changes to this policy" = "ポリシーの変更";
 "This policy may be updated along with the app. The date at the top shows the latest version." = "このポリシーはAppとともに更新されることがあります。上部の日付が最新版を示します。";
 "Menu Bar" = "メニューバー";
@@ -410,6 +414,7 @@
 "User Information" = "ユーザー情報";
 "User ID" = "ユーザーID";
 "Your save key saves your current data and constantly updates. We recommend keeping this safe." = "セーブキーには現在のデータが保存され、常に更新されます。安全に保管することをおすすめします。";
+"This key holds all your data and can be used to backup your data offline" = "このキーにはすべてのデータが含まれており、オフラインでのバックアップに使えます";
 "Search Tutorial" = "チュートリアルを検索";
 "%@ modes" = "%@のモード";
 "Guess the manufacturer and variant." = "メーカーと型式を当てます。";
@@ -486,7 +491,7 @@
 "Levels and XP" = "レベルとXP";
 "Every point of your JetSpotter Rating is also 1 XP. You start at Level 1 and need 10 XP to reach Level 2. After that, each level needs twice as much XP as the one before: 20, then 40, then 80, and so on. The highest is Level 25. The bar under your rating shows your XP in this level, and it starts from 0 again when you level up." = "JetSpotterレーティングの1ポイントは1 XPにもなります。レベル1から始まり、レベル2になるには10 XPが必要です。その後は、レベルごとに前のレベルの2倍のXPが必要です：20、40、80、と続きます。最高はレベル25です。レーティングの下のバーは現在のレベルでのXPを示し、レベルが上がると0から始まります。";
 "This code at the bottom of Statistics holds your statistics, settings and current puzzles, apart from the open Impostor Spot question. Tap it to copy it, and keep it somewhere safe. It changes as you play, so copy a new one now and then." = "統計の一番下にあるこのコードには、統計、設定、現在のパズルが含まれます（偽物を探せの進行中の問題は除く）。タップしてコピーし、安全に保管してください。遊ぶたびに変わるので、ときどき新しいものをコピーしましょう。";
-"Enter a Save Key in Settings to bring back that save, also on another device. You need an internet connection for this. It replaces your current data, and guesses on open puzzles start over." = "設定でセーブキーを入力すると、そのセーブを復元できます。別のデバイスでも使えます。インターネット接続が必要です。現在のデータは置き換えられ、進行中のパズルの回答は最初からになります。";
+"Enter a Save Key in Settings to bring back that save, also on another device. It replaces your current data, and guesses on open puzzles start over." = "設定でセーブキーを入力すると、そのセーブを復元できます。別のデバイスでも使えます。現在のデータは置き換えられ、進行中のパズルの回答は最初からになります。";
 "This resets the whole app. Copy your Save Key first if you may want your progress back." = "App全体がリセットされます。進行状況を戻したくなるかもしれない場合は、先にセーブキーをコピーしてください。";
 "Good to know" = "知っておくと便利";
 "If a variant has no sub-variants, that menu is grayed out." = "派生型がない型式では、そのメニューがグレー表示になります。";
@@ -516,6 +521,9 @@
 "Increased difficulty, also Identify the airline" = "難易度アップ、航空会社も当てよう";
 "Can you also identify the sub-variant?" = "派生型も見分けられる？";
 "Copy" = "コピー";
+"Welcome to JetSpotter" = "JetSpotterへようこそ";
+"By Using JetSpotter you agree with the Terms of Service and Privacy Policy" = "JetSpotterを使用すると、利用規約とプライバシーポリシーに同意したことになります";
+"Accept" = "同意する";
 "Guess an airport from a picture or from above." = "写真や上空からの眺めで空港を当てよう。";
 "All Pages" = "すべてのページ";
 "Go straight to Home, Daily, Unlimited or Minigames." = "ホーム、デイリー、無制限、ミニゲームへ直接移動します。";

@@ -80,7 +80,7 @@ extension SaveData {
 
     /// Replaces everything on this device, apart from what a Save Key does not have.
     func restore(in defaults: UserDefaults = .standard) {
-        Self.removeAll(from: defaults, except: [UserID.storageKey, PullUpAircraft.storageKey])
+        Self.removeAll(from: defaults, except: [UserID.storageKey, PullUpAircraft.storageKey, Welcome.acceptedKey])
         defaults.set(settings.theme.rawValue, forKey: AppTheme.storageKey)
         defaults.set(settings.textSize.rawValue, forKey: TextSize.storageKey)
         defaults.set(settings.menuBarPosition.rawValue, forKey: MenuBarPosition.storageKey)

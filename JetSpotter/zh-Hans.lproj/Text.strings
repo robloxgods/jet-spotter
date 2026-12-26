@@ -38,6 +38,9 @@
 "Application Version" = "应用版本";
 "Device Information" = "设备信息";
 "Developer Updates" = "开发者动态";
+"GitHub Page" = "GitHub 页面";
+"X Profile" = "X 主页";
+"Discord Server" = "Discord 服务器";
 "Device" = "设备";
 ", " = "，";
 "Welcome to JetSpotter, the plane spotting guessing game!" = "欢迎来到 JetSpotter，猜飞机的拍机游戏！";
@@ -53,8 +56,8 @@
 "System" = "系统";
 "Light" = "浅色";
 "Dark" = "深色";
-"Playing the daily challenge requires an internet connection. Check your connection and try again." = "玩每日挑战需要互联网连接。请检查网络后重试。";
 "No Connection" = "无网络连接";
+"Playing the daily challenge requires an internet connection. Check your connection and try again." = "玩每日挑战需要互联网连接。请检查网络后重试。";
 "Daily Challenge - Jet Airliner" = "每日挑战 - 喷气客机";
 "Daily Challenge - Turboprop" = "每日挑战 - 涡桨飞机";
 "Play today's daily challenge for Jet Airliners" = "玩今天的喷气客机每日挑战";
@@ -67,7 +70,6 @@
 "Out of guesses" = "猜测次数已用完";
 "Time until next Daily Challenge" = "距离下一个每日挑战";
 "Refreshes at midnight UTC" = "UTC 午夜刷新";
-"Restoring data requires an internet connection. Check your connection and try again." = "恢复数据需要互联网连接。请检查网络后重试。";
 "Restore Data" = "恢复数据";
 "Enter your previous Save Key." = "输入你之前的存档密钥。";
 "Continue" = "继续";
@@ -84,11 +86,11 @@
 "All data has been erased and the app has been reverted to its default setting" = "所有数据已清除，App 已恢复为默认设置";
 "Are you sure?" = "确定吗？";
 "This will erase all data and reset the app to its default state. This action cannot be undone" = "这将清除所有数据并把 App 重置为默认状态。此操作无法撤销";
-"Other" = "其他";
 "Request" = "请求";
 "Turn off developer access" = "关闭开发者权限";
 "Developer access was disabled" = "开发者权限已关闭";
-"Using this feature requires an internet connection. Check your connection and try again." = "使用此功能需要互联网连接。请检查网络后重试。";
+"Other" = "其他";
+"This option is for development purposes only and does not do anything for normal gameplay" = "此选项仅用于开发目的，对正常游戏没有任何作用";
 "Enter request token here" = "在此输入请求令牌";
 "Token" = "令牌";
 "Developer access granted" = "已获得开发者权限";
@@ -253,9 +255,11 @@
 "Messages on the Home page" = "主页上的消息";
 "The short messages at the bottom of the Home page are jokes. Please do not take them as facts, promises or advice." = "主页底部的短消息都是玩笑。请不要把它们当成事实、承诺或建议。";
 "Links to other websites" = "其他网站的链接";
-"The app links to websites such as Wikimedia Commons, Creative Commons, GitHub and the mapping agencies that the satellite images come from. We do not control them, and their own terms apply when you visit them." = "本 App 链接到 Wikimedia Commons、Creative Commons、GitHub 以及提供卫星图像的测绘机构等网站。我们无法控制这些网站，你访问时适用它们各自的条款。";
+"The app links to websites such as Wikimedia Commons, Creative Commons, GitHub, X, Discord and the mapping agencies that the satellite images come from. We do not control them, and their own terms apply when you visit them." = "本 App 链接到 Wikimedia Commons、Creative Commons、GitHub、X、Discord 以及提供卫星图像的测绘机构等网站。我们无法控制这些网站，你访问时适用它们各自的条款。";
 "No guarantees" = "不作保证";
 "The app is provided as it is. We cannot promise that it will always work, be free of mistakes or stay available. Features may change or be removed." = "本 App 按现状提供。我们无法保证它始终可用、没有错误或一直提供。功能可能会更改或移除。";
+"Internet connection" = "互联网连接";
+"No data is collected. The Daily Challenges only require an internet connection for validation purposes, and do not send your guesses, results or anything else you played. Everything else in the app works without one." = "不收集任何数据。每日挑战仅出于验证目的需要互联网连接，不会发送你的猜测、结果或任何其他游玩内容。App 的其他所有功能无需网络即可使用。";
 "Save Keys and your data" = "存档密钥和你的数据";
 "Your progress is only on your device. A Save Key is a copy of it from one moment, and you are responsible for keeping it safe. We cannot recover lost data or lost keys. Restoring a key or erasing all data replaces what is on your device and cannot be undone. A key may not work in an older version of the app." = "你的进度只保存在你的设备上。存档密钥是某一时刻进度的副本，你有责任妥善保管。我们无法找回丢失的数据或密钥。恢复密钥或清除所有数据会替换设备上的内容，且无法撤销。密钥在旧版本的 App 中可能无法使用。";
 "Responsibility" = "责任";
@@ -265,9 +269,9 @@
 "Changes to these terms" = "条款的更改";
 "These terms may be updated along with the app. The date at the top shows the latest version. If you keep using the app after an update, the new terms apply." = "这些条款可能随 App 一起更新。顶部的日期表示最新版本。如果你在更新后继续使用本 App，则适用新条款。";
 "In short" = "简而言之";
-"JetSpotter does not collect any personal information. There are no accounts, no ads, no analytics and no tracking." = "JetSpotter 不收集任何个人信息。没有账户、没有广告、没有分析，也没有跟踪。";
+"No data is collected. There are no accounts, no ads, no analytics and no tracking. The Daily Challenges only require an internet connection for validation purposes, and do not send what you played." = "不收集任何数据。没有账户、没有广告、没有分析，也没有跟踪。每日挑战仅出于验证目的需要互联网连接，不会发送你的游玩内容。";
 "What is saved on your device" = "保存在你设备上的内容";
-"The app saves your theme, text size and app icon, your choices under Options and Notifications in Settings such as your language, a random User ID, the last page you opened, your current round in each aircraft, airport, Impostor Spot and quiz mode, including your guesses and which photos you saw recently, and your statistics and JetSpotter Rating. This stays on your device and is not sent to us. It may be part of your own device backups. You can delete all of it in Settings with Erase all Data, or by deleting the app." = "本 App 会保存你的主题、文字大小和 App 图标，你在设置的选项和通知中所做的选择（例如语言），一个随机的用户 ID，你最后打开的页面，你在每个飞机、机场、找出冒牌货和问答模式中的当前回合（包括你的猜测和最近看过的照片），以及你的统计数据和 JetSpotter 评分。这些都留在你的设备上，不会发送给我们，但可能包含在你自己的设备备份中。你可以在设置中使用清除所有数据来全部删除，或直接删除 App。";
+"The app saves your theme, text size and app icon, your choices under Options and Notifications in Settings such as your language, a random User ID, the last page you opened, your current round in each aircraft, airport, Impostor Spot and quiz mode, including your guesses and which photos you saw recently, your statistics and JetSpotter Rating, and that you accepted the Terms of Service and this Privacy Policy. This stays on your device and is not sent to us. It may be part of your own device backups. You can delete all of it in Settings with Erase all Data, or by deleting the app." = "本 App 会保存你的主题、文字大小和 App 图标，你在设置的选项和通知中所做的选择（例如语言），一个随机的用户 ID，你最后打开的页面，你在每个飞机、机场、找出冒牌货和问答模式中的当前回合（包括你的猜测和最近看过的照片），你的统计数据和 JetSpotter 评分，以及你已接受服务条款和本隐私政策。这些都留在你的设备上，不会发送给我们，但可能包含在你自己的设备备份中。你可以在设置中使用清除所有数据来全部删除，或直接删除 App。";
 "Widgets" = "小组件";
 "The app saves on your device whether you finished today's Daily Challenges, so its widgets can show it. This is not sent to us. It is kept in your device's keychain, which may keep it after you delete the app. Anyone who can see your Home Screen can see your widgets." = "本 App 会在你的设备上保存你是否完成了今天的每日挑战，以便小组件显示。这不会发送给我们。它保存在设备的钥匙串中，删除 App 后仍可能保留。能看到你主屏幕的人都能看到你的小组件。";
 "Notifications" = "通知";
@@ -276,7 +280,7 @@
 "Copying" = "拷贝";
 "When you copy your Save Key, User ID or our email address, it goes to your device's clipboard. If you use the same Apple Account on several devices, Apple may share the clipboard between them. The app only reads the clipboard when you choose to paste." = "当你拷贝存档密钥、用户 ID 或我们的电子邮件地址时，内容会进入设备的剪贴板。如果你在多台设备上使用同一个 Apple 账户，Apple 可能会在它们之间共享剪贴板。只有在你选择粘贴时，App 才会读取剪贴板。";
 "Internet use" = "网络使用";
-"The Daily Challenge, Restore Data and Request in Statistics require an internet connection, so the app asks your device whether it has one. It does not send anything to check this. The Unlimited modes and the Minigames, which are the Airport modes, Impostor Spot, Quizzes and the Soundboard, work without the internet, since all images and sounds are part of the app. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option. When you share a result, your device passes its text to the app you choose." = "每日挑战、恢复数据和统计中的请求需要互联网连接，因此 App 会询问你的设备是否已连接。检查时不会发送任何内容。无限模式和小游戏（即机场模式、找出冒牌货、问答和音效板）无需网络即可使用，因为所有图片和声音都是 App 的一部分。App 不会向我们发送任何信息，只有当你点按链接或报告选项时，才会打开网站或你的邮件 App。当你分享结果时，你的设备会将其文本传给你选择的 App。";
+"The Daily Challenges only require an internet connection for validation purposes. The app only asks your device whether it has one, and does not send your guesses, results or anything else you played. The Unlimited modes, the Minigames and Restore Data work without the internet, since all images and sounds are part of the app. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option. When you share a result, your device passes its text to the app you choose." = "每日挑战仅出于验证目的需要互联网连接。App 只会询问你的设备是否已连接，不会发送你的猜测、结果或任何其他游玩内容。无限模式、小游戏和恢复数据无需网络即可使用，因为所有图片和声音都是 App 的一部分。App 不会向我们发送任何信息，只有当你点按链接或报告选项时，才会打开网站或你的邮件 App。当你分享结果时，你的设备会将其文本传给你选择的 App。";
 "Language" = "语言";
 "The app looks at the language of your device so that it can use the same one. You can choose another one in Settings. All translations are part of the app, so nothing is sent anywhere to translate it. The widgets always use the language of your device." = "App 会查看你设备的语言，以便使用相同的语言。你可以在设置中选择其他语言。所有译文都是 App 的一部分，因此不会为了翻译而向任何地方发送内容。小组件始终使用你设备的语言。";
 "Searching" = "搜索";
@@ -288,11 +292,11 @@
 "If you report an issue" = "如果你报告问题";
 "If you report by email, we receive your email address and whatever you write. We only use them to answer you and fix the issue. If you report on GitHub, your report and your GitHub username are public. Please do not include private information in your report." = "如果你通过电子邮件报告，我们会收到你的电子邮件地址和你写的内容。我们只用它们来回复你和解决问题。如果你在 GitHub 上报告，你的报告和 GitHub 用户名是公开的。请不要在报告中包含私人信息。";
 "Other websites" = "其他网站";
-"Links open websites such as Wikimedia Commons, Creative Commons, GitHub and the mapping agencies that the satellite images come from. They have their own privacy policies, and may collect information when you visit them." = "链接会打开 Wikimedia Commons、Creative Commons、GitHub 以及提供卫星图像的测绘机构等网站。它们有自己的隐私政策，你访问时可能会收集信息。";
+"Links open websites such as Wikimedia Commons, Creative Commons, GitHub, X, Discord and the mapping agencies that the satellite images come from. They have their own privacy policies, and may collect information when you visit them." = "链接会打开 Wikimedia Commons、Creative Commons、GitHub、X、Discord 以及提供卫星图像的测绘机构等网站。它们有自己的隐私政策，你访问时可能会收集信息。";
 "Apple" = "Apple";
 "If you chose to share app analytics with developers in your device's settings, Apple may give us crash reports and usage numbers for the app. They do not tell us who you are." = "如果你在设备设置中选择与开发者共享 App 分析，Apple 可能会向我们提供 App 的崩溃报告和使用数据。这些数据不会告诉我们你是谁。";
 "Children" = "儿童";
-"The app does not knowingly collect information from anyone, including children. Children should ask a parent or guardian before sending a report." = "本 App 不会有意收集任何人的信息，包括儿童。儿童在发送报告前应先征得父母或监护人同意。";
+"The app does not collect data from anyone, including children. Children should ask a parent or guardian before sending a report." = "本 App 不会收集任何人的数据，包括儿童。儿童在发送报告前应先征得父母或监护人同意。";
 "Changes to this policy" = "本政策的更改";
 "This policy may be updated along with the app. The date at the top shows the latest version." = "本政策可能随 App 一起更新。顶部的日期表示最新版本。";
 "Menu Bar" = "菜单栏";
@@ -410,6 +414,7 @@
 "User Information" = "用户信息";
 "User ID" = "用户 ID";
 "Your save key saves your current data and constantly updates. We recommend keeping this safe." = "存档密钥保存了你当前的数据，并会不断更新。建议你妥善保管。";
+"This key holds all your data and can be used to backup your data offline" = "此密钥包含你的所有数据，可用于离线备份你的数据";
 "Search Tutorial" = "搜索教程";
 "%@ modes" = "%@模式";
 "Guess the manufacturer and variant." = "猜制造商和型号。";
@@ -486,7 +491,7 @@
 "Levels and XP" = "等级和 XP";
 "Every point of your JetSpotter Rating is also 1 XP. You start at Level 1 and need 10 XP to reach Level 2. After that, each level needs twice as much XP as the one before: 20, then 40, then 80, and so on. The highest is Level 25. The bar under your rating shows your XP in this level, and it starts from 0 again when you level up." = "JetSpotter 评分的每一分也是 1 XP。你从 1 级开始，需要 10 XP 升到 2 级。之后每一级所需的 XP 是前一级的两倍：20、40、80，以此类推。最高等级为 25 级。评分下方的进度条显示你在当前等级的 XP，升级后会从 0 重新开始。";
 "This code at the bottom of Statistics holds your statistics, settings and current puzzles, apart from the open Impostor Spot question. Tap it to copy it, and keep it somewhere safe. It changes as you play, so copy a new one now and then." = "统计底部的这串代码包含你的统计数据、设置和当前谜题，但不包括找出冒牌货中正在进行的题目。点按即可拷贝，请妥善保管。它会随着你游玩而变化，所以请不时拷贝新的。";
-"Enter a Save Key in Settings to bring back that save, also on another device. You need an internet connection for this. It replaces your current data, and guesses on open puzzles start over." = "在设置中输入存档密钥即可找回该存档，也可以在其他设备上使用。这需要互联网连接。它会替换你当前的数据，进行中的谜题会重新开始猜测。";
+"Enter a Save Key in Settings to bring back that save, also on another device. It replaces your current data, and guesses on open puzzles start over." = "在设置中输入存档密钥即可找回该存档，也可以在其他设备上使用。它会替换你当前的数据，进行中的谜题会重新开始猜测。";
 "This resets the whole app. Copy your Save Key first if you may want your progress back." = "这会重置整个 App。如果你以后可能想找回进度，请先拷贝存档密钥。";
 "Good to know" = "小贴士";
 "If a variant has no sub-variants, that menu is grayed out." = "如果某个型号没有子型号，该菜单会变成灰色。";
@@ -516,6 +521,9 @@
 "Increased difficulty, also Identify the airline" = "难度提升，还要认出航空公司";
 "Can you also identify the sub-variant?" = "你能连子型号也认出来吗？";
 "Copy" = "拷贝";
+"Welcome to JetSpotter" = "欢迎使用 JetSpotter";
+"By Using JetSpotter you agree with the Terms of Service and Privacy Policy" = "使用 JetSpotter 即表示你同意服务条款和隐私政策";
+"Accept" = "接受";
 "Guess an airport from a picture or from above." = "看照片或从上方俯瞰猜机场。";
 "All Pages" = "所有页面";
 "Go straight to Home, Daily, Unlimited or Minigames." = "直接前往主页、每日、无限或小游戏。";

@@ -38,6 +38,9 @@
 "Application Version" = "애플리케이션 버전";
 "Device Information" = "기기 정보";
 "Developer Updates" = "개발자 소식";
+"GitHub Page" = "GitHub 페이지";
+"X Profile" = "X 프로필";
+"Discord Server" = "Discord 서버";
 "Device" = "기기";
 ", " = ", ";
 "Welcome to JetSpotter, the plane spotting guessing game!" = "비행기 맞히기 게임 JetSpotter에 오신 것을 환영합니다!";
@@ -53,8 +56,8 @@
 "System" = "시스템";
 "Light" = "라이트";
 "Dark" = "다크";
-"Playing the daily challenge requires an internet connection. Check your connection and try again." = "데일리 챌린지를 플레이하려면 인터넷 연결이 필요합니다. 연결을 확인하고 다시 시도해 주세요.";
 "No Connection" = "연결 없음";
+"Playing the daily challenge requires an internet connection. Check your connection and try again." = "데일리 챌린지를 플레이하려면 인터넷 연결이 필요합니다. 연결을 확인하고 다시 시도해 주세요.";
 "Daily Challenge - Jet Airliner" = "데일리 챌린지 - 제트 여객기";
 "Daily Challenge - Turboprop" = "데일리 챌린지 - 터보프롭";
 "Play today's daily challenge for Jet Airliners" = "오늘의 제트 여객기 데일리 챌린지를 플레이하세요";
@@ -67,7 +70,6 @@
 "Out of guesses" = "기회를 모두 사용함";
 "Time until next Daily Challenge" = "다음 데일리 챌린지까지";
 "Refreshes at midnight UTC" = "UTC 자정에 갱신";
-"Restoring data requires an internet connection. Check your connection and try again." = "데이터를 복원하려면 인터넷 연결이 필요합니다. 연결을 확인하고 다시 시도해 주세요.";
 "Restore Data" = "데이터 복원";
 "Enter your previous Save Key." = "이전 저장 키를 입력하세요.";
 "Continue" = "계속";
@@ -84,11 +86,11 @@
 "All data has been erased and the app has been reverted to its default setting" = "모든 데이터가 지워지고 앱이 기본 설정으로 돌아갔습니다";
 "Are you sure?" = "계속할까요?";
 "This will erase all data and reset the app to its default state. This action cannot be undone" = "모든 데이터가 지워지고 앱이 기본 상태로 초기화됩니다. 이 작업은 취소할 수 없습니다";
-"Other" = "기타";
 "Request" = "요청";
 "Turn off developer access" = "개발자 권한 끄기";
 "Developer access was disabled" = "개발자 권한이 비활성화되었습니다";
-"Using this feature requires an internet connection. Check your connection and try again." = "이 기능을 사용하려면 인터넷 연결이 필요합니다. 연결을 확인하고 다시 시도해 주세요.";
+"Other" = "기타";
+"This option is for development purposes only and does not do anything for normal gameplay" = "이 옵션은 개발 전용이며 일반 게임 플레이에는 아무런 영향이 없습니다";
 "Enter request token here" = "여기에 요청 토큰을 입력하세요";
 "Token" = "토큰";
 "Developer access granted" = "개발자 권한이 부여되었습니다";
@@ -253,9 +255,11 @@
 "Messages on the Home page" = "홈 페이지의 메시지";
 "The short messages at the bottom of the Home page are jokes. Please do not take them as facts, promises or advice." = "홈 페이지 하단의 짧은 메시지는 농담입니다. 사실, 약속 또는 조언으로 받아들이지 마세요.";
 "Links to other websites" = "다른 웹사이트 링크";
-"The app links to websites such as Wikimedia Commons, Creative Commons, GitHub and the mapping agencies that the satellite images come from. We do not control them, and their own terms apply when you visit them." = "앱에는 Wikimedia Commons, Creative Commons, GitHub 및 위성 사진을 제공한 지도 제작 기관 같은 웹사이트로 연결되는 링크가 있습니다. 저희는 이러한 사이트를 관리하지 않으며, 방문할 때는 해당 사이트의 약관이 적용됩니다.";
+"The app links to websites such as Wikimedia Commons, Creative Commons, GitHub, X, Discord and the mapping agencies that the satellite images come from. We do not control them, and their own terms apply when you visit them." = "앱에는 Wikimedia Commons, Creative Commons, GitHub, X, Discord 및 위성 사진을 제공한 지도 제작 기관 같은 웹사이트로 연결되는 링크가 있습니다. 저희는 이러한 사이트를 관리하지 않으며, 방문할 때는 해당 사이트의 약관이 적용됩니다.";
 "No guarantees" = "보증 없음";
 "The app is provided as it is. We cannot promise that it will always work, be free of mistakes or stay available. Features may change or be removed." = "앱은 있는 그대로 제공됩니다. 항상 작동하거나, 오류가 없거나, 계속 제공된다고 약속할 수 없습니다. 기능은 변경되거나 제거될 수 있습니다.";
+"Internet connection" = "인터넷 연결";
+"No data is collected. The Daily Challenges only require an internet connection for validation purposes, and do not send your guesses, results or anything else you played. Everything else in the app works without one." = "어떤 데이터도 수집하지 않습니다. 데일리 챌린지는 검증 목적으로만 인터넷 연결이 필요하며, 추측이나 결과 등 플레이한 내용을 전송하지 않습니다. 앱의 다른 모든 기능은 연결 없이 작동합니다.";
 "Save Keys and your data" = "저장 키와 사용자 데이터";
 "Your progress is only on your device. A Save Key is a copy of it from one moment, and you are responsible for keeping it safe. We cannot recover lost data or lost keys. Restoring a key or erasing all data replaces what is on your device and cannot be undone. A key may not work in an older version of the app." = "진행 상황은 사용자의 기기에만 있습니다. 저장 키는 한 시점의 사본이며, 안전하게 보관할 책임은 사용자에게 있습니다. 잃어버린 데이터나 키는 복구할 수 없습니다. 키를 복원하거나 모든 데이터를 지우면 기기에 있는 내용이 대체되며 되돌릴 수 없습니다. 이전 버전의 앱에서는 키가 작동하지 않을 수 있습니다.";
 "Responsibility" = "책임";
@@ -265,9 +269,9 @@
 "Changes to these terms" = "약관 변경";
 "These terms may be updated along with the app. The date at the top shows the latest version. If you keep using the app after an update, the new terms apply." = "이 약관은 앱과 함께 업데이트될 수 있습니다. 상단의 날짜는 최신 버전을 나타냅니다. 업데이트 후에도 앱을 계속 사용하면 새 약관이 적용됩니다.";
 "In short" = "요약";
-"JetSpotter does not collect any personal information. There are no accounts, no ads, no analytics and no tracking." = "JetSpotter는 어떤 개인정보도 수집하지 않습니다. 계정, 광고, 분석, 추적이 없습니다.";
+"No data is collected. There are no accounts, no ads, no analytics and no tracking. The Daily Challenges only require an internet connection for validation purposes, and do not send what you played." = "어떤 데이터도 수집하지 않습니다. 계정, 광고, 분석, 추적이 없습니다. 데일리 챌린지는 검증 목적으로만 인터넷 연결이 필요하며, 플레이한 내용을 전송하지 않습니다.";
 "What is saved on your device" = "기기에 저장되는 내용";
-"The app saves your theme, text size and app icon, your choices under Options and Notifications in Settings such as your language, a random User ID, the last page you opened, your current round in each aircraft, airport, Impostor Spot and quiz mode, including your guesses and which photos you saw recently, and your statistics and JetSpotter Rating. This stays on your device and is not sent to us. It may be part of your own device backups. You can delete all of it in Settings with Erase all Data, or by deleting the app." = "앱은 테마, 텍스트 크기, 앱 아이콘, 언어 등 설정의 옵션과 알림에서 선택한 내용, 무작위 사용자 ID, 마지막으로 연 페이지, 각 항공기, 공항, 임포스터 찾기, 퀴즈 모드의 현재 라운드(추측과 최근에 본 사진 포함), 통계와 JetSpotter 레이팅을 저장합니다. 이 내용은 기기에 남아 있으며 저희에게 전송되지 않습니다. 사용자의 기기 백업에 포함될 수 있습니다. 설정의 모든 데이터 지우기를 사용하거나 앱을 삭제하면 모두 삭제할 수 있습니다.";
+"The app saves your theme, text size and app icon, your choices under Options and Notifications in Settings such as your language, a random User ID, the last page you opened, your current round in each aircraft, airport, Impostor Spot and quiz mode, including your guesses and which photos you saw recently, your statistics and JetSpotter Rating, and that you accepted the Terms of Service and this Privacy Policy. This stays on your device and is not sent to us. It may be part of your own device backups. You can delete all of it in Settings with Erase all Data, or by deleting the app." = "앱은 테마, 텍스트 크기, 앱 아이콘, 언어 등 설정의 옵션과 알림에서 선택한 내용, 무작위 사용자 ID, 마지막으로 연 페이지, 각 항공기, 공항, 임포스터 찾기, 퀴즈 모드의 현재 라운드(추측과 최근에 본 사진 포함), 통계와 JetSpotter 레이팅, 서비스 약관과 이 개인정보 처리방침에 동의했다는 사실을 저장합니다. 이 내용은 기기에 남아 있으며 저희에게 전송되지 않습니다. 사용자의 기기 백업에 포함될 수 있습니다. 설정의 모든 데이터 지우기를 사용하거나 앱을 삭제하면 모두 삭제할 수 있습니다.";
 "Widgets" = "위젯";
 "The app saves on your device whether you finished today's Daily Challenges, so its widgets can show it. This is not sent to us. It is kept in your device's keychain, which may keep it after you delete the app. Anyone who can see your Home Screen can see your widgets." = "앱은 위젯에 표시할 수 있도록 오늘의 데일리 챌린지를 마쳤는지를 기기에 저장합니다. 이 내용은 저희에게 전송되지 않습니다. 기기의 키체인에 보관되며 앱을 삭제한 후에도 남아 있을 수 있습니다. 홈 화면을 볼 수 있는 사람은 위젯도 볼 수 있습니다.";
 "Notifications" = "알림";
@@ -276,7 +280,7 @@
 "Copying" = "복사";
 "When you copy your Save Key, User ID or our email address, it goes to your device's clipboard. If you use the same Apple Account on several devices, Apple may share the clipboard between them. The app only reads the clipboard when you choose to paste." = "저장 키, 사용자 ID 또는 저희 이메일 주소를 복사하면 기기의 클립보드에 저장됩니다. 여러 기기에서 같은 Apple 계정을 사용하면 Apple이 기기 간에 클립보드를 공유할 수 있습니다. 앱은 사용자가 붙여넣기를 선택할 때만 클립보드를 읽습니다.";
 "Internet use" = "인터넷 사용";
-"The Daily Challenge, Restore Data and Request in Statistics require an internet connection, so the app asks your device whether it has one. It does not send anything to check this. The Unlimited modes and the Minigames, which are the Airport modes, Impostor Spot, Quizzes and the Soundboard, work without the internet, since all images and sounds are part of the app. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option. When you share a result, your device passes its text to the app you choose." = "데일리 챌린지, 데이터 복원, 통계의 요청에는 인터넷 연결이 필요하므로 앱이 기기에 연결 여부를 확인합니다. 이를 확인하기 위해 아무것도 전송하지 않습니다. 무제한 모드와 미니게임(공항 모드, 임포스터 찾기, 퀴즈, 사운드보드)은 모든 이미지와 소리가 앱에 포함되어 있어 인터넷 없이 작동합니다. 앱은 저희에게 어떤 정보도 보내지 않으며, 링크나 신고 옵션을 탭할 때만 웹사이트나 이메일 앱을 엽니다. 결과를 공유하면 기기가 해당 텍스트를 선택한 앱에 전달합니다.";
+"The Daily Challenges only require an internet connection for validation purposes. The app only asks your device whether it has one, and does not send your guesses, results or anything else you played. The Unlimited modes, the Minigames and Restore Data work without the internet, since all images and sounds are part of the app. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option. When you share a result, your device passes its text to the app you choose." = "데일리 챌린지는 검증 목적으로만 인터넷 연결이 필요합니다. 앱은 기기에 연결 여부만 확인하며, 추측이나 결과 등 플레이한 내용을 전송하지 않습니다. 무제한 모드, 미니게임, 데이터 복원은 모든 이미지와 소리가 앱에 포함되어 있어 인터넷 없이 작동합니다. 앱은 저희에게 어떤 정보도 보내지 않으며, 링크나 신고 옵션을 탭할 때만 웹사이트나 이메일 앱을 엽니다. 결과를 공유하면 기기가 해당 텍스트를 선택한 앱에 전달합니다.";
 "Language" = "언어";
 "The app looks at the language of your device so that it can use the same one. You can choose another one in Settings. All translations are part of the app, so nothing is sent anywhere to translate it. The widgets always use the language of your device." = "앱은 같은 언어를 사용할 수 있도록 기기의 언어를 확인합니다. 설정에서 다른 언어를 선택할 수 있습니다. 모든 번역은 앱에 포함되어 있으므로 번역을 위해 어디로도 전송되지 않습니다. 위젯은 항상 기기의 언어를 사용합니다.";
 "Searching" = "검색";
@@ -288,11 +292,11 @@
 "If you report an issue" = "문제를 신고하는 경우";
 "If you report by email, we receive your email address and whatever you write. We only use them to answer you and fix the issue. If you report on GitHub, your report and your GitHub username are public. Please do not include private information in your report." = "이메일로 신고하면 사용자의 이메일 주소와 작성한 내용을 받게 됩니다. 답변하고 문제를 해결하는 데에만 사용합니다. GitHub에서 신고하면 신고 내용과 GitHub 사용자 이름이 공개됩니다. 신고에 개인적인 정보를 포함하지 마세요.";
 "Other websites" = "기타 웹사이트";
-"Links open websites such as Wikimedia Commons, Creative Commons, GitHub and the mapping agencies that the satellite images come from. They have their own privacy policies, and may collect information when you visit them." = "링크는 Wikimedia Commons, Creative Commons, GitHub 및 위성 사진을 제공한 지도 제작 기관 같은 웹사이트를 엽니다. 각 사이트에는 자체 개인정보 처리방침이 있으며 방문할 때 정보를 수집할 수 있습니다.";
+"Links open websites such as Wikimedia Commons, Creative Commons, GitHub, X, Discord and the mapping agencies that the satellite images come from. They have their own privacy policies, and may collect information when you visit them." = "링크는 Wikimedia Commons, Creative Commons, GitHub, X, Discord 및 위성 사진을 제공한 지도 제작 기관 같은 웹사이트를 엽니다. 각 사이트에는 자체 개인정보 처리방침이 있으며 방문할 때 정보를 수집할 수 있습니다.";
 "Apple" = "Apple";
 "If you chose to share app analytics with developers in your device's settings, Apple may give us crash reports and usage numbers for the app. They do not tell us who you are." = "기기 설정에서 앱 분석을 개발자와 공유하도록 선택한 경우, Apple이 앱의 충돌 보고서와 사용량 수치를 저희에게 제공할 수 있습니다. 이를 통해 사용자가 누구인지 알 수는 없습니다.";
 "Children" = "어린이";
-"The app does not knowingly collect information from anyone, including children. Children should ask a parent or guardian before sending a report." = "앱은 어린이를 포함한 누구의 정보도 고의로 수집하지 않습니다. 어린이는 신고를 보내기 전에 부모나 보호자에게 물어보세요.";
+"The app does not collect data from anyone, including children. Children should ask a parent or guardian before sending a report." = "앱은 어린이를 포함한 누구의 데이터도 수집하지 않습니다. 어린이는 신고를 보내기 전에 부모나 보호자에게 물어보세요.";
 "Changes to this policy" = "방침 변경";
 "This policy may be updated along with the app. The date at the top shows the latest version." = "이 방침은 앱과 함께 업데이트될 수 있습니다. 상단의 날짜는 최신 버전을 나타냅니다.";
 "Menu Bar" = "메뉴 막대";
@@ -410,6 +414,7 @@
 "User Information" = "사용자 정보";
 "User ID" = "사용자 ID";
 "Your save key saves your current data and constantly updates. We recommend keeping this safe." = "저장 키는 현재 데이터를 저장하며 계속 업데이트됩니다. 안전하게 보관하는 것이 좋습니다.";
+"This key holds all your data and can be used to backup your data offline" = "이 키에는 모든 데이터가 담겨 있으며 데이터를 오프라인으로 백업하는 데 사용할 수 있습니다";
 "Search Tutorial" = "튜토리얼 검색";
 "%@ modes" = "%@ 모드";
 "Guess the manufacturer and variant." = "제조사와 기종을 맞히세요.";
@@ -486,7 +491,7 @@
 "Levels and XP" = "레벨과 XP";
 "Every point of your JetSpotter Rating is also 1 XP. You start at Level 1 and need 10 XP to reach Level 2. After that, each level needs twice as much XP as the one before: 20, then 40, then 80, and so on. The highest is Level 25. The bar under your rating shows your XP in this level, and it starts from 0 again when you level up." = "JetSpotter 레이팅 1점은 1 XP이기도 합니다. 레벨 1에서 시작하며 레벨 2가 되려면 10 XP가 필요합니다. 그 후에는 레벨마다 이전 레벨의 두 배의 XP가 필요합니다: 20, 40, 80 순으로 계속됩니다. 가장 높은 레벨은 25입니다. 레이팅 아래의 막대는 현재 레벨의 XP를 보여 주며, 레벨이 오르면 0부터 다시 시작합니다.";
 "This code at the bottom of Statistics holds your statistics, settings and current puzzles, apart from the open Impostor Spot question. Tap it to copy it, and keep it somewhere safe. It changes as you play, so copy a new one now and then." = "통계 맨 아래에 있는 이 코드에는 통계, 설정, 현재 퍼즐이 들어 있습니다(임포스터 찾기의 진행 중인 문제는 제외). 탭하면 복사되니 안전한 곳에 보관하세요. 플레이하면서 바뀌므로 가끔 새로 복사하세요.";
-"Enter a Save Key in Settings to bring back that save, also on another device. You need an internet connection for this. It replaces your current data, and guesses on open puzzles start over." = "설정에서 저장 키를 입력하면 해당 저장을 다시 불러올 수 있으며, 다른 기기에서도 가능합니다. 인터넷 연결이 필요합니다. 현재 데이터가 대체되고, 진행 중인 퍼즐의 추측은 처음부터 다시 시작합니다.";
+"Enter a Save Key in Settings to bring back that save, also on another device. It replaces your current data, and guesses on open puzzles start over." = "설정에서 저장 키를 입력하면 해당 저장을 다시 불러올 수 있으며, 다른 기기에서도 가능합니다. 현재 데이터가 대체되고, 진행 중인 퍼즐의 추측은 처음부터 다시 시작합니다.";
 "This resets the whole app. Copy your Save Key first if you may want your progress back." = "앱 전체가 초기화됩니다. 나중에 진행 상황을 되찾고 싶다면 먼저 저장 키를 복사하세요.";
 "Good to know" = "알아 두면 좋은 점";
 "If a variant has no sub-variants, that menu is grayed out." = "기종에 세부 기종이 없으면 해당 메뉴가 회색으로 표시됩니다.";
@@ -516,6 +521,9 @@
 "Increased difficulty, also Identify the airline" = "더 높은 난이도, 항공사도 맞혀 보세요";
 "Can you also identify the sub-variant?" = "세부 기종까지 알아볼 수 있나요?";
 "Copy" = "복사";
+"Welcome to JetSpotter" = "JetSpotter에 오신 것을 환영합니다";
+"By Using JetSpotter you agree with the Terms of Service and Privacy Policy" = "JetSpotter를 사용하면 서비스 약관과 개인정보 처리방침에 동의하는 것입니다";
+"Accept" = "동의";
 "Guess an airport from a picture or from above." = "사진이나 위에서 본 모습으로 공항을 맞혀 보세요.";
 "All Pages" = "모든 페이지";
 "Go straight to Home, Daily, Unlimited or Minigames." = "홈, 데일리, 무제한, 미니게임으로 바로 이동합니다.";

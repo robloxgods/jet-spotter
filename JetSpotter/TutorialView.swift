@@ -174,7 +174,7 @@ private struct TutorialSection: Identifiable {
                 .step("chart.bar", "Statistics".translated, "See your JetSpotter Rating, level, solved puzzles and daily streaks in Settings under Statistics.".translated),
                 .step("arrow.up.circle", "Levels and XP".translated, "Every point of your JetSpotter Rating is also 1 XP. You start at Level 1 and need 10 XP to reach Level 2. After that, each level needs twice as much XP as the one before: 20, then 40, then 80, and so on. The highest is Level 25. The bar under your rating shows your XP in this level, and it starts from 0 again when you level up.".translated),
                 .step("key", "Save Key".translated, "This code at the bottom of Statistics holds your statistics, settings and current puzzles, apart from the open Impostor Spot question. Tap it to copy it, and keep it somewhere safe. It changes as you play, so copy a new one now and then.".translated),
-                .step("arrow.counterclockwise", "Restore Data".translated, "Enter a Save Key in Settings to bring back that save, also on another device. You need an internet connection for this. It replaces your current data, and guesses on open puzzles start over.".translated),
+                .step("arrow.counterclockwise", "Restore Data".translated, "Enter a Save Key in Settings to bring back that save, also on another device. It replaces your current data, and guesses on open puzzles start over.".translated),
                 .step("trash", "Erase all Data".translated, "This resets the whole app. Copy your Save Key first if you may want your progress back.".translated),
             ]),
             TutorialSection("Good to know".translated, [

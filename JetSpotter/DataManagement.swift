@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Asks for a Save Key, and then whether to replace the current data with it. Needs a connection.
+/// Asks for a Save Key, and then whether to replace the current data with it.
 struct RestorePopup: View {
     private enum Step {
         case enterKey
@@ -14,24 +14,9 @@ struct RestorePopup: View {
     @State private var step = Step.enterKey
     @State private var key = ""
     @State private var isInvalid = false
-    @State private var isOffline = Connection.shared.isOffline == true
     @FocusState private var isTyping: Bool
 
     var body: some View {
-        if isOffline {
-            NoConnectionMessage(
-                details: "Restoring data requires an internet connection. Check your connection and try again.".translated
-            ) {
-                // Keeps a key that was already entered.
-                if key.isEmpty { close() } else { isOffline = false }
-            }
-        } else {
-            steps
-        }
-    }
-
-    @ViewBuilder
-    private var steps: some View {
         switch step {
         case .enterKey:
             PopupText(title: "Restore Data".translated, details: "Enter your previous Save Key.".translated)
@@ -63,7 +48,6 @@ struct RestorePopup: View {
             HStack(spacing: 10) {
                 PopupButton("Cancel".translated, .white, action: close)
                 PopupButton("Confirm".translated, .red) {
-                    guard hasConnection() else { return }
                     data.restore()
                     step = .done(data)
                 }
@@ -108,14 +92,8 @@ struct RestorePopup: View {
         .accessibilityElement(children: .combine)
     }
 
-    private func hasConnection() -> Bool {
-        isOffline = Connection.shared.isOffline == true
-        return !isOffline
-    }
-
     private func checkKey() {
         isTyping = false
-        guard hasConnection() else { return }
         if let data = SaveKey.read(key) {
             step = .confirm(data)
         } else {
@@ -140,6 +118,7 @@ struct ErasePopup: View {
                 close()
                 finish()
             }
+            .onDisappear { Welcome.shared.isWaiting = false }
         } else {
             PopupText(
                 title: "Are you sure?".translated,
@@ -148,6 +127,7 @@ struct ErasePopup: View {
             HStack(spacing: 10) {
                 PopupButton("Cancel".translated, .white, action: close)
                 PopupButton("Confirm".translated, .red) {
+                    Welcome.shared.isWaiting = true
                     SaveData.eraseAll()
                     isDone = true
                 }

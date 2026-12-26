@@ -67,7 +67,7 @@ struct LegalDocument {
         return date.formatted(style)
     }
 
-    private static let latestUpdate = DateComponents(year: 2026, month: 12, day: 25)
+    private static let latestUpdate = DateComponents(year: 2026, month: 12, day: 26)
 
     static let terms = LegalDocument(page: .terms, updated: latestUpdate, sections: [
         Section(
@@ -104,11 +104,15 @@ struct LegalDocument {
         ),
         Section(
             title: "Links to other websites",
-            text: "The app links to websites such as Wikimedia Commons, Creative Commons, GitHub and the mapping agencies that the satellite images come from. We do not control them, and their own terms apply when you visit them."
+            text: "The app links to websites such as Wikimedia Commons, Creative Commons, GitHub, X, Discord and the mapping agencies that the satellite images come from. We do not control them, and their own terms apply when you visit them."
         ),
         Section(
             title: "No guarantees",
             text: "The app is provided as it is. We cannot promise that it will always work, be free of mistakes or stay available. Features may change or be removed."
+        ),
+        Section(
+            title: "Internet connection",
+            text: "No data is collected. The Daily Challenges only require an internet connection for validation purposes, and do not send your guesses, results or anything else you played. Everything else in the app works without one."
         ),
         Section(
             title: "Save Keys and your data",
@@ -131,11 +135,11 @@ struct LegalDocument {
     static let privacy = LegalDocument(page: .privacy, updated: latestUpdate, sections: [
         Section(
             title: "In short",
-            text: "JetSpotter does not collect any personal information. There are no accounts, no ads, no analytics and no tracking."
+            text: "No data is collected. There are no accounts, no ads, no analytics and no tracking. The Daily Challenges only require an internet connection for validation purposes, and do not send what you played."
         ),
         Section(
             title: "What is saved on your device",
-            text: "The app saves your theme, text size and app icon, your choices under Options and Notifications in Settings such as your language, a random User ID, the last page you opened, your current round in each aircraft, airport, Impostor Spot and quiz mode, including your guesses and which photos you saw recently, and your statistics and JetSpotter Rating. This stays on your device and is not sent to us. It may be part of your own device backups. You can delete all of it in Settings with Erase all Data, or by deleting the app."
+            text: "The app saves your theme, text size and app icon, your choices under Options and Notifications in Settings such as your language, a random User ID, the last page you opened, your current round in each aircraft, airport, Impostor Spot and quiz mode, including your guesses and which photos you saw recently, your statistics and JetSpotter Rating, and that you accepted the Terms of Service and this Privacy Policy. This stays on your device and is not sent to us. It may be part of your own device backups. You can delete all of it in Settings with Erase all Data, or by deleting the app."
         ),
         Section(
             title: "Widgets",
@@ -155,7 +159,7 @@ struct LegalDocument {
         ),
         Section(
             title: "Internet use",
-            text: "The Daily Challenge, Restore Data and Request in Statistics require an internet connection, so the app asks your device whether it has one. It does not send anything to check this. The Unlimited modes and the Minigames, which are the Airport modes, Impostor Spot, Quizzes and the Soundboard, work without the internet, since all images and sounds are part of the app. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option. When you share a result, your device passes its text to the app you choose."
+            text: "The Daily Challenges only require an internet connection for validation purposes. The app only asks your device whether it has one, and does not send your guesses, results or anything else you played. The Unlimited modes, the Minigames and Restore Data work without the internet, since all images and sounds are part of the app. The app does not send us any information, and it only leaves to a website or your email app when you tap a link or a report option. When you share a result, your device passes its text to the app you choose."
         ),
         Section(
             title: "Language",
@@ -179,7 +183,7 @@ struct LegalDocument {
         ),
         Section(
             title: "Other websites",
-            text: "Links open websites such as Wikimedia Commons, Creative Commons, GitHub and the mapping agencies that the satellite images come from. They have their own privacy policies, and may collect information when you visit them."
+            text: "Links open websites such as Wikimedia Commons, Creative Commons, GitHub, X, Discord and the mapping agencies that the satellite images come from. They have their own privacy policies, and may collect information when you visit them."
         ),
         Section(
             title: "Apple",
@@ -187,7 +191,7 @@ struct LegalDocument {
         ),
         Section(
             title: "Children",
-            text: "The app does not knowingly collect information from anyone, including children. Children should ask a parent or guardian before sending a report."
+            text: "The app does not collect data from anyone, including children. Children should ask a parent or guardian before sending a report."
         ),
         Section(
             title: "Changes to this policy",

@@ -35,7 +35,7 @@ private struct PopupModifier<Popup: View>: ViewModifier {
     }
 }
 
-private struct PopupCard<Content: View>: View {
+struct PopupCard<Content: View>: View {
     @ViewBuilder let content: Content
     @State private var isVisible = false
 
@@ -80,12 +80,15 @@ struct PopupText: View {
 struct PopupButton: View {
     enum Look {
         case white, red, blue
+        /// Black in the light theme and white in the dark one.
+        case contrast
     }
 
     let title: String
     let look: Look
     let action: () -> Void
     @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.colorScheme) private var colorScheme
 
     init(_ title: String, _ look: Look, action: @escaping () -> Void) {
         self.title = title
@@ -98,8 +101,11 @@ struct PopupButton: View {
         case .white: .white
         case .red: .red
         case .blue: .blue
+        case .contrast: colorScheme == .dark ? .white : .black
         }
     }
+
+    private var hasBlackText: Bool { look == .white || look == .contrast && colorScheme == .dark }
 
     var body: some View {
         Button {
@@ -108,7 +114,10 @@ struct PopupButton: View {
         } label: {
             Text(title)
                 .font(.headline)
-                .foregroundStyle(look == .white ? .black : .white)
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
+                .padding(.horizontal, 10)
+                .foregroundStyle(hasBlackText ? .black : .white)
                 .frame(maxWidth: .infinity)
                 .frame(height: 48)
                 .background(fill, in: .rect(cornerRadius: 14))

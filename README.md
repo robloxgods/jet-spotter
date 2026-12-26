@@ -52,7 +52,7 @@ Play as many rounds as you like, with 327 photos of jet airliners and 75 of turb
 ## Requirements
 
 - iOS or iPadOS 18 or later
-- An internet connection for the Daily Challenge and for restoring data
+- An internet connection for the Daily Challenge
 
 ## Building the app
 

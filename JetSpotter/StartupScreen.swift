@@ -10,7 +10,7 @@ struct StartupView: View {
     var body: some View {
         ZStack {
             if loadsApp || hasStarted {
-                ContentView()
+                ContentView(hasStarted: hasStarted)
                     .accessibilityHidden(!hasStarted)
             }
             if !hasStarted {
@@ -29,7 +29,8 @@ struct StartupView: View {
                 isFading = true
             } completion: {
                 hasStarted = true
-                DailyNotifications.askForPermission()
+                // New players are asked after they accept the terms.
+                if Welcome.isAccepted { DailyNotifications.askForPermission() }
             }
         }
     }

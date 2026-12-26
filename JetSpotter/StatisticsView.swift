@@ -106,6 +106,8 @@ struct StatisticsView: View {
                 InfoButton(
                     title: "Save Key".translated,
                     info: "Your save key saves your current data and constantly updates. We recommend keeping this safe.".translated
+                        + "\n\n"
+                        + "This key holds all your data and can be used to backup your data offline".translated
                 )
             }
             // Lines of the same length. Copying gives it in one piece.

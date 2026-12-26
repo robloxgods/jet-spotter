@@ -9,7 +9,7 @@ struct RequestSection: View {
     @State private var isShowingDisabled = false
 
     var body: some View {
-        Section("Other".translated) {
+        Section {
             HStack {
                 Button {
                     Haptics.play(.press)
@@ -41,11 +41,14 @@ struct RequestSection: View {
                 PopupText(title: "Success".translated, details: "Developer access was disabled".translated)
                 PopupButton("OK".translated, .white, action: close)
             }
+        } header: {
+            Text("Other".translated)
+        } footer: {
+            Text("This option is for development purposes only and does not do anything for normal gameplay".translated)
         }
     }
 }
 
-/// Needs a connection, like restoring data.
 private struct RequestPopup: View {
     private enum Step {
         case enterToken, granted, denied
@@ -54,24 +57,9 @@ private struct RequestPopup: View {
     let close: () -> Void
     @State private var step = Step.enterToken
     @State private var token = ""
-    @State private var isOffline = Connection.shared.isOffline == true
     @FocusState private var isTyping: Bool
 
     var body: some View {
-        if isOffline {
-            NoConnectionMessage(
-                details: "Using this feature requires an internet connection. Check your connection and try again.".translated
-            ) {
-                // Keeps a token that was already entered.
-                if token.isEmpty { close() } else { isOffline = false }
-            }
-        } else {
-            steps
-        }
-    }
-
-    @ViewBuilder
-    private var steps: some View {
         switch step {
         case .enterToken:
             PopupText(title: "Request".translated, details: "Enter request token here".translated)
@@ -92,8 +80,6 @@ private struct RequestPopup: View {
 
     private func checkToken() {
         isTyping = false
-        isOffline = Connection.shared.isOffline == true
-        guard !isOffline else { return }
         step = DeveloperAccess.shared.request(with: token) ? .granted : .denied
     }
 }
