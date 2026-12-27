@@ -146,7 +146,7 @@ struct LegalDocument {
         Section(
             title: "Widgets",
             text: MacVersion.isRunning
-                ? "The app saves on your device whether you finished today's Daily Challenges, so its widgets can show it. This is not sent to us. It is kept in your device's keychain, which may keep it after you delete the app. Anyone who can see your desktop can see your widgets."
+                ? "The app saves on your device whether you finished today's Daily Challenges, so its widgets can show it. This is not sent to us. It is kept on your Mac in a folder that the app shares with its widgets, which may stay after you delete the app. Anyone who can see your desktop can see your widgets."
                 : "The app saves on your device whether you finished today's Daily Challenges, so its widgets can show it. This is not sent to us. It is kept in your device's keychain, which may keep it after you delete the app. Anyone who can see your Home Screen can see your widgets."
         ),
         Section(

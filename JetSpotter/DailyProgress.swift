@@ -28,6 +28,37 @@ struct DailyProgress: Codable, Equatable {
 
     // MARK: Sharing
 
+    #if targetEnvironment(macCatalyst)
+    /// A Mac shares this in a folder instead, which works without a provisioning profile.
+    /// Its name is in the entitlements, and starts with the team that signed the app. Without a team there is no folder.
+    private static let file: URL? = {
+        var code: SecCode?
+        var signed: SecStaticCode?
+        var details: CFDictionary?
+        guard SecCodeCopySelf([], &code) == errSecSuccess, let code,
+              SecCodeCopyStaticCode(code, [], &signed) == errSecSuccess, let signed,
+              SecCodeCopySigningInformation(signed, SecCSFlags(rawValue: kSecCSSigningInformation | kSecCSRequirementInformation), &details) == errSecSuccess,
+              let details = details as? [CFString: Any],
+              let team = details[kSecCodeInfoTeamIdentifier] as? String,
+              let entitlements = details[kSecCodeInfoEntitlementsDict] as? [String: Any],
+              let group = (entitlements["com.apple.security.application-groups"] as? [String])?.first, group.hasPrefix(team)
+        else { return nil }
+        return FileManager.default
+            .containerURL(forSecurityApplicationGroupIdentifier: group)?
+            .appending(path: "DailyProgress.json")
+    }()
+
+    /// Nil if the app was never opened, or if it was not signed by a team.
+    static var shared: DailyProgress? {
+        guard let file, let data = try? Data(contentsOf: file) else { return nil }
+        return try? JSONDecoder().decode(DailyProgress.self, from: data)
+    }
+
+    func share() {
+        guard let file = Self.file, let data = try? JSONEncoder().encode(self) else { return }
+        try? data.write(to: file, options: .atomic)
+    }
+    #else
     private static var item: [CFString: Any] {
         [
             kSecClass: kSecClassGenericPassword,
@@ -56,6 +87,7 @@ struct DailyProgress: Codable, Equatable {
             SecItemAdd(Self.item.merging(values) { $1 } as CFDictionary, nil)
         }
     }
+    #endif
 }
 
 extension DailyProgress {
