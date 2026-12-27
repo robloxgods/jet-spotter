@@ -45,7 +45,7 @@ Play as many rounds as you like, with 327 photos of jet airliners and 75 of turb
 - A Save Key to bring your progress back later or move it to another device
 - Home Screen and Lock Screen widgets, and desktop widgets on a Mac
 - Notifications for new Daily Challenges, and a warning before they end
-- Light and dark themes, five text sizes and three app icons
+- Light and dark themes, three app icons, and five text sizes on iPhone and iPad
 - Search in the menus while you guess
 - Layouts for iPhone and iPad, in portrait and landscape, and for windows of any size on a Mac
 

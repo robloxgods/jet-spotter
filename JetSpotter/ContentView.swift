@@ -77,6 +77,11 @@ struct ContentView: View {
         isLandscapePhone && (hidesMenuBar || menuBarPosition != .middle)
     }
 
+    /// A Mac doesn't resize text, so a size from a Save Key makes no difference there.
+    private var appTextSize: DynamicTypeSize {
+        (MacVersion.isRunning ? .normal : textSize).applied(to: deviceTextSize)
+    }
+
     var body: some View {
         Group {
             if usesSidebar {
@@ -92,8 +97,8 @@ struct ContentView: View {
         .showsFullScreenPhoto(of: navigation)
         .showsWelcome(when: hasStarted)
         .environment(\.hasStarted, hasStarted)
-        .dynamicTypeSize(textSize.applied(to: deviceTextSize))
-        .environment(\.appTextSize, textSize.applied(to: deviceTextSize))
+        .dynamicTypeSize(appTextSize)
+        .environment(\.appTextSize, appTextSize)
         .environment(\.locale, Localizer.shared.locale)
         .preferredColorScheme(theme.colorScheme)
         .onChange(of: navigation.openPage) {

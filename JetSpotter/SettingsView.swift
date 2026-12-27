@@ -52,7 +52,8 @@ private struct SettingsGroup: Identifiable {
         // iPads can always rotate, and have nothing to vibrate with.
         let isPhone = UIDevice.current.userInterfaceIdiom == .phone
         return [
-            SettingsGroup(title: "Appearance", items: [.theme, .textSize, .appIcon]),
+            // A Mac doesn't resize text.
+            SettingsGroup(title: "Appearance", items: MacVersion.isRunning ? [.theme, .appIcon] : [.theme, .textSize, .appIcon]),
             SettingsGroup(
                 title: "Options",
                 items: [.language, .manufacturerNames, .airlineNames, .restart]
