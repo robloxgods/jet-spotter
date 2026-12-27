@@ -13,6 +13,9 @@ final class SceneDelegate: NSObject, UIWindowSceneDelegate {
     /// The app was closed when the button or widget was pressed.
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options: UIScene.ConnectionOptions) {
         self.scene = scene as? UIWindowScene
+        #if targetEnvironment(macCatalyst)
+        self.scene.map(MacVersion.setUp)
+        #endif
         requestedPlace = options.shortcutItem.flatMap(place) ?? options.urlContexts.first.flatMap { AppPlace(link: $0.url) }
     }
 

@@ -9,7 +9,9 @@ struct JetSpotterWidgets: WidgetBundle {
         DailyWidget(challenge: .jets)
         DailyWidget(challenge: .turboprops)
         AllPagesWidget()
+        #if !targetEnvironment(macCatalyst)
         LockScreenWidget()
         DailyLockScreenWidget()
+        #endif
     }
 }

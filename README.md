@@ -4,7 +4,7 @@
 
 <h1 align="center">JetSpotter</h1>
 
-<p align="center">A plane spotting guessing game for iPhone and iPad.</p>
+<p align="center">A plane spotting guessing game for iPhone, iPad and Mac.</p>
 
 You get a photo of a plane, zoomed in very far. Can you tell what it is? Every wrong guess zooms out a bit, and you have 5 guesses to get it right.
 
@@ -43,15 +43,15 @@ Play as many rounds as you like, with 327 photos of jet airliners and 75 of turb
 
 - A JetSpotter Rating, statistics and daily streaks
 - A Save Key to bring your progress back later or move it to another device
-- Home Screen and Lock Screen widgets
+- Home Screen and Lock Screen widgets, and desktop widgets on a Mac
 - Notifications for new Daily Challenges, and a warning before they end
 - Light and dark themes, five text sizes and three app icons
 - Search in the menus while you guess
-- Layouts for iPhone and iPad, in portrait and landscape
+- Layouts for iPhone and iPad, in portrait and landscape, and for windows of any size on a Mac
 
 ## Requirements
 
-- iOS or iPadOS 18 or later
+- iOS or iPadOS 18 or later, or macOS 15 or later
 - An internet connection for the Daily Challenge
 
 ## Building the app

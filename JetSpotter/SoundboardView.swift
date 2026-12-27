@@ -18,7 +18,7 @@ struct SoundboardView: View {
             let side = side(of: columns, in: space.size)
             ScrollView {
                 VStack(spacing: 16) {
-                    if mutesOnSilent { muteMessage }
+                    if mutesOnSilent, !MacVersion.isRunning { muteMessage }
                     LazyVGrid(
                         columns: Array(repeating: GridItem(.fixed(side), spacing: Self.spacing), count: columns),
                         spacing: Self.spacing

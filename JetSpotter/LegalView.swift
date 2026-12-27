@@ -72,7 +72,9 @@ struct LegalDocument {
     static let terms = LegalDocument(page: .terms, updated: latestUpdate, sections: [
         Section(
             title: "Using JetSpotter",
-            text: "JetSpotter is a plane spotting guessing game for iPhone and iPad. By using the app, you agree to these terms. If you do not agree with them, please do not use the app."
+            text: MacVersion.isRunning
+                ? "JetSpotter is a plane spotting guessing game for iPhone, iPad and Mac. By using the app, you agree to these terms. If you do not agree with them, please do not use the app."
+                : "JetSpotter is a plane spotting guessing game for iPhone and iPad. By using the app, you agree to these terms. If you do not agree with them, please do not use the app."
         ),
         Section(
             title: "What you can do",
@@ -143,7 +145,9 @@ struct LegalDocument {
         ),
         Section(
             title: "Widgets",
-            text: "The app saves on your device whether you finished today's Daily Challenges, so its widgets can show it. This is not sent to us. It is kept in your device's keychain, which may keep it after you delete the app. Anyone who can see your Home Screen can see your widgets."
+            text: MacVersion.isRunning
+                ? "The app saves on your device whether you finished today's Daily Challenges, so its widgets can show it. This is not sent to us. It is kept in your device's keychain, which may keep it after you delete the app. Anyone who can see your desktop can see your widgets."
+                : "The app saves on your device whether you finished today's Daily Challenges, so its widgets can show it. This is not sent to us. It is kept in your device's keychain, which may keep it after you delete the app. Anyone who can see your Home Screen can see your widgets."
         ),
         Section(
             title: "Notifications",
@@ -171,11 +175,15 @@ struct LegalDocument {
         ),
         Section(
             title: "Sounds",
-            text: "The Soundboard only plays sounds. The app never uses your microphone, and does not save or send us which sounds you play. The aircraft you choose for Whoop Whoop Pull Up is only saved on your device, and is not in your Save Key. Mute soundboard on Silent is on unless you turn it off. While it is on, your device mutes the sounds in Silent Mode by itself. The app cannot see whether Silent Mode is on."
+            text: MacVersion.isRunning
+                ? "The Soundboard only plays sounds. The app never uses your microphone, and does not save or send us which sounds you play. The aircraft you choose for Whoop Whoop Pull Up is only saved on your device, and is not in your Save Key."
+                : "The Soundboard only plays sounds. The app never uses your microphone, and does not save or send us which sounds you play. The aircraft you choose for Whoop Whoop Pull Up is only saved on your device, and is not in your Save Key. Mute soundboard on Silent is on unless you turn it off. While it is on, your device mutes the sounds in Silent Mode by itself. The app cannot see whether Silent Mode is on."
         ),
         Section(
             title: "Location and device information",
-            text: "The app never asks for or uses your location. The distances in the Airport modes are between the airport you guessed and the correct one. The App Info page shows your device model and iOS version, which are not sent to us."
+            text: MacVersion.isRunning
+                ? "The app never asks for or uses your location. The distances in the Airport modes are between the airport you guessed and the correct one. The App Info page shows your Mac model and macOS version, which are not sent to us."
+                : "The app never asks for or uses your location. The distances in the Airport modes are between the airport you guessed and the correct one. The App Info page shows your device model and iOS version, which are not sent to us."
         ),
         Section(
             title: "If you report an issue",

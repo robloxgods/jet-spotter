@@ -56,7 +56,9 @@ private struct SettingsGroup: Identifiable {
             SettingsGroup(
                 title: "Options",
                 items: [.language, .manufacturerNames, .airlineNames, .restart]
-                    + (isPhone ? [.landscape, .menuBarPosition, .menuBarMemory, .haptics] : []) + [.miles, .imageZoom, .soundboardMute]
+                    + (isPhone ? [.landscape, .menuBarPosition, .menuBarMemory, .haptics] : []) + [.miles, .imageZoom]
+                    // Macs have no Silent Mode.
+                    + (MacVersion.isRunning ? [] : [.soundboardMute])
             ),
             SettingsGroup(title: "Notifications", items: [.notifications, .newChallenges, .challengeWarnings]),
             SettingsGroup(title: "Information", items: SettingsPage.information.map(SettingsItem.page)),
@@ -286,7 +288,12 @@ private struct BlockedNotifications: View {
             Text("Notifications for JetSpotter are turned off in your device's settings.".translated)
             Button("Open Device Settings".translated) {
                 Haptics.play(.press)
-                if let link = URL(string: UIApplication.openNotificationSettingsURLString) { openURL(link) }
+                #if targetEnvironment(macCatalyst)
+                let settings = MacVersion.notificationSettingsLink
+                #else
+                let settings = UIApplication.openNotificationSettingsURLString
+                #endif
+                if let link = URL(string: settings) { openURL(link) }
             }
             .font(.footnote)
         }

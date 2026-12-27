@@ -156,13 +156,13 @@ private struct TutorialSection: Identifiable {
                 .step("questionmark.circle", "Answer the question".translated, "Casual questions have 4 choices. Thorough ones have 5 and are much harder. You only have one try, and the right answer glows green.".translated),
                 .step("star", "Earn points".translated, "A right answer gives %@ points in Casual and %@ in Thorough. A wrong answer gives 0, but never takes any away.".translated(with: "\(QuizMode.casual.points)", "\(QuizMode.thorough.points)")),
             ]),
-            TutorialSection("Minigames: %@".translated(with: Soundboard.title), [
+            TutorialSection("Minigames: %@".translated(with: Soundboard.title), ([
                 .step("speaker.wave.2", "Play a sound".translated, "Each of the %@ buttons plays a sound from the cockpit, such as warnings and autopilot sounds. This one is only for fun, so it gives no points.".translated(with: "\(SoundboardSound.allCases.count)")),
                 .step("arrow.counterclockwise", "One at a time".translated, "Press another button to stop the sound and play a new one, or the same button to start it again from the beginning.".translated),
                 .step("airplane", "Choose the aircraft".translated, "Tap the name %@ under its button to choose which aircraft that sound comes from.".translated(with: SoundboardSound.pullUp.title)),
-                .step("bell.slash", "Silent Mode".translated, "The Soundboard is muted while your device is in Silent Mode. To change that, turn off Mute soundboard on Silent under Options in Settings.".translated),
+                silentModeRow,
                 .step("exclamationmark.triangle", "Disclaimer".translated, "Please do not play these sounds out loud at an airport or aboard any aircraft.".translated),
-            ]),
+            ] as [TutorialRow?]).compactMap { $0 }),
             TutorialSection("Image zoom".translated, [
                 .step("plus.magnifyingglass", "Turn it on".translated, "Turn on Allow Image Zoom under Options in Settings. It is off at first, since it may give you an advantage.".translated),
                 .step("arrow.up.left.and.arrow.down.right", "Look closer".translated, "Tap a photo or its magnifying glass to open it in full screen. Pinch or double tap to zoom, drag to look around, and press the X to close it. While a puzzle is still zoomed in, you only see that part of the photo.".translated),
@@ -187,10 +187,25 @@ private struct TutorialSection: Identifiable {
                 "Every win adds to your JetSpotter Rating. In the aircraft modes, harder modes and more guesses left give more points, and losing never takes any away.".translated,
                 "Your round is saved in every mode, so you can leave and come back to it.".translated,
                 "You can search in Settings, in this Tutorial and in Image Credit.".translated,
-                "Hold the JetSpotter icon on your Home Screen to go straight to Daily or Unlimited.".translated,
-                "There are JetSpotter widgets for your Home Screen, and two for your Lock Screen. The daily ones show the time until the next challenge and whether you completed it.".translated,
-            ].map { TutorialRow(details: $0) }),
+            ].map { TutorialRow(details: $0) } + homeScreenRows),
         ]
+    }
+
+    /// Nil on a Mac, which has no Silent Mode.
+    private static var silentModeRow: TutorialRow? {
+        guard !MacVersion.isRunning else { return nil }
+        return .step("bell.slash", "Silent Mode".translated, "The Soundboard is muted while your device is in Silent Mode. To change that, turn off Mute soundboard on Silent under Options in Settings.".translated)
+    }
+
+    /// A Mac shows widgets on the desktop, and has no Home Screen or Lock Screen for them.
+    private static var homeScreenRows: [TutorialRow] {
+        let texts = MacVersion.isRunning ? [
+            "There are JetSpotter widgets for your desktop. The daily ones show the time until the next challenge and whether you completed it.".translated,
+        ] : [
+            "Hold the JetSpotter icon on your Home Screen to go straight to Daily or Unlimited.".translated,
+            "There are JetSpotter widgets for your Home Screen, and two for your Lock Screen. The daily ones show the time until the next challenge and whether you completed it.".translated,
+        ]
+        return texts.map { TutorialRow(details: $0) }
     }
 }
 

@@ -25,6 +25,9 @@ struct BannerPage<Content: View>: View {
         .navigationTitle(name)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(removing: .title)
+        #if targetEnvironment(macCatalyst)
+        .withoutTopStrip()
+        #endif
     }
 }
 

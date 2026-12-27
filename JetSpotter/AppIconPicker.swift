@@ -29,8 +29,12 @@ enum AppIcon: String, CaseIterable, Identifiable {
 
     /// iOS remembers the choice, so it isn't saved separately.
     static var current: AppIcon {
+        #if targetEnvironment(macCatalyst)
+        return saved
+        #else
         let name = UIApplication.shared.alternateIconName
         return allCases.first { $0.alternateName == name } ?? .concorde
+        #endif
     }
 }
 
@@ -45,6 +49,10 @@ final class AppIconChoice {
     func set(_ new: AppIcon) async -> Bool {
         guard new != icon else { return true }
         icon = new
+        #if targetEnvironment(macCatalyst)
+        new.showInDock()
+        return true
+        #else
         do {
             try await UIApplication.shared.setAlternateIconName(new.alternateName)
             return true
@@ -52,6 +60,7 @@ final class AppIconChoice {
             icon = .current
             return false
         }
+        #endif
     }
 
     func change(to new: AppIcon) {

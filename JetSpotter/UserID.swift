@@ -17,12 +17,31 @@ extension View {
     /// Tapping this shows the small "Copy" menu that iOS also shows for selected text.
     func copyMenu(for text: String) -> some View {
         contentShape(.rect)
+            #if targetEnvironment(macCatalyst)
+            .overlay { MacCopyMenu(text: text) }
+            #else
             .overlay { CopyMenuArea(text: text) }
+            #endif
             .accessibilityElement(children: .combine)
             .accessibilityAction(named: "Copy".translated) { UIPasteboard.general.string = text }
     }
 }
 
+#if targetEnvironment(macCatalyst)
+/// The Mac never opens the menu that iOS shows for selected text, so this is a normal one.
+private struct MacCopyMenu: View {
+    let text: String
+
+    var body: some View {
+        Menu {
+            Button("Copy".translated, systemImage: "document.on.document") { UIPasteboard.general.string = text }
+        } label: {
+            Color.clear.contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+    }
+}
+#else
 private struct CopyMenuArea: UIViewRepresentable {
     let text: String
 
@@ -61,3 +80,4 @@ private final class CopyMenuView: UIView, UIEditMenuInteractionDelegate {
         ])
     }
 }
+#endif

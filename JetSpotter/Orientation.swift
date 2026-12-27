@@ -37,13 +37,23 @@ enum ReadingDirection {
     }
 }
 
-final class AppDelegate: NSObject, UIApplicationDelegate {
+#if targetEnvironment(macCatalyst)
+/// The Mac asks this one what is in the menu bar.
+typealias AppDelegateParent = UIResponder
+#else
+typealias AppDelegateParent = NSObject
+#endif
+
+final class AppDelegate: AppDelegateParent, UIApplicationDelegate {
     func application(
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
         // This early, so a tap on a notification that opened the app counts too.
         UNUserNotificationCenter.current().delegate = self
+        #if targetEnvironment(macCatalyst)
+        AppIcon.saved.showInDock()
+        #endif
         return true
     }
 
@@ -64,4 +74,11 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
     ) -> UIInterfaceOrientationMask {
         Orientation.allowed
     }
+
+    #if targetEnvironment(macCatalyst)
+    override func buildMenu(with builder: UIMenuBuilder) {
+        super.buildMenu(with: builder)
+        MacVersion.removeUnusedMenus(from: builder)
+    }
+    #endif
 }
