@@ -24,7 +24,8 @@ struct PhotoProvider: TimelineProvider {
     }
 
     private func entry() -> PhotoEntry {
-        PhotoEntry(date: .now, photos: names().map { UIImage.appPhoto($0, filling: size) })
+        Localizer.shared.update()
+        return PhotoEntry(date: .now, photos: names().map { UIImage.appPhoto($0, filling: size) })
     }
 }
 
@@ -76,7 +77,7 @@ extension View {
             .widgetLanguage()
     }
 
-    /// Every widget is in the language of the device.
+    /// Every widget is in the language of the app.
     func widgetLanguage() -> some View {
         environment(\.locale, Localizer.shared.locale)
             .environment(\.layoutDirection, Localizer.shared.language.isRightToLeft ? .rightToLeft : .leftToRight)

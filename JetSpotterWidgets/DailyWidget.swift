@@ -50,6 +50,7 @@ private struct DailyProvider: TimelineProvider {
     }
 
     private func entry(at date: Date) -> DailyEntry {
+        Localizer.shared.update()
         let challenge = DailyChallenge(kind: kind, day: DailyChallenge.day(at: date))
         let photo = challenge.buttonAircraft(in: kind.aircraft).photoName
         return DailyEntry(

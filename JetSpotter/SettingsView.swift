@@ -369,6 +369,23 @@ private struct LanguageOption: View {
     @Binding var language: AppLanguage
 
     var body: some View {
+        // A long name such as "Dispositivo (Português)" goes below the title if the text is large.
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 4) {
+                label
+                Spacer(minLength: 0)
+                // Otherwise the name breaks onto a second line, even with enough space.
+                picker.layoutPriority(1)
+            }
+            VStack(alignment: .leading, spacing: 0) {
+                label
+                picker.frame(maxWidth: .infinity, alignment: .trailing)
+            }
+        }
+        .frame(minHeight: 36)
+    }
+
+    private var label: some View {
         HStack(spacing: 4) {
             Text(title)
                 .accessibilityHidden(true)
@@ -378,16 +395,17 @@ private struct LanguageOption: View {
                     info: "JetSpotter is not available in your device's language, so it has defaulted to English.".translated
                 )
             }
-            Spacer(minLength: 0)
-            Picker(title, selection: $language) {
-                ForEach(AppLanguage.allCases) { language in
-                    Text(language.title).tag(language)
-                }
-            }
-            .pickerStyle(.menu)
-            .labelsHidden()
         }
-        .frame(minHeight: 36)
+    }
+
+    private var picker: some View {
+        Picker(title, selection: $language) {
+            ForEach(AppLanguage.allCases) { language in
+                Text(language.title).tag(language)
+            }
+        }
+        .pickerStyle(.menu)
+        .labelsHidden()
     }
 }
 

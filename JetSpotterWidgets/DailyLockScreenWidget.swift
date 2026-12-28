@@ -39,7 +39,8 @@ private struct DailyStatusProvider: TimelineProvider {
     }
 
     private func entry(at date: Date) -> DailyStatusEntry {
-        DailyStatusEntry(date: date, isFinished: DailyProgress.shared?.isFinished(on: DailyChallenge.day(at: date)) ?? false)
+        Localizer.shared.update()
+        return DailyStatusEntry(date: date, isFinished: DailyProgress.shared?.isFinished(on: DailyChallenge.day(at: date)) ?? false)
     }
 }
 

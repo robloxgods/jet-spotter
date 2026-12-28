@@ -1,8 +1,9 @@
 import Foundation
 import Observation
+import WidgetKit
 
 /// The languages of the app, in the order of the menu in Settings.
-enum AppLanguage: String, CaseIterable, Identifiable {
+enum AppLanguage: String, CaseIterable, Codable, Identifiable {
     /// Whatever the device is set to, or English if the app doesn't have that.
     case device
     case english = "en"
@@ -21,12 +22,29 @@ enum AppLanguage: String, CaseIterable, Identifiable {
     /// Nil if the app doesn't have the device's language.
     static let ofDevice = Locale.preferredLanguages.first.flatMap { matching($0) }
 
+    /// Such as "Device (English)". It is in the language of the device and not of the app, so everyone can find it.
+    private static let deviceTitle: String = {
+        let language = ofDevice ?? .english
+        let device = language.translations?.localizedString(forKey: "Device", value: nil, table: Localizer.Table.text.rawValue)
+        return "\(device ?? "Device") (\(language.title))"
+    }()
+
+    /// The one that is picked in Settings.
+    static func saved(in defaults: UserDefaults = .standard) -> AppLanguage {
+        defaults.string(forKey: storageKey).flatMap(AppLanguage.init) ?? .device
+    }
+
+    private static let widgetItem = WidgetItem<AppLanguage>(name: "AppLanguage")
+
+    /// What the app told its widgets. The language of the device if it can't share this.
+    static var ofWidgets: AppLanguage { widgetItem.value ?? .device }
+
     var id: Self { self }
 
     /// Every language is written in itself, so everyone can find their own.
     var title: String {
         switch self {
-        case .device: "Device".translated
+        case .device: Self.deviceTitle
         case .english: "English"
         case .french: "Français"
         case .spanish: "Español"
@@ -42,6 +60,19 @@ enum AppLanguage: String, CaseIterable, Identifiable {
 
     var isRightToLeft: Bool { self == .arabic }
 
+    /// Nil in English, which is what the app is written in.
+    var translations: Bundle? {
+        guard self != .english else { return nil }
+        return Bundle.app.path(forResource: rawValue, ofType: "lproj").flatMap(Bundle.init(path:))
+    }
+
+    /// Changes the language of the widgets.
+    func shareWithWidgets() {
+        guard self != .ofWidgets else { return }
+        Self.widgetItem.save(self)
+        WidgetCenter.shared.reloadAllTimelines()
+    }
+
     /// The region doesn't matter, so "pt-BR" is Portuguese. The script does: "zh-Hant" isn't Simplified Chinese.
     static func matching(_ identifier: String) -> AppLanguage? {
         let wanted = Locale.Language(identifier: identifier)
@@ -55,8 +86,8 @@ enum AppLanguage: String, CaseIterable, Identifiable {
 /// Knows the language of the app and has the translations, which are in the ".lproj" folders.
 ///
 /// The app looks them up by itself, because iOS only changes the language of an app after closing it.
-/// Pages that show translated text update when something here changes. That only happens in the app, on its
-/// main thread. In widgets it stays the same, so it is safe to use anywhere there.
+/// Pages that show translated text update when something here changes. Widgets update on more than one thread,
+/// so everything changes at once and behind a lock.
 @Observable
 final class Localizer: @unchecked Sendable {
     static let manufacturersKey = "translatesManufacturers"
@@ -76,38 +107,62 @@ final class Localizer: @unchecked Sendable {
         case history = "History"
     }
 
+    private struct Choices {
+        var language = AppLanguage.english
+        var translatesManufacturers = false
+        var translatesAirlines = false
+        var locale = Locale.current
+        var translations: Bundle?
+    }
+
+    @ObservationIgnored private let lock = NSLock()
+    @ObservationIgnored private var savedChoices = Choices()
+
+    private var choices: Choices {
+        get {
+            access(keyPath: \.choices)
+            return lock.withLock { savedChoices }
+        }
+        set {
+            withMutation(keyPath: \.choices) {
+                lock.withLock { savedChoices = newValue }
+            }
+        }
+    }
+
     /// Never "device", but the language that it stands for.
-    private(set) var language = AppLanguage.english
-    private(set) var translatesManufacturers = false
-    private(set) var translatesAirlines = false
+    var language: AppLanguage { choices.language }
+    var translatesManufacturers: Bool { choices.translatesManufacturers }
+    var translatesAirlines: Bool { choices.translatesAirlines }
     /// For numbers, dates and the order of lists.
-    private(set) var locale = Locale.current
-    /// Nil in English, which is what the app is written in.
-    private var translations: Bundle?
+    var locale: Locale { choices.locale }
 
     init(defaults: UserDefaults = .standard) {
         update(from: defaults)
     }
 
-    /// Call this after one of the language options changes. In widgets, which can't see them, it is always
-    /// the language of the device.
+    /// Call this after one of the language options changes, and before a widget updates.
     func update(from defaults: UserDefaults = .standard) {
-        let choice = defaults.string(forKey: AppLanguage.storageKey).flatMap(AppLanguage.init) ?? .device
-        language = choice == .device ? AppLanguage.ofDevice ?? .english : choice
-        translatesManufacturers = defaults.bool(forKey: Self.manufacturersKey)
-        translatesAirlines = defaults.bool(forKey: Self.airlinesKey)
+        let choice: AppLanguage = Bundle.isWidgets ? .ofWidgets : .saved(in: defaults)
+        let language = choice == .device ? AppLanguage.ofDevice ?? .english : choice
 
         // Keeps the region of the device, such as 1.000 or 1,000, if it uses the same language.
         var parts = Locale.Components(locale: language == .ofDevice ? .current : Locale(identifier: language.rawValue))
         // The numbers that are part of aircraft names look like this in every language.
         parts.numberingSystem = .init("latn")
-        locale = Locale(components: parts)
-        translations = Bundle.app.path(forResource: language.rawValue, ofType: "lproj").flatMap(Bundle.init(path:))
+
+        choices = Choices(
+            language: language,
+            translatesManufacturers: defaults.bool(forKey: Self.manufacturersKey),
+            translatesAirlines: defaults.bool(forKey: Self.airlinesKey),
+            locale: Locale(components: parts),
+            translations: language.translations
+        )
     }
 
     /// The same text if there is no translation.
     func translate(_ text: String, in table: Table) -> String {
-        guard language != .english, let translations else { return text }
+        guard let translations = choices.translations else { return text }
         return translations.localizedString(forKey: text, value: text, table: table.rawValue)
     }
 }

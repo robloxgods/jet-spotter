@@ -13,6 +13,7 @@ struct JetSpotterApp: App {
     init() {
         MenuBarHiding.resetIfNeeded()
         GuessingGame.shareDailyProgress()
+        AppLanguage.saved().shareWithWidgets()
     }
 
     var body: some Scene {

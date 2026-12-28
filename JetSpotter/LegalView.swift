@@ -130,7 +130,7 @@ struct LegalDocument {
         ),
         Section(
             title: "Languages",
-            text: "The app is available in several languages. The translations, including the names of airports, manufacturers and airlines, may have mistakes or differ from the official names. If a translation of these terms or the Privacy Policy differs from the English version, the English version applies."
+            text: "The app and its widgets are available in several languages. The translations, including the names of airports, manufacturers and airlines, may have mistakes or differ from the official names. If a translation of these terms or the Privacy Policy differs from the English version, the English version applies."
         ),
         Section(
             title: "Changes to these terms",
@@ -150,8 +150,8 @@ struct LegalDocument {
         Section(
             title: "Widgets",
             text: MacVersion.isRunning
-                ? "The app saves on your device whether you finished today's Daily Challenges, so its widgets can show it. This is not sent to us. It is kept on your Mac in a folder that the app shares with its widgets, which may stay after you delete the app. Anyone who can see your desktop can see your widgets."
-                : "The app saves on your device whether you finished today's Daily Challenges, so its widgets can show it. This is not sent to us. It is kept in your device's keychain, which may keep it after you delete the app. Anyone who can see your Home Screen can see your widgets."
+                ? "The app saves on your device whether you finished today's Daily Challenges and which language you chose, so its widgets can use it. This is not sent to us. It is kept on your Mac in a folder that the app shares with its widgets, which may stay after you delete the app. Anyone who can see your desktop can see your widgets."
+                : "The app saves on your device whether you finished today's Daily Challenges and which language you chose, so its widgets can use it. This is not sent to us. It is kept in your device's keychain, which may keep it after you delete the app. Anyone who can see your Home Screen can see your widgets."
         ),
         Section(
             title: "Notifications",
@@ -171,7 +171,7 @@ struct LegalDocument {
         ),
         Section(
             title: "Language",
-            text: "The app looks at the language of your device so that it can use the same one. You can choose another one in Settings. All translations are part of the app, so nothing is sent anywhere to translate it. The widgets always use the language of your device."
+            text: "The app looks at the language of your device so that it can use the same one. You can choose another one in Settings. All translations are part of the app, so nothing is sent anywhere to translate it. The widgets use the language you chose too."
         ),
         Section(
             title: "Searching",

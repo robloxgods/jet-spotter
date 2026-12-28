@@ -172,7 +172,7 @@ private struct TutorialSection: Identifiable {
                 .step("arrow.up.left.and.arrow.down.right", "Look closer".translated, "Tap a photo or its magnifying glass to open it in full screen. Pinch or double tap to zoom, drag to look around, and press the X to close it. While a puzzle is still zoomed in, you only see that part of the photo.".translated),
             ]),
             TutorialSection("Languages".translated, [
-                .step("globe", "Change the language".translated, "Pick a language under Options in Settings. Device uses the language of your device, or English if JetSpotter doesn't have it. Widgets always use the language of your device.".translated),
+                .step("globe", "Change the language".translated, "Pick a language under Options in Settings. %@ uses the language of your device, or English if JetSpotter doesn't have it. Widgets use the language you pick too.".translated(with: AppLanguage.device.title)),
                 .step("character.bubble", "Names".translated, "Airport names are translated, but aircraft names never are. Manufacturer and airline names stay in English unless you turn on their options in Settings. You can always search for the English names too.".translated),
             ]),
             TutorialSection("Your progress".translated, [

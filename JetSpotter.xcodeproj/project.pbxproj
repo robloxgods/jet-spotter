@@ -55,6 +55,7 @@
 				DailyChallenge.swift,
 				DailyProgress.swift,
 				PrivacyInfo.xcprivacy,
+				WidgetItem.swift,
 			);
 			target = A10000000000000000000026 /* JetSpotterWidgets */;
 		};
