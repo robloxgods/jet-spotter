@@ -191,6 +191,7 @@
 "Image" = "Bild";
 "Done" = "Fertig";
 "Photo credit" = "Bildnachweis";
+"Related: %@" = "Passend dazu: %@";
 "License: %@" = "Lizenz: %@";
 "Photo by %@" = "Foto von %@";
 "View on %@" = "Auf %@ ansehen";
@@ -544,4 +545,4 @@
 "The photo" = "Das Foto";
 "If JetSpotter has a photo of the same type of plane, airline or airport, you see it with the event. It isn't from the event itself." = "Wenn JetSpotter ein Foto vom gleichen Flugzeugtyp, von der Fluggesellschaft oder vom Flughafen hat, siehst du es beim Ereignis. Es stammt nicht vom Ereignis selbst.";
 "Today in Aviation also sends you its event at 9 AM. You can turn that off under Notifications in Settings too." = "Heute in der Luftfahrt schickt dir das Ereignis auch um 9 Uhr. Du kannst das ebenfalls unter Mitteilungen in Einstellungen ausschalten.";
-"The events in Today in Aviation are written in our own words and are only for fun. We try to get them right, but dates and details may have mistakes. The photos show the same type of aircraft, airline or airport, and are not from the events themselves." = "Die Ereignisse in Heute in der Luftfahrt sind in unseren eigenen Worten geschrieben und nur zum Spaß da. Wir bemühen uns um Richtigkeit, aber Daten und Details können Fehler enthalten. Die Fotos zeigen den gleichen Flugzeugtyp, die Fluggesellschaft oder den Flughafen und stammen nicht von den Ereignissen selbst.";
+"The events in Today in Aviation are written in our own words and are only for fun. We try to get them right, but dates and details may have mistakes. The photos show the same type of aircraft or airline, or only something related, such as another aircraft from the same maker or an airport nearby. They are not from the events themselves." = "Die Ereignisse in Heute in der Luftfahrt sind in unseren eigenen Worten geschrieben und nur zum Spaß da. Wir bemühen uns um Richtigkeit, aber Daten und Details können Fehler enthalten. Die Fotos zeigen den gleichen Flugzeugtyp oder die gleiche Fluggesellschaft oder nur etwas Verwandtes, etwa ein anderes Flugzeug desselben Herstellers oder einen Flughafen in der Nähe. Sie stammen nicht von den Ereignissen selbst.";

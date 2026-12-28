@@ -191,6 +191,7 @@
 "Image" = "तस्वीर";
 "Done" = "हो गया";
 "Photo credit" = "तस्वीर का श्रेय";
+"Related: %@" = "संबंधित: %@";
 "License: %@" = "लाइसेंस: %@";
 "Photo by %@" = "फ़ोटो: %@";
 "View on %@" = "%@ पर देखें";
@@ -544,4 +545,4 @@
 "The photo" = "फ़ोटो";
 "If JetSpotter has a photo of the same type of plane, airline or airport, you see it with the event. It isn't from the event itself." = "अगर JetSpotter के पास उसी तरह के विमान, एयरलाइन या हवाई अड्डे की फ़ोटो है, तो वह घटना के साथ दिखती है। वह ख़ुद उस घटना की नहीं होती।";
 "Today in Aviation also sends you its event at 9 AM. You can turn that off under Notifications in Settings too." = "विमानन में आज का दिन सुबह 9 बजे अपनी घटना भी भेजता है। आप इसे भी सेटिंग्स में सूचनाएँ के अंतर्गत बंद कर सकते हैं।";
-"The events in Today in Aviation are written in our own words and are only for fun. We try to get them right, but dates and details may have mistakes. The photos show the same type of aircraft, airline or airport, and are not from the events themselves." = "विमानन में आज का दिन की घटनाएँ हमारे अपने शब्दों में लिखी गई हैं और सिर्फ़ मनोरंजन के लिए हैं। हम उन्हें सही रखने की कोशिश करते हैं, लेकिन तारीख़ों और विवरणों में ग़लतियाँ हो सकती हैं। फ़ोटो में उसी तरह का विमान, एयरलाइन या हवाई अड्डा दिखता है, वे ख़ुद उन घटनाओं की नहीं हैं।";
+"The events in Today in Aviation are written in our own words and are only for fun. We try to get them right, but dates and details may have mistakes. The photos show the same type of aircraft or airline, or only something related, such as another aircraft from the same maker or an airport nearby. They are not from the events themselves." = "विमानन में आज का दिन की घटनाएँ हमारे अपने शब्दों में लिखी गई हैं और सिर्फ़ मनोरंजन के लिए हैं। हम उन्हें सही रखने की कोशिश करते हैं, लेकिन तारीख़ों और विवरणों में ग़लतियाँ हो सकती हैं। फ़ोटो में उसी तरह का विमान या वही एयरलाइन दिखती है, या सिर्फ़ उससे जुड़ी कोई चीज़, जैसे उसी निर्माता का दूसरा विमान या पास का हवाई अड्डा। वे ख़ुद उन घटनाओं की नहीं हैं।";

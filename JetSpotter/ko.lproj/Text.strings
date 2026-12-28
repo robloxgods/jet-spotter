@@ -191,6 +191,7 @@
 "Image" = "이미지";
 "Done" = "완료";
 "Photo credit" = "사진 출처";
+"Related: %@" = "관련: %@";
 "License: %@" = "라이선스: %@";
 "Photo by %@" = "사진: %@";
 "View on %@" = "%@에서 보기";
@@ -544,4 +545,4 @@
 "The photo" = "사진";
 "If JetSpotter has a photo of the same type of plane, airline or airport, you see it with the event. It isn't from the event itself." = "JetSpotter에 같은 기종, 항공사 또는 공항의 사진이 있으면 사건과 함께 표시됩니다. 사건 당시의 사진은 아닙니다.";
 "Today in Aviation also sends you its event at 9 AM. You can turn that off under Notifications in Settings too." = "오늘의 항공 역사는 오전 9시에 그날의 사건도 알려 줍니다. 이것도 설정의 알림에서 끌 수 있습니다.";
-"The events in Today in Aviation are written in our own words and are only for fun. We try to get them right, but dates and details may have mistakes. The photos show the same type of aircraft, airline or airport, and are not from the events themselves." = "오늘의 항공 역사의 사건은 저희가 직접 쓴 글이며 재미를 위한 것입니다. 정확하게 쓰려고 노력하지만 날짜와 세부 내용에 오류가 있을 수 있습니다. 사진은 같은 기종, 항공사 또는 공항을 보여 주는 것으로, 사건 당시의 사진이 아닙니다.";
+"The events in Today in Aviation are written in our own words and are only for fun. We try to get them right, but dates and details may have mistakes. The photos show the same type of aircraft or airline, or only something related, such as another aircraft from the same maker or an airport nearby. They are not from the events themselves." = "오늘의 항공 역사의 사건은 저희가 직접 쓴 글이며 재미를 위한 것입니다. 정확하게 쓰려고 노력하지만 날짜와 세부 내용에 오류가 있을 수 있습니다. 사진은 같은 기종이나 항공사, 또는 같은 제조사의 다른 항공기나 가까운 공항처럼 관련된 것을 보여 줍니다. 사건 당시의 사진이 아닙니다.";

@@ -191,6 +191,7 @@
 "Image" = "图片";
 "Done" = "完成";
 "Photo credit" = "照片来源";
+"Related: %@" = "相关：%@";
 "License: %@" = "许可：%@";
 "Photo by %@" = "照片作者：%@";
 "View on %@" = "在 %@ 上查看";
@@ -544,4 +545,4 @@
 "The photo" = "照片";
 "If JetSpotter has a photo of the same type of plane, airline or airport, you see it with the event. It isn't from the event itself." = "如果 JetSpotter 有同型号飞机、同一航空公司或同一机场的照片，就会与事件一起显示。照片并非来自事件本身。";
 "Today in Aviation also sends you its event at 9 AM. You can turn that off under Notifications in Settings too." = "航空史上的今天还会在上午 9 点向你发送当天的事件。你同样可以在设置的通知中将其关闭。";
-"The events in Today in Aviation are written in our own words and are only for fun. We try to get them right, but dates and details may have mistakes. The photos show the same type of aircraft, airline or airport, and are not from the events themselves." = "航空史上的今天中的事件由我们用自己的话撰写，仅供娱乐。我们力求准确，但日期和细节可能有误。照片展示的是同型号飞机、同一航空公司或同一机场，并非来自事件本身。";
+"The events in Today in Aviation are written in our own words and are only for fun. We try to get them right, but dates and details may have mistakes. The photos show the same type of aircraft or airline, or only something related, such as another aircraft from the same maker or an airport nearby. They are not from the events themselves." = "航空史上的今天中的事件由我们用自己的话撰写，仅供娱乐。我们力求准确，但日期和细节可能有误。照片展示的是同型号飞机或同一航空公司，或者仅仅是相关内容，例如同一制造商的其他飞机或附近的机场。照片并非来自事件本身。";

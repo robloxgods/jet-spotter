@@ -86,7 +86,7 @@ struct LegalDocument {
         ),
         Section(
             title: "Today in Aviation",
-            text: "The events in Today in Aviation are written in our own words and are only for fun. We try to get them right, but dates and details may have mistakes. The photos show the same type of aircraft, airline or airport, and are not from the events themselves."
+            text: "The events in Today in Aviation are written in our own words and are only for fun. We try to get them right, but dates and details may have mistakes. The photos show the same type of aircraft or airline, or only something related, such as another aircraft from the same maker or an airport nearby. They are not from the events themselves."
         ),
         Section(
             title: "Photos and satellite images",

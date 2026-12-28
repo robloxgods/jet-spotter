@@ -191,6 +191,7 @@
 "Image" = "Imagen";
 "Done" = "Listo";
 "Photo credit" = "Crédito de la foto";
+"Related: %@" = "Relacionado: %@";
 "License: %@" = "Licencia: %@";
 "Photo by %@" = "Foto de %@";
 "View on %@" = "Ver en %@";
@@ -544,4 +545,4 @@
 "The photo" = "La foto";
 "If JetSpotter has a photo of the same type of plane, airline or airport, you see it with the event. It isn't from the event itself." = "Si JetSpotter tiene una foto del mismo tipo de avión, aerolínea o aeropuerto, la verás con el evento. No es del propio evento.";
 "Today in Aviation also sends you its event at 9 AM. You can turn that off under Notifications in Settings too." = "Hoy en la aviación también te envía su evento a las 9:00. También puedes desactivarlo en Notificaciones dentro de Ajustes.";
-"The events in Today in Aviation are written in our own words and are only for fun. We try to get them right, but dates and details may have mistakes. The photos show the same type of aircraft, airline or airport, and are not from the events themselves." = "Los eventos de Hoy en la aviación están escritos con nuestras propias palabras y son solo por diversión. Intentamos que sean correctos, pero las fechas y los detalles pueden tener errores. Las fotos muestran el mismo tipo de avión, aerolínea o aeropuerto, y no son de los propios eventos.";
+"The events in Today in Aviation are written in our own words and are only for fun. We try to get them right, but dates and details may have mistakes. The photos show the same type of aircraft or airline, or only something related, such as another aircraft from the same maker or an airport nearby. They are not from the events themselves." = "Los eventos de Hoy en la aviación están escritos con nuestras propias palabras y son solo por diversión. Intentamos que sean correctos, pero las fechas y los detalles pueden tener errores. Las fotos muestran el mismo tipo de avión o la misma aerolínea, o solo algo relacionado, como otro avión del mismo fabricante o un aeropuerto cercano. No son de los propios eventos.";

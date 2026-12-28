@@ -13,6 +13,8 @@ struct HistoryEvent: Decodable, Sendable {
         let name: String
         /// What is in it, in the language of the app.
         let title: String
+        /// The same, but it says so if the photo is only related to the event.
+        let caption: String
         let source: Aircraft.Source
     }
 
@@ -21,10 +23,13 @@ struct HistoryEvent: Decodable, Sendable {
     let year: Int
     private let text: String
     private let notification: String
-    /// The id of a photo with the same type of plane, or a plane of the same airline. Missing if there is none.
+    /// The id of the photo.
     private let aircraft: Int?
-    /// The code of an airport, if the event is about that instead.
+    /// The code of an airport, if the photo shows that instead.
     private let airport: String?
+    /// Whether the photo shows neither the same type of plane nor the same airline or airport, but only something
+    /// that fits, such as another plane of the same maker or an airport nearby.
+    private let related: Bool?
 
     var fullText: String { Localizer.shared.translate(text, in: .history) }
     var notificationText: String { Localizer.shared.translate(notification, in: .history) }
@@ -36,12 +41,21 @@ struct HistoryEvent: Decodable, Sendable {
 
     var photo: Photo? {
         if let aircraft = (Aircraft.jets + Aircraft.turboprops).first(where: { $0.id == aircraft }) {
-            return Photo(name: aircraft.photoName, title: aircraft.titleWithAirline, source: aircraft.source)
+            return photo(name: aircraft.photoName, title: aircraft.titleWithAirline, source: aircraft.source)
         }
-        if let airport = Airport.all.first(where: { $0.iata == airport }), let source = airport.source(for: .image) {
-            return Photo(name: airport.photoName(for: .image), title: airport.titleAndCode, source: source)
+        if let airport = Airport.all.first(where: { $0.iata == airport }) {
+            // Not every airport has both kinds of images.
+            for mode in [AirportMode.image, .satellite] {
+                guard let source = airport.source(for: mode) else { continue }
+                return photo(name: airport.photoName(for: mode), title: airport.titleAndCode, source: source)
+            }
         }
         return nil
+    }
+
+    private func photo(name: String, title: String, source: Aircraft.Source) -> Photo {
+        let caption = related == true ? "Related: %@".translated(with: title) : title
+        return Photo(name: name, title: title, caption: caption, source: source)
     }
 
     private var date: Date {

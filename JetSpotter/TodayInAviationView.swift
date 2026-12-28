@@ -77,7 +77,7 @@ private struct EventPhoto: View {
                 .accessibilityLabel(photo.title)
                 .opensFullScreen(ZoomablePhoto(name: photo.name, label: photo.title, source: photo.source))
             HStack {
-                Text(photo.title)
+                Text(photo.caption)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, alignment: .leading)

@@ -191,6 +191,7 @@
 "Image" = "الصورة";
 "Done" = "تم";
 "Photo credit" = "حقوق الصورة";
+"Related: %@" = "ذات صلة: %@";
 "License: %@" = "الترخيص: %@";
 "Photo by %@" = "تصوير %@";
 "View on %@" = "عرض على %@";
@@ -544,4 +545,4 @@
 "The photo" = "الصورة";
 "If JetSpotter has a photo of the same type of plane, airline or airport, you see it with the event. It isn't from the event itself." = "إذا كانت لدى JetSpotter صورة لنفس طراز الطائرة أو شركة الطيران أو المطار، فستظهر مع الحدث. وهي ليست من الحدث نفسه.";
 "Today in Aviation also sends you its event at 9 AM. You can turn that off under Notifications in Settings too." = "يرسل إليك اليوم في تاريخ الطيران أيضًا حدثه في الساعة 9 صباحًا. يمكنك إيقاف ذلك أيضًا ضمن الإشعارات في الإعدادات.";
-"The events in Today in Aviation are written in our own words and are only for fun. We try to get them right, but dates and details may have mistakes. The photos show the same type of aircraft, airline or airport, and are not from the events themselves." = "أحداث اليوم في تاريخ الطيران مكتوبة بكلماتنا وهي للمتعة فقط. نحاول أن تكون صحيحة، لكن قد توجد أخطاء في التواريخ والتفاصيل. تعرض الصور نفس طراز الطائرة أو شركة الطيران أو المطار، وليست من الأحداث نفسها.";
+"The events in Today in Aviation are written in our own words and are only for fun. We try to get them right, but dates and details may have mistakes. The photos show the same type of aircraft or airline, or only something related, such as another aircraft from the same maker or an airport nearby. They are not from the events themselves." = "أحداث اليوم في تاريخ الطيران مكتوبة بكلماتنا وهي للمتعة فقط. نحاول أن تكون صحيحة، لكن قد توجد أخطاء في التواريخ والتفاصيل. تعرض الصور نفس طراز الطائرة أو شركة الطيران، أو شيئاً ذا صلة فقط، مثل طائرة أخرى من الشركة المصنعة نفسها أو مطار قريب. وهي ليست من الأحداث نفسها.";

@@ -191,6 +191,7 @@
 "Image" = "画像";
 "Done" = "完了";
 "Photo credit" = "写真のクレジット";
+"Related: %@" = "関連：%@";
 "License: %@" = "ライセンス：%@";
 "Photo by %@" = "撮影：%@";
 "View on %@" = "%@で見る";
@@ -544,4 +545,4 @@
 "The photo" = "写真";
 "If JetSpotter has a photo of the same type of plane, airline or airport, you see it with the event. It isn't from the event itself." = "同じ機種、航空会社、空港の写真がJetSpotterにある場合は、出来事と一緒に表示されます。出来事そのものの写真ではありません。";
 "Today in Aviation also sends you its event at 9 AM. You can turn that off under Notifications in Settings too." = "今日の航空史は、午前9時にその日の出来事も通知します。これも設定の通知でオフにできます。";
-"The events in Today in Aviation are written in our own words and are only for fun. We try to get them right, but dates and details may have mistakes. The photos show the same type of aircraft, airline or airport, and are not from the events themselves." = "今日の航空史の出来事は私たち自身の言葉で書いたもので、娯楽目的のみです。正確を期していますが、日付や詳細に誤りがあるかもしれません。写真は同じ機種、航空会社、空港を示すもので、出来事そのものの写真ではありません。";
+"The events in Today in Aviation are written in our own words and are only for fun. We try to get them right, but dates and details may have mistakes. The photos show the same type of aircraft or airline, or only something related, such as another aircraft from the same maker or an airport nearby. They are not from the events themselves." = "今日の航空史の出来事は私たち自身の言葉で書いたもので、娯楽目的のみです。正確を期していますが、日付や詳細に誤りがあるかもしれません。写真は同じ機種や航空会社、または同じメーカーの別の機体や近くの空港など、関連するものを示しています。出来事そのものの写真ではありません。";

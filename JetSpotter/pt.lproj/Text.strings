@@ -191,6 +191,7 @@
 "Image" = "Imagem";
 "Done" = "OK";
 "Photo credit" = "Crédito da foto";
+"Related: %@" = "Relacionado: %@";
 "License: %@" = "Licença: %@";
 "Photo by %@" = "Foto de %@";
 "View on %@" = "Ver em %@";
@@ -544,4 +545,4 @@
 "The photo" = "A foto";
 "If JetSpotter has a photo of the same type of plane, airline or airport, you see it with the event. It isn't from the event itself." = "Se o JetSpotter tiver uma foto do mesmo tipo de avião, companhia aérea ou aeroporto, ela aparece com o evento. Ela não é do próprio evento.";
 "Today in Aviation also sends you its event at 9 AM. You can turn that off under Notifications in Settings too." = "Hoje na aviação também envia o evento às 9h. Você também pode desativar isso em Notificações nos Ajustes.";
-"The events in Today in Aviation are written in our own words and are only for fun. We try to get them right, but dates and details may have mistakes. The photos show the same type of aircraft, airline or airport, and are not from the events themselves." = "Os eventos de Hoje na aviação são escritos com nossas próprias palavras e servem apenas para diversão. Tentamos acertar, mas as datas e os detalhes podem ter erros. As fotos mostram o mesmo tipo de avião, companhia aérea ou aeroporto, e não são dos próprios eventos.";
+"The events in Today in Aviation are written in our own words and are only for fun. We try to get them right, but dates and details may have mistakes. The photos show the same type of aircraft or airline, or only something related, such as another aircraft from the same maker or an airport nearby. They are not from the events themselves." = "Os eventos de Hoje na aviação são escritos com nossas próprias palavras e servem apenas para diversão. Tentamos acertar, mas as datas e os detalhes podem ter erros. As fotos mostram o mesmo tipo de avião ou a mesma companhia aérea, ou apenas algo relacionado, como outro avião do mesmo fabricante ou um aeroporto próximo. Elas não são dos próprios eventos.";
