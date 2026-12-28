@@ -60,7 +60,7 @@ final class ImpostorGame {
         self.mode = mode
         self.defaults = defaults
         self.statistics = statistics
-        photos = Dictionary(grouping: mode.aircraft, by: \.variant)
+        photos = Dictionary(grouping: mode.aircraft, by: \.impostorType)
         lookalikes = mode.lookalikes
         round = Round(planes: [], impostor: mode.aircraft[0])
         if !restore() { startRound() }
@@ -93,7 +93,7 @@ final class ImpostorGame {
 
         round = Round(planes: (pair + [impostor]).shuffled(), impostor: impostor)
         picked = nil
-        recentTypes = Array((recentTypes + [impostor.variant, type]).suffix(Self.typeMemory))
+        recentTypes = Array((recentTypes + [impostor.impostorType, type]).suffix(Self.typeMemory))
         recentPhotos = Array((recentPhotos + round.planes.map(\.id)).suffix(Self.photoMemory))
         save()
     }

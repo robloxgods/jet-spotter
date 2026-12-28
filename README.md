@@ -16,7 +16,7 @@ One jet airliner and one turboprop every day, the same for everyone. Guess the m
 
 ### Unlimited
 
-Play as many rounds as you like, with 327 photos of jet airliners and 75 of turboprops.
+Play as many rounds as you like, with 429 photos of jet airliners and 75 of turboprops.
 
 | Jet airliners | What you guess |
 | --- | --- |

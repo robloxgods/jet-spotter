@@ -354,6 +354,7 @@
 "I completed today's JetSpotter challenge" = "今日のJetSpotterチャレンジをクリアしました！";
 "for %@ on %@!" = "%@（%@）";
 "Guesses used: %@" = "使った回答数：%@";
+"Get JetSpotter here: %@" = "JetSpotterはこちらから：%@";
 "Jet Airliner" = "ジェット旅客機";
 "Turboprop" = "ターボプロップ機";
 "Share Result" = "結果を共有";
@@ -442,7 +443,7 @@
 "Your guess is close. The darker the red, the closer." = "回答は近くです。赤が濃いほど近くなります。";
 "You found the right airport." = "正しい空港を見つけました。";
 "Look at the three planes" = "3機の飛行機を見る";
-"Two photos show the same type of plane, but the sub-variant can be different. The third one is the Impostor, a different type that looks similar." = "2枚の写真は同じ機種ですが、派生型は異なることがあります。残りの1機が偽物で、よく似た別の機種です。";
+"Two photos show the same type of plane, but the sub-variant can be different. The third one is the Impostor, a different type that looks similar. The short 747SP counts as its own type." = "2枚の写真は同じ機種ですが、派生型は異なることがあります。残りの1機が偽物で、よく似た別の機種です。胴体の短い747SPは別の機種として扱います。";
 "Pick the Impostor" = "偽物を選ぶ";
 "Tap its photo, or press Select on it if Allow Image Zoom is on. You only have one try. Look at the length, engines, wings, windows and tail." = "写真をタップします。画像の拡大を許可がオンの場合は、「選択」を押します。チャンスは1回だけです。長さ、エンジン、翼、窓、尾翼に注目しましょう。";
 "See the answer" = "答えを見る";

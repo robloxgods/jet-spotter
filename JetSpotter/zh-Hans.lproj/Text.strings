@@ -354,6 +354,7 @@
 "I completed today's JetSpotter challenge" = "我完成了今天的 JetSpotter 挑战！";
 "for %@ on %@!" = "%@，%@";
 "Guesses used: %@" = "已用次数：%@";
+"Get JetSpotter here: %@" = "在这里获取 JetSpotter：%@";
 "Jet Airliner" = "喷气客机";
 "Turboprop" = "涡桨飞机";
 "Share Result" = "分享结果";
@@ -442,7 +443,7 @@
 "Your guess is close. The darker the red, the closer." = "你猜的机场很近。红色越深，距离越近。";
 "You found the right airport." = "你找到了正确的机场。";
 "Look at the three planes" = "看看这三架飞机";
-"Two photos show the same type of plane, but the sub-variant can be different. The third one is the Impostor, a different type that looks similar." = "其中两张照片是同一机型，但子型号可能不同。第三架是冒牌货，是外形相似的另一种机型。";
+"Two photos show the same type of plane, but the sub-variant can be different. The third one is the Impostor, a different type that looks similar. The short 747SP counts as its own type." = "其中两张照片是同一机型，但子型号可能不同。第三架是冒牌货，是外形相似的另一种机型。机身较短的 747SP 算作单独的机型。";
 "Pick the Impostor" = "选出冒牌货";
 "Tap its photo, or press Select on it if Allow Image Zoom is on. You only have one try. Look at the length, engines, wings, windows and tail." = "点按它的照片；如果开启了允许放大图片，则按照片上的“选择”。你只有一次机会。注意长度、发动机、机翼、舷窗和尾翼。";
 "See the answer" = "查看答案";

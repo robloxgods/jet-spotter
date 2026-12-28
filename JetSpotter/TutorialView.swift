@@ -146,7 +146,7 @@ private struct TutorialSection: Identifiable {
                 .color(.gameGreen, "Green".translated, "You found the right airport.".translated),
             ]),
             TutorialSection("Minigames: %@".translated(with: ImpostorMode.gameTitle), [
-                .step("airplane", "Look at the three planes".translated, "Two photos show the same type of plane, but the sub-variant can be different. The third one is the Impostor, a different type that looks similar.".translated),
+                .step("airplane", "Look at the three planes".translated, "Two photos show the same type of plane, but the sub-variant can be different. The third one is the Impostor, a different type that looks similar. The short 747SP counts as its own type.".translated),
                 .step("hand.tap", "Pick the Impostor".translated, "Tap its photo, or press Select on it if Allow Image Zoom is on. You only have one try. Look at the length, engines, wings, windows and tail.".translated),
                 .step("checkmark.circle", "See the answer".translated, "The Impostor glows green with a checkmark. If you picked another plane, that one glows red with an X. You also see which types the planes are.".translated),
                 .step("star", "Earn points".translated, "Finding the Impostor gives %@ points. A wrong answer gives 0, but never takes any away.".translated(with: "\(ImpostorGame.points)")),

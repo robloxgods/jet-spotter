@@ -9,6 +9,8 @@
 "British Aerospace" = "브리티시 에어로스페이스";
 "British Aircraft Corporation" = "브리티시 에어크래프트 코퍼레이션";
 "Convair" = "컨베어";
+"Dassault" = "다소";
+"De Havilland" = "드 하빌랜드";
 "De Havilland Canada" = "드 하빌랜드 캐나다";
 "Dornier" = "도르니에";
 "Embraer" = "엠브라에르";
@@ -22,5 +24,8 @@
 "NAMC" = "일본항공기제조";
 "Saab" = "사브";
 "Short" = "쇼트";
+"Sud Aviation" = "쉬드 아비아시옹";
+"Sukhoi" = "수호이";
 "Tupolev" = "투폴레프";
 "Vickers" = "비커스";
+"Yakovlev" = "야코블레프";

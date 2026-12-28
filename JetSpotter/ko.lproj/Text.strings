@@ -354,6 +354,7 @@
 "I completed today's JetSpotter challenge" = "오늘의 JetSpotter 챌린지를 완료했어요!";
 "for %@ on %@!" = "%@ (%@)";
 "Guesses used: %@" = "사용한 추측: %@";
+"Get JetSpotter here: %@" = "JetSpotter 받기: %@";
 "Jet Airliner" = "제트 여객기";
 "Turboprop" = "터보프롭";
 "Share Result" = "결과 공유";
@@ -442,7 +443,7 @@
 "Your guess is close. The darker the red, the closer." = "추측한 곳이 가까이 있습니다. 빨간색이 진할수록 더 가깝습니다.";
 "You found the right airport." = "정답 공항을 찾았습니다.";
 "Look at the three planes" = "비행기 세 대 보기";
-"Two photos show the same type of plane, but the sub-variant can be different. The third one is the Impostor, a different type that looks similar." = "두 사진은 같은 기종이지만 세부 기종은 다를 수 있습니다. 세 번째가 임포스터로, 비슷하게 생긴 다른 기종입니다.";
+"Two photos show the same type of plane, but the sub-variant can be different. The third one is the Impostor, a different type that looks similar. The short 747SP counts as its own type." = "두 사진은 같은 기종이지만 세부 기종은 다를 수 있습니다. 세 번째가 임포스터로, 비슷하게 생긴 다른 기종입니다. 동체가 짧은 747SP는 별도의 기종으로 칩니다.";
 "Pick the Impostor" = "임포스터 고르기";
 "Tap its photo, or press Select on it if Allow Image Zoom is on. You only have one try. Look at the length, engines, wings, windows and tail." = "사진을 탭하거나, 이미지 확대 허용이 켜져 있으면 선택을 누르세요. 기회는 한 번뿐입니다. 길이, 엔진, 날개, 창문, 꼬리를 살펴보세요.";
 "See the answer" = "정답 확인하기";

@@ -354,6 +354,7 @@
 "I completed today's JetSpotter challenge" = "J’ai réussi le défi JetSpotter du jour";
 "for %@ on %@!" = "dans la catégorie %@ le %@ !";
 "Guesses used: %@" = "Essais utilisés : %@";
+"Get JetSpotter here: %@" = "Téléchargez JetSpotter ici : %@";
 "Jet Airliner" = "Avion de ligne à réaction";
 "Turboprop" = "Turbopropulseur";
 "Share Result" = "Partager le résultat";
@@ -442,7 +443,7 @@
 "Your guess is close. The darker the red, the closer." = "Votre essai est proche. Plus le rouge est foncé, plus c’est proche.";
 "You found the right airport." = "Vous avez trouvé le bon aéroport.";
 "Look at the three planes" = "Regardez les trois avions";
-"Two photos show the same type of plane, but the sub-variant can be different. The third one is the Impostor, a different type that looks similar." = "Deux photos montrent le même type d’avion, mais la sous-variante peut être différente. Le troisième est l’imposteur, un autre type qui lui ressemble.";
+"Two photos show the same type of plane, but the sub-variant can be different. The third one is the Impostor, a different type that looks similar. The short 747SP counts as its own type." = "Deux photos montrent le même type d’avion, mais la sous-variante peut être différente. Le troisième est l’imposteur, un autre type qui lui ressemble. Le court 747SP compte comme un type à part.";
 "Pick the Impostor" = "Désignez l’imposteur";
 "Tap its photo, or press Select on it if Allow Image Zoom is on. You only have one try. Look at the length, engines, wings, windows and tail." = "Touchez sa photo, ou appuyez sur Sélectionner si Autoriser le zoom sur les images est activé. Vous n’avez qu’un seul essai. Observez la longueur, les moteurs, les ailes, les hublots et la queue.";
 "See the answer" = "Voyez la réponse";

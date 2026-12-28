@@ -50,7 +50,8 @@ enum GuessField: String, CaseIterable, Codable, Identifiable, Sendable {
     }
 
     /// Names for the original version of types that also have a newer one (neo or -E2).
-    private static let originals = ["A319": "ceo", "E190": "-E1", "E195": "-E1"]
+    /// The first Il-62 and VC10 have no name of their own next to the Il-62M and Super VC10.
+    private static let originals = ["A319": "ceo", "E190": "-E1", "E195": "-E1", "Il-62": none, "VC10": none]
 
     private static func grouped(_ value: String, in groups: [[String]]) -> String {
         groups.first { $0.contains(value) }?.joined(separator: "/") ?? value
@@ -65,6 +66,7 @@ private enum LookAlikes {
         ["CRJ550", "CRJ700"],
         ["CRJ705", "CRJ900"],
         ["An-72", "An-74"],
+        ["146", "Avro RJ"],
     ]
 
     /// Sub-variants, by the variant they belong to.

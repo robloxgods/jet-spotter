@@ -8,7 +8,10 @@
 "Bristol" = "布里斯托尔";
 "British Aerospace" = "英国宇航";
 "British Aircraft Corporation" = "英国飞机公司";
+"COMAC" = "中国商飞";
 "Convair" = "康维尔";
+"Dassault" = "达索";
+"De Havilland" = "德哈维兰";
 "De Havilland Canada" = "加拿大德哈维兰";
 "Dornier" = "多尼尔";
 "Embraer" = "巴西航空工业";
@@ -22,5 +25,8 @@
 "NAMC" = "日本航空机制造";
 "Saab" = "萨博";
 "Short" = "肖特";
+"Sud Aviation" = "法国南方飞机公司";
+"Sukhoi" = "苏霍伊";
 "Tupolev" = "图波列夫";
 "Vickers" = "维克斯";
+"Yakovlev" = "雅科夫列夫";

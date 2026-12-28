@@ -354,6 +354,7 @@
 "I completed today's JetSpotter challenge" = "أكملت تحدي JetSpotter لهذا اليوم";
 "for %@ on %@!" = "لفئة %@ في %@!";
 "Guesses used: %@" = "التخمينات المستخدمة: %@";
+"Get JetSpotter here: %@" = "احصل على JetSpotter من هنا: %@";
 "Jet Airliner" = "طائرة ركاب نفاثة";
 "Turboprop" = "طائرة مروحية توربينية";
 "Share Result" = "مشاركة النتيجة";
@@ -442,7 +443,7 @@
 "Your guess is close. The darker the red, the closer." = "تخمينك قريب. كلما كان الأحمر أغمق، كان أقرب.";
 "You found the right airport." = "لقد وجدت المطار الصحيح.";
 "Look at the three planes" = "انظر إلى الطائرات الثلاث";
-"Two photos show the same type of plane, but the sub-variant can be different. The third one is the Impostor, a different type that looks similar." = "تُظهر صورتان النوع نفسه من الطائرات، لكن قد يختلف الطراز الفرعي. الثالثة هي الدخيل، وهي نوع مختلف يبدو مشابهًا.";
+"Two photos show the same type of plane, but the sub-variant can be different. The third one is the Impostor, a different type that looks similar. The short 747SP counts as its own type." = "تُظهر صورتان النوع نفسه من الطائرات، لكن قد يختلف الطراز الفرعي. الثالثة هي الدخيل، وهي نوع مختلف يبدو مشابهًا. تُعد طائرة 747SP القصيرة نوعًا مستقلًا.";
 "Pick the Impostor" = "اختر الدخيل";
 "Tap its photo, or press Select on it if Allow Image Zoom is on. You only have one try. Look at the length, engines, wings, windows and tail." = "اضغط على صورته، أو اضغط على تحديد إذا كان خيار السماح بتكبير الصور مفعّلًا. لديك محاولة واحدة فقط. انظر إلى الطول والمحركات والأجنحة والنوافذ والذيل.";
 "See the answer" = "شاهد الإجابة";

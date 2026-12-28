@@ -137,7 +137,8 @@ private extension Aircraft {
     /// Without the sub-variant, since the two that belong together can have different ones.
     var typeName: String {
         // The variant "ATR 72" already starts with its manufacturer.
-        Self.title(of: variant.hasPrefix("\(manufacturer) ") ? variant : "\(manufacturer) \(variant)", by: manufacturer)
+        let type = impostorType
+        return Self.title(of: type.hasPrefix("\(manufacturer) ") ? type : "\(manufacturer) \(type)", by: manufacturer)
     }
 }
 

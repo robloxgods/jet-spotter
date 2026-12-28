@@ -7,6 +7,8 @@
 "Boeing" = "बोइंग";
 "Bombardier" = "बॉम्बार्डियर";
 "British Aerospace" = "ब्रिटिश एयरोस्पेस";
+"Dassault" = "दसॉ";
+"De Havilland" = "डी हैविलैंड";
 "De Havilland Canada" = "डी हैविलैंड कनाडा";
 "Dornier" = "डोर्नियर";
 "Embraer" = "एम्ब्रेयर";
@@ -15,5 +17,7 @@
 "Lockheed" = "लॉकहीड";
 "McDonnell Douglas" = "मैकडॉनेल डगलस";
 "Saab" = "साब";
+"Sukhoi" = "सुखोई";
 "Tupolev" = "टुपोलेव";
 "Vickers" = "विकर्स";
+"Yakovlev" = "याकोवलेव";

@@ -354,6 +354,7 @@
 "I completed today's JetSpotter challenge" = "मैंने आज की JetSpotter चुनौती पूरी की!";
 "for %@ on %@!" = "%@, %@";
 "Guesses used: %@" = "इस्तेमाल किए गए अनुमान: %@";
+"Get JetSpotter here: %@" = "JetSpotter यहाँ से पाएँ: %@";
 "Jet Airliner" = "जेट विमान";
 "Turboprop" = "टर्बोप्रॉप";
 "Share Result" = "परिणाम साझा करें";
@@ -442,7 +443,7 @@
 "Your guess is close. The darker the red, the closer." = "आपका अनुमान पास है। लाल जितना गहरा, उतना ज़्यादा पास।";
 "You found the right airport." = "आपने सही हवाई अड्डा ढूँढ लिया।";
 "Look at the three planes" = "तीनों विमान देखें";
-"Two photos show the same type of plane, but the sub-variant can be different. The third one is the Impostor, a different type that looks similar." = "दो तस्वीरों में एक ही प्रकार का विमान है, लेकिन उप-मॉडल अलग हो सकता है। तीसरा बहरूपिया है, जो मिलता-जुलता दिखने वाला अलग प्रकार है।";
+"Two photos show the same type of plane, but the sub-variant can be different. The third one is the Impostor, a different type that looks similar. The short 747SP counts as its own type." = "दो तस्वीरों में एक ही प्रकार का विमान है, लेकिन उप-मॉडल अलग हो सकता है। तीसरा बहरूपिया है, जो मिलता-जुलता दिखने वाला अलग प्रकार है। छोटा 747SP अलग प्रकार माना जाता है।";
 "Pick the Impostor" = "बहरूपिया चुनें";
 "Tap its photo, or press Select on it if Allow Image Zoom is on. You only have one try. Look at the length, engines, wings, windows and tail." = "उसकी तस्वीर पर टैप करें, या अगर तस्वीर ज़ूम की अनुमति दें चालू है तो उस पर चुनें दबाएँ। आपके पास केवल एक मौका है। लंबाई, इंजन, पंख, खिड़कियाँ और पूँछ देखें।";
 "See the answer" = "जवाब देखें";

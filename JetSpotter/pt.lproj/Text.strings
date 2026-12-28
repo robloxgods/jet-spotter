@@ -354,6 +354,7 @@
 "I completed today's JetSpotter challenge" = "Concluí o desafio JetSpotter de hoje";
 "for %@ on %@!" = "de %@ em %@!";
 "Guesses used: %@" = "Tentativas usadas: %@";
+"Get JetSpotter here: %@" = "Baixe o JetSpotter aqui: %@";
 "Jet Airliner" = "Avião a jato";
 "Turboprop" = "Turboélice";
 "Share Result" = "Compartilhar resultado";
@@ -442,7 +443,7 @@
 "Your guess is close. The darker the red, the closer." = "Sua tentativa está perto. Quanto mais escuro o vermelho, mais perto.";
 "You found the right airport." = "Você encontrou o aeroporto certo.";
 "Look at the three planes" = "Olhe os três aviões";
-"Two photos show the same type of plane, but the sub-variant can be different. The third one is the Impostor, a different type that looks similar." = "Duas fotos mostram o mesmo tipo de avião, mas a subvariante pode ser diferente. O terceiro é o impostor, um tipo diferente que é parecido.";
+"Two photos show the same type of plane, but the sub-variant can be different. The third one is the Impostor, a different type that looks similar. The short 747SP counts as its own type." = "Duas fotos mostram o mesmo tipo de avião, mas a subvariante pode ser diferente. O terceiro é o impostor, um tipo diferente que é parecido. O 747SP, mais curto, conta como um tipo próprio.";
 "Pick the Impostor" = "Escolha o impostor";
 "Tap its photo, or press Select on it if Allow Image Zoom is on. You only have one try. Look at the length, engines, wings, windows and tail." = "Toque na foto dele, ou toque em Selecionar se Permitir zoom de imagens estiver ativado. Você só tem uma tentativa. Observe o comprimento, os motores, as asas, as janelas e a cauda.";
 "See the answer" = "Veja a resposta";

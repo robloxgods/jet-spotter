@@ -34,10 +34,10 @@ struct DailyChallenge: Codable, Hashable {
     }
 
     private static let secondsPerDay = 86_400.0
-    /// The aircraft added last, by their first id, and the day they join (December 25, 2026).
+    /// The aircraft added last, by their first id, and the day they join (December 29, 2026).
     /// Starting at a midnight keeps the challenge of the day before the same with and without the update.
     /// When adding more, change both to the new ones.
-    private static let latestAddition = (firstID: 401, day: 20_812)
+    private static let latestAddition = (firstID: 403, day: 20_816)
 
     let kind: Kind
     /// Days since January 1, 1970, UTC.

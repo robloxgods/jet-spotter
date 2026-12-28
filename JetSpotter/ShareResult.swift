@@ -12,6 +12,7 @@ extension GuessingGame {
             "for %@ on %@!".translated(with: challenge.kind.name, challenge.dateText),
         ] + grid + [
             "Guesses used: %@".translated(with: "\(guesses.count)/\(Self.maxGuesses)"),
+            "Get JetSpotter here: %@".translated(with: "https://apps.apple.com/app/jetspotter/id6852473328"),
         ]).joined(separator: "\n")
     }
 }

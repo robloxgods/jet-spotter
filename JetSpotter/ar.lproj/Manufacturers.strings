@@ -9,6 +9,8 @@
 "British Aerospace" = "بريتيش إيروسبيس";
 "British Aircraft Corporation" = "شركة الطائرات البريطانية";
 "Convair" = "كونفير";
+"Dassault" = "داسو";
+"De Havilland" = "دي هافيلاند";
 "De Havilland Canada" = "دي هافيلاند كندا";
 "Dornier" = "دورنير";
 "Embraer" = "إمبراير";
@@ -21,5 +23,8 @@
 "McDonnell Douglas" = "ماكدونل دوغلاس";
 "Saab" = "ساب";
 "Short" = "شورت";
+"Sud Aviation" = "سود أفياسيون";
+"Sukhoi" = "سوخوي";
 "Tupolev" = "توبوليف";
 "Vickers" = "فيكرز";
+"Yakovlev" = "ياكوفليف";
