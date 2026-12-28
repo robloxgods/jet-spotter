@@ -13,6 +13,7 @@ enum AppPage: Hashable {
     case impostor(ImpostorMode)
     case quiz(QuizMode)
     case soundboard
+    case todayInAviation
     case settings(SettingsPage)
 }
 
@@ -38,6 +39,8 @@ final class AppNavigation {
         let quiz: [QuizMode]?
         /// Missing in saves from before the Soundboard.
         let soundboard: Bool?
+        /// Missing in saves from before Today in Aviation.
+        let todayInAviation: Bool?
     }
 
     var tab = AppTab.home { didSet { save() } }
@@ -70,6 +73,7 @@ final class AppNavigation {
         unlimitedPath = page.unlimited.map(AppPage.unlimited)
         minigamesPath = (page.airports ?? []).map(AppPage.airport) + (page.impostor ?? []).map(AppPage.impostor)
             + (page.quiz ?? []).map(AppPage.quiz) + (page.soundboard == true ? [.soundboard] : [])
+            + (page.todayInAviation == true ? [.todayInAviation] : [])
         settingsPath = page.settings.map(AppPage.settings)
         // An older challenge is over, so that opens the Daily page instead.
         dailyPath = (page.daily ?? []).filter { $0.day == DailyChallenge.today }.map(AppPage.daily)
@@ -90,7 +94,7 @@ final class AppNavigation {
     /// Opens a page for a widget or a Home Screen button.
     func go(to place: AppPlace) {
         switch place.page {
-        case .airport, .impostor, .quiz, .soundboard: minigamesPath = [place.page].compactMap(\.self)
+        case .airport, .impostor, .quiz, .soundboard, .todayInAviation: minigamesPath = [place.page].compactMap(\.self)
         case .unlimited: unlimitedPath = [place.page].compactMap(\.self)
         case .daily(let challenge):
             open(.daily)
@@ -142,7 +146,8 @@ final class AppNavigation {
             airports: minigamesPath.compactMap { if case .airport(let mode) = $0 { mode } else { nil } },
             impostor: minigamesPath.compactMap { if case .impostor(let mode) = $0 { mode } else { nil } },
             quiz: minigamesPath.compactMap { if case .quiz(let mode) = $0 { mode } else { nil } },
-            soundboard: minigamesPath.contains(.soundboard)
+            soundboard: minigamesPath.contains(.soundboard),
+            todayInAviation: minigamesPath.contains(.todayInAviation)
         )
         defaults.set(try? JSONEncoder().encode(page), forKey: Self.pageKey)
 

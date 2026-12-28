@@ -1,24 +1,31 @@
 import UIKit
 import UserNotifications
 
-/// Tells the player about new daily challenges, and about the ones that are almost over.
+/// Tells the player about new daily challenges, the ones that are almost over, and what happened on this day
+/// in aviation history.
 ///
 /// The device shows them by itself, so nothing is sent from the internet. iOS only keeps 64 of them, and
 /// what a warning says depends on that day's challenges. So they are planned again whenever something changes.
 enum DailyNotifications {
-    /// "Enable Notifications" turns off the other two as well.
+    /// "Enable Notifications" turns off the others as well.
     static let enabledKey = "enablesNotifications"
     static let newChallengesKey = "notifiesAboutNewChallenges"
     static let warningsKey = "warnsBeforeChallengesEnd"
+    static let historyKey = "notifiesAboutHistory"
 
-    /// How many days the warnings go on for if the app is never opened.
-    private static let warningDays = 60
+    /// How many of the ones that are different every day are planned. If the app isn't opened, they end after that.
+    private static let mostPlans = 62
     private static let warningTime: TimeInterval = 60 * 60
+    /// On the device's own clock.
+    private static let historyHour = 9
+    private static let historyID = "history."
 
     struct Plan: Equatable {
         let id: String
+        /// Without one, iOS shows the name of the app.
+        var title: String?
         let text: String
-        /// In UTC, like the days of the challenges.
+        /// In UTC for the challenges, like their days. Without a time zone, it is the one the device is in.
         let time: DateComponents
         let repeats: Bool
     }
@@ -53,8 +60,8 @@ enum DailyNotifications {
             let center = UNUserNotificationCenter.current()
             center.removeAllPendingNotificationRequests()
             for plan in plans {
-                // Without a title, iOS shows the name of the app.
                 let content = UNMutableNotificationContent()
+                if let title = plan.title { content.title = title }
                 content.body = plan.text
                 content.sound = .default
                 let trigger = UNCalendarNotificationTrigger(dateMatching: plan.time, repeats: plan.repeats)
@@ -79,9 +86,11 @@ enum DailyNotifications {
                 repeats: true
             ))
         }
-        if isOn(warningsKey, in: defaults) {
+        let warns = isOn(warningsKey, in: defaults), hasHistory = isOn(historyKey, in: defaults)
+        let days = warns && hasHistory ? mostPlans / 2 : mostPlans
+        if warns {
             let today = DailyChallenge.day(at: now)
-            for day in today..<today + warningDays {
+            for day in today..<today + days {
                 let time = DailyChallenge.end(of: day) - warningTime
                 guard time > now, let text = warning(for: day == today ? unfinished : DailyChallenge.Kind.allCases) else { continue }
                 var calendar = Calendar(identifier: .gregorian)
@@ -94,8 +103,31 @@ enum DailyNotifications {
                 ))
             }
         }
+        if hasHistory { plans += historyPlans(at: now, days: days) }
         return plans
     }
+
+    private static func historyPlans(at now: Date, days: Int) -> [Plan] {
+        // The device can use another kind of calendar, but the events are by this one.
+        let calendar = Calendar(identifier: .gregorian)
+        return (0..<days).compactMap { offset in
+            guard let day = calendar.date(byAdding: .day, value: offset, to: calendar.startOfDay(for: now)),
+                  let time = calendar.date(bySettingHour: historyHour, minute: 0, second: 0, of: day), time > now
+            else { return nil }
+            let event = HistoryEvent.on(day)
+            return Plan(
+                id: "\(historyID)\(calendar.component(.year, from: day))-\(event.month)-\(event.day)",
+                title: "✈️ Today in Aviation: %@".translated(with: event.dayText),
+                text: event.notificationText,
+                // Written in the device's own calendar, because naming one here would also fix the time zone.
+                time: Calendar.current.dateComponents([.era, .year, .month, .day, .hour, .minute], from: time),
+                repeats: false
+            )
+        }
+    }
+
+    /// The page that opens after tapping a notification.
+    static func place(for id: String) -> AppPlace { id.hasPrefix(historyID) ? .todayInAviation : .daily }
 
     /// Nil if there is nothing left to do.
     private static func warning(for unfinished: [DailyChallenge.Kind]) -> String? {
@@ -118,13 +150,15 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
         completionHandler([.banner, .list, .sound])
     }
 
-    /// Tapping any of them opens the Daily page.
+    /// Tapping one opens the page it is about.
     func userNotificationCenter(
         _ center: UNUserNotificationCenter,
         didReceive response: UNNotificationResponse,
         withCompletionHandler completionHandler: @escaping () -> Void
     ) {
-        if response.actionIdentifier == UNNotificationDefaultActionIdentifier { WidgetRequest.shared.place = .daily }
+        if response.actionIdentifier == UNNotificationDefaultActionIdentifier {
+            WidgetRequest.shared.place = DailyNotifications.place(for: response.notification.request.identifier)
+        }
         completionHandler()
     }
 }

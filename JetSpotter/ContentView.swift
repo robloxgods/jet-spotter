@@ -24,6 +24,7 @@ extension AppPage {
             case .impostor(let mode): ImpostorSpotView(game: .session(for: mode))
             case .quiz(let mode): QuizView(game: .session(for: mode))
             case .soundboard: SoundboardView()
+            case .todayInAviation: TodayInAviationView()
             case .settings(.tutorial): TutorialView()
             case .settings(.statistics): StatisticsView()
             case .settings(.appInfo): AppInfoView()

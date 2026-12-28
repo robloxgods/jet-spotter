@@ -22,6 +22,7 @@ struct SaveData: Equatable {
         var enablesNotifications = true
         var notifiesAboutNewChallenges = true
         var warnsBeforeChallengesEnd = true
+        var notifiesAboutHistory = true
     }
 
     /// The day it was saved, see DailyChallenge.day. Streaks count back from here.
@@ -67,7 +68,8 @@ extension SaveData {
             translatesAirlines: defaults.bool(forKey: Localizer.airlinesKey),
             enablesNotifications: DailyNotifications.isOn(DailyNotifications.enabledKey, in: defaults),
             notifiesAboutNewChallenges: DailyNotifications.isOn(DailyNotifications.newChallengesKey, in: defaults),
-            warnsBeforeChallengesEnd: DailyNotifications.isOn(DailyNotifications.warningsKey, in: defaults)
+            warnsBeforeChallengesEnd: DailyNotifications.isOn(DailyNotifications.warningsKey, in: defaults),
+            notifiesAboutHistory: DailyNotifications.isOn(DailyNotifications.historyKey, in: defaults)
         )
         data.statistics = Statistics.shared.summary(on: data.day)
         data.place = choice(AppNavigation.placeKey, or: .home)
@@ -100,6 +102,7 @@ extension SaveData {
         defaults.set(settings.enablesNotifications, forKey: DailyNotifications.enabledKey)
         defaults.set(settings.notifiesAboutNewChallenges, forKey: DailyNotifications.newChallengesKey)
         defaults.set(settings.warnsBeforeChallengesEnd, forKey: DailyNotifications.warningsKey)
+        defaults.set(settings.notifiesAboutHistory, forKey: DailyNotifications.historyKey)
         defaults.set(hasFoundMaxPhoto, forKey: MaxPhoto.foundKey)
         Statistics.shared.replace(with: statistics, from: day)
         for (mode, id) in aircraft { GuessingGame.session(for: mode).start(with: id) }
@@ -146,7 +149,7 @@ extension AppPlace {
         case .home: .home
         case .daily, .dailyJets, .dailyTurboprops: .daily
         case .minigames, .airportImage, .airportSatellite, .impostorJets, .impostorTurboprops, .impostorMixed,
-             .quizCasual, .quizThorough, .soundboard: .minigames
+             .quizCasual, .quizThorough, .soundboard, .todayInAviation: .minigames
         default: .unlimited
         }
     }
@@ -165,6 +168,7 @@ extension AppPlace {
         case .quizCasual: .quiz(.casual)
         case .quizThorough: .quiz(.thorough)
         case .soundboard: .soundboard
+        case .todayInAviation: .todayInAviation
         default: UnlimitedMode(rawValue: rawValue).map(AppPage.unlimited)
         }
     }

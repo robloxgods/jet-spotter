@@ -67,7 +67,7 @@ struct LegalDocument {
         return date.formatted(style)
     }
 
-    private static let latestUpdate = DateComponents(year: 2026, month: 12, day: 26)
+    private static let latestUpdate = DateComponents(year: 2026, month: 12, day: 28)
 
     static let terms = LegalDocument(page: .terms, updated: latestUpdate, sections: [
         Section(
@@ -83,6 +83,10 @@ struct LegalDocument {
         Section(
             title: "Aircraft and airport information",
             text: "The app is made for fun. We try to get every aircraft, airport and quiz answer right, but there may be mistakes. Distances and directions between airports are approximate, planes that look alike in Impostor Spot are our own choice, and the images may not show how an aircraft or airport looks today. Do not rely on the app for flying, navigation, safety, travel or any other professional use."
+        ),
+        Section(
+            title: "Today in Aviation",
+            text: "The events in Today in Aviation are written in our own words and are only for fun. We try to get them right, but dates and details may have mistakes. The photos show the same type of aircraft, airline or airport, and are not from the events themselves."
         ),
         Section(
             title: "Photos and satellite images",
@@ -151,7 +155,7 @@ struct LegalDocument {
         ),
         Section(
             title: "Notifications",
-            text: "If you allow notifications, your device shows them by itself when new Daily Challenges start, and 1 hour before they end if you have not finished them. The app plans them on your device, so they do not come from the internet and nothing is sent to us. Anyone who can see your Lock Screen may see them. You can turn them off at any time under Notifications in Settings, or in your device's settings."
+            text: "If you allow notifications, your device shows them by itself when new Daily Challenges start, 1 hour before they end if you have not finished them, and at 9 AM for Today in Aviation. The app plans them on your device, so they do not come from the internet and nothing is sent to us. Anyone who can see your Lock Screen may see them. You can turn them off at any time under Notifications in Settings, or in your device's settings."
         ),
         Section(
             title: "Save Key",

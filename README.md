@@ -38,13 +38,14 @@ Play as many rounds as you like, with 429 photos of jet airliners and 75 of turb
 - **Impostor Spot:** Two of the three planes are the same type. Tap the one that isn't!
 - **Quizzes:** Multiple choice questions about planes, airlines and airports. There are 500 Casual and 500 Thorough ones.
 - **Soundboard:** 24 buttons with cockpit sounds, from "Whoop Whoop Pull Up" to the autopilot.
+- **Today in Aviation:** Something that happened on this day in aviation history, for every day of the year.
 
 ## Other features
 
 - A JetSpotter Rating, statistics and daily streaks
 - A Save Key to bring your progress back later or move it to another device
 - Home Screen and Lock Screen widgets, and desktop widgets on a Mac
-- Notifications for new Daily Challenges, and a warning before they end
+- Notifications for new Daily Challenges, a warning before they end, and what happened today in aviation
 - Light and dark themes, three app icons, and five text sizes on iPhone and iPad
 - Search in the menus while you guess
 - Layouts for iPhone and iPad, in portrait and landscape, and for windows of any size on a Mac

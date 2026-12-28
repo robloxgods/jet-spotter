@@ -13,6 +13,7 @@ enum AppPlace: String, CaseIterable {
     case impostorJets, impostorTurboprops, impostorMixed
     case quizCasual, quizThorough
     case soundboard
+    case todayInAviation
 
     /// What a widget opens when it is tapped. iOS gives it straight to the app.
     var link: URL { URL(string: "jetspotter://\(rawValue)")! }

@@ -79,6 +79,12 @@ private struct HomeButtons: View {
             ) { navigation.openMinigames(at: .soundboard) }
 
             HomeButton(
+                photo: "Turboprop, Hawker Siddeley HS 748, Hawker Siddeley, HS 748, none, British Airways",
+                title: TodayInAviation.title,
+                details: TodayInAviation.details
+            ) { navigation.openMinigames(at: .todayInAviation) }
+
+            HomeButton(
                 photo: "Jet, Airbus A319, Airbus, A319, none, easyJet",
                 title: "How to Play".translated,
                 details: "Take a quick tutorial on how to play!".translated

@@ -127,7 +127,9 @@ final class SaveKeyChanges {
 private struct SaveKeyLayout {
     /// Version 8 is the first one with the encryption of iOS. Keys from before that can't be read.
     private static let oldestVersion = 8
-    private static let newestVersion = 8
+    private static let newestVersion = 9
+    /// Added Today in Aviation, which has a page and a notification.
+    private static let historyVersion = 9
     static let changes = 64
     /// The longest numbers there is always room for, in binary.
     private static let countDigits = 54
@@ -174,8 +176,8 @@ private struct SaveKeyLayout {
         coder.code(&day, below: 8_192)
         data.day = day + 20_000
 
-        run(&data.settings)
-        coder.choose(&data.place, from: AppPlace.allCases)
+        run(&data.settings, version: version)
+        coder.choose(&data.place, from: AppPlace.allCases.filter { version >= Self.historyVersion || $0 != .todayInAviation })
         run(&data.statistics)
         coder.choose(&data.hasFoundMaxPhoto, from: [false, true])
 
@@ -198,7 +200,7 @@ private struct SaveKeyLayout {
         return true
     }
 
-    private mutating func run(_ settings: inout SaveData.Settings) {
+    private mutating func run(_ settings: inout SaveData.Settings, version: Int) {
         coder.choose(&settings.theme, from: AppTheme.allCases)
         coder.choose(&settings.textSize, from: TextSize.allCases)
         coder.choose(&settings.icon, from: AppIcon.allCases)
@@ -217,6 +219,7 @@ private struct SaveKeyLayout {
         coder.choose(&settings.enablesNotifications, from: [false, true])
         coder.choose(&settings.notifiesAboutNewChallenges, from: [false, true])
         coder.choose(&settings.warnsBeforeChallengesEnd, from: [false, true])
+        if version >= Self.historyVersion { coder.choose(&settings.notifiesAboutHistory, from: [false, true]) }
     }
 
     private mutating func run(_ statistics: inout Statistics.Summary) {

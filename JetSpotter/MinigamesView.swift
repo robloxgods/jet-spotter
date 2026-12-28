@@ -2,7 +2,7 @@ import SwiftUI
 
 /// The parts of the Minigames page.
 enum Minigame {
-    case airports, impostorSpot, quizzes, soundboard
+    case airports, impostorSpot, quizzes, soundboard, todayInAviation
 }
 
 struct MinigamesView: View {
@@ -53,6 +53,14 @@ struct MinigamesView: View {
                             details: Soundboard.details
                         )
                         .id(Minigame.soundboard)
+                        // Another random photo of a jet airliner.
+                        card(
+                            for: .todayInAviation,
+                            photo: "Jet, Embraer E195-E2, Embraer, E195, -E2, KLM Cityhopper",
+                            title: TodayInAviation.title,
+                            details: TodayInAviation.details
+                        )
+                        .id(Minigame.todayInAviation)
                     }
                     .frame(maxWidth: 640)
                     .padding(.horizontal, 16)
@@ -73,7 +81,7 @@ struct MinigamesView: View {
         withAnimation {
             switch target {
             case .airports: scroll.scrollTo(BannerPageTop(), anchor: .top)
-            case .impostorSpot, .quizzes, .soundboard: scroll.scrollTo(target, anchor: .top)
+            case .impostorSpot, .quizzes, .soundboard, .todayInAviation: scroll.scrollTo(target, anchor: .top)
             }
         }
         navigation.minigamesTarget = nil

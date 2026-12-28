@@ -72,6 +72,8 @@ final class Localizer: @unchecked Sendable {
         case airlines = "Airlines"
         /// The quiz questions and their answers.
         case quiz = "Quiz"
+        /// The events of Today in Aviation, and their notifications.
+        case history = "History"
     }
 
     /// Never "device", but the language that it stands for.

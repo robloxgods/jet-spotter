@@ -5,14 +5,14 @@ private enum SettingsItem: Hashable {
     case theme, textSize, appIcon
     case language, manufacturerNames, airlineNames
     case restart, landscape, menuBarPosition, menuBarMemory, haptics, miles, imageZoom, soundboardMute
-    case notifications, newChallenges, challengeWarnings
+    case notifications, newChallenges, challengeWarnings, todayInAviation
     case page(SettingsPage)
     case restoreData, eraseData
     case reportIssue
 
     var title: String { englishTitle.translated }
 
-    var isNotification: Bool { [.notifications, .newChallenges, .challengeWarnings].contains(self) }
+    var isNotification: Bool { [.notifications, .newChallenges, .challengeWarnings, .todayInAviation].contains(self) }
 
     var englishTitle: String {
         switch self {
@@ -33,6 +33,7 @@ private enum SettingsItem: Hashable {
         case .notifications: "Enable Notifications"
         case .newChallenges: "New Daily Challenges"
         case .challengeWarnings: "Daily Challenge Warnings"
+        case .todayInAviation: "Today in Aviation"
         case .page(let page): page.rawValue
         case .restoreData: "Restore Data"
         case .eraseData: "Erase all Data"
@@ -61,7 +62,7 @@ private struct SettingsGroup: Identifiable {
                     // Macs have no Silent Mode.
                     + (MacVersion.isRunning ? [] : [.soundboardMute])
             ),
-            SettingsGroup(title: "Notifications", items: [.notifications, .newChallenges, .challengeWarnings]),
+            SettingsGroup(title: "Notifications", items: [.notifications, .newChallenges, .challengeWarnings, .todayInAviation]),
             SettingsGroup(title: "Information", items: SettingsPage.information.map(SettingsItem.page)),
             SettingsGroup(title: "Data management", items: [.restoreData, .eraseData]),
             SettingsGroup(
@@ -103,6 +104,7 @@ struct SettingsView: View {
     @AppStorage(DailyNotifications.enabledKey) private var enablesNotifications = true
     @AppStorage(DailyNotifications.newChallengesKey) private var notifiesAboutNewChallenges = true
     @AppStorage(DailyNotifications.warningsKey) private var warnsBeforeChallengesEnd = true
+    @AppStorage(DailyNotifications.historyKey) private var notifiesAboutHistory = true
     @Environment(\.scenePhase) private var scenePhase
     @State private var areNotificationsBlocked = false
     @State private var search = ""
@@ -137,7 +139,9 @@ struct SettingsView: View {
             .onChange(of: unlocksLandscape) { Orientation.update() }
             .onChange(of: menuBarPosition) { Haptics.play(.selection) }
             .onChange(of: enablesNotifications) { DailyNotifications.askForPermission() }
-            .onChange(of: [enablesNotifications, notifiesAboutNewChallenges, warnsBeforeChallengesEnd]) { DailyNotifications.update() }
+            .onChange(of: [enablesNotifications, notifiesAboutNewChallenges, warnsBeforeChallengesEnd, notifiesAboutHistory]) {
+                DailyNotifications.update()
+            }
             // Also after coming back from the device's settings.
             .task(id: scenePhase) { areNotificationsBlocked = await DailyNotifications.areBlocked() }
             .navigationDestination(for: AppPage.self, destination: \.view)
@@ -251,6 +255,8 @@ struct SettingsView: View {
             OptionSwitch(title: item.title, isOn: $notifiesAboutNewChallenges, isEnabled: enablesNotifications)
         case .challengeWarnings:
             OptionSwitch(title: item.title, isOn: $warnsBeforeChallengesEnd, isEnabled: enablesNotifications)
+        case .todayInAviation:
+            OptionSwitch(title: item.title, isOn: $notifiesAboutHistory, isEnabled: enablesNotifications)
         case .page(let page):
             NavigationLink(value: AppPage.settings(page)) {
                 SettingsLabel(title: item.title, icon: page.icon, color: .primary)

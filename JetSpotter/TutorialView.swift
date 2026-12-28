@@ -163,6 +163,10 @@ private struct TutorialSection: Identifiable {
                 silentModeRow,
                 .step("exclamationmark.triangle", "Disclaimer".translated, "Please do not play these sounds out loud at an airport or aboard any aircraft.".translated),
             ] as [TutorialRow?]).compactMap { $0 }),
+            TutorialSection("Minigames: %@".translated(with: TodayInAviation.title), [
+                .step("calendar", "Something new every day".translated, "Read about something that happened on this day in aviation history. It changes at midnight on your device. This one is only to read, so it gives no points.".translated),
+                .step("photo", "The photo".translated, "If JetSpotter has a photo of the same type of plane, airline or airport, you see it with the event. It isn't from the event itself.".translated),
+            ]),
             TutorialSection("Image zoom".translated, [
                 .step("plus.magnifyingglass", "Turn it on".translated, "Turn on Allow Image Zoom under Options in Settings. It is off at first, since it may give you an advantage.".translated),
                 .step("arrow.up.left.and.arrow.down.right", "Look closer".translated, "Tap a photo or its magnifying glass to open it in full screen. Pinch or double tap to zoom, drag to look around, and press the X to close it. While a puzzle is still zoomed in, you only see that part of the photo.".translated),
@@ -184,6 +188,7 @@ private struct TutorialSection: Identifiable {
                 "Sub-variants that look almost the same are grouped together, like the 747 -100/-200/SR.".translated,
                 "There are two Daily Challenges, a jet airliner and a turboprop. You guess the manufacturer, variant and airline. Everyone gets the same aircraft, and new ones start at midnight UTC. You need an internet connection to play them.".translated,
                 "If you allow notifications, you hear about new Daily Challenges, and get a warning 1 hour before they end if you haven't finished them. You can turn each of these off under Notifications in Settings.".translated,
+                "Today in Aviation also sends you its event at 9 AM. You can turn that off under Notifications in Settings too.".translated,
                 "Every win adds to your JetSpotter Rating. In the aircraft modes, harder modes and more guesses left give more points, and losing never takes any away.".translated,
                 "Your round is saved in every mode, so you can leave and come back to it.".translated,
                 "You can search in Settings, in this Tutorial and in Image Credit.".translated,
